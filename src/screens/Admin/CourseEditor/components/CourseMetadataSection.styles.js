@@ -1,15 +1,23 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 export const COLORS = {
-  CARD: '#142B49',
-  CARD_DARK: '#0B1C32',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  RED: '#EF4444',
-  GREEN: '#22C55E',
-  ORANGE: '#F59E0B',
+  ...THEME_COLORS,
+
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
+  ORANGE: THEME_COLORS.WARNING,
 };
 
 export const styles = StyleSheet.create({
@@ -133,7 +141,7 @@ export const styles = StyleSheet.create({
   },
 
   plusButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 24,
     fontWeight: '700',
   },
@@ -168,7 +176,7 @@ export const styles = StyleSheet.create({
     width: 25,
     height: 25,
     borderRadius: 13,
-    backgroundColor: '#17233B',
+    backgroundColor: COLORS.SELECT_CLEAR_BG,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 7,
@@ -239,7 +247,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#3A1721',
+    backgroundColor: COLORS.COURSE_MODAL_ERROR_BG,
     borderWidth: 1,
     borderColor: COLORS.RED,
     borderRadius: 9,
@@ -250,7 +258,7 @@ export const styles = StyleSheet.create({
 
   subjectErrorText: {
     flex: 1,
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 11,
     paddingRight: 10,
   },
@@ -260,6 +268,7 @@ export const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '800',
   },
+
   subjectContainer: {
     backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
@@ -310,12 +319,12 @@ export const styles = StyleSheet.create({
   },
 
   subjectOptionSelected: {
-    backgroundColor: '#173C65',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
     borderColor: COLORS.BLUE,
   },
 
   subjectOptionAttached: {
-    backgroundColor: '#123A2A',
+    backgroundColor: COLORS.SUBJECT_ATTACHED_BG,
     borderColor: COLORS.GREEN,
   },
 
@@ -340,7 +349,7 @@ export const styles = StyleSheet.create({
   },
 
   subjectCheckmark: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -363,7 +372,7 @@ export const styles = StyleSheet.create({
   },
 
   subjectDescription: {
-    color: '#CBD5E1',
+    color: COLORS.SUBJECT_DESCRIPTION,
     fontSize: 10,
     lineHeight: 14,
     marginTop: 3,
@@ -387,19 +396,19 @@ export const styles = StyleSheet.create({
   },
 
   subjectPendingBadge: {
-    backgroundColor: '#402E0A',
+    backgroundColor: COLORS.SUBJECT_PENDING_BG,
     borderWidth: 1,
     borderColor: COLORS.ORANGE,
   },
 
   subjectAttachedBadgeText: {
-    color: '#052E16',
+    color: COLORS.CHECKBOX_CHECK,
     fontSize: 9,
     fontWeight: '900',
   },
 
   subjectPendingBadgeText: {
-    color: '#FCD34D',
+    color: COLORS.REORDER_UNSAVED_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
@@ -421,7 +430,7 @@ export const styles = StyleSheet.create({
   },
 
   saveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
   },
 
@@ -435,7 +444,7 @@ export const styles = StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
   },
 

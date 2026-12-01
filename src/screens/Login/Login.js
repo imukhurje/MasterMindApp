@@ -37,6 +37,10 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 
 import styles, { COLORS } from './Login.styles';
 
+import LinearGradient from 'react-native-linear-gradient';
+
+import { GRADIENTS } from '../../theme/colors';
+
 const LOGIN_METHOD = {
   EMAIL_CODE: 'email_code',
   PASSWORD: 'password',
@@ -503,7 +507,13 @@ export default function Login() {
   const isEmailCodeMethod = loginMethod === LOGIN_METHOD.EMAIL_CODE;
 
   return (
-    <View style={styles.container}>
+    <LinearGradient
+      colors={GRADIENTS.LOGIN}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      locations={[0, 0.5, 1]}
+      style={styles.container}
+    >
       <ForceUpdateModal
         visible={forceUpdateVisible}
         installedVersion={installedVersion}
@@ -821,6 +831,6 @@ export default function Login() {
           </Text>
         </Pressable>
       </View>
-    </View>
+    </LinearGradient>
   );
 }

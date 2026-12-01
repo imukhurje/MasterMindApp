@@ -2,24 +2,22 @@
 
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BG: '#081321',
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
 
-  CARD: '#102742',
-  CARD_DARK: '#0B1A2E',
-  CARD_LIGHT: '#142B49',
-
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-
-  BORDER: '#376D99',
-  BORDER_SOFT: '#294B69',
-
-  PRIMARY: '#2563EB',
-  CYAN: '#7DD3FC',
-
-  GREEN: '#34D399',
-  RED: '#F87171',
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  CARD_DARK: THEME_COLORS.MGMT_CARD_DARK,
+  CARD_LIGHT: THEME_COLORS.MGMT_CARD_LIGHT,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  BORDER_SOFT: THEME_COLORS.MGMT_BORDER_SOFT,
+  PRIMARY: THEME_COLORS.MGMT_PRIMARY,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+  GREEN: THEME_COLORS.MGMT_INCOME,
+  RED: THEME_COLORS.DANGER_TEXT,
 };
 
 export default StyleSheet.create({
@@ -71,7 +69,7 @@ export default StyleSheet.create({
   },
 
   eyebrow: {
-    color: '#B9C8DC',
+    color: COLORS.ACCOUNTS_EYEBROW,
 
     fontSize: 11,
     fontWeight: '800',
@@ -142,7 +140,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderRadius: 10,
 
@@ -223,11 +221,11 @@ export default StyleSheet.create({
 
   functionTabActive: {
     backgroundColor: COLORS.PRIMARY,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   functionTabText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '800',
@@ -236,7 +234,7 @@ export default StyleSheet.create({
   },
 
   functionTabTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   areaContent: {
@@ -272,14 +270,14 @@ export default StyleSheet.create({
   },
 
   secondaryTabText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '800',
   },
 
   secondaryTabTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   sectionCard: {
@@ -329,7 +327,7 @@ export default StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -345,7 +343,7 @@ export default StyleSheet.create({
     gap: 7,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -385,7 +383,7 @@ export default StyleSheet.create({
   },
 
   lastSevenText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '800',
@@ -400,7 +398,7 @@ export default StyleSheet.create({
   },
 
   filterLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -438,7 +436,7 @@ export default StyleSheet.create({
   listDivider: {
     height: 1,
 
-    backgroundColor: 'rgba(55,109,153,0.35)',
+    backgroundColor: COLORS.MGMT_DIVIDER,
 
     marginVertical: 15,
   },
@@ -481,7 +479,7 @@ export default StyleSheet.create({
   },
 
   transactionDescription: {
-    color: '#C3D0E2',
+    color: COLORS.ACCOUNTS_DESCRIPTION,
 
     fontSize: 11,
     lineHeight: 16,
@@ -520,10 +518,10 @@ export default StyleSheet.create({
   },
 
   statusBadge: {
-    backgroundColor: 'rgba(52,211,153,0.12)',
+    backgroundColor: COLORS.ACCOUNTS_STATUS_BG,
 
     borderWidth: 1,
-    borderColor: 'rgba(52,211,153,0.45)',
+    borderColor: COLORS.ACCOUNTS_STATUS_BORDER,
 
     borderRadius: 999,
 
@@ -532,7 +530,7 @@ export default StyleSheet.create({
   },
 
   statusText: {
-    color: '#6EE7B7',
+    color: COLORS.ACCOUNTS_STATUS_TEXT,
 
     fontSize: 9,
     fontWeight: '900',
@@ -631,7 +629,7 @@ export default StyleSheet.create({
   creditText: {
     flex: 1,
 
-    color: '#F9A8D4',
+    color: COLORS.ACCOUNTS_CREDIT_TEXT,
 
     fontSize: 10,
     fontWeight: '700',
@@ -649,7 +647,7 @@ export default StyleSheet.create({
     paddingVertical: 10,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(55,109,153,0.25)',
+    borderBottomColor: COLORS.ACCOUNTS_DIVIDER_25,
   },
 
   infoLabel: {
@@ -678,7 +676,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderRadius: 13,
 
@@ -755,7 +753,7 @@ export default StyleSheet.create({
   },
 
   receivableActionButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -775,7 +773,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderWidth: 1,
     borderColor: COLORS.BORDER_SOFT,
@@ -810,7 +808,7 @@ export default StyleSheet.create({
     backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -855,7 +853,7 @@ export default StyleSheet.create({
     gap: 7,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -923,7 +921,7 @@ export default StyleSheet.create({
   receiptDivider: {
     height: 1,
 
-    backgroundColor: 'rgba(55,109,153,0.30)',
+    backgroundColor: COLORS.ACCOUNTS_DIVIDER_30,
 
     marginVertical: 11,
   },
@@ -955,7 +953,7 @@ export default StyleSheet.create({
   },
 
   unreconciledText: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
   },
 
   reconciledText: {
@@ -974,13 +972,13 @@ export default StyleSheet.create({
     paddingTop: 10,
 
     borderTopWidth: 1,
-    borderTopColor: 'rgba(55,109,153,0.25)',
+    borderTopColor: COLORS.ACCOUNTS_DIVIDER_25,
   },
 
   receiptReference: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 10,
     fontWeight: '700',
@@ -989,7 +987,7 @@ export default StyleSheet.create({
   },
 
   receiptDescription: {
-    color: '#C3D0E2',
+    color: COLORS.ACCOUNTS_DESCRIPTION,
 
     fontSize: 10,
     lineHeight: 15,
@@ -1028,7 +1026,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.REORDER_OVERLAY,
 
     paddingHorizontal: 16,
   },
@@ -1037,10 +1035,10 @@ export default StyleSheet.create({
     width: '100%',
     maxWidth: 430,
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
@@ -1059,18 +1057,18 @@ export default StyleSheet.create({
     paddingVertical: 11,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.BORDER,
   },
 
   calendarTitle: {
-    color: '#F1F5F9',
+    color: COLORS.TEXT,
 
     fontSize: 16,
     fontWeight: '900',
   },
 
   calendarSubtitle: {
-    color: '#A8B6C9',
+    color: COLORS.MUTED,
 
     fontSize: 10,
 
@@ -1084,7 +1082,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -1100,7 +1098,7 @@ export default StyleSheet.create({
     paddingTop: 10,
 
     borderTopWidth: 1,
-    borderTopColor: 'rgba(55,109,153,0.25)',
+    borderTopColor: COLORS.ACCOUNTS_DIVIDER_25,
   },
 
   receiptActionButton: {
@@ -1115,7 +1113,7 @@ export default StyleSheet.create({
     borderRadius: 9,
 
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
   },
   controlDisabled: {
     opacity: 0.5,
@@ -1151,7 +1149,7 @@ export default StyleSheet.create({
   },
 
   supplierVendor: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -1161,9 +1159,9 @@ export default StyleSheet.create({
 
   supplierStatusBadge: {
     borderWidth: 1,
-    borderColor: '#F59E0B',
+    borderColor: COLORS.WARNING,
 
-    backgroundColor: 'rgba(245,158,11,0.10)',
+    backgroundColor: COLORS.ACCOUNTS_SUPPLIER_PENDING_BG,
 
     borderRadius: 999,
 
@@ -1172,9 +1170,9 @@ export default StyleSheet.create({
   },
 
   supplierStatusSettled: {
-    borderColor: '#34D399',
+    borderColor: COLORS.GREEN,
 
-    backgroundColor: 'rgba(52,211,153,0.10)',
+    backgroundColor: COLORS.ACCOUNTS_SUPPLIER_SETTLED_BG,
   },
 
   supplierStatusText: {
@@ -1196,7 +1194,7 @@ export default StyleSheet.create({
   supplierDivider: {
     height: 1,
 
-    backgroundColor: 'rgba(55,109,153,0.30)',
+    backgroundColor: COLORS.ACCOUNTS_DIVIDER_30,
 
     marginVertical: 11,
   },
@@ -1228,7 +1226,7 @@ export default StyleSheet.create({
   },
 
   supplierOutstanding: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
 
     fontSize: 11,
     fontWeight: '900',

@@ -4,7 +4,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './ReceiptDetailsModal.styles';
+import styles, { COLORS } from './ReceiptDetailsModal.styles';
 
 function formatMoney(value, symbol = '₹') {
   const amount = Number(value) || 0;
@@ -67,7 +67,11 @@ export default function ReceiptDetailsModal({
             </View>
 
             <Pressable onPress={onClose} style={styles.closeButton}>
-              <MaterialCommunityIcons name="close" size={23} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={23}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 

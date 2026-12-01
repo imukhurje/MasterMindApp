@@ -17,7 +17,7 @@ import DatePickerModal from './DatePickerModal';
 
 import { formatDisplayDate } from '../utils/accountsHelpers';
 
-import styles from './EditFinanceSettingsModal.styles';
+import styles, { COLORS } from './EditFinanceSettingsModal.styles';
 
 export default function EditFinanceSettingsModal({
   visible,
@@ -208,7 +208,7 @@ export default function EditFinanceSettingsModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -223,7 +223,7 @@ export default function EditFinanceSettingsModal({
                 value={organizationName}
                 onChangeText={setOrganizationName}
                 placeholder="Organization name"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -236,7 +236,7 @@ export default function EditFinanceSettingsModal({
                     onChangeText={setCurrencyCode}
                     autoCapitalize="characters"
                     placeholder="INR"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -248,7 +248,7 @@ export default function EditFinanceSettingsModal({
                     value={currencySymbol}
                     onChangeText={setCurrencySymbol}
                     placeholder="₹"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -262,7 +262,7 @@ export default function EditFinanceSettingsModal({
                     value={fiscalYearStart}
                     onChangeText={setFiscalYearStart}
                     placeholder="01-01"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -290,7 +290,7 @@ export default function EditFinanceSettingsModal({
                       <MaterialCommunityIcons
                         name="calendar-month-outline"
                         size={18}
-                        color="#A8B6C9"
+                        color={COLORS.MGMT_MUTED}
                       />
                     </Pressable>
 
@@ -302,7 +302,7 @@ export default function EditFinanceSettingsModal({
                         <MaterialCommunityIcons
                           name="close"
                           size={17}
-                          color="#F1F5F9"
+                          color={COLORS.MGMT_TEXT}
                         />
                       </Pressable>
                     )}
@@ -332,7 +332,7 @@ export default function EditFinanceSettingsModal({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={18}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
 
@@ -344,7 +344,7 @@ export default function EditFinanceSettingsModal({
                     <MaterialCommunityIcons
                       name="close"
                       size={17}
-                      color="#F1F5F9"
+                      color={COLORS.MGMT_TEXT}
                     />
                   </Pressable>
                 )}
@@ -371,12 +371,12 @@ export default function EditFinanceSettingsModal({
                   style={styles.secondaryButton}
                 >
                   {reloading ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <MaterialCommunityIcons
                       name="reload"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
                   )}
 
@@ -401,12 +401,15 @@ export default function EditFinanceSettingsModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="content-save-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 

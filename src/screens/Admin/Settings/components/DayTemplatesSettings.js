@@ -846,7 +846,7 @@ function DayTemplateCard({
           ]}
         >
           {deleting ? (
-            <ActivityIndicator size="small" color={COLORS.TEXT} />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
             <Text style={styles.deleteButtonText}>Delete</Text>
           )}

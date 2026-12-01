@@ -1,14 +1,35 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to Notification History colors
+export const COLORS = {
+  ...THEME_COLORS,
+
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.PROFILE_TEXT,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+  TEXT_SECONDARY: THEME_COLORS.REORDER_TEXT,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.PROFILE_ACTION,
+  ACCENT: THEME_COLORS.NOTIFY_CHECKED,
+
+  PLACEHOLDER: THEME_COLORS.MUTED,
+};
+
 export default StyleSheet.create({
   container: {
     paddingBottom: 25,
   },
 
   filterCard: {
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 14,
     padding: 10,
     gap: 9,
@@ -18,8 +39,8 @@ export default StyleSheet.create({
     minHeight: 44,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#0B1C32',
+    borderColor: COLORS.BORDER,
+    backgroundColor: COLORS.CARD_DARK,
     paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
@@ -27,7 +48,7 @@ export default StyleSheet.create({
   },
 
   statusSelectText: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -35,8 +56,8 @@ export default StyleSheet.create({
   statusOptions: {
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#0B1C32',
+    borderColor: COLORS.BORDER,
+    backgroundColor: COLORS.CARD_DARK,
     overflow: 'hidden',
   },
 
@@ -44,11 +65,11 @@ export default StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 13,
     borderBottomWidth: 1,
-    borderBottomColor: '#253E59',
+    borderBottomColor: COLORS.NOTIFY_HISTORY_DIVIDER,
   },
 
   statusOptionText: {
-    color: '#E2E8F0',
+    color: COLORS.TEXT_SECONDARY,
     fontSize: 12,
   },
 
@@ -61,10 +82,10 @@ export default StyleSheet.create({
     flex: 1,
     minWidth: 0,
     minHeight: 44,
-    backgroundColor: '#0B1C32',
-    color: '#F8FAFC',
+    backgroundColor: COLORS.CARD_DARK,
+    color: COLORS.TEXT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
     paddingHorizontal: 10,
     fontSize: 11,
@@ -73,10 +94,10 @@ export default StyleSheet.create({
   searchInput: {
     minHeight: 44,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
-    color: '#F8FAFC',
+    backgroundColor: COLORS.CARD_DARK,
+    color: COLORS.TEXT,
     paddingHorizontal: 12,
     fontSize: 12,
   },
@@ -92,7 +113,7 @@ export default StyleSheet.create({
     minHeight: 38,
     paddingHorizontal: 17,
     justifyContent: 'center',
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.BLUE,
     borderRadius: 9,
   },
 
@@ -101,9 +122,9 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 9,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
   },
 
   refreshButton: {
@@ -111,20 +132,24 @@ export default StyleSheet.create({
     height: 38,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
   },
 
   buttonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
+  clearButtonText: {
+    color: COLORS.TEXT,
+  },
+
   filterNote: {
-    color: '#94A3B8',
+    color: COLORS.PLACEHOLDER,
     fontSize: 10,
     lineHeight: 15,
     marginTop: 8,
@@ -141,7 +166,7 @@ export default StyleSheet.create({
   },
 
   paginationInfo: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
@@ -153,7 +178,7 @@ export default StyleSheet.create({
 
   pageButton: {
     minHeight: 35,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.BLUE,
     borderRadius: 9,
     paddingHorizontal: 12,
     alignItems: 'center',
@@ -161,7 +186,7 @@ export default StyleSheet.create({
   },
 
   pageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -170,14 +195,14 @@ export default StyleSheet.create({
     minHeight: 35,
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 9,
     paddingHorizontal: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
   },
 
   pageIndicatorText: {
-    color: '#7DD3FC',
+    color: COLORS.ACCENT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -193,31 +218,31 @@ export default StyleSheet.create({
   },
 
   emptyBox: {
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     alignItems: 'center',
     padding: 26,
     gap: 8,
   },
 
   emptyTitle: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '800',
   },
 
   mutedText: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 12,
     textAlign: 'center',
   },
 
   historyCard: {
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 12,
     padding: 13,
     marginBottom: 10,
@@ -232,27 +257,27 @@ export default StyleSheet.create({
   },
 
   dateText: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
   statusBadge: {
     borderWidth: 1,
-    borderColor: '#38BDF8',
-    backgroundColor: '#0B1C32',
+    borderColor: COLORS.EDITOR_BLUE,
+    backgroundColor: COLORS.CARD_DARK,
     borderRadius: 15,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
 
   statusBadgeText: {
-    color: '#7DD3FC',
+    color: COLORS.ACCENT,
     fontWeight: '800',
     fontSize: 10,
   },
 
   messageText: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 13,
     lineHeight: 20,
     fontWeight: '600',
@@ -260,25 +285,25 @@ export default StyleSheet.create({
 
   personSection: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59,113,151,0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
     paddingTop: 8,
     gap: 3,
   },
 
   personLabel: {
-    color: '#94A3B8',
+    color: COLORS.PLACEHOLDER,
     fontSize: 10,
     fontWeight: '700',
   },
 
   personName: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
   personEmail: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
@@ -292,6 +317,10 @@ export default StyleSheet.create({
     paddingVertical: 12,
   },
 
+  /*
+   * Calendar date fields
+   */
+
   calendarDateField: {
     flex: 1,
     minWidth: 0,
@@ -300,9 +329,9 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     paddingHorizontal: 10,
     paddingVertical: 8,
     gap: 6,
@@ -313,34 +342,38 @@ export default StyleSheet.create({
   },
 
   calendarDateLabel: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 10,
     marginBottom: 4,
   },
 
   calendarDateValue: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
     fontSize: 12,
     fontWeight: '700',
   },
 
   calendarDatePlaceholder: {
-    color: '#94A3B8',
+    color: COLORS.PLACEHOLDER,
     fontWeight: '400',
   },
+
+  /*
+   * Calendar Modal
+   */
 
   calendarModalOverlay: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 18,
-    backgroundColor: 'rgba(2,6,23,0.82)',
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
   },
 
   calendarModalCard: {
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#142B49',
+    borderColor: COLORS.BORDER,
+    backgroundColor: COLORS.CARD,
     padding: 12,
     overflow: 'hidden',
   },
@@ -353,7 +386,7 @@ export default StyleSheet.create({
   },
 
   calendarModalTitle: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
     fontSize: 15,
     fontWeight: '800',
   },
@@ -364,7 +397,7 @@ export default StyleSheet.create({
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
   },
 
   calendarModalActions: {
@@ -379,12 +412,12 @@ export default StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 14,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 9,
   },
 
   calendarClearText: {
-    color: '#E2E8F0',
+    color: COLORS.TEXT_SECONDARY,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -394,11 +427,11 @@ export default StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 18,
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.BLUE,
   },
 
   calendarDoneText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },

@@ -19,7 +19,7 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../api/client';
-import styles from './AdminNotificationHistory.styles';
+import styles, { COLORS } from './AdminNotificationHistory.styles';
 import { Calendar } from 'react-native-calendars';
 
 const PER_PAGE = 25;
@@ -291,7 +291,7 @@ export default function AdminNotificationHistory() {
           <MaterialCommunityIcons
             name="chevron-down"
             size={20}
-            color="#E2E8F0"
+            color={COLORS.REORDER_TEXT}
           />
         </Pressable>
 
@@ -333,7 +333,7 @@ export default function AdminNotificationHistory() {
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={20}
-              color="#93C5FD"
+              color={COLORS.TEXT_ACCENT}
             />
           </Pressable>
 
@@ -356,7 +356,7 @@ export default function AdminNotificationHistory() {
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={20}
-              color="#93C5FD"
+              color={COLORS.TEXT_ACCENT}
             />
           </Pressable>
         </View>
@@ -365,7 +365,7 @@ export default function AdminNotificationHistory() {
           value={searchText}
           onChangeText={setSearchText}
           placeholder="Search message, sender, or recipient..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={COLORS.PLACEHOLDER}
           style={styles.searchInput}
           autoCorrect={false}
           onSubmitEditing={applyFilters}
@@ -378,7 +378,9 @@ export default function AdminNotificationHistory() {
           </Pressable>
 
           <Pressable onPress={clearFilters} style={styles.clearButton}>
-            <Text style={styles.buttonText}>Clear</Text>
+            <Text style={[styles.buttonText, styles.clearButtonText]}>
+              Clear
+            </Text>
           </Pressable>
 
           <Pressable
@@ -386,7 +388,11 @@ export default function AdminNotificationHistory() {
             onPress={() => loadHistory(pagination.page)}
             style={[styles.refreshButton, loading && { opacity: 0.5 }]}
           >
-            <MaterialCommunityIcons name="refresh" size={19} color="#E2E8F0" />
+            <MaterialCommunityIcons
+              name="refresh"
+              size={19}
+              color={COLORS.REORDER_TEXT}
+            />
           </Pressable>
         </View>
       </View>
@@ -436,7 +442,7 @@ export default function AdminNotificationHistory() {
       {/* HISTORY RECORDS */}
       {loading ? (
         <View style={styles.loadingBox}>
-          <ActivityIndicator size="large" color="#7DD3FC" />
+          <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
           <Text style={styles.mutedText}>Loading notification history...</Text>
         </View>
       ) : filteredHistory.length === 0 ? (
@@ -539,7 +545,7 @@ export default function AdminNotificationHistory() {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -581,29 +587,38 @@ export default function AdminNotificationHistory() {
                   ? {
                       [dateFrom]: {
                         selected: true,
-                        selectedColor: '#2563EB',
+                        selectedColor: COLORS.PROFILE_ACTION,
+                        selectedTextColor: COLORS.BUTTON_TEXT,
                       },
                     }
                   : {}),
+
                 ...(dateTo
                   ? {
                       [dateTo]: {
                         selected: true,
-                        selectedColor: '#38BDF8',
+                        selectedColor: COLORS.EDITOR_BLUE,
+                        selectedTextColor: COLORS.BUTTON_TEXT,
                       },
                     }
                   : {}),
               }}
               theme={{
-                calendarBackground: '#142B49',
-                dayTextColor: '#F8FAFC',
-                monthTextColor: '#F8FAFC',
-                textSectionTitleColor: '#AFC0D8',
-                arrowColor: '#7DD3FC',
-                todayTextColor: '#38BDF8',
-                selectedDayBackgroundColor: '#2563EB',
-                selectedDayTextColor: '#FFFFFF',
-                textDisabledColor: '#475569',
+                calendarBackground: COLORS.CARD_LIGHT,
+
+                dayTextColor: COLORS.PROFILE_TEXT,
+                monthTextColor: COLORS.PROFILE_TEXT,
+
+                textSectionTitleColor: COLORS.TEXT_LIGHT,
+
+                arrowColor: COLORS.NOTIFY_CHECKED,
+
+                todayTextColor: COLORS.EDITOR_BLUE,
+
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
+
+                textDisabledColor: COLORS.NOTIFY_HISTORY_CALENDAR_DISABLED,
               }}
             />
 

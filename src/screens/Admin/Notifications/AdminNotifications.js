@@ -23,7 +23,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../../../api/client';
-import styles from './AdminNotifications.styles';
+import styles, { COLORS } from './AdminNotifications.styles';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AdminNotificationHistory from './AdminNotificationHistory';
 import AdminAutoNotifications from './AdminAutoNotifications';
@@ -139,7 +139,11 @@ function SelectField({ label, value, options, onChange, disabled = false }) {
           {selectedOption?.label || label}
         </Text>
 
-        <MaterialCommunityIcons name="chevron-down" size={21} color="#E2E8F0" />
+        <MaterialCommunityIcons
+          name="chevron-down"
+          size={21}
+          color={COLORS.REORDER_TEXT}
+        />
       </Pressable>
 
       <Modal
@@ -950,7 +954,7 @@ export default function AdminNotifications({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
         <Text style={styles.loadingText}>Loading admin notifications...</Text>
       </View>
     );
@@ -1007,8 +1011,8 @@ export default function AdminNotifications({ navigation }) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor="#FFFFFF"
-              colors={['#FFFFFF']}
+              tintColor={COLORS.NOTIFY_REFRESH}
+              colors={[COLORS.NOTIFY_REFRESH]}
             />
           ) : undefined
         }
@@ -1064,14 +1068,17 @@ export default function AdminNotifications({ navigation }) {
                       </Text>
 
                       {templatesLoading ? (
-                        <ActivityIndicator size="small" color="#7DD3FC" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.NOTIFY_CHECKED}
+                        />
                       ) : (
                         <MaterialCommunityIcons
                           name={
                             templateDropdownOpen ? 'chevron-up' : 'chevron-down'
                           }
                           size={20}
-                          color="#E2E8F0"
+                          color={COLORS.REORDER_TEXT}
                         />
                       )}
                     </Pressable>
@@ -1111,7 +1118,7 @@ export default function AdminNotifications({ navigation }) {
                               <MaterialCommunityIcons
                                 name="check"
                                 size={18}
-                                color="#7DD3FC"
+                                color={COLORS.NOTIFY_CHECKED}
                               />
                             )}
                           </Pressable>
@@ -1162,7 +1169,7 @@ export default function AdminNotifications({ navigation }) {
                       multiline
                       textAlignVertical="top"
                       placeholder="Write the notification message..."
-                      placeholderTextColor="#64748B"
+                      placeholderTextColor={COLORS.PLACEHOLDER}
                       style={styles.messageInput}
                       editable={!sending}
                     />
@@ -1237,7 +1244,7 @@ export default function AdminNotifications({ navigation }) {
                                 <MaterialCommunityIcons
                                   name="close"
                                   size={14}
-                                  color="#E2E8F0"
+                                  color={COLORS.REORDER_TEXT}
                                 />
                               </Pressable>
                             ))}
@@ -1256,7 +1263,7 @@ export default function AdminNotifications({ navigation }) {
                                   ? 'Search more classes...'
                                   : 'Search current-year classes...'
                               }
-                              placeholderTextColor="#94A3B8"
+                              placeholderTextColor={COLORS.SEARCH_MUTED}
                               editable={!classesLoading && !usersLoading}
                               autoCorrect={false}
                               style={styles.classMultiSelectInput}
@@ -1276,7 +1283,7 @@ export default function AdminNotifications({ navigation }) {
                                     : 'chevron-down'
                                 }
                                 size={20}
-                                color="#AFC0D8"
+                                color={COLORS.MUTED}
                               />
                             </Pressable>
                           </View>
@@ -1311,7 +1318,7 @@ export default function AdminNotifications({ navigation }) {
                                       <MaterialCommunityIcons
                                         name="plus"
                                         size={18}
-                                        color="#7DD3FC"
+                                        color={COLORS.NOTIFY_CHECKED}
                                       />
                                     </Pressable>
                                   ))
@@ -1372,7 +1379,7 @@ export default function AdminNotifications({ navigation }) {
                               <MaterialCommunityIcons
                                 name="close"
                                 size={15}
-                                color="#DCEBFF"
+                                color={COLORS.NOTIFY_CHIP_ICON}
                               />
                             </Pressable>
                           ))}
@@ -1391,7 +1398,7 @@ export default function AdminNotifications({ navigation }) {
                             campusDropdownOpen ? 'chevron-up' : 'chevron-down'
                           }
                           size={20}
-                          color="#AFC0D8"
+                          color={COLORS.MUTED}
                         />
                       </View>
                     </Pressable>
@@ -1402,7 +1409,7 @@ export default function AdminNotifications({ navigation }) {
                           value={campusSearch}
                           onChangeText={setCampusSearch}
                           placeholder="Search campuses..."
-                          placeholderTextColor="#94A3B8"
+                          placeholderTextColor={COLORS.SEARCH_MUTED}
                           style={styles.campusSearchInput}
                           autoCorrect={false}
                         />
@@ -1425,7 +1432,7 @@ export default function AdminNotifications({ navigation }) {
                               <MaterialCommunityIcons
                                 name="plus"
                                 size={19}
-                                color="#93C5FD"
+                                color={COLORS.TEXT_ACCENT}
                               />
                             </Pressable>
                           ))
@@ -1461,7 +1468,7 @@ export default function AdminNotifications({ navigation }) {
                       value={searchText}
                       onChangeText={setSearchText}
                       placeholder="Search by name or email..."
-                      placeholderTextColor="#64748B"
+                      placeholderTextColor={COLORS.PLACEHOLDER}
                       autoCapitalize="none"
                       autoCorrect={false}
                       returnKeyType="search"
@@ -1479,7 +1486,10 @@ export default function AdminNotifications({ navigation }) {
                       ]}
                     >
                       {usersLoading ? (
-                        <ActivityIndicator size="small" color="#FFFFFF" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.searchButtonText}>Search</Text>
                       )}
@@ -1562,7 +1572,10 @@ export default function AdminNotifications({ navigation }) {
                 <View style={styles.userList}>
                   {usersLoading ? (
                     <View style={styles.emptyState}>
-                      <ActivityIndicator size="large" color="#7DD3FC" />
+                      <ActivityIndicator
+                        size="large"
+                        color={COLORS.NOTIFY_CHECKED}
+                      />
 
                       <Text style={styles.emptyStateText}>
                         Loading users...
@@ -1632,7 +1645,7 @@ export default function AdminNotifications({ navigation }) {
             ]}
           >
             {sending ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.sendButtonText}>Send Notification</Text>
             )}

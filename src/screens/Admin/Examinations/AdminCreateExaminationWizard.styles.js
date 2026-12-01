@@ -1,46 +1,42 @@
 import { StyleSheet } from 'react-native';
-
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const BORDER = '#3B7197';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const PRIMARY = '#2563EB';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.PROFILE_TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
     backgroundColor: BG,
   },
-
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingBottom: 14,
-    backgroundColor: '#101D35',
+    backgroundColor: COLORS.EXAM_WIZARD_HEADER,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
     gap: 12,
   },
-
   headerTextArea: {
     flex: 1,
     gap: 5,
   },
-
   headerTitle: {
     color: TEXT,
     fontSize: 17,
     fontWeight: '800',
   },
-
   headerSubtitle: {
     color: MUTED,
     fontSize: 12,
   },
-
   closeButton: {
     width: 40,
     height: 40,
@@ -49,7 +45,6 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   stepsContainer: {
     flexDirection: 'row',
     paddingHorizontal: 8,
@@ -57,9 +52,8 @@ export default StyleSheet.create({
     gap: 5,
     backgroundColor: CARD_DARK,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
   },
-
   stepButton: {
     flex: 1,
     minWidth: 0,
@@ -70,40 +64,33 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   stepButtonActive: {
-    backgroundColor: '#193565',
+    backgroundColor: COLORS.EXAM_WIZARD_ACTIVE,
     borderWidth: 1,
-    borderColor: '#2563EB',
+    borderColor: COLORS.PROFILE_ACTION,
   },
-
   stepButtonCompleted: {
-    backgroundColor: '#152E4D',
+    backgroundColor: COLORS.EXAM_WIZARD_COMPLETED,
   },
-
   stepButtonText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     fontWeight: '700',
     textAlign: 'center',
   },
-
   stepButtonTextActive: {
     color: TEXT,
     fontWeight: '900',
   },
-
   contentScroll: {
     flex: 1,
   },
-
   content: {
     paddingHorizontal: 14,
     paddingTop: 26,
     paddingBottom: 30,
     flexGrow: 1,
   },
-
   formCard: {
     width: '100%',
     borderWidth: 1,
@@ -113,13 +100,11 @@ export default StyleSheet.create({
     padding: 14,
     gap: 10,
   },
-
   fieldLabel: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
-
   textInput: {
     minHeight: 50,
     color: TEXT,
@@ -130,7 +115,6 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     fontSize: 13,
   },
-
   stepCard: {
     borderWidth: 1,
     borderColor: BORDER,
@@ -140,21 +124,18 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 12,
   },
-
   stepCardTitle: {
     color: TEXT,
     fontSize: 16,
     fontWeight: '800',
     textAlign: 'center',
   },
-
   stepCardDescription: {
     color: MUTED,
     fontSize: 12,
     lineHeight: 20,
     textAlign: 'center',
   },
-
   finishCard: {
     borderWidth: 1,
     borderColor: BORDER,
@@ -164,7 +145,6 @@ export default StyleSheet.create({
     gap: 14,
     alignItems: 'center',
   },
-
   reviewRow: {
     width: '100%',
     flexDirection: 'row',
@@ -172,16 +152,14 @@ export default StyleSheet.create({
     alignItems: 'flex-start',
     gap: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
     paddingVertical: 10,
   },
-
   reviewLabel: {
     color: MUTED,
     fontSize: 12,
     flex: 1,
   },
-
   reviewValue: {
     color: TEXT,
     fontSize: 12,
@@ -189,13 +167,11 @@ export default StyleSheet.create({
     flex: 1.5,
     textAlign: 'right',
   },
-
   draftText: {
-    color: '#F59E0B',
+    color: COLORS.WARNING,
     fontSize: 12,
     fontWeight: '800',
   },
-
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -204,10 +180,9 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: '#334155',
+    borderTopColor: COLORS.BORDER,
     backgroundColor: CARD_DARK,
   },
-
   footerRight: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -215,7 +190,6 @@ export default StyleSheet.create({
     flexShrink: 1,
     gap: 6,
   },
-
   previousButton: {
     minHeight: 42,
     paddingHorizontal: 10,
@@ -226,13 +200,11 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   previousButtonText: {
     color: TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
-
   draftButton: {
     minHeight: 42,
     paddingHorizontal: 10,
@@ -243,13 +215,11 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   draftButtonText: {
     color: TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
-
   nextButton: {
     minHeight: 42,
     paddingHorizontal: 11,
@@ -259,136 +229,116 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   nextButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
-
   disabledButton: {
     opacity: 0.4,
   },
-
   embeddedStepContent: {
     flex: 1,
     minHeight: 0,
     paddingHorizontal: 10,
     paddingTop: 10,
     paddingBottom: 8,
-    backgroundColor: '#0F172A',
+    backgroundColor: COLORS.BG,
   },
-
   scheduleSummaryRow: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingVertical: 8,
   },
-
   scheduleSummaryBadge: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 20,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-
   scheduleSummaryText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
-
   scheduleComponent: {
     flex: 1,
     minHeight: 0,
   },
-
   finishContainer: {
     width: '100%',
     gap: 12,
     paddingTop: 12,
     paddingBottom: 20,
   },
-
   finishOptionCard: {
     minHeight: 86,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 13,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     paddingHorizontal: 14,
     paddingVertical: 15,
   },
-
   finishOptionSelected: {
     borderWidth: 2,
-    borderColor: '#7DD3FC',
-    backgroundColor: '#193565',
+    borderColor: COLORS.MGMT_ACCENT,
+    backgroundColor: COLORS.EXAM_WIZARD_ACTIVE,
   },
-
   finishOptionRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 11,
   },
-
   finishOptionContent: {
     flex: 1,
     gap: 6,
   },
-
   finishOptionTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
-
   finishOptionDescription: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     lineHeight: 17,
   },
-
   finishLoadingBox: {
     minHeight: 120,
     alignItems: 'center',
     justifyContent: 'center',
     gap: 10,
   },
-
   finishLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
   },
-
   finishErrorCard: {
     borderWidth: 1,
-    borderColor: '#EF4444',
+    borderColor: COLORS.DANGER,
     borderRadius: 12,
     padding: 15,
-    backgroundColor: '#2A1828',
+    backgroundColor: COLORS.EXAM_WIZARD_ERROR,
     gap: 12,
   },
-
   finishErrorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 12,
     lineHeight: 18,
   },
-
   finishRetryButton: {
     alignSelf: 'flex-start',
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     paddingHorizontal: 16,
     paddingVertical: 10,
   },
-
   finishRetryText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },

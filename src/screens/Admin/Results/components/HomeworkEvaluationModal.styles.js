@@ -1,56 +1,32 @@
 import { StyleSheet } from 'react-native';
-
+import { COLORS } from '../../../../theme/colors';
+export { COLORS };
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: '#0F172A',
-  },
-
+  screen: { flex: 1, backgroundColor: COLORS.BG },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderBottomWidth: 1,
-    borderBottomColor: '#3B7197',
+    borderBottomColor: COLORS.BORDER_ACCENT,
     paddingHorizontal: 14,
     paddingTop: 38,
     paddingBottom: 14,
   },
-
-  headerInfo: {
-    flex: 1,
-    paddingRight: 10,
-  },
-
-  headerTitle: {
-    color: '#F8FAFC',
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
-  headerSubtitle: {
-    color: '#AFC0D8',
-    fontSize: 11,
-    marginTop: 5,
-  },
-
+  headerInfo: { flex: 1, paddingRight: 10 },
+  headerTitle: { color: COLORS.PROFILE_TEXT, fontSize: 16, fontWeight: '900' },
+  headerSubtitle: { color: COLORS.TEXT_LIGHT, fontSize: 11, marginTop: 5 },
   closeButton: {
     width: 38,
     height: 38,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  closeButtonText: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '800',
-  },
-
+  closeButtonText: { color: COLORS.TEXT, fontSize: 18, fontWeight: '800' },
   centered: {
     flex: 1,
     alignItems: 'center',
@@ -58,161 +34,111 @@ export default StyleSheet.create({
     padding: 20,
     gap: 12,
   },
-
-  scroll: {
-    flex: 1,
-  },
-
-  content: {
-    padding: 12,
-    paddingBottom: 40,
-    gap: 12,
-  },
-
+  scroll: { flex: 1 },
+  content: { padding: 12, paddingBottom: 40, gap: 12 },
   summaryCard: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 13,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     padding: 12,
     gap: 7,
   },
-
-  sectionTitle: {
-    color: '#F8FAFC',
-    fontSize: 13,
-    fontWeight: '900',
-  },
-
-  muted: {
-    color: '#AFC0D8',
-    fontSize: 11,
-    lineHeight: 18,
-  },
-
+  sectionTitle: { color: COLORS.PROFILE_TEXT, fontSize: 13, fontWeight: '900' },
+  muted: { color: COLORS.TEXT_LIGHT, fontSize: 11, lineHeight: 18 },
   searchInput: {
     minHeight: 44,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
-    color: '#FFFFFF',
+    backgroundColor: COLORS.CARD_LIGHT,
+    color: COLORS.TEXT,
     fontSize: 12,
     paddingHorizontal: 12,
   },
-
   studentCard: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 11,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 12,
     gap: 5,
   },
-
   studentCardSelected: {
-    borderColor: '#7DD3FC',
-    backgroundColor: '#193565',
+    borderColor: COLORS.MGMT_ACCENT,
+    backgroundColor: COLORS.EXAM_WIZARD_ACTIVE,
   },
-
-  studentName: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '800',
-  },
-
+  studentName: { color: COLORS.TEXT, fontSize: 12, fontWeight: '800' },
   emptyCard: {
     padding: 18,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     borderRadius: 11,
     alignItems: 'center',
   },
-
-  detailsSection: {
-    gap: 12,
-    marginTop: 8,
-  },
-
+  detailsSection: { gap: 12, marginTop: 8 },
   scoreCard: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     padding: 14,
   },
-
-  scoreText: {
-    color: '#86EFAC',
-    fontSize: 17,
-    fontWeight: '900',
-  },
-
+  scoreText: { color: COLORS.SUCCESS_TEXT, fontSize: 17, fontWeight: '900' },
   fileButton: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 8,
     padding: 10,
     borderRadius: 8,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
   },
-
-  fileText: {
-    flexShrink: 1,
-    color: '#7DD3FC',
-    fontSize: 11,
-  },
-
+  fileText: { flexShrink: 1, color: COLORS.MGMT_ACCENT, fontSize: 11 },
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
   },
-
   attemptNotesSection: {
     marginTop: 16,
     marginBottom: 18,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 12,
     gap: 9,
   },
-
   attemptNotesTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     fontWeight: '800',
     marginBottom: 4,
   },
-
   attemptNotesLabel: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     fontSize: 12,
     fontWeight: '700',
   },
-
   attemptNotesInput: {
     minHeight: 48,
     maxHeight: 110,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
-    color: '#FFFFFF',
+    backgroundColor: COLORS.CARD_LIGHT,
+    color: COLORS.TEXT,
     fontSize: 12,
     paddingHorizontal: 11,
     paddingVertical: 10,
   },
-
   attemptNotesActions: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -221,31 +147,137 @@ export default StyleSheet.create({
     gap: 8,
     marginTop: 8,
   },
-
   attemptNotesCloseButton: {
     minHeight: 42,
     paddingHorizontal: 16,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     alignItems: 'center',
     justifyContent: 'center',
   },
-
   attemptNotesSaveButton: {
     minWidth: 100,
     minHeight: 42,
     paddingHorizontal: 14,
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  attemptNotesButtonText: {
+    color: COLORS.BUTTON_TEXT,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  attemptNotesCloseText: {
+    color: COLORS.TEXT,
+    fontSize: 12,
+    fontWeight: '800',
+  },
+
+  attachmentRow: {
+    marginTop: 9,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: COLORS.BORDER,
+    borderRadius: 11,
+    backgroundColor: COLORS.CARD,
+  },
+
+  attachmentInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+
+  attachmentFileName: {
+    flex: 1,
+    color: COLORS.TEXT,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+
+  attachmentActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+  },
+
+  attachmentActionButton: {
+    flex: 1,
+    minHeight: 39,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    borderWidth: 1,
+    borderColor: COLORS.BORDER,
+    borderRadius: 9,
+    backgroundColor: COLORS.INPUT,
+  },
+
+  attachmentActionText: {
+    color: COLORS.TEXT,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+
+  attachmentDownloadButton: {
+    flex: 1,
+    minHeight: 39,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    borderRadius: 9,
+    backgroundColor: COLORS.PRIMARY,
+  },
+
+  attachmentDownloadText: {
+    color: COLORS.BUTTON_TEXT,
+    fontSize: 11,
+    fontWeight: '800',
+  },
+
+  attachmentDisabled: {
+    opacity: 0.5,
+  },
+
+  imagePreviewOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 100,
+    elevation: 20,
+    backgroundColor: COLORS.BG,
+  },
+
+  imagePreviewHeader: {
+    minHeight: 58,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: COLORS.BORDER,
+  },
+
+  imagePreviewTitle: {
+    flex: 1,
+    color: COLORS.TEXT,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+
+  imagePreviewClose: {
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
-  attemptNotesButtonText: {
-    color: '#FFFFFF',
-    fontSize: 12,
-    fontWeight: '800',
+  imagePreviewImage: {
+    flex: 1,
+    width: '100%',
   },
 });

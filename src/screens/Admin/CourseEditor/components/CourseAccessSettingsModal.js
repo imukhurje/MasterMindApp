@@ -10,6 +10,7 @@ import {
   Text,
   useWindowDimensions,
   View,
+  Switch,
 } from 'react-native';
 
 import { api } from '../../../../api/client';
@@ -88,17 +89,24 @@ export default function CourseAccessSettingsModal({
   );
 
   const [assignmentsEnabled, setAssignmentsEnabled] = useState(false);
+  const [offlineViewingEnabled, setOfflineViewingEnabled] = useState(false);
+
+  const [savedOfflineViewingEnabled, setSavedOfflineViewingEnabled] =
+    useState(false);
 
   const changed = useMemo(() => {
     return (
       courseAudience !== savedCourseAudience ||
-      schoolVisibility !== savedSchoolVisibility
+      schoolVisibility !== savedSchoolVisibility ||
+      offlineViewingEnabled !== savedOfflineViewingEnabled
     );
   }, [
     courseAudience,
     savedCourseAudience,
     schoolVisibility,
     savedSchoolVisibility,
+    offlineViewingEnabled,
+    savedOfflineViewingEnabled,
   ]);
 
   useEffect(() => {
@@ -137,6 +145,11 @@ export default function CourseAccessSettingsModal({
       setSavedSchoolVisibility(nextVisibility);
 
       setAssignmentsEnabled(Boolean(response?.assignments_enabled));
+
+      const nextOfflineViewing = response?.offline_viewing_enabled === true;
+
+      setOfflineViewingEnabled(nextOfflineViewing);
+      setSavedOfflineViewingEnabled(nextOfflineViewing);
     } catch (error) {
       console.log('Course access settings load error:', error);
 
@@ -163,8 +176,8 @@ export default function CourseAccessSettingsModal({
 
     const payload = {
       course_audience: courseAudience,
-
       school_student_course_visibility: schoolVisibility,
+      offline_viewing_enabled: offlineViewingEnabled,
     };
 
     try {
@@ -203,6 +216,11 @@ export default function CourseAccessSettingsModal({
 
       setAssignmentsEnabled(Boolean(response?.assignments_enabled));
 
+      const finalOfflineViewing = response?.offline_viewing_enabled === true;
+
+      setOfflineViewingEnabled(finalOfflineViewing);
+      setSavedOfflineViewingEnabled(finalOfflineViewing);
+
       onSaved?.(response);
 
       Alert.alert(
@@ -233,8 +251,9 @@ export default function CourseAccessSettingsModal({
     }
 
     setCourseAudience(savedCourseAudience);
-
     setSchoolVisibility(savedSchoolVisibility);
+
+    setOfflineViewingEnabled(savedOfflineViewingEnabled);
   }
 
   return (
@@ -384,6 +403,58 @@ export default function CourseAccessSettingsModal({
                       </Text>
                     </View>
                   ) : null}
+                </View>
+
+                {/* Offline Viewing */}
+
+                <View style={styles.section}>
+                  <Text style={styles.sectionTitle}>Offline Viewing</Text>
+
+                  <Text style={styles.sectionDescription}>
+                    Control whether students can download course content for
+                    offline viewing.
+                  </Text>
+
+                  <View style={styles.offlineViewingCard}>
+                    <View style={styles.offlineViewingContent}>
+                      <Text style={styles.offlineViewingTitle}>
+                        Enable Offline Viewing
+                      </Text>
+
+                      <Text style={styles.offlineViewingDescription}>
+                        Allow students to download supported course content and
+                        view it without an internet connection.
+                      </Text>
+                    </View>
+
+                    <Switch
+                      value={offlineViewingEnabled}
+                      onValueChange={setOfflineViewingEnabled}
+                      disabled={saving}
+                      trackColor={{
+                        false: '#475569',
+                        true: COLORS.BLUE,
+                      }}
+                      thumbColor={COLORS.TEXT}
+                      ios_backgroundColor="#475569"
+                      accessibilityLabel="Enable Offline Viewing"
+                    />
+                  </View>
+
+                  <View style={styles.assignmentInfo}>
+                    <View
+                      style={[
+                        styles.assignmentDot,
+                        offlineViewingEnabled && styles.assignmentDotEnabled,
+                      ]}
+                    />
+
+                    <Text style={styles.assignmentInfoText}>
+                      {offlineViewingEnabled
+                        ? 'Offline viewing is enabled. Students can access supported downloaded content offline.'
+                        : 'Offline viewing is disabled. Students cannot download course content for offline viewing.'}
+                    </Text>
+                  </View>
                 </View>
               </ScrollView>
 

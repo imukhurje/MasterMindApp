@@ -46,13 +46,19 @@ export default function StudentIdCardSettings() {
 
   const [orientation, setOrientation] = useState('portrait');
 
-  const [backgroundColor, setBackgroundColor] = useState('#FFFFFF');
+  const [backgroundColor, setBackgroundColor] = useState(
+    COLORS.ID_CARD_DEFAULT_BG,
+  );
 
-  const [savedBackgroundColor, setSavedBackgroundColor] = useState('#FFFFFF');
+  const [savedBackgroundColor, setSavedBackgroundColor] = useState(
+    COLORS.ID_CARD_DEFAULT_BG,
+  );
 
-  const [fontColor, setFontColor] = useState('#2929B3');
+  const [fontColor, setFontColor] = useState(COLORS.ID_CARD_DEFAULT_FONT);
 
-  const [savedFontColor, setSavedFontColor] = useState('#2929B3');
+  const [savedFontColor, setSavedFontColor] = useState(
+    COLORS.ID_CARD_DEFAULT_FONT,
+  );
 
   const [fontFace, setFontFace] = useState('');
 
@@ -88,9 +94,12 @@ export default function StudentIdCardSettings() {
 
       const layout = String(design?.layout || '');
 
-      const bg = normalizeHex(design?.background_color, '#FFFFFF');
+      const bg = normalizeHex(
+        design?.background_color,
+        COLORS.ID_CARD_DEFAULT_BG,
+      );
 
-      const fg = normalizeHex(design?.font_color, '#2929B3');
+      const fg = normalizeHex(design?.font_color, COLORS.ID_CARD_DEFAULT_FONT);
 
       const face = String(design?.font_face || apiFonts[0] || '');
 
@@ -151,10 +160,10 @@ export default function StudentIdCardSettings() {
   const changed = useMemo(() => {
     return (
       selectedLayout !== savedLayout ||
-      normalizeHex(backgroundColor, '#FFFFFF') !==
-        normalizeHex(savedBackgroundColor, '#FFFFFF') ||
-      normalizeHex(fontColor, '#2929B3') !==
-        normalizeHex(savedFontColor, '#2929B3') ||
+      normalizeHex(backgroundColor, COLORS.ID_CARD_DEFAULT_BG) !==
+        normalizeHex(savedBackgroundColor, COLORS.ID_CARD_DEFAULT_BG) ||
+      normalizeHex(fontColor, COLORS.ID_CARD_DEFAULT_FONT) !==
+        normalizeHex(savedFontColor, COLORS.ID_CARD_DEFAULT_FONT) ||
       fontFace !== savedFontFace
     );
   }, [
@@ -290,7 +299,7 @@ export default function StudentIdCardSettings() {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="small" color={COLORS.BLUE} />
+          <ActivityIndicator size="small" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>Loading ID card design...</Text>
         </View>
@@ -431,7 +440,7 @@ export default function StudentIdCardSettings() {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color={COLORS.TEXT} />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.primaryButtonText}>Save ID Card Design</Text>
             )}
@@ -509,8 +518,11 @@ export default function StudentIdCardSettings() {
             <IdCardPreview
               layout={selectedLayout}
               orientation={orientation}
-              backgroundColor={normalizeHex(backgroundColor, '#FFFFFF')}
-              fontColor={normalizeHex(fontColor, '#2929B3')}
+              backgroundColor={normalizeHex(
+                backgroundColor,
+                COLORS.ID_CARD_DEFAULT_BG,
+              )}
+              fontColor={normalizeHex(fontColor, COLORS.ID_CARD_DEFAULT_FONT)}
               customDesign={customDesign}
             />
           </View>
@@ -616,7 +628,7 @@ function LayoutOptionCard({ layout, selected, onPress }) {
 }
 
 function ColorField({ label, value, onChangeText }) {
-  const previewColor = normalizeHex(value, '#FFFFFF');
+  const previewColor = normalizeHex(value, COLORS.ID_CARD_DEFAULT_BG);
 
   return (
     <View style={styles.controlField}>

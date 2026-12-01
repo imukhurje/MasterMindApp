@@ -502,7 +502,10 @@ function CombinationModal({
                   ]}
                 >
                   {saving ? (
-                    <ActivityIndicator size="small" color={COLORS.TEXT} />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.primaryButtonText}>
                       {mode === 'edit' ? 'Save Changes' : 'Add Combination'}
@@ -920,7 +923,10 @@ function AssignStudentsModal({
 
               {loading ? (
                 <View style={styles.assignLoading}>
-                  <ActivityIndicator size="large" color={COLORS.BLUE} />
+                  <ActivityIndicator
+                    size="large"
+                    color={COLORS.REFRESH_INDICATOR}
+                  />
 
                   <Text style={styles.stateText}>Loading students...</Text>
                 </View>
@@ -1044,7 +1050,10 @@ function AssignStudentsModal({
                       ]}
                     >
                       {saving ? (
-                        <ActivityIndicator size="small" color={COLORS.TEXT} />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.primaryButtonText}>
                           Save Assignments
@@ -1329,7 +1338,7 @@ export default function SubjectCombinationsSettings() {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={COLORS.BLUE} />
+          <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>Loading subject combinations...</Text>
         </View>
@@ -1463,7 +1472,10 @@ export default function SubjectCombinationsSettings() {
                         ]}
                       >
                         {deletingId === combination.id ? (
-                          <ActivityIndicator size="small" color={COLORS.TEXT} />
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.BUTTON_TEXT}
+                          />
                         ) : (
                           <Text style={styles.deleteButtonText}>Delete</Text>
                         )}

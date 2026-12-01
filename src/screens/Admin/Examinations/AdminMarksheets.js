@@ -15,7 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import { api, absoluteUrl, getToken } from '../../../api/client';
-import styles from './AdminMarksheets.styles';
+import styles, { COLORS } from './AdminMarksheets.styles';
 
 function getSettingValue(items, key, fallback = '') {
   const item = (items || []).find(row => row?.key === key);
@@ -399,7 +399,7 @@ export default function AdminMarksheets({ route, navigation }) {
             ]}
           >
             {downloadingStudentId === Number(student?.id) ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.TEXT} />
             ) : (
               <Text style={styles.printButtonText}>Print / Download PDF</Text>
             )}
@@ -512,7 +512,7 @@ export default function AdminMarksheets({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading marksheets...</Text>
       </View>
@@ -541,8 +541,8 @@ export default function AdminMarksheets({ route, navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#FFFFFF"
-            colors={['#FFFFFF']}
+            tintColor={COLORS.NOTIFY_REFRESH}
+            colors={[COLORS.NOTIFY_REFRESH]}
           />
         }
         contentContainerStyle={[

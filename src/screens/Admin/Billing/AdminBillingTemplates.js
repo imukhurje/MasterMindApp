@@ -31,7 +31,7 @@ import { WebView } from 'react-native-webview';
 
 import { api } from '../../../api/client';
 
-import styles from './AdminBillingTemplates.styles';
+import styles, { COLORS } from './AdminBillingTemplates.styles';
 
 function extractHtmlTags(html) {
   const source = String(html || '');
@@ -387,7 +387,7 @@ export default function AdminBillingTemplates() {
   if (loading) {
     return (
       <View style={styles.loadingScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading templates...</Text>
       </View>
@@ -409,7 +409,8 @@ export default function AdminBillingTemplates() {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
       >
@@ -436,12 +437,15 @@ export default function AdminBillingTemplates() {
             ]}
           >
             {choosingDocx ? (
-              <ActivityIndicator size="small" color="#67D1F0" />
+              <ActivityIndicator
+                size="small"
+                color={COLORS.REFRESH_INDICATOR}
+              />
             ) : (
               <MaterialCommunityIcons
                 name="file-word-outline"
                 size={18}
-                color="#93C5FD"
+                color={COLORS.TEXT_ACCENT}
               />
             )}
 
@@ -482,8 +486,8 @@ export default function AdminBillingTemplates() {
               containerStyle={styles.dropdownContainer}
               selectedTextStyle={styles.dropdownSelected}
               itemTextStyle={styles.dropdownItem}
-              activeColor="#173B60"
-              iconColor="#DCE7F5"
+              activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+              iconColor={COLORS.MGMT_TEXT_SECONDARY}
               data={templates.map(item => ({
                 label: item?.name || `Template ${item?.id}`,
                 value: Number(item?.id),
@@ -504,7 +508,7 @@ export default function AdminBillingTemplates() {
               value={templateName}
               onChangeText={setTemplateName}
               placeholder="Template name"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.input}
             />
           </View>
@@ -518,8 +522,8 @@ export default function AdminBillingTemplates() {
               selectedTextStyle={styles.dropdownSelected}
               placeholderStyle={styles.dropdownPlaceholder}
               itemTextStyle={styles.dropdownItem}
-              activeColor="#173B60"
-              iconColor="#DCE7F5"
+              activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+              iconColor={COLORS.MGMT_TEXT_SECONDARY}
               data={htmlTagOptions}
               labelField="label"
               valueField="value"
@@ -572,13 +576,13 @@ export default function AdminBillingTemplates() {
             ]}
           >
             {previewLoading ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.TEXT} />
             ) : (
               <>
                 <MaterialCommunityIcons
                   name="eye-outline"
                   size={17}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
 
                 <Text style={styles.previewButtonText}>Preview</Text>
@@ -598,13 +602,13 @@ export default function AdminBillingTemplates() {
             ]}
           >
             {savingTemplate ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <>
                 <MaterialCommunityIcons
                   name="content-save-outline"
                   size={17}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
 
                 <Text style={styles.saveButtonText}>Save</Text>
@@ -649,7 +653,7 @@ export default function AdminBillingTemplates() {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -665,7 +669,10 @@ export default function AdminBillingTemplates() {
                 startInLoadingState
                 renderLoading={() => (
                   <View style={styles.previewWebViewLoader}>
-                    <ActivityIndicator size="large" color="#67D1F0" />
+                    <ActivityIndicator
+                      size="large"
+                      color={COLORS.REFRESH_INDICATOR}
+                    />
 
                     <Text style={styles.loadingText}>Loading preview...</Text>
                   </View>

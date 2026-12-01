@@ -18,7 +18,7 @@ import { useNavigation } from '@react-navigation/native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../api/client';
-import styles from './AdminClassworkCreate.styles';
+import styles, { COLORS } from './AdminClassworkCreate.styles';
 
 function buildClassLabel(item) {
   const name = String(item?.name || '').trim();
@@ -278,7 +278,7 @@ export default function AdminClassworkCreate() {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading classes...</Text>
       </View>
@@ -309,7 +309,7 @@ export default function AdminClassworkCreate() {
             value={title}
             onChangeText={setTitle}
             placeholder="Enter classwork title"
-            placeholderTextColor="#73869F"
+            placeholderTextColor={COLORS.CLASSWORK_PLACEHOLDER}
             style={styles.input}
             maxLength={150}
           />
@@ -344,7 +344,7 @@ export default function AdminClassworkCreate() {
             <MaterialCommunityIcons
               name="chevron-down"
               size={22}
-              color="#B8C7D9"
+              color={COLORS.TEXT_SECONDARY}
             />
           </Pressable>
         </View>
@@ -383,12 +383,15 @@ export default function AdminClassworkCreate() {
             </Text>
 
             {subjectsLoading ? (
-              <ActivityIndicator size="small" color="#67D1F0" />
+              <ActivityIndicator
+                size="small"
+                color={COLORS.REFRESH_INDICATOR}
+              />
             ) : (
               <MaterialCommunityIcons
                 name="chevron-down"
                 size={22}
-                color="#B8C7D9"
+                color={COLORS.TEXT_SECONDARY}
               />
             )}
           </Pressable>
@@ -414,7 +417,7 @@ export default function AdminClassworkCreate() {
                   <MaterialCommunityIcons
                     name="close"
                     size={14}
-                    color="#DCEBFF"
+                    color={COLORS.NOTIFY_CHIP_ICON}
                   />
                 </Pressable>
               ))}
@@ -430,7 +433,7 @@ export default function AdminClassworkCreate() {
             value={note}
             onChangeText={setNote}
             placeholder="Enter classwork note"
-            placeholderTextColor="#73869F"
+            placeholderTextColor={COLORS.CLASSWORK_PLACEHOLDER}
             multiline
             textAlignVertical="top"
             style={[styles.input, styles.noteInput]}
@@ -446,7 +449,7 @@ export default function AdminClassworkCreate() {
             <MaterialCommunityIcons
               name="paperclip"
               size={19}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
 
             <Text style={styles.sectionTitle}>Attachments</Text>
@@ -460,7 +463,7 @@ export default function AdminClassworkCreate() {
             <MaterialCommunityIcons
               name="information-outline"
               size={18}
-              color="#93C5FD"
+              color={COLORS.TEXT_ACCENT}
             />
 
             <Text style={styles.lockedInfoText}>
@@ -477,7 +480,7 @@ export default function AdminClassworkCreate() {
             <MaterialCommunityIcons
               name="message-outline"
               size={19}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
 
             <Text style={styles.sectionTitle}>Messages</Text>
@@ -491,7 +494,7 @@ export default function AdminClassworkCreate() {
             <MaterialCommunityIcons
               name="information-outline"
               size={18}
-              color="#93C5FD"
+              color={COLORS.TEXT_ACCENT}
             />
 
             <Text style={styles.lockedInfoText}>
@@ -525,7 +528,7 @@ export default function AdminClassworkCreate() {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.createButtonText}>Create</Text>
             )}
@@ -561,7 +564,7 @@ export default function AdminClassworkCreate() {
                 <MaterialCommunityIcons
                   name="close"
                   size={20}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
@@ -603,13 +606,13 @@ export default function AdminClassworkCreate() {
                       <MaterialCommunityIcons
                         name="check-circle"
                         size={21}
-                        color="#67D1F0"
+                        color={COLORS.REFRESH_INDICATOR}
                       />
                     ) : (
                       <MaterialCommunityIcons
                         name="circle-outline"
                         size={21}
-                        color="#60758F"
+                        color={COLORS.CHECKBOX_BORDER}
                       />
                     )}
                   </Pressable>
@@ -653,7 +656,7 @@ export default function AdminClassworkCreate() {
                 <MaterialCommunityIcons
                   name="close"
                   size={20}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
@@ -703,7 +706,7 @@ export default function AdminClassworkCreate() {
                         selected ? 'checkbox-marked' : 'checkbox-blank-outline'
                       }
                       size={22}
-                      color={selected ? '#60A5FA' : '#8294AA'}
+                      color={selected ? COLORS.BORDER_SELECTED : COLORS.MUTED}
                     />
                   </Pressable>
                 );

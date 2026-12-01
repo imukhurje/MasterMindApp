@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Dropdown } from 'react-native-element-dropdown';
 import { api } from '../../../api/client';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Config from 'react-native-config';
 
 const typeOptions = [
   { label: 'All Types', value: '' },
@@ -23,6 +24,11 @@ const typeOptions = [
 ];
 
 const chapterOptions = [{ label: 'All Chapters', value: '' }];
+
+const IS_ACCESS_AI_GENERATOR =
+  String(Config.IS_ACCESS_AI_GENERATOR || '')
+    .trim()
+    .toLowerCase() === 'true';
 
 export default function QuestionBank() {
   const navigation = useNavigation();
@@ -548,8 +554,8 @@ export default function QuestionBank() {
               size={25}
               color={
                 selectedQuestionIds.includes(Number(item.id))
-                  ? '#60A5FA'
-                  : '#94A3B8'
+                  ? COLORS.BORDER_SELECTED
+                  : COLORS.MUTED
               }
             />
           </Pressable>
@@ -617,7 +623,7 @@ export default function QuestionBank() {
   if (initialLoading) {
     return (
       <View style={styles.loader}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -639,16 +645,17 @@ export default function QuestionBank() {
           >
             <Text style={styles.secondaryButtonText}>Refresh</Text>
           </Pressable>
-
-          <Pressable
-            onPress={() => navigation.navigate('AIGenerator')}
-            style={({ pressed }) => [
-              styles.secondaryButton,
-              pressed && styles.controlPressed,
-            ]}
-          >
-            <Text style={styles.secondaryButtonText}>AI Generator</Text>
-          </Pressable>
+          {IS_ACCESS_AI_GENERATOR ? (
+            <Pressable
+              onPress={() => navigation.navigate('AIGenerator')}
+              style={({ pressed }) => [
+                styles.secondaryButton,
+                pressed && styles.controlPressed,
+              ]}
+            >
+              <Text style={styles.secondaryButtonText}>AI Generator</Text>
+            </Pressable>
+          ) : null}
 
           <Pressable
             onPress={() => navigation.navigate('QuestionForm')}
@@ -676,7 +683,7 @@ export default function QuestionBank() {
               <MaterialCommunityIcons
                 name="checkbox-multiple-marked-outline"
                 size={16}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
               <Text style={styles.bulkButtonText}>Select All</Text>
             </Pressable>
@@ -693,9 +700,13 @@ export default function QuestionBank() {
               <MaterialCommunityIcons
                 name="checkbox-multiple-blank-outline"
                 size={16}
-                color="#FFFFFF"
+                color={COLORS.TEXT}
               />
-              <Text style={styles.bulkButtonText}>Deselect All</Text>
+              <Text
+                style={[styles.bulkButtonText, styles.secondaryBulkButtonText]}
+              >
+                Deselect All
+              </Text>
             </Pressable>
 
             <Pressable
@@ -708,12 +719,12 @@ export default function QuestionBank() {
               ]}
             >
               {deletingSelected ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <MaterialCommunityIcons
                   name="delete-outline"
                   size={16}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               )}
 
@@ -770,7 +781,7 @@ export default function QuestionBank() {
               <MaterialCommunityIcons
                 name={filtersExpanded ? 'chevron-up' : 'chevron-down'}
                 size={22}
-                color="#AFC0D8"
+                color={COLORS.TEXT_LIGHT}
               />
             </View>
           </Pressable>
@@ -788,8 +799,8 @@ export default function QuestionBank() {
                     selectedTextStyle={styles.dropdownSelectedText}
                     itemTextStyle={styles.dropdownItemText}
                     containerStyle={styles.dropdownContainer}
-                    activeColor="#173B60"
-                    iconColor="#AFC0D8"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.TEXT_LIGHT}
                     data={typeOptions}
                     maxHeight={220}
                     labelField="label"
@@ -810,8 +821,8 @@ export default function QuestionBank() {
                     itemTextStyle={styles.dropdownItemText}
                     inputSearchStyle={styles.dropdownSearchInput}
                     containerStyle={styles.dropdownContainer}
-                    activeColor="#173B60"
-                    iconColor="#AFC0D8"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.TEXT_LIGHT}
                     data={classOptions}
                     search
                     searchPlaceholder="Search class..."
@@ -837,8 +848,8 @@ export default function QuestionBank() {
                     selectedTextStyle={styles.dropdownSelectedTextCompact}
                     itemTextStyle={styles.dropdownItemText}
                     containerStyle={styles.dropdownContainer}
-                    activeColor="#173B60"
-                    iconColor="#AFC0D8"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.TEXT_LIGHT}
                     data={courseOptions}
                     labelField="label"
                     valueField="value"
@@ -857,8 +868,8 @@ export default function QuestionBank() {
                     selectedTextStyle={styles.dropdownSelectedTextCompact}
                     itemTextStyle={styles.dropdownItemText}
                     containerStyle={styles.dropdownContainer}
-                    activeColor="#173B60"
-                    iconColor="#AFC0D8"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.TEXT_LIGHT}
                     data={onlineCourseOptions}
                     labelField="label"
                     valueField="value"
@@ -877,8 +888,8 @@ export default function QuestionBank() {
                     selectedTextStyle={styles.dropdownSelectedTextCompact}
                     itemTextStyle={styles.dropdownItemText}
                     containerStyle={styles.dropdownContainer}
-                    activeColor="#173B60"
-                    iconColor="#AFC0D8"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.TEXT_LIGHT}
                     data={chapterOptions}
                     labelField="label"
                     valueField="value"
@@ -896,7 +907,7 @@ export default function QuestionBank() {
       <View style={{ flex: 1 }}>
         {listLoading ? (
           <View style={styles.listLoading}>
-            <ActivityIndicator color="#67D1F0" />
+            <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
 
             <Text style={styles.loadingText}>Loading questions...</Text>
           </View>

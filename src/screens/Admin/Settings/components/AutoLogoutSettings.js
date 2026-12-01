@@ -411,7 +411,7 @@ export default function AutoLogoutSettings() {
           ]}
         >
           {saving ? (
-            <ActivityIndicator size="small" color={COLORS.TEXT} />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
             <Text style={styles.primaryButtonText}>Save Auto-logout</Text>
           )}

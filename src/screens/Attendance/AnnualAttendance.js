@@ -12,15 +12,16 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { api } from '../../api/client';
+import { COLORS } from '../../theme/colors';
 import XLSX from 'xlsx';
 import RNFetchBlob from 'react-native-blob-util';
 import Icon from 'react-native-vector-icons/Feather';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER;
 
 const MONTHS = [
   { num: 1, label: 'Jan' },
@@ -62,7 +63,7 @@ function codeCellStyle(code) {
   switch (code) {
     case 'H':
       // light amber background for holidays
-      return { backgroundColor: '#FEF3C7' }; // tailwind amber-100
+      return { backgroundColor: COLORS.STUDENT_ATT_TABLE_HOLIDAY }; // tailwind amber-100
     default:
       return {};
   }
@@ -71,13 +72,16 @@ function codeCellStyle(code) {
 function codeTextStyle(code) {
   switch (code) {
     case 'P':
-      return { color: '#1d4ed8', fontWeight: '700' }; // blue
+      return { color: COLORS.STUDENT_ATT_TABLE_PRESENT, fontWeight: '700' }; // blue
     case 'A':
-      return { color: '#dc2626', fontWeight: '700' }; // red
+      return { color: COLORS.STUDENT_ATT_TABLE_ABSENT, fontWeight: '700' }; // red
     case 'H':
-      return { color: '#b45309', fontWeight: '700' }; // dark orange text
+      return {
+        color: COLORS.STUDENT_ATT_TABLE_HOLIDAY_TEXT,
+        fontWeight: '700',
+      }; // dark orange text
     default:
-      return { color: '#111827' };
+      return { color: COLORS.STUDENT_ATT_TABLE_TEXT };
   }
 }
 
@@ -264,7 +268,7 @@ export default function AnnualAttendance() {
   if (busy) {
     return (
       <View style={styles.busyWrap}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -370,20 +374,40 @@ export default function AnnualAttendance() {
       {/* Legend */}
       <View style={styles.legendRow}>
         <View style={styles.legendItem}>
-          <Text style={[styles.legendSwatch, { backgroundColor: '#1d4ed8' }]} />
+          <Text
+            style={[
+              styles.legendSwatch,
+              { backgroundColor: COLORS.STUDENT_ATT_TABLE_PRESENT },
+            ]}
+          />
           <Text style={styles.legendText}>Present (P)</Text>
         </View>
         <View style={styles.legendItem}>
-          <Text style={[styles.legendSwatch, { backgroundColor: '#dc2626' }]} />
+          <Text
+            style={[
+              styles.legendSwatch,
+              { backgroundColor: COLORS.STUDENT_ATT_TABLE_ABSENT },
+            ]}
+          />
           <Text style={styles.legendText}>Absent (A)</Text>
         </View>
         <View style={styles.legendItem}>
-          <Text style={[styles.legendSwatch, { backgroundColor: '#FEF3C7' }]} />
+          <Text
+            style={[
+              styles.legendSwatch,
+              { backgroundColor: COLORS.STUDENT_ATT_TABLE_HOLIDAY },
+            ]}
+          />
           <Text style={styles.legendText}>Holiday (H)</Text>
         </View>
 
         <View style={styles.legendItem}>
-          <Text style={[styles.legendSwatch, { backgroundColor: '#9ca3af' }]} />
+          <Text
+            style={[
+              styles.legendSwatch,
+              { backgroundColor: COLORS.STUDENT_ATT_TABLE_GRID },
+            ]}
+          />
           <Text style={styles.legendText}>Not Updated (-)</Text>
         </View>
       </View>
@@ -428,11 +452,11 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     paddingVertical: 6,
     paddingHorizontal: 10,
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
     borderRadius: 6,
   },
   studentText: {
-    color: '#111827',
+    color: COLORS.STUDENT_ATT_TABLE_TEXT,
     fontWeight: '600',
     fontSize: 13,
   },
@@ -441,10 +465,10 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 8,
     padding: 8,
-    backgroundColor: '#f9fafb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_CARD,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#d1d5db',
+    borderColor: COLORS.STUDENT_ATT_TABLE_BORDER,
   },
   row: {
     flexDirection: 'row',
@@ -453,59 +477,59 @@ const styles = StyleSheet.create({
     flex: 1, // 👈 share width across 13 columns
     height: 32,
     borderWidth: 1,
-    borderColor: '#9ca3af',
+    borderColor: COLORS.STUDENT_ATT_TABLE_GRID,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 0,
   },
   headerRow: {
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
   },
   cornerCell: {
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
     flex: 0.8, // slightly narrower "Day" column
   },
   headerCell: {
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
   },
   headerCellText: {
     fontWeight: '700',
     fontSize: 11,
-    color: '#111827',
+    color: COLORS.STUDENT_ATT_TABLE_TEXT,
   },
   dayHeaderCell: {
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
     flex: 0.8, // same width as Day header
   },
   dayHeaderText: {
     fontWeight: '700',
     fontSize: 11,
-    color: '#111827',
+    color: COLORS.STUDENT_ATT_TABLE_TEXT,
   },
   bodyCell: {
-    backgroundColor: '#ffffff',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_CELL,
   },
   bodyText: {
     fontSize: 11,
   },
   summaryRow: {
-    backgroundColor: '#f3f4f6',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_SUMMARY,
   },
   summaryHeaderCell: {
-    backgroundColor: '#e5e7eb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_HEADER,
     flex: 0.8,
   },
   summaryHeaderText: {
     fontWeight: '700',
     fontSize: 11,
-    color: '#111827',
+    color: COLORS.STUDENT_ATT_TABLE_TEXT,
   },
   summaryCell: {
-    backgroundColor: '#f9fafb',
+    backgroundColor: COLORS.STUDENT_ATT_TABLE_CARD,
   },
   summaryText: {
     fontSize: 10,
-    color: '#111827',
+    color: COLORS.STUDENT_ATT_TABLE_TEXT,
     fontWeight: '600',
   },
   legendRow: {

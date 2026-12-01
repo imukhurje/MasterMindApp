@@ -1,58 +1,44 @@
 import { StyleSheet } from 'react-native';
-
-const BG = '#0F172A';
-const CARD = '#0B1C32';
-const CARD_ALT = '#142B49';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
-
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
+const {
+  BG,
+  CARD_DARK: CARD,
+  CARD_LIGHT: CARD_ALT,
+  PROFILE_TEXT: TEXT,
+  TEXT_LIGHT: MUTED,
+  BORDER_ACCENT: BORDER,
+  PROFILE_ACTION: PRIMARY,
+} = COLORS;
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
-
-  screenContent: {
-    padding: 12,
-  },
-
+  screen: { flex: 1, backgroundColor: BG },
+  screenContent: { padding: 12 },
   centeredScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: BG,
   },
-
-  loadingText: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 10,
-  },
-
+  loadingText: { color: MUTED, fontSize: 11, marginTop: 10 },
   formCard: {
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(11, 28, 50, 0.92)',
+    backgroundColor: COLORS.TEACHER_FORM_BG,
     padding: 14,
   },
-
   sectionTitle: {
     color: TEXT,
     fontSize: 16,
     fontWeight: '900',
     marginBottom: 16,
   },
-
   fieldLabel: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     fontSize: 10,
     marginBottom: 7,
     marginTop: 12,
   },
-
   textInput: {
     minHeight: 44,
     borderWidth: 1,
@@ -64,11 +50,7 @@ export default StyleSheet.create({
     paddingHorizontal: 11,
     paddingVertical: 10,
   },
-
-  bioInput: {
-    minHeight: 100,
-  },
-
+  bioInput: { minHeight: 100 },
   multiSelectField: {
     minHeight: 46,
     flexDirection: 'row',
@@ -79,58 +61,36 @@ export default StyleSheet.create({
     backgroundColor: CARD_ALT,
     paddingHorizontal: 11,
   },
-
-  multiSelectFieldText: {
-    flex: 1,
-    color: TEXT,
-    fontSize: 11,
-  },
-
-  placeholderText: {
-    color: '#8091AA',
-  },
-
-  selectArrow: {
-    color: TEXT,
-    fontSize: 14,
-    marginLeft: 8,
-  },
-
+  multiSelectFieldText: { flex: 1, color: TEXT, fontSize: 11 },
+  placeholderText: { color: COLORS.EXAM_WIZARD_PLACEHOLDER },
+  selectArrow: { color: TEXT, fontSize: 14, marginLeft: 8 },
   selectedItemsWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 6,
     marginTop: 8,
   },
-
   selectedChip: {
     maxWidth: '100%',
     minHeight: 28,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(96, 165, 250, 0.55)',
+    borderColor: COLORS.HOMEWORK_SCHEDULED_BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(37, 99, 235, 0.14)',
+    backgroundColor: COLORS.TEACHER_CHIP_BG,
     paddingLeft: 9,
     paddingRight: 6,
     paddingVertical: 4,
   },
-
-  selectedChipText: {
-    flexShrink: 1,
-    color: '#BFDBFE',
-    fontSize: 9,
-  },
-
+  selectedChipText: { flexShrink: 1, color: COLORS.DOCUMENT_LINK, fontSize: 9 },
   selectedChipRemove: {
-    color: '#FFFFFF',
+    color: TEXT,
     fontSize: 15,
     lineHeight: 16,
     fontWeight: '900',
     paddingLeft: 7,
   },
-
   footer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -139,7 +99,6 @@ export default StyleSheet.create({
     gap: 8,
     marginTop: 18,
   },
-
   cancelButton: {
     minHeight: 40,
     alignItems: 'center',
@@ -150,13 +109,7 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     paddingHorizontal: 15,
   },
-
-  cancelButtonText: {
-    color: TEXT,
-    fontSize: 10,
-    fontWeight: '900',
-  },
-
+  cancelButtonText: { color: TEXT, fontSize: 10, fontWeight: '900' },
   saveButton: {
     minWidth: 74,
     minHeight: 40,
@@ -166,25 +119,19 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
     paddingHorizontal: 15,
   },
-
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
   modalOverlay: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
     padding: 18,
   },
-
-  modalBackdrop: {
-    ...StyleSheet.absoluteFillObject,
-  },
-
+  modalBackdrop: { ...StyleSheet.absoluteFillObject },
   multiSelectModal: {
     width: '100%',
     maxWidth: 430,
@@ -195,20 +142,8 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     padding: 12,
   },
-
-  modalHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 10,
-  },
-
-  modalTitle: {
-    flex: 1,
-    color: TEXT,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-
+  modalHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
+  modalTitle: { flex: 1, color: TEXT, fontSize: 14, fontWeight: '900' },
   modalCloseIcon: {
     width: 34,
     height: 34,
@@ -217,13 +152,7 @@ export default StyleSheet.create({
     borderRadius: 8,
     backgroundColor: CARD_ALT,
   },
-
-  modalCloseIconText: {
-    color: TEXT,
-    fontSize: 19,
-    fontWeight: '700',
-  },
-
+  modalCloseIconText: { color: TEXT, fontSize: 19, fontWeight: '700' },
   modalSearchInput: {
     minHeight: 44,
     borderWidth: 1,
@@ -235,74 +164,49 @@ export default StyleSheet.create({
     paddingHorizontal: 11,
     marginBottom: 9,
   },
-
-  modalList: {
-    flexGrow: 0,
-  },
-
-  modalListContent: {
-    paddingBottom: 5,
-  },
-
+  modalList: { flexGrow: 0 },
+  modalListContent: { paddingBottom: 5 },
   optionRow: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.42)',
+    borderColor: COLORS.TEACHER_OPTION_BORDER,
     borderRadius: 9,
     paddingHorizontal: 10,
     marginBottom: 6,
   },
-
   optionRowSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: 'rgba(37, 99, 235, 0.16)',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.EXAM_OVERVIEW_METRIC_BG,
   },
-
   checkbox: {
     width: 20,
     height: 20,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderRadius: 4,
     marginRight: 10,
   },
-
-  checkboxSelected: {
-    borderColor: '#22C55E',
-    backgroundColor: '#22C55E',
-  },
-
+  checkboxSelected: { borderColor: COLORS.CTA, backgroundColor: COLORS.CTA },
   checkboxText: {
-    color: '#0F172A',
+    color: COLORS.CHECKBOX_CHECK,
     fontSize: 12,
     fontWeight: '900',
   },
-
-  optionText: {
-    flex: 1,
-    color: TEXT,
-    fontSize: 11,
-  },
-
+  optionText: { flex: 1, color: TEXT, fontSize: 11 },
   modalFooter: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.40)',
+    borderTopColor: COLORS.TEACHER_FOOTER_DIVIDER,
     paddingTop: 10,
     marginTop: 5,
   },
-
-  selectedCountText: {
-    color: MUTED,
-    fontSize: 9,
-  },
-
+  selectedCountText: { color: MUTED, fontSize: 9 },
   doneButton: {
     minWidth: 70,
     minHeight: 38,
@@ -312,72 +216,36 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
     paddingHorizontal: 12,
   },
-
   doneButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
   modalEmpty: {
     minHeight: 100,
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  modalEmptyText: {
-    color: MUTED,
-    fontSize: 10,
-  },
-
-  controlPressed: {
-    opacity: 0.72,
-  },
-
-  controlDisabled: {
-    opacity: 0.42,
-  },
-  readOnlyInput: {
-    opacity: 0.68,
-    backgroundColor: 'rgba(20, 43, 73, 0.45)',
-  },
-
+  modalEmptyText: { color: MUTED, fontSize: 10 },
+  controlPressed: { opacity: 0.72 },
+  controlDisabled: { opacity: 0.42 },
+  readOnlyInput: { opacity: 0.68, backgroundColor: COLORS.TEACHER_READONLY_BG },
   documentsSection: {
     marginTop: 22,
     paddingTop: 17,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59,113,151,0.38)',
+    borderTopColor: COLORS.TEACHER_DOCUMENT_DIVIDER,
     gap: 10,
   },
-
-  documentsTitle: {
-    color: '#F8FAFC',
-    fontSize: 15,
-    fontWeight: '800',
-  },
-
-  documentsDescription: {
-    color: '#AFC0D8',
-    fontSize: 11,
-    lineHeight: 18,
-  },
-
-  documentsEmptyText: {
-    color: '#94A3B8',
-    fontSize: 11,
-  },
-
-  documentField: {
-    gap: 7,
-    marginTop: 5,
-  },
-
+  documentsTitle: { color: TEXT, fontSize: 15, fontWeight: '800' },
+  documentsDescription: { color: MUTED, fontSize: 11, lineHeight: 18 },
+  documentsEmptyText: { color: COLORS.MUTED, fontSize: 11 },
+  documentField: { gap: 7, marginTop: 5 },
   documentLabel: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '600',
   },
-
   documentPickerButton: {
     minHeight: 46,
     flexDirection: 'row',
@@ -386,77 +254,49 @@ export default StyleSheet.create({
     paddingHorizontal: 11,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#142B49',
+    borderColor: BORDER,
+    backgroundColor: CARD_ALT,
   },
-
-  documentPickerSelected: {
-    borderColor: '#60A5FA',
-  },
-
-  documentChooseText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
-  documentFileName: {
-    flex: 1,
-    color: '#AFC0D8',
-    fontSize: 11,
-  },
-
+  documentPickerSelected: { borderColor: COLORS.BORDER_SELECTED },
+  documentChooseText: { color: TEXT, fontSize: 11, fontWeight: '800' },
+  documentFileName: { flex: 1, color: MUTED, fontSize: 11 },
   documentSelectedInfo: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
   },
-
-  documentSelectedText: {
-    flex: 1,
-    color: '#86EFAC',
-    fontSize: 10,
-  },
-
+  documentSelectedText: { flex: 1, color: COLORS.SUCCESS_TEXT, fontSize: 10 },
   documentRemoveButton: {
     paddingHorizontal: 10,
     paddingVertical: 7,
     borderRadius: 7,
-    backgroundColor: '#3B1828',
+    backgroundColor: COLORS.TEACHER_DOCUMENT_REMOVE_BG,
   },
-
   documentRemoveText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 10,
     fontWeight: '700',
   },
   emailHelperText: {
-    color: '#AFC0D8',
+    color: MUTED,
     fontSize: 10,
     lineHeight: 16,
     marginTop: 6,
     marginBottom: 8,
   },
-
   draftButton: {
     minHeight: 42,
     flexGrow: 1,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: BORDER,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: CARD_ALT,
     paddingHorizontal: 10,
   },
-
-  draftButtonText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
+  draftButtonText: { color: TEXT, fontSize: 11, fontWeight: '800' },
   existingDocumentInfo: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -464,17 +304,11 @@ export default StyleSheet.create({
     marginTop: 5,
     paddingHorizontal: 3,
   },
-
   existingDocumentText: {
     flex: 1,
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 10,
     lineHeight: 16,
   },
-
-  existingDocumentLoadingText: {
-    color: '#AFC0D8',
-    fontSize: 10,
-    marginTop: 5,
-  },
+  existingDocumentLoadingText: { color: MUTED, fontSize: 10, marginTop: 5 },
 });

@@ -16,7 +16,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminCreateExaminationWizard.styles';
+import styles, { COLORS } from './AdminCreateExaminationWizard.styles';
 import AdminManageExamPapers from './AdminManageExamPapers';
 import AdminExaminationSchedule from './AdminExaminationSchedule';
 
@@ -357,7 +357,7 @@ export default function AdminCreateExaminationWizard({ navigation }) {
               value={examinationName}
               onChangeText={setExaminationName}
               placeholder="e.g., 2nd Term, 2026"
-              placeholderTextColor="#8091AA"
+              placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
               maxLength={150}
               autoCapitalize="words"
               editable={!saving && !createdExaminationId}
@@ -377,7 +377,7 @@ export default function AdminCreateExaminationWizard({ navigation }) {
           <View style={styles.finishContainer}>
             {finishLoading ? (
               <View style={styles.finishLoadingBox}>
-                <ActivityIndicator size="small" color="#7DD3FC" />
+                <ActivityIndicator size="small" color={COLORS.MGMT_ACCENT} />
 
                 <Text style={styles.finishLoadingText}>
                   Loading examination details...
@@ -419,7 +419,11 @@ export default function AdminCreateExaminationWizard({ navigation }) {
                           : 'radiobox-blank'
                       }
                       size={21}
-                      color={finishMode === 'draft' ? '#7DD3FC' : '#94A3B8'}
+                      color={
+                        finishMode === 'draft'
+                          ? COLORS.MGMT_ACCENT
+                          : COLORS.MUTED
+                      }
                     />
 
                     <View style={styles.finishOptionContent}>
@@ -455,7 +459,11 @@ export default function AdminCreateExaminationWizard({ navigation }) {
                           : 'radiobox-blank'
                       }
                       size={21}
-                      color={finishMode === 'published' ? '#7DD3FC' : '#94A3B8'}
+                      color={
+                        finishMode === 'published'
+                          ? COLORS.MGMT_ACCENT
+                          : COLORS.MUTED
+                      }
                     />
 
                     <View style={styles.finishOptionContent}>
@@ -502,7 +510,11 @@ export default function AdminCreateExaminationWizard({ navigation }) {
           accessibilityLabel="Close create examination"
           style={styles.closeButton}
         >
-          <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="close"
+            size={22}
+            color={COLORS.BUTTON_TEXT}
+          />
         </Pressable>
       </View>
 
@@ -628,7 +640,7 @@ export default function AdminCreateExaminationWizard({ navigation }) {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.TEXT} />
             ) : (
               <Text style={styles.draftButtonText}>Save as Draft</Text>
             )}
@@ -649,7 +661,7 @@ export default function AdminCreateExaminationWizard({ navigation }) {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.nextButtonText}>
                 {step === 4 ? 'Save' : 'Next'}
@@ -660,7 +672,7 @@ export default function AdminCreateExaminationWizard({ navigation }) {
               <MaterialCommunityIcons
                 name="chevron-right"
                 size={16}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
             )}
           </Pressable>

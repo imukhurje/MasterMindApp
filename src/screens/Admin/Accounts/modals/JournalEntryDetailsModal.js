@@ -4,7 +4,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './JournalEntryDetailsModal.styles';
+import styles, { COLORS } from './JournalEntryDetailsModal.styles';
 
 import { formatMoney } from '../utils/accountsHelpers';
 
@@ -85,7 +85,11 @@ export default function JournalEntryDetailsModal({
             </View>
 
             <Pressable onPress={onClose} style={styles.closeButton}>
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 

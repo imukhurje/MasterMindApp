@@ -277,7 +277,7 @@ export default function PaymentQrSettings() {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={COLORS.BLUE} />
+          <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>
             Loading online payment settings...
@@ -427,7 +427,7 @@ export default function PaymentQrSettings() {
           ]}
         >
           {saving ? (
-            <ActivityIndicator size="small" color={COLORS.TEXT} />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
             <Text style={styles.primaryButtonText}>Save UPI Details</Text>
           )}

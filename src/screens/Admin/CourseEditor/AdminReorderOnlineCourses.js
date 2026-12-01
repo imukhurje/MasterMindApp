@@ -27,13 +27,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminReorderOnlineCourses.styles';
-
-const COLORS = {
-  TEXT: '#E2E8F0',
-  MUTED: '#AFC0D8',
-  BLUE: '#2563EB',
-};
+import styles, { COLORS } from './AdminReorderOnlineCourses.styles';
 
 function sameCourseOrder(first, second) {
   if (first.length !== second.length) {
@@ -401,7 +395,7 @@ export default function AdminReorderOnlineCourses({ navigation }) {
                 gap: 7,
               }}
             >
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
 
               <Text style={styles.saveButtonText}>Saving...</Text>
             </View>
@@ -425,7 +419,11 @@ export default function AdminReorderOnlineCourses({ navigation }) {
           {selectedCategory?.name || '— Select a category —'}
         </Text>
 
-        <MaterialCommunityIcons name="chevron-down" size={20} color="#E2E8F0" />
+        <MaterialCommunityIcons
+          name="chevron-down"
+          size={20}
+          color={COLORS.TEXT}
+        />
       </Pressable>
 
       <Text style={styles.helpText}>
@@ -492,7 +490,10 @@ export default function AdminReorderOnlineCourses({ navigation }) {
                   'Discard changes?',
                   'Refreshing will discard the unsaved course order.',
                   [
-                    { text: 'Cancel', style: 'cancel' },
+                    {
+                      text: 'Cancel',
+                      style: 'cancel',
+                    },
                     {
                       text: 'Refresh',
                       onPress: () => loadInitialData(true),
@@ -504,6 +505,7 @@ export default function AdminReorderOnlineCourses({ navigation }) {
               }
             }}
             tintColor={COLORS.BLUE}
+            colors={[COLORS.BLUE]}
           />
         }
       />

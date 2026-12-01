@@ -15,7 +15,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import DatePickerModal from '../modals/DatePickerModal';
 
-import styles from './StaffSalarySettings.styles';
+import styles, { COLORS } from './StaffSalarySettings.styles';
 
 const PAGE_SIZE = 8;
 
@@ -384,7 +384,7 @@ export default function StaffSalarySettings({
             value={search}
             onChangeText={setSearch}
             placeholder="Name, designation, or role"
-            placeholderTextColor="#718096"
+            placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
             style={styles.searchInput}
           />
 
@@ -416,7 +416,9 @@ export default function StaffSalarySettings({
                           : 'alert-circle-outline'
                       }
                       size={19}
-                      color={configured ? '#34D399' : '#FBBF24'}
+                      color={
+                        configured ? COLORS.MGMT_INCOME : COLORS.WARNING_TEXT
+                      }
                     />
                   </View>
 
@@ -437,7 +439,7 @@ export default function StaffSalarySettings({
               <MaterialCommunityIcons
                 name="arrow-left"
                 size={18}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
             </Pressable>
 
@@ -459,7 +461,7 @@ export default function StaffSalarySettings({
               <MaterialCommunityIcons
                 name="arrow-right"
                 size={18}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
             </Pressable>
           </View>
@@ -481,7 +483,11 @@ export default function StaffSalarySettings({
             </View>
 
             <Pressable onPress={createNewDraft} style={styles.newSettingButton}>
-              <MaterialCommunityIcons name="plus" size={17} color="#F8FAFC" />
+              <MaterialCommunityIcons
+                name="plus"
+                size={17}
+                color={COLORS.PROFILE_TEXT}
+              />
 
               <Text style={styles.newSettingText}>New Salary Setting</Text>
             </Pressable>
@@ -492,7 +498,7 @@ export default function StaffSalarySettings({
               <MaterialCommunityIcons
                 name="alert-outline"
                 size={18}
-                color="#FBBF24"
+                color={COLORS.WARNING_TEXT}
               />
 
               <Text style={styles.draftNoticeText}>
@@ -515,7 +521,7 @@ export default function StaffSalarySettings({
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={19}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
           </Pressable>
 
@@ -531,7 +537,7 @@ export default function StaffSalarySettings({
             <MaterialCommunityIcons
               name={isActive ? 'checkbox-marked' : 'checkbox-blank-outline'}
               size={21}
-              color={isActive ? '#60A5FA' : '#94A3B8'}
+              color={isActive ? COLORS.BORDER_SELECTED : COLORS.MUTED}
             />
 
             <Text style={styles.checkboxText}>Active setting</Text>
@@ -556,7 +562,7 @@ export default function StaffSalarySettings({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={19}
-                      color="#DCE7F5"
+                      color={COLORS.MGMT_TEXT_SECONDARY}
                     />
                   </Pressable>
 
@@ -565,7 +571,7 @@ export default function StaffSalarySettings({
                     onChangeText={value => updateLineAmount(index, value)}
                     keyboardType="decimal-pad"
                     placeholder="Value"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.amountInput}
                   />
 
@@ -576,7 +582,7 @@ export default function StaffSalarySettings({
                     <MaterialCommunityIcons
                       name="delete-outline"
                       size={17}
-                      color="#FCA5A5"
+                      color={COLORS.DANGER_LIGHT}
                     />
 
                     <Text style={styles.removeText}>Remove</Text>
@@ -587,7 +593,11 @@ export default function StaffSalarySettings({
           </View>
 
           <Pressable onPress={addComponentLine} style={styles.addLineButton}>
-            <MaterialCommunityIcons name="plus" size={18} color="#F1F5F9" />
+            <MaterialCommunityIcons
+              name="plus"
+              size={18}
+              color={COLORS.MGMT_TEXT}
+            />
 
             <Text style={styles.addLineText}>Add component line</Text>
           </Pressable>
@@ -598,12 +608,12 @@ export default function StaffSalarySettings({
             style={[styles.saveButton, saving && styles.disabledButton]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <MaterialCommunityIcons
                 name="content-save-outline"
                 size={18}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
             )}
 
@@ -678,7 +688,7 @@ export default function StaffSalarySettings({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -705,7 +715,7 @@ export default function StaffSalarySettings({
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={20}
-                    color="#94A3B8"
+                    color={COLORS.MUTED}
                   />
                 </Pressable>
               ))}

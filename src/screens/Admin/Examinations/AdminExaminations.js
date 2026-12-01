@@ -21,7 +21,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api } from '../../../api/client';
-import styles from './AdminExaminations.styles';
+import styles, { COLORS } from './AdminExaminations.styles';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import AdminCreateExaminationWizard from './AdminCreateExaminationWizard';
 
@@ -564,7 +564,7 @@ export default function AdminExaminations({ navigation }) {
               ]}
             >
               {activatingId === item?.id ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.activateButtonText}>Activate</Text>
               )}
@@ -590,7 +590,7 @@ export default function AdminExaminations({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading examinations...</Text>
       </View>
     );
@@ -634,7 +634,7 @@ export default function AdminExaminations({ navigation }) {
           <MaterialCommunityIcons
             name="alert-circle-outline"
             size={20}
-            color="#F59E0B"
+            color={COLORS.WARNING}
           />
 
           <Text style={styles.draftWarningText}>
@@ -653,7 +653,7 @@ export default function AdminExaminations({ navigation }) {
             value={searchText}
             onChangeText={setSearchText}
             placeholder="Search examinations..."
-            placeholderTextColor="#64748B"
+            placeholderTextColor={COLORS.PLACEHOLDER}
             autoCorrect={false}
             returnKeyType="search"
             onSubmitEditing={applySearch}
@@ -684,7 +684,7 @@ export default function AdminExaminations({ navigation }) {
             ]}
           >
             {listLoading ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.searchButtonText}>Search</Text>
             )}
@@ -757,14 +757,17 @@ export default function AdminExaminations({ navigation }) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={refreshExaminations}
-              tintColor="#FFFFFF"
-              colors={['#FFFFFF']}
+              tintColor={COLORS.NOTIFY_REFRESH}
+              colors={[COLORS.NOTIFY_REFRESH]}
             />
           }
           ListEmptyComponent={
             listLoading ? (
               <View style={styles.emptyState}>
-                <ActivityIndicator size="large" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
                 <Text style={styles.emptyStateText}>
                   Loading examinations...
                 </Text>

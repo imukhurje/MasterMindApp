@@ -14,14 +14,15 @@ import {
 } from 'react-native';
 import { Calendar } from 'react-native-calendars';
 import { api } from '../../api/client';
+import { COLORS } from '../../theme/colors';
 import { useNavigation } from '@react-navigation/native';
 
-const BG = '#0E172A';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const CARD = '#1E293B';
-const GREEN = '#21C55E';
-const BLUE = '#3B82F6';
+const BG = COLORS.BG;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const CARD = COLORS.CARD_LIGHT;
+const GREEN = COLORS.CTA;
+const BLUE = COLORS.ACTION;
 
 const StaffAttendanceDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -322,7 +323,8 @@ const StaffAttendanceDashboard = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor={TEXT}
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         onEndReached={loadMore}
@@ -500,10 +502,10 @@ const StaffAttendanceDashboard = () => {
                   calendarBackground: BG,
                   textSectionTitleColor: MUTED,
                   selectedDayBackgroundColor: BLUE,
-                  selectedDayTextColor: '#FFFFFF',
+                  selectedDayTextColor: COLORS.BUTTON_TEXT,
                   todayTextColor: GREEN,
                   dayTextColor: TEXT,
-                  textDisabledColor: '#475569',
+                  textDisabledColor: COLORS.ATTENDANCE_CALENDAR_DISABLED,
                   monthTextColor: TEXT,
                   arrowColor: BLUE,
                   textDayFontSize: 14,
@@ -664,7 +666,7 @@ const styles = StyleSheet.create({
     padding: 20,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   cardTitle: {
@@ -707,7 +709,7 @@ const styles = StyleSheet.create({
   },
 
   addSessionBtnText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -727,7 +729,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   sessionInfo: {
@@ -755,14 +757,14 @@ const styles = StyleSheet.create({
   },
 
   markBtnText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '600',
   },
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: COLORS.OVERLAY,
     justifyContent: 'flex-end',
   },
 
@@ -772,13 +774,13 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 24,
     maxHeight: '90%',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   modalHeader: {
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
   },
 
   modalTitle: {
@@ -802,7 +804,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     fontSize: 15,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   studentsList: {
@@ -856,7 +858,7 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 12,
     borderTopWidth: 1,
-    borderTopColor: '#334155',
+    borderTopColor: COLORS.BORDER,
   },
 
   closeBtn: {
@@ -866,7 +868,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   closeBtnText: {
@@ -884,7 +886,7 @@ const styles = StyleSheet.create({
   },
 
   saveBtnText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -914,7 +916,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   dropdownItemSelected: {
@@ -928,7 +930,7 @@ const styles = StyleSheet.create({
   },
 
   dropdownItemTextSelected: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '600',
   },
 
@@ -936,7 +938,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 24,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   timePickerContainer: {
@@ -950,7 +952,7 @@ const styles = StyleSheet.create({
     backgroundColor: BG,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     overflow: 'hidden',
   },
 
@@ -959,9 +961,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'center',
     paddingVertical: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: CARD,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
     fontWeight: '600',
   },
 
@@ -974,7 +976,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
   },
 
   timeOptionSelected: {
@@ -987,7 +989,7 @@ const styles = StyleSheet.create({
   },
 
   timeOptionTextSelected: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '700',
   },
 
@@ -996,7 +998,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     alignItems: 'center',
     marginBottom: 16,
   },
@@ -1030,11 +1032,11 @@ const styles = StyleSheet.create({
 
   actionBtnSecondary: {
     backgroundColor: BG,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
   },
 
   actionBtnTextPrimary: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '600',
   },

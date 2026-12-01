@@ -28,7 +28,7 @@ import {
 } from '@react-native-documents/picker';
 
 import { api, absoluteUrl } from '../../api/client';
-import styles from './MyProfile.styles';
+import styles, { COLORS } from './MyProfile.styles';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 
@@ -96,7 +96,7 @@ function Field({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
-        placeholderTextColor="#64748B"
+        placeholderTextColor={COLORS.PLACEHOLDER}
         editable={editable}
         keyboardType={keyboardType}
         style={[styles.input, !editable && styles.readOnlyInput]}
@@ -832,7 +832,7 @@ export default function MyProfile({ navigation }) {
           email: email.trim() || null,
 
           phone: phone.trim() || null,
-
+          whatsapp: whatsapp.trim() || null,
           address_line_1: addressLine1.trim() || null,
 
           address_line_2: addressLine2.trim() || null,
@@ -940,7 +940,7 @@ export default function MyProfile({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.PROFILE_ACTION} />
 
         <Text style={styles.loadingText}>Loading profile...</Text>
       </View>
@@ -966,7 +966,8 @@ export default function MyProfile({ navigation }) {
               refresh: true,
             })
           }
-          tintColor="#67D1F0"
+          tintColor={COLORS.REFRESH_INDICATOR}
+          colors={[COLORS.REFRESH_INDICATOR]}
         />
       }
     >
@@ -1210,10 +1211,18 @@ export default function MyProfile({ navigation }) {
           </Text>
 
           <Field
-            label="Phone"
+            label="Phone Number"
             value={phone}
             onChangeText={setPhone}
-            placeholder="Phone number"
+            placeholder="Enter phone number"
+            keyboardType="phone-pad"
+          />
+
+          <Field
+            label="WhatsApp Number"
+            value={whatsapp}
+            onChangeText={setWhatsapp}
+            placeholder="Enter WhatsApp number"
             keyboardType="phone-pad"
           />
 
@@ -1276,7 +1285,7 @@ export default function MyProfile({ navigation }) {
               multiline
               textAlignVertical="top"
               placeholder="Enter professional bio"
-              placeholderTextColor="#64748B"
+              placeholderTextColor={COLORS.PLACEHOLDER}
               style={[styles.input, styles.bioInput]}
             />
           </View>
@@ -1397,7 +1406,7 @@ export default function MyProfile({ navigation }) {
         ]}
       >
         {saving ? (
-          <ActivityIndicator size="small" color="#FFFFFF" />
+          <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
         ) : (
           <Text style={styles.saveButtonText}>Save Profile</Text>
         )}

@@ -28,7 +28,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
 
-import styles from './AdminStudentCreate.styles';
+import styles, { COLORS } from './AdminStudentCreate.styles';
 
 function formatDateForApi(date) {
   if (!(date instanceof Date)) {
@@ -114,7 +114,11 @@ function FileField({
           pressed && styles.controlPressed,
         ]}
       >
-        <MaterialCommunityIcons name="paperclip" size={17} color="#D7E3F4" />
+        <MaterialCommunityIcons
+          name="paperclip"
+          size={17}
+          color={COLORS.ADMISSION_DROPDOWN_ICON}
+        />
 
         <Text numberOfLines={1} style={styles.fileButtonText}>
           {displayText}
@@ -132,7 +136,7 @@ function FileField({
             <MaterialCommunityIcons
               name="close-circle"
               size={19}
-              color="#94A3B8"
+              color={COLORS.MUTED}
             />
           </Pressable>
         ) : null}
@@ -483,7 +487,7 @@ export default function AdminStudentCreate({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading student form...</Text>
       </View>
@@ -516,7 +520,7 @@ export default function AdminStudentCreate({ navigation }) {
             value={fullName}
             onChangeText={setFullName}
             placeholder="Alex Student"
-            placeholderTextColor="#70839F"
+            placeholderTextColor={COLORS.STUDENT_PLACEHOLDER}
             style={styles.input}
           />
         </View>
@@ -529,7 +533,7 @@ export default function AdminStudentCreate({ navigation }) {
             value={email}
             onChangeText={setEmail}
             placeholder="Leave blank if none"
-            placeholderTextColor="#70839F"
+            placeholderTextColor={COLORS.STUDENT_PLACEHOLDER}
             keyboardType="email-address"
             autoCapitalize="none"
             style={styles.input}
@@ -545,7 +549,7 @@ export default function AdminStudentCreate({ navigation }) {
               value={studentCode}
               onChangeText={setStudentCode}
               placeholder="e.g. STD-2026-0001"
-              placeholderTextColor="#70839F"
+              placeholderTextColor={COLORS.STUDENT_PLACEHOLDER}
               style={styles.input}
             />
           </View>
@@ -570,7 +574,7 @@ export default function AdminStudentCreate({ navigation }) {
               <MaterialCommunityIcons
                 name="calendar-month-outline"
                 size={20}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
             </Pressable>
           </View>
@@ -585,7 +589,7 @@ export default function AdminStudentCreate({ navigation }) {
               value={phone}
               onChangeText={setPhone}
               placeholder="Leave blank if none"
-              placeholderTextColor="#70839F"
+              placeholderTextColor={COLORS.STUDENT_PLACEHOLDER}
               keyboardType="phone-pad"
               style={styles.input}
             />
@@ -601,7 +605,7 @@ export default function AdminStudentCreate({ navigation }) {
               value={rollNumber}
               onChangeText={setRollNumber}
               placeholder="e.g. S0001"
-              placeholderTextColor="#70839F"
+              placeholderTextColor={COLORS.STUDENT_PLACEHOLDER}
               style={styles.input}
             />
           </View>
@@ -624,7 +628,7 @@ export default function AdminStudentCreate({ navigation }) {
                 <MaterialCommunityIcons
                   name="image-outline"
                   size={18}
-                  color="#D7E3F4"
+                  color={COLORS.ADMISSION_DROPDOWN_ICON}
                 />
               )}
 
@@ -644,7 +648,7 @@ export default function AdminStudentCreate({ navigation }) {
                   <MaterialCommunityIcons
                     name="close-circle"
                     size={19}
-                    color="#94A3B8"
+                    color={COLORS.MUTED}
                   />
                 </Pressable>
               ) : null}
@@ -663,8 +667,8 @@ export default function AdminStudentCreate({ navigation }) {
               itemTextStyle={styles.dropdownItemText}
               selectedTextStyle={styles.dropdownSelectedText}
               placeholderStyle={styles.dropdownPlaceholder}
-              activeColor="#173B60"
-              iconColor="#D7E3F4"
+              activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+              iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
               data={classOptions}
               labelField="label"
               valueField="value"
@@ -686,8 +690,8 @@ export default function AdminStudentCreate({ navigation }) {
             containerStyle={styles.dropdownContainer}
             itemTextStyle={styles.dropdownItemText}
             selectedTextStyle={styles.dropdownSelectedText}
-            activeColor="#173B60"
-            iconColor="#D7E3F4"
+            activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+            iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
             data={statusOptions}
             labelField="label"
             valueField="value"
@@ -787,7 +791,7 @@ export default function AdminStudentCreate({ navigation }) {
             ]}
           >
             {submitting ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.createButtonText}>Create</Text>
             )}

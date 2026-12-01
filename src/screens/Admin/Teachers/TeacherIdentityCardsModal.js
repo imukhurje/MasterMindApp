@@ -17,7 +17,7 @@ import ReactNativeBlobUtil from 'react-native-blob-util';
 
 import { absoluteUrl, api, getToken } from '../../../api/client';
 
-import styles from './TeacherIdentityCardsModal.styles';
+import styles, { COLORS } from './TeacherIdentityCardsModal.styles';
 
 const PER_PAGE = 20;
 
@@ -324,7 +324,11 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                 pressed && styles.pressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={23} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={23}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -333,14 +337,14 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
               <MaterialCommunityIcons
                 name="magnify"
                 size={19}
-                color="#8FA5BE"
+                color={COLORS.PAYROLL_SECONDARY_MUTED}
               />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Search by name..."
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.searchInput}
               />
             </View>
@@ -366,7 +370,11 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                   : 'checkbox-blank-outline'
               }
               size={21}
-              color={allMatchingSelected ? '#60A5FA' : '#AFC2DA'}
+              color={
+                allMatchingSelected
+                  ? COLORS.BORDER_SELECTED
+                  : COLORS.PAYROLL_EYEBROW
+              }
             />
 
             <Text style={styles.selectAllText}>Select / Deselect All</Text>
@@ -382,7 +390,10 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
           >
             {loading ? (
               <View style={styles.loadingBox}>
-                <ActivityIndicator size="large" color="#60A5FA" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.BORDER_SELECTED}
+                />
 
                 <Text style={styles.loadingText}>Loading teachers...</Text>
               </View>
@@ -391,7 +402,7 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                 <MaterialCommunityIcons
                   name="account-search-outline"
                   size={32}
-                  color="#718096"
+                  color={COLORS.MGMT_EMPTY_ICON}
                 />
 
                 <Text style={styles.emptyTitle}>No teachers found</Text>
@@ -417,7 +428,11 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                         selected ? 'checkbox-marked' : 'checkbox-blank-outline'
                       }
                       size={21}
-                      color={selected ? '#60A5FA' : '#AFC2DA'}
+                      color={
+                        selected
+                          ? COLORS.BORDER_SELECTED
+                          : COLORS.PAYROLL_EYEBROW
+                      }
                     />
 
                     <View style={styles.roleColumn}>
@@ -458,7 +473,7 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                   <MaterialCommunityIcons
                     name="chevron-left"
                     size={19}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
                 </Pressable>
 
@@ -479,7 +494,7 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={19}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
                 </Pressable>
               </View>
@@ -495,12 +510,12 @@ export default function TeacherIdentityCardsModal({ visible, onClose }) {
               ]}
             >
               {downloading ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <MaterialCommunityIcons
                   name="file-pdf-box"
                   size={20}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               )}
 

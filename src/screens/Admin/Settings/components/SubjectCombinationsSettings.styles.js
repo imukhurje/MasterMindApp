@@ -1,31 +1,22 @@
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
 
 export const COLORS = {
-  CARD: '#111E34',
-
-  INNER: '#08172B',
-
-  FIELD: '#0B1C32',
-
-  TEXT: '#FFFFFF',
-
-  MUTED: '#AAB7CB',
-
-  SECONDARY_TEXT: '#C7D3E6',
-
-  BLUE: '#3478F6',
-
-  BORDER: '#29435F',
-
-  FIELD_BORDER: '#3B7197',
-
-  PILL: '#10243D',
-
-  ERROR: '#FFB4BA',
-
-  DELETE: '#963846',
-
-  OVERLAY: 'rgba(1, 7, 18, 0.92)',
+  ...THEME_COLORS,
+  CARD: THEME_COLORS.SETTINGS_SECTION,
+  INNER: THEME_COLORS.ACCESS_INNER,
+  FIELD: THEME_COLORS.CARD_DARK,
+  MUTED: THEME_COLORS.SETTINGS_MUTED,
+  SECONDARY_TEXT: THEME_COLORS.SETTINGS_SECONDARY_TEXT,
+  BLUE: THEME_COLORS.SETTINGS_BLUE,
+  BORDER: THEME_COLORS.SETTINGS_BORDER,
+  FIELD_BORDER: THEME_COLORS.BORDER_ACCENT,
+  SUCCESS: THEME_COLORS.SETTINGS_SUCCESS,
+  SUCCESS_BG: THEME_COLORS.SETTINGS_SUCCESS_BG,
+  ERROR: THEME_COLORS.SETTINGS_ERROR,
+  PILL: THEME_COLORS.SETTINGS_PANEL,
+  DELETE: THEME_COLORS.SETTINGS_COUPON_DELETE,
+  OVERLAY: THEME_COLORS.SETTINGS_COUPON_OVERLAY,
 };
 
 export const styles = StyleSheet.create({
@@ -106,7 +97,7 @@ export const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
 
@@ -228,7 +219,7 @@ export const styles = StyleSheet.create({
 
     borderColor: COLORS.FIELD_BORDER,
 
-    backgroundColor: '#0C1B30',
+    backgroundColor: COLORS.BILLING_STUDENT_ROW,
 
     borderRadius: 10,
 
@@ -264,7 +255,7 @@ export const styles = StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
 
@@ -280,7 +271,7 @@ export const styles = StyleSheet.create({
   },
 
   groupLabel: {
-    color: '#B8CBE9',
+    color: COLORS.SETTINGS_SECONDARY_TEXT,
 
     fontSize: 10,
 
@@ -316,7 +307,7 @@ export const styles = StyleSheet.create({
 
     borderWidth: 1,
 
-    borderColor: '#28689D',
+    borderColor: COLORS.SETTINGS_COMBINATION_CHIP_BORDER,
 
     borderRadius: 18,
 
@@ -344,7 +335,7 @@ export const styles = StyleSheet.create({
 
     borderRadius: 11,
 
-    backgroundColor: '#183253',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_COUNT_BG,
 
     alignItems: 'center',
 
@@ -520,7 +511,7 @@ export const styles = StyleSheet.create({
   },
 
   closeButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 23,
 
@@ -622,7 +613,7 @@ export const styles = StyleSheet.create({
 
     height: 46,
 
-    backgroundColor: '#10233D',
+    backgroundColor: COLORS.SETTINGS_ARCHIVE_DOWNLOAD_BG,
 
     borderWidth: 1,
 
@@ -653,7 +644,7 @@ export const styles = StyleSheet.create({
    * They expand the modal naturally.
    */
   searchResultsBox: {
-    backgroundColor: '#0D2039',
+    backgroundColor: COLORS.SETTINGS_COUPON_DROPDOWN,
 
     borderWidth: 1,
 
@@ -701,7 +692,7 @@ export const styles = StyleSheet.create({
 
     gap: 6,
 
-    backgroundColor: '#102744',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_HINT_BG,
 
     borderRadius: 8,
 
@@ -721,7 +712,7 @@ export const styles = StyleSheet.create({
   },
 
   selectedSearchHintAction: {
-    color: '#72A7FF',
+    color: COLORS.SETTINGS_COUPON_CHECK,
 
     fontSize: 9,
 
@@ -751,7 +742,7 @@ export const styles = StyleSheet.create({
 
     borderWidth: 1,
 
-    borderColor: '#28689D',
+    borderColor: COLORS.SETTINGS_COMBINATION_CHIP_BORDER,
 
     borderRadius: 18,
 
@@ -779,7 +770,7 @@ export const styles = StyleSheet.create({
 
     borderRadius: 14,
 
-    backgroundColor: '#172E4C',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_REMOVE_BG,
 
     marginLeft: 5,
 
@@ -817,7 +808,7 @@ export const styles = StyleSheet.create({
 
     borderTopColor: COLORS.BORDER,
 
-    backgroundColor: '#0D1B31',
+    backgroundColor: COLORS.SETTINGS_COUPON_CALENDAR,
   },
 
   modalFooterMobile: {
@@ -861,7 +852,7 @@ export const styles = StyleSheet.create({
   },
 
   assignCombinationName: {
-    color: '#83ADFF',
+    color: COLORS.TEXT_ACCENT,
 
     fontSize: 12,
 
@@ -951,7 +942,7 @@ export const styles = StyleSheet.create({
 
     borderRadius: 12,
 
-    backgroundColor: '#173154',
+    backgroundColor: COLORS.SETTINGS_ARCHIVE_PRIVATE_BG,
 
     alignItems: 'center',
 
@@ -961,7 +952,7 @@ export const styles = StyleSheet.create({
   },
 
   studentCountBadgeText: {
-    color: '#BBD2F5',
+    color: COLORS.SETTINGS_SECONDARY_TEXT,
 
     fontSize: 9,
 
@@ -999,7 +990,7 @@ export const styles = StyleSheet.create({
 
     alignItems: 'flex-start',
 
-    backgroundColor: '#0A1930',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_STUDENT_BG,
 
     borderWidth: 1,
 
@@ -1011,9 +1002,9 @@ export const styles = StyleSheet.create({
   },
 
   studentCardSelected: {
-    borderColor: '#4C8CFF',
+    borderColor: COLORS.SETTINGS_RADIO_SELECTED,
 
-    backgroundColor: '#10294A',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_STUDENT_SELECTED,
   },
 
   checkbox: {
@@ -1023,7 +1014,7 @@ export const styles = StyleSheet.create({
 
     borderWidth: 1,
 
-    borderColor: '#8090A7',
+    borderColor: COLORS.CHECKBOX_BORDER,
 
     borderRadius: 4,
 
@@ -1069,7 +1060,7 @@ export const styles = StyleSheet.create({
   },
 
   studentMeta: {
-    color: '#B9C8DF',
+    color: COLORS.SETTINGS_SECONDARY_TEXT,
 
     fontSize: 10,
 
@@ -1085,7 +1076,7 @@ export const styles = StyleSheet.create({
 
     borderStyle: 'dashed',
 
-    borderColor: '#28689D',
+    borderColor: COLORS.SETTINGS_COMBINATION_CHIP_BORDER,
 
     borderRadius: 10,
 
@@ -1141,7 +1132,7 @@ export const styles = StyleSheet.create({
 
     height: 42,
 
-    backgroundColor: '#10243E',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_PANEL,
 
     borderWidth: 1,
 
@@ -1189,7 +1180,7 @@ export const styles = StyleSheet.create({
 
     borderColor: COLORS.FIELD_BORDER,
 
-    backgroundColor: '#10213A',
+    backgroundColor: COLORS.SETTINGS_COMBINATION_FOOTER,
 
     borderRadius: 9,
 

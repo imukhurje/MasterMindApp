@@ -23,13 +23,16 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api, getBase, getToken } from '../../../api/client';
-import styles from './AdminForumChat.styles';
+
+import styles, { COLORS } from './AdminForumChat.styles';
+
 import {
   pick,
   types,
   isErrorWithCode,
   errorCodes,
 } from '@react-native-documents/picker';
+
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 function normalizeMessage(item) {
@@ -66,12 +69,19 @@ function formatMessageTime(value) {
   }
 
   /*
+
    * Backend returns:
+
    * 2026-05-17 15:36:19
+
    *
+
    * Replace space with T so JavaScript
+
    * can parse it more reliably.
+
    */
+
   const normalized = String(value).includes('T')
     ? String(value)
     : String(value).replace(' ', 'T');
@@ -84,10 +94,15 @@ function formatMessageTime(value) {
 
   return date.toLocaleString('en-GB', {
     year: 'numeric',
+
     month: '2-digit',
+
     day: '2-digit',
+
     hour: '2-digit',
+
     minute: '2-digit',
+
     second: '2-digit',
   });
 }
@@ -113,6 +128,7 @@ function formatFileSize(bytes) {
 function getForumAvatarText(title) {
   const value = String(title || '')
     .replace(/[·\-]+/g, ' ')
+
     .trim();
 
   if (!value) {
@@ -197,7 +213,9 @@ export default function AdminForumChat({ route, navigation }) {
           : [];
 
         const normalizedRows = rows
+
           .map(normalizeMessage)
+
           .filter(item => Number.isFinite(item.id));
 
         setMessages(normalizedRows);
@@ -211,9 +229,11 @@ export default function AdminForumChat({ route, navigation }) {
         Alert.alert('Forum', error?.message || 'Could not load messages.');
       } finally {
         setLoading(false);
+
         setRefreshing(false);
       }
     },
+
     [forumId, forumTitle, navigation],
   );
 
@@ -359,15 +379,22 @@ export default function AdminForumChat({ route, navigation }) {
     }
 
     /*
+
      * Reply API fields are not included
+
      * here until the backend payload for
+
      * replies is confirmed.
+
      */
+
     if (replyingTo) {
       Alert.alert(
         'Reply',
+
         'The reply send payload still needs to be connected.',
       );
+
       return;
     }
 
@@ -403,13 +430,20 @@ export default function AdminForumChat({ route, navigation }) {
       }
 
       /*
+
        * Do not set Content-Type manually.
+
        * React Native creates the multipart
+
        * boundary automatically.
+
        */
+
       const response = await fetch(url, {
         method: 'POST',
+
         headers,
+
         body: formData,
       });
 
@@ -468,6 +502,7 @@ export default function AdminForumChat({ route, navigation }) {
 
       Alert.alert(
         'Send failed',
+
         error?.message || 'Could not send the message.',
       );
     } finally {
@@ -482,6 +517,7 @@ export default function AdminForumChat({ route, navigation }) {
 
     Alert.alert(
       'Attachment',
+
       'Attachment download/view API will be connected when its response format is available.',
     );
   }
@@ -576,7 +612,9 @@ export default function AdminForumChat({ route, navigation }) {
           <View style={styles.messageMetaRow}>
             <Text numberOfLines={1} style={styles.messageMeta}>
               {item.user.name}
+
               {' • '}
+
               {formatMessageTime(item.createdAt)}
             </Text>
           </View>
@@ -599,7 +637,7 @@ export default function AdminForumChat({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading messages...</Text>
       </View>
@@ -617,10 +655,15 @@ export default function AdminForumChat({ route, navigation }) {
           onPress={() => navigation.goBack()}
           style={({ pressed }) => [
             styles.backButton,
+
             pressed && styles.controlPressed,
           ]}
         >
-          <MaterialCommunityIcons name="arrow-left" size={22} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="arrow-left"
+            size={22}
+            color={COLORS.TEXT}
+          />
         </Pressable>
 
         <View style={styles.avatar}>
@@ -659,7 +702,8 @@ export default function AdminForumChat({ route, navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         contentContainerStyle={
@@ -809,7 +853,7 @@ export default function AdminForumChat({ route, navigation }) {
             value={messageText}
             onChangeText={setMessageText}
             placeholder={replyingTo ? 'Type a reply...' : 'Type a message...'}
-            placeholderTextColor="#73849E"
+            placeholderTextColor={COLORS.HTML_MODAL_PLACEHOLDER}
             multiline
             maxLength={2000}
             style={styles.messageInput}
@@ -827,7 +871,7 @@ export default function AdminForumChat({ route, navigation }) {
             ]}
           >
             {sending ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.sendButtonText}>Send</Text>
             )}

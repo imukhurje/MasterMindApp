@@ -21,7 +21,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminAssignExamStudents.styles';
+import styles, { COLORS } from './AdminAssignExamStudents.styles';
 
 function normalizeStudent(student) {
   return {
@@ -400,7 +400,7 @@ export default function AdminAssignExamStudents({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading students...</Text>
       </View>
@@ -446,7 +446,7 @@ export default function AdminAssignExamStudents({ route, navigation }) {
           </Text>
 
           {studentOptionsLoading ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
             <Text style={styles.classSelectArrow}>▼</Text>
           )}
@@ -458,7 +458,7 @@ export default function AdminAssignExamStudents({ route, navigation }) {
           value={searchText}
           onChangeText={setSearchText}
           placeholder="Type to filter..."
-          placeholderTextColor="#64748B"
+          placeholderTextColor={COLORS.PLACEHOLDER}
           autoCorrect={false}
           editable={!studentOptionsLoading}
           style={styles.searchInput}
@@ -507,7 +507,10 @@ export default function AdminAssignExamStudents({ route, navigation }) {
         <View style={styles.listWrapper}>
           {studentOptionsLoading ? (
             <View style={styles.optionsLoading}>
-              <ActivityIndicator size="large" />
+              <ActivityIndicator
+                size="large"
+                color={COLORS.REFRESH_INDICATOR}
+              />
 
               <Text style={styles.optionsLoadingText}>Loading students...</Text>
             </View>
@@ -528,8 +531,8 @@ export default function AdminAssignExamStudents({ route, navigation }) {
                 <RefreshControl
                   refreshing={refreshing}
                   onRefresh={() => loadInitialData({ refresh: true })}
-                  tintColor="#FFFFFF"
-                  colors={['#FFFFFF']}
+                  tintColor={COLORS.NOTIFY_REFRESH}
+                  colors={[COLORS.NOTIFY_REFRESH]}
                 />
               }
               ListEmptyComponent={
@@ -571,7 +574,7 @@ export default function AdminAssignExamStudents({ route, navigation }) {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save</Text>
             )}

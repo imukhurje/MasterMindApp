@@ -1,17 +1,15 @@
+// src/screens/Profile/MyProfile.styles.js
+
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#102541';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
+import { COLORS } from '../../theme/colors';
+
+export { COLORS };
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
   },
 
   screenContent: {
@@ -22,11 +20,11 @@ export default StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
   },
 
   loadingText: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     marginTop: 10,
   },
@@ -35,9 +33,9 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 16,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.PROFILE_CARD,
     padding: 14,
     marginBottom: 12,
   },
@@ -48,9 +46,9 @@ export default StyleSheet.create({
     borderRadius: 39,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#294C73',
+    backgroundColor: COLORS.AVATAR_BG,
     borderWidth: 2,
-    borderColor: '#4E8AB8',
+    borderColor: COLORS.AVATAR_BORDER,
     overflow: 'hidden',
   },
 
@@ -61,7 +59,7 @@ export default StyleSheet.create({
   },
 
   avatarText: {
-    color: '#FFFFFF',
+    color: COLORS.AVATAR_TEXT,
     fontSize: 25,
     fontWeight: '900',
   },
@@ -73,13 +71,13 @@ export default StyleSheet.create({
   },
 
   heroName: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 18,
     fontWeight: '900',
   },
 
   heroEmail: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     marginTop: 4,
   },
@@ -93,28 +91,28 @@ export default StyleSheet.create({
 
   infoBadge: {
     borderWidth: 1,
-    borderColor: '#407BAB',
+    borderColor: COLORS.INFO_BADGE_BORDER,
     borderRadius: 12,
-    backgroundColor: 'rgba(59, 113, 151, 0.18)',
+    backgroundColor: COLORS.INFO_BADGE_BG,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
 
   infoBadgeText: {
-    color: '#D5E8FA',
+    color: COLORS.INFO_BADGE_TEXT,
     fontSize: 9,
     fontWeight: '800',
   },
 
   statusBadge: {
     borderRadius: 12,
-    backgroundColor: 'rgba(34, 197, 94, 0.16)',
+    backgroundColor: COLORS.SUCCESS_BG,
     paddingHorizontal: 8,
     paddingVertical: 4,
   },
 
   statusBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 9,
     fontWeight: '900',
     textTransform: 'capitalize',
@@ -122,21 +120,21 @@ export default StyleSheet.create({
 
   sectionCard: {
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 16,
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
     padding: 14,
     marginBottom: 12,
   },
 
   sectionTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 16,
     fontWeight: '900',
   },
 
   sectionSubtitle: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     lineHeight: 15,
     marginTop: 4,
@@ -148,23 +146,23 @@ export default StyleSheet.create({
   },
 
   fieldLabel: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 6,
   },
 
   required: {
-    color: '#F87171',
+    color: COLORS.DANGER_TEXT,
   },
 
   input: {
     minHeight: 46,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: CARD,
-    color: TEXT,
+    backgroundColor: COLORS.PROFILE_CARD,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 12,
     paddingHorizontal: 12,
   },
@@ -186,24 +184,24 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderRadius: 5,
     marginRight: 8,
   },
 
   checkboxSelected: {
-    borderColor: '#22C55E',
-    backgroundColor: '#22C55E',
+    borderColor: COLORS.CTA,
+    backgroundColor: COLORS.CTA,
   },
 
   checkboxCheck: {
-    color: '#0F172A',
+    color: COLORS.CHECKBOX_CHECK,
     fontSize: 12,
     fontWeight: '900',
   },
 
   checkboxLabel: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -214,15 +212,16 @@ export default StyleSheet.create({
     minHeight: 68,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.PROFILE_CARD,
     padding: 12,
     marginTop: 10,
   },
 
   photoPickerIcon: {
     fontSize: 25,
+    color: COLORS.EMOJI,
   },
 
   photoPickerText: {
@@ -231,22 +230,22 @@ export default StyleSheet.create({
   },
 
   photoPickerTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   photoPickerSubtitle: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 9,
     marginTop: 4,
   },
 
   documentPickerCard: {
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.55)',
+    borderColor: COLORS.DOCUMENT_BORDER,
     borderRadius: 11,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.PROFILE_CARD,
     padding: 11,
     marginTop: 10,
   },
@@ -263,13 +262,13 @@ export default StyleSheet.create({
   },
 
   documentPickerTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 10,
     fontWeight: '800',
   },
 
   documentRequirement: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 8,
     marginTop: 3,
   },
@@ -280,13 +279,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderRadius: 9,
     paddingHorizontal: 10,
   },
 
   chooseFileButtonText: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 9,
     fontWeight: '900',
   },
@@ -295,26 +294,26 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
     marginTop: 9,
     paddingTop: 9,
   },
 
   selectedFileName: {
     flex: 1,
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 9,
     paddingRight: 8,
   },
 
   removeFileText: {
-    color: '#F87171',
+    color: COLORS.DANGER_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
 
   fileNote: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 8,
     lineHeight: 13,
     marginTop: 10,
@@ -325,12 +324,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 12,
-    backgroundColor: PRIMARY,
+    backgroundColor: COLORS.PROFILE_ACTION,
     marginTop: 2,
   },
 
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 14,
     fontWeight: '900',
   },
@@ -344,7 +343,7 @@ export default StyleSheet.create({
   },
 
   optionalLabel: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontWeight: '500',
   },
 
@@ -354,25 +353,26 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.PROFILE_CARD,
     paddingHorizontal: 12,
   },
 
   datePickerText: {
     flex: 1,
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 12,
   },
 
   datePickerPlaceholder: {
-    color: '#64748B',
+    color: COLORS.PLACEHOLDER,
   },
 
   calendarIcon: {
     fontSize: 17,
     marginLeft: 10,
+    color: COLORS.EMOJI,
   },
 
   datePickerDoneButton: {
@@ -382,13 +382,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9,
-    backgroundColor: PRIMARY,
+    backgroundColor: COLORS.PROFILE_ACTION,
     paddingHorizontal: 12,
     marginTop: 8,
   },
 
   datePickerDoneText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
@@ -402,13 +402,13 @@ export default StyleSheet.create({
 
   uploadedBadge: {
     borderRadius: 10,
-    backgroundColor: 'rgba(34, 197, 94, 0.16)',
+    backgroundColor: COLORS.SUCCESS_BG,
     paddingHorizontal: 7,
     paddingVertical: 3,
   },
 
   uploadedBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 8,
     fontWeight: '900',
   },
@@ -417,7 +417,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
     marginTop: 10,
     paddingTop: 10,
   },
@@ -426,7 +426,7 @@ export default StyleSheet.create({
     width: 54,
     height: 54,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
   },
 
   documentTypeBox: {
@@ -435,13 +435,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9,
-    backgroundColor: 'rgba(239, 68, 68, 0.14)',
+    backgroundColor: COLORS.DANGER_BG,
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.45)',
+    borderColor: COLORS.DANGER_BORDER,
   },
 
   documentTypeText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 10,
     fontWeight: '900',
   },
@@ -453,31 +453,31 @@ export default StyleSheet.create({
   },
 
   existingDocumentName: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 10,
     fontWeight: '800',
   },
 
   existingDocumentHint: {
-    color: '#7DD3FC',
+    color: COLORS.DOCUMENT_HINT,
     fontSize: 8,
     marginTop: 4,
   },
 
   documentOpenArrow: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 24,
     marginLeft: 8,
   },
 
   pendingReplaceText: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
     fontSize: 8,
     marginTop: 3,
   },
 
   noDocumentText: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 8,
     marginTop: 8,
   },
@@ -487,6 +487,7 @@ export default StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 12,
   },
+
   avatarWrapper: {
     position: 'relative',
     marginRight: 12,
@@ -505,14 +506,14 @@ export default StyleSheet.create({
 
     borderRadius: 14,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderWidth: 2,
-    borderColor: '#0F172A',
+    borderColor: COLORS.BG,
 
     elevation: 4,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -523,5 +524,6 @@ export default StyleSheet.create({
 
   avatarCameraIcon: {
     fontSize: 13,
+    color: COLORS.BUTTON_TEXT,
   },
 });

@@ -1,188 +1,113 @@
 import { StyleSheet } from 'react-native';
-
+import { COLORS } from '../../../../theme/colors';
+export { COLORS };
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
-
     justifyContent: 'center',
-
     paddingHorizontal: 14,
-
-    backgroundColor: 'rgba(0, 0, 0, 0.78)',
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
   },
-
   modalCard: {
     width: '100%',
-
     padding: 16,
-
-    backgroundColor: '#102B48',
-
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 16,
   },
-
   header: {
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'space-between',
-
     gap: 10,
-
     marginBottom: 16,
   },
-
   title: {
     flex: 1,
-
-    color: '#F8FAFC',
-
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     lineHeight: 22,
     fontWeight: '900',
   },
-
   closeButton: {
     width: 40,
     height: 40,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#EF4444',
-
+    backgroundColor: COLORS.DANGER,
     borderRadius: 10,
   },
-
   label: {
-    color: '#C8D6E8',
-
+    color: COLORS.PAYROLL_LABEL,
     fontSize: 12,
     fontWeight: '700',
-
     marginTop: 10,
     marginBottom: 6,
   },
-
   input: {
     minHeight: 46,
-
     paddingHorizontal: 12,
-
-    color: '#F8FAFC',
-
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
-
-    backgroundColor: '#0B1C31',
-
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
-
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
   readOnlyInput: {
-    color: '#B7C5D8',
-
-    backgroundColor: '#10233B',
+    color: COLORS.PAYROLL_READONLY_TEXT,
+    backgroundColor: COLORS.PAYROLL_FIELD_BG,
   },
-
   selectButton: {
     minHeight: 46,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'space-between',
-
     paddingHorizontal: 12,
-
-    backgroundColor: '#0B1C31',
-
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
-
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
-  selectText: {
-    color: '#F8FAFC',
-
-    fontSize: 13,
-    fontWeight: '600',
-  },
-
+  selectText: { color: COLORS.PROFILE_TEXT, fontSize: 13, fontWeight: '600' },
   dropdownMenu: {
     marginTop: 5,
-
     padding: 5,
-
-    backgroundColor: '#08182A',
-
+    backgroundColor: COLORS.PAYROLL_HEAD_DROPDOWN,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
-
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
   dropdownOption: {
     minHeight: 42,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'space-between',
-
     paddingHorizontal: 10,
-
     borderRadius: 7,
   },
-
-  dropdownOptionSelected: {
-    backgroundColor: '#102E4A',
-  },
-
+  dropdownOptionSelected: { backgroundColor: COLORS.FINANCE_ROLE_CARD_BG },
   dropdownOptionText: {
-    color: '#CBD5E1',
-
+    color: COLORS.FIELD_LABEL,
     fontSize: 12,
     fontWeight: '600',
   },
-
-  dropdownOptionTextSelected: {
-    color: '#FFFFFF',
-
-    fontWeight: '800',
-  },
-
+  dropdownOptionTextSelected: { color: COLORS.MGMT_TEXT, fontWeight: '800' },
   saveButton: {
     minHeight: 46,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 7,
-
     marginTop: 15,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 9,
   },
-
   saveButtonText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-
-  disabledButton: {
-    opacity: 0.5,
-  },
+  disabledButton: { opacity: 0.5 },
 });

@@ -689,7 +689,7 @@ export default function AcademicCalendarSettings() {
                 ]}
               >
                 {savingAcademicStart ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BLUE} />
                 ) : selectedIsAcademicStart ? (
                   <Text style={styles.checkboxTick}>✓</Text>
                 ) : null}
@@ -734,7 +734,10 @@ export default function AcademicCalendarSettings() {
                       ]}
                     >
                       {String(deletingHolidayId) === String(holiday.id) ? (
-                        <ActivityIndicator size="small" color={COLORS.TEXT} />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.deleteHolidayText}>🗑</Text>
                       )}
@@ -796,7 +799,7 @@ export default function AcademicCalendarSettings() {
                 ]}
               >
                 {savingHoliday ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.addHolidayButtonText}>+ Add Holiday</Text>
                 )}

@@ -410,7 +410,7 @@ export default function QuestionForm() {
   return (
     <View style={styles.container}>
       <StatusBar
-        barStyle="light-content"
+        barStyle={COLORS.QUESTION_STATUS_BAR_STYLE}
         backgroundColor={COLORS.BG}
         translucent={false}
       />
@@ -500,7 +500,7 @@ export default function QuestionForm() {
                 itemTextStyle={styles.dropdownItemText}
                 inputSearchStyle={styles.dropdownSearchInput}
                 containerStyle={styles.dropdownContainer}
-                activeColor="#173B60"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
                 data={classOptions}
                 search
                 searchPlaceholder="Type to search classes..."
@@ -524,7 +524,7 @@ export default function QuestionForm() {
                 itemTextStyle={styles.dropdownItemText}
                 inputSearchStyle={styles.dropdownSearchInput}
                 containerStyle={styles.dropdownContainer}
-                activeColor="#173B60"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
                 data={courseOptions}
                 search
                 searchPlaceholder="Type to search subjects..."
@@ -557,7 +557,7 @@ export default function QuestionForm() {
                 selectedTextStyle={styles.dropdownSelectedText}
                 itemTextStyle={styles.dropdownItemText}
                 containerStyle={styles.dropdownContainer}
-                activeColor="#173B60"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
                 data={typeOptions}
                 labelField="label"
                 valueField="value"
@@ -587,7 +587,7 @@ export default function QuestionForm() {
                 itemTextStyle={styles.dropdownItemText}
                 inputSearchStyle={styles.dropdownSearchInput}
                 containerStyle={styles.dropdownContainer}
-                activeColor="#173B60"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
                 data={onlineCourseOptions}
                 search
                 searchPlaceholder="Search online course..."
@@ -618,7 +618,7 @@ export default function QuestionForm() {
                 itemTextStyle={styles.dropdownItemText}
                 inputSearchStyle={styles.dropdownSearchInput}
                 containerStyle={styles.dropdownContainer}
-                activeColor="#173B60"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
                 data={chapterOptions}
                 search
                 searchPlaceholder="Search chapter..."
@@ -765,7 +765,7 @@ export default function QuestionForm() {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.createText}>
                 {isEdit ? 'Save Changes' : 'Create'}

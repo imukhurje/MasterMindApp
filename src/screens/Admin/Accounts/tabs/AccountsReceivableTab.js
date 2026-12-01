@@ -13,7 +13,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../../api/client';
 
-import styles from './AccountsReceivableTab.styles';
+import styles, { COLORS } from './AccountsReceivableTab.styles';
 
 import ReceiptDetailsModal from '../modals/ReceiptDetailsModal';
 import ReconcileReceiptModal from '../modals/ReconcileReceiptModal';
@@ -31,7 +31,11 @@ const BASE = '/api/plugins/financial-accounting';
 function EmptyCard({ icon = 'inbox-outline', title, description }) {
   return (
     <View style={styles.emptyCard}>
-      <MaterialCommunityIcons name={icon} size={30} color="#718096" />
+      <MaterialCommunityIcons
+        name={icon}
+        size={30}
+        color={COLORS.MGMT_EMPTY_ICON}
+      />
 
       <Text style={styles.emptyTitle}>{title}</Text>
 
@@ -392,7 +396,7 @@ export default function AccountsReceivableTab({
             <MaterialCommunityIcons
               name="cash-plus"
               size={21}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
           </View>
 
@@ -431,7 +435,7 @@ export default function AccountsReceivableTab({
             <MaterialCommunityIcons
               name="account-sync-outline"
               size={21}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
           </View>
 
@@ -457,9 +461,13 @@ export default function AccountsReceivableTab({
           ]}
         >
           {reconcilingStudentFees ? (
-            <ActivityIndicator size="small" color="#F1F5F9" />
+            <ActivityIndicator size="small" color={COLORS.MGMT_TEXT} />
           ) : (
-            <MaterialCommunityIcons name="sync" size={18} color="#F1F5F9" />
+            <MaterialCommunityIcons
+              name="sync"
+              size={18}
+              color={COLORS.MGMT_TEXT}
+            />
           )}
 
           <Text style={styles.outlineActionButtonText}>
@@ -484,7 +492,7 @@ export default function AccountsReceivableTab({
           <MaterialCommunityIcons
             name="receipt-text-clock-outline"
             size={26}
-            color="#7DD3FC"
+            color={COLORS.MGMT_ACCENT}
           />
         </View>
 
@@ -495,7 +503,7 @@ export default function AccountsReceivableTab({
           <MaterialCommunityIcons
             name="calendar-range"
             size={17}
-            color="#DCE7F5"
+            color={COLORS.MGMT_TEXT_SECONDARY}
           />
 
           <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -521,7 +529,7 @@ export default function AccountsReceivableTab({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
             </View>
@@ -544,7 +552,7 @@ export default function AccountsReceivableTab({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
             </View>
@@ -557,7 +565,7 @@ export default function AccountsReceivableTab({
               value={receiptSearch}
               onChangeText={setReceiptSearch}
               placeholder="Receipt number, bill reference..."
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.input}
             />
           </View>
@@ -571,7 +579,7 @@ export default function AccountsReceivableTab({
                 onChangeText={setReceiptMinAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
             </View>
@@ -584,7 +592,7 @@ export default function AccountsReceivableTab({
                 onChangeText={setReceiptMaxAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
             </View>
@@ -602,7 +610,7 @@ export default function AccountsReceivableTab({
           <MaterialCommunityIcons
             name="filter-outline"
             size={18}
-            color="#F1F5F9"
+            color={COLORS.MGMT_TEXT}
           />
 
           <Text style={styles.receiptFilterButtonText}>Apply filters</Text>
@@ -720,7 +728,7 @@ export default function AccountsReceivableTab({
                       <MaterialCommunityIcons
                         name="eye-outline"
                         size={20}
-                        color="#FFFFFF"
+                        color={COLORS.BUTTON_TEXT}
                       />
                     </Pressable>
 
@@ -738,7 +746,7 @@ export default function AccountsReceivableTab({
                         <MaterialCommunityIcons
                           name="bank-outline"
                           size={20}
-                          color="#FFFFFF"
+                          color={COLORS.BUTTON_TEXT}
                         />
                       </Pressable>
                     )}

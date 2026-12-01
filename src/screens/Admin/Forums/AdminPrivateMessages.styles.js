@@ -1,30 +1,22 @@
-// src/screens/Admin/Forum/AdminPrivateMessages.styles.js
-
 import { StyleSheet } from 'react-native';
-
-const BG = '#08162A';
-const CARD = '#0D2240';
-const CARD_ALT = '#112D52';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#245C91';
-const PRIMARY = '#2563EB';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: COLORS.FORUM_CHAT_BG,
   },
 
   centeredScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: BG,
+    backgroundColor: COLORS.FORUM_CHAT_BG,
   },
 
   loadingText: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     marginTop: 10,
   },
@@ -34,10 +26,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: 'rgba(13,34,64,0.96)',
+    backgroundColor: COLORS.FORUM_PRIVATE_HEADER,
 
     borderBottomWidth: 1,
-    borderBottomColor: BORDER,
+    borderBottomColor: COLORS.FORUM_CHAT_BORDER,
 
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -53,9 +45,9 @@ export default StyleSheet.create({
     borderRadius: 20,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.FORUM_CHAT_BORDER,
 
-    backgroundColor: 'rgba(8,23,45,0.72)',
+    backgroundColor: COLORS.FORUM_PRIVATE_BACK,
 
     marginRight: 10,
   },
@@ -69,13 +61,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#DA8C1F',
+    backgroundColor: COLORS.FORUM_PRIVATE_AVATAR,
 
     marginRight: 12,
   },
 
   privateAvatarText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 14,
     fontWeight: '900',
   },
@@ -86,14 +78,14 @@ export default StyleSheet.create({
   },
 
   headerTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 16,
     lineHeight: 21,
     fontWeight: '900',
   },
 
   headerSubtitle: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     marginTop: 3,
   },
@@ -123,19 +115,19 @@ export default StyleSheet.create({
     maxWidth: 500,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.FORUM_CHAT_BORDER,
 
     borderRadius: 13,
     borderTopLeftRadius: 5,
 
-    backgroundColor: CARD,
+    backgroundColor: COLORS.FORUM_CHAT_CARD,
 
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
 
   messageBubbleMine: {
-    backgroundColor: '#244762',
+    backgroundColor: COLORS.FORUM_PRIVATE_SENT_BG,
 
     borderTopLeftRadius: 13,
     borderTopRightRadius: 5,
@@ -152,7 +144,7 @@ export default StyleSheet.create({
   messageSender: {
     flexShrink: 0,
 
-    color: '#DCE8F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 10,
     fontWeight: '900',
@@ -163,14 +155,14 @@ export default StyleSheet.create({
   messageDate: {
     flex: 1,
 
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 9,
     textAlign: 'right',
   },
 
   messageBody: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     lineHeight: 20,
@@ -190,7 +182,7 @@ export default StyleSheet.create({
 
     borderRadius: 10,
 
-    backgroundColor: '#08172D',
+    backgroundColor: COLORS.QUIZ_QUESTION_CARD,
   },
 
   fileAttachmentPreview: {
@@ -202,10 +194,10 @@ export default StyleSheet.create({
 
     borderRadius: 10,
 
-    backgroundColor: '#08172D',
+    backgroundColor: COLORS.QUIZ_QUESTION_CARD,
 
     borderWidth: 1,
-    borderColor: 'rgba(49,93,134,0.55)',
+    borderColor: COLORS.FORUM_RECIPIENT_BORDER,
   },
 
   attachmentInfo: {
@@ -213,7 +205,7 @@ export default StyleSheet.create({
   },
 
   messageAttachmentName: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     lineHeight: 14,
@@ -222,7 +214,7 @@ export default StyleSheet.create({
   },
 
   messageAttachmentSize: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 9,
 
@@ -232,7 +224,7 @@ export default StyleSheet.create({
   messageAttachmentText: {
     flex: 1,
 
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
 
     fontSize: 10,
     fontWeight: '700',
@@ -250,13 +242,13 @@ export default StyleSheet.create({
   },
 
   emptyTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     fontWeight: '900',
   },
 
   emptyText: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     textAlign: 'center',
     marginTop: 5,
@@ -264,9 +256,9 @@ export default StyleSheet.create({
 
   composer: {
     borderTopWidth: 1,
-    borderTopColor: BORDER,
+    borderTopColor: COLORS.FORUM_CHAT_BORDER,
 
-    backgroundColor: BG,
+    backgroundColor: COLORS.FORUM_CHAT_BG,
 
     paddingHorizontal: 10,
     paddingTop: 10,
@@ -274,11 +266,11 @@ export default StyleSheet.create({
 
   recipientPanel: {
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
 
     borderRadius: 13,
 
-    backgroundColor: 'rgba(13,34,64,0.76)',
+    backgroundColor: COLORS.FORUM_RECIPIENT_BG,
 
     padding: 10,
 
@@ -294,14 +286,14 @@ export default StyleSheet.create({
   },
 
   recipientTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
   },
 
   recipientCount: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 10,
     fontWeight: '700',
@@ -322,10 +314,10 @@ export default StyleSheet.create({
 
     borderRadius: 999,
 
-    backgroundColor: 'rgba(37,99,235,0.20)',
+    backgroundColor: COLORS.NOTIFY_AUTO_EVENT_SELECTED,
 
     borderWidth: 1,
-    borderColor: '#3B82F6',
+    borderColor: COLORS.ACTION,
 
     paddingLeft: 9,
     paddingRight: 5,
@@ -338,14 +330,14 @@ export default StyleSheet.create({
   selectedRecipientText: {
     flexShrink: 1,
 
-    color: '#DBEAFE',
+    color: COLORS.ADMISSION_LIST_SCHEDULED_TEXT,
 
     fontSize: 9,
     fontWeight: '800',
   },
 
   selectedRecipientClose: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 15,
     lineHeight: 16,
@@ -362,9 +354,9 @@ export default StyleSheet.create({
     borderRadius: 10,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     paddingHorizontal: 11,
   },
@@ -374,7 +366,7 @@ export default StyleSheet.create({
 
     minHeight: 44,
 
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
 
@@ -386,11 +378,11 @@ export default StyleSheet.create({
     maxHeight: 190,
 
     borderWidth: 1,
-    borderColor: 'rgba(49,93,134,0.55)',
+    borderColor: COLORS.FORUM_RECIPIENT_BORDER,
 
     borderRadius: 10,
 
-    backgroundColor: '#08172D',
+    backgroundColor: COLORS.QUIZ_QUESTION_CARD,
 
     marginTop: 6,
 
@@ -411,11 +403,11 @@ export default StyleSheet.create({
     paddingVertical: 8,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(49,93,134,0.30)',
+    borderBottomColor: COLORS.FORUM_RECIPIENT_DIVIDER,
   },
 
   recipientRowSelected: {
-    backgroundColor: 'rgba(37,99,235,0.16)',
+    backgroundColor: COLORS.EXAM_OVERVIEW_METRIC_BG,
   },
 
   recipientSelection: {
@@ -431,13 +423,13 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#94A3B8',
+    borderColor: COLORS.MUTED,
 
     borderRadius: 7,
   },
 
   radioOuterSelected: {
-    borderColor: '#7DD3FC',
+    borderColor: COLORS.MGMT_ACCENT,
   },
 
   radioInner: {
@@ -446,7 +438,7 @@ export default StyleSheet.create({
 
     borderRadius: 4,
 
-    backgroundColor: '#7DD3FC',
+    backgroundColor: COLORS.MGMT_ACCENT,
   },
 
   recipientInfo: {
@@ -455,14 +447,14 @@ export default StyleSheet.create({
   },
 
   recipientName: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
   },
 
   recipientEmail: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 9,
 
@@ -472,7 +464,7 @@ export default StyleSheet.create({
   recipientRole: {
     maxWidth: 90,
 
-    color: '#C7D5E6',
+    color: COLORS.TEXT_SECONDARY,
 
     fontSize: 9,
 
@@ -480,7 +472,7 @@ export default StyleSheet.create({
   },
 
   recipientHelp: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 9,
 
@@ -493,7 +485,7 @@ export default StyleSheet.create({
   },
 
   emptyRecipientText: {
-    color: MUTED,
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
   },
 
@@ -504,11 +496,11 @@ export default StyleSheet.create({
     alignItems: 'center',
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 10,
 
-    backgroundColor: 'rgba(32,58,95,0.82)',
+    backgroundColor: COLORS.FORUM_MEDIA_BG,
 
     paddingHorizontal: 10,
     paddingVertical: 7,
@@ -524,7 +516,7 @@ export default StyleSheet.create({
   },
 
   selectedMediaName: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 10,
     fontWeight: '800',
@@ -539,7 +531,7 @@ export default StyleSheet.create({
 
     borderRadius: 8,
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     marginLeft: 8,
   },
@@ -552,11 +544,11 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.FORUM_CHAT_BORDER,
 
     borderRadius: 10,
 
-    backgroundColor: 'rgba(13,34,64,0.80)',
+    backgroundColor: COLORS.FORUM_PRIVATE_ADD,
 
     marginBottom: 8,
   },
@@ -574,9 +566,9 @@ export default StyleSheet.create({
 
     borderRadius: 22,
 
-    backgroundColor: 'rgba(17,36,65,0.95)',
+    backgroundColor: COLORS.FORUM_INPUT_BG,
 
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
 
@@ -593,7 +585,7 @@ export default StyleSheet.create({
 
     borderRadius: 10,
 
-    backgroundColor: PRIMARY,
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     paddingHorizontal: 14,
 
@@ -601,7 +593,7 @@ export default StyleSheet.create({
   },
 
   sendButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -616,9 +608,9 @@ export default StyleSheet.create({
   },
   replyPreview: {
     borderLeftWidth: 3,
-    borderLeftColor: '#60A5FA',
+    borderLeftColor: COLORS.BORDER_SELECTED,
 
-    backgroundColor: 'rgba(59,130,246,0.10)',
+    backgroundColor: COLORS.FORUM_PRIVATE_INFO,
 
     borderRadius: 7,
 
@@ -629,7 +621,7 @@ export default StyleSheet.create({
   },
 
   replyPreviewSender: {
-    color: '#DBEAFE',
+    color: COLORS.ADMISSION_LIST_SCHEDULED_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -638,7 +630,7 @@ export default StyleSheet.create({
   },
 
   replyPreviewBody: {
-    color: '#D7E2EF',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     lineHeight: 16,
@@ -658,10 +650,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#3B82F6',
+    backgroundColor: COLORS.ACTION,
 
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 10,
 
@@ -669,7 +661,7 @@ export default StyleSheet.create({
   },
 
   replyPrivateButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
     fontWeight: '900',

@@ -1,6 +1,12 @@
 // src/screens/Admin/Homework/AdminHomework.js
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 
 import {
   ActivityIndicator,
@@ -16,7 +22,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminHomework.styles';
+import styles, { COLORS } from './AdminHomework.styles';
 import { useFocusEffect } from '@react-navigation/native';
 
 function formatDateTime(value) {
@@ -72,6 +78,16 @@ export default function AdminHomework({ navigation }) {
     total: 0,
   });
 
+  // Track whether Homework list has loaded initially.
+  const initializedRef = useRef(false);
+
+  // Preserve the active page between screen focus changes.
+  const currentPageRef = useRef(1);
+
+  useEffect(() => {
+    currentPageRef.current = pagination.currentPage;
+  }, [pagination.currentPage]);
+
   const [searchText, setSearchText] = useState('');
 
   const [loading, setLoading] = useState(true);
@@ -80,12 +96,14 @@ export default function AdminHomework({ navigation }) {
 
   const [homeworkMeta, setHomeworkMeta] = useState(null);
 
+  const [deletingHomeworkId, setDeletingHomeworkId] = useState(null);
+
   const loadHomeworks = useCallback(
-    async ({ refresh = false, page = 1 } = {}) => {
+    async ({ refresh = false, silent = false, page = 1 } = {}) => {
       try {
         if (refresh) {
           setRefreshing(true);
-        } else {
+        } else if (!silent) {
           setLoading(true);
         }
 
@@ -131,8 +149,13 @@ export default function AdminHomework({ navigation }) {
 
         Alert.alert('HomeWorks', error?.message || 'Could not load homeworks.');
       } finally {
-        setLoading(false);
-        setRefreshing(false);
+        if (!silent) {
+          setLoading(false);
+        }
+
+        if (refresh) {
+          setRefreshing(false);
+        }
       }
     },
     [navigation],
@@ -140,7 +163,16 @@ export default function AdminHomework({ navigation }) {
 
   useFocusEffect(
     useCallback(() => {
-      loadHomeworks();
+      const isFirstLoad = !initializedRef.current;
+
+      if (isFirstLoad) {
+        initializedRef.current = true;
+      }
+
+      loadHomeworks({
+        page: currentPageRef.current,
+        silent: !isFirstLoad,
+      });
     }, [loadHomeworks]),
   );
 
@@ -182,6 +214,8 @@ export default function AdminHomework({ navigation }) {
 
     setSearchText('');
 
+    currentPageRef.current = nextPage;
+
     loadHomeworks({
       page: nextPage,
     });
@@ -210,9 +244,20 @@ export default function AdminHomework({ navigation }) {
   }
 
   function deleteHomework(homework) {
+    const homeworkId = Number(homework?.id);
+
+    if (!Number.isInteger(homeworkId) || homeworkId <= 0) {
+      Alert.alert('Delete Homework', 'Invalid Homework ID.');
+      return;
+    }
+
+    if (deletingHomeworkId !== null) {
+      return;
+    }
+
     Alert.alert(
       'Delete Homework',
-      `Delete ${homework?.name || 'this homework'}?`,
+      'Delete this homework and all of its student work, answers, attachments, and files? This cannot be undone.',
       [
         {
           text: 'Cancel',
@@ -221,8 +266,59 @@ export default function AdminHomework({ navigation }) {
         {
           text: 'Delete',
           style: 'destructive',
-          onPress: () => {
-            Alert.alert('Delete Homework', 'Delete API is not connected yet.');
+
+          onPress: async () => {
+            if (deletingHomeworkId !== null) return;
+
+            try {
+              setDeletingHomeworkId(homeworkId);
+
+              const response = await api(`/api/homeworks/${homeworkId}`, {
+                method: 'DELETE',
+              });
+
+              if (response?.ok !== true) {
+                throw new Error(
+                  response?.message || 'Could not delete the homework.',
+                );
+              }
+
+              console.log('[HOMEWORK DELETED]', {
+                homeworkId,
+                storageCleanup: response?.storage_cleanup,
+              });
+
+              // If the current page becomes empty,
+              // return to the previous page.
+              const isLastItemOnPage = homeworks.length <= 1;
+
+              const nextPage =
+                isLastItemOnPage && pagination.currentPage > 1
+                  ? pagination.currentPage - 1
+                  : pagination.currentPage;
+
+              // Keep pagination ref synchronized.
+              currentPageRef.current = nextPage;
+
+              // Refresh latest list without removing FlatList.
+              await loadHomeworks({
+                page: nextPage,
+                silent: true,
+              });
+            } catch (error) {
+              console.log('[HOMEWORK DELETE ERROR]', {
+                homeworkId,
+                message: error?.message,
+                status: error?.status,
+              });
+
+              Alert.alert(
+                'Delete Failed',
+                error?.message || 'Could not delete the homework.',
+              );
+            } finally {
+              setDeletingHomeworkId(null);
+            }
           },
         },
       ],
@@ -361,12 +457,20 @@ export default function AdminHomework({ navigation }) {
 
             <Pressable
               onPress={() => deleteHomework(item)}
+              disabled={deletingHomeworkId !== null}
               style={({ pressed }) => [
                 styles.deleteButton,
-                pressed && styles.controlPressed,
+                deletingHomeworkId !== null && {
+                  opacity: 0.55,
+                },
+                pressed && deletingHomeworkId === null && styles.controlPressed,
               ]}
             >
-              <Text style={styles.deleteButtonText}>Delete</Text>
+              {deletingHomeworkId === Number(item.id) ? (
+                <ActivityIndicator size="small" color="#FFFFFF" />
+              ) : (
+                <Text style={styles.deleteButtonText}>Delete</Text>
+              )}
             </Pressable>
           </View>
 
@@ -399,7 +503,7 @@ export default function AdminHomework({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading homeworks...</Text>
       </View>
@@ -441,7 +545,7 @@ export default function AdminHomework({ navigation }) {
           value={searchText}
           onChangeText={setSearchText}
           placeholder="Search homeworks..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={COLORS.MUTED}
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
@@ -477,8 +581,8 @@ export default function AdminHomework({ navigation }) {
                   page: pagination.currentPage,
                 })
               }
-              tintColor="#FFFFFF"
-              colors={['#FFFFFF']}
+              tintColor={COLORS.NOTIFY_REFRESH}
+              colors={[COLORS.NOTIFY_REFRESH]}
             />
           }
           contentContainerStyle={[

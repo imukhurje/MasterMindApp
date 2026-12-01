@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api, getToken, absoluteUrl } from '../../../api/client';
 
-import styles from './AdminStudentIdentityCards.styles';
+import styles, { COLORS } from './AdminStudentIdentityCards.styles';
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
@@ -412,7 +412,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
             <MaterialCommunityIcons
               name={isSelected ? 'checkbox-marked' : 'checkbox-blank-outline'}
               size={23}
-              color={isSelected ? '#93C5FD' : '#94A3B8'}
+              color={isSelected ? COLORS.TEXT_ACCENT : COLORS.MUTED}
             />
           </View>
 
@@ -444,7 +444,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading identity card holders...</Text>
       </View>
@@ -479,7 +479,8 @@ export default function AdminStudentIdentityCards({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -492,8 +493,8 @@ export default function AdminStudentIdentityCards({ navigation }) {
                 containerStyle={styles.dropdownContainer}
                 itemTextStyle={styles.dropdownItemText}
                 selectedTextStyle={styles.dropdownSelectedText}
-                activeColor="#173B60"
-                iconColor="#D7E3F4"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                 data={CARD_HOLDER_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -510,7 +511,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
                 onChangeText={setSearchText}
                 onSubmitEditing={handleSearch}
                 placeholder="Search by name..."
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.ASSIGN_PLACEHOLDER}
                 autoCapitalize="none"
                 autoCorrect={false}
                 returnKeyType="search"
@@ -529,8 +530,8 @@ export default function AdminStudentIdentityCards({ navigation }) {
                     itemTextStyle={styles.dropdownItemText}
                     selectedTextStyle={styles.dropdownSelectedText}
                     placeholderStyle={styles.dropdownPlaceholder}
-                    activeColor="#173B60"
-                    iconColor="#D7E3F4"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                     data={classOptions}
                     labelField="label"
                     valueField="value"
@@ -553,7 +554,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
                   <MaterialCommunityIcons
                     name="magnify"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.searchButtonText}>Search</Text>
@@ -589,7 +590,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
                       : 'checkbox-blank-outline'
                   }
                   size={22}
-                  color="#93C5FD"
+                  color={COLORS.TEXT_ACCENT}
                 />
 
                 <Text style={styles.selectAllText}>Select / Deselect All</Text>
@@ -614,7 +615,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
             <MaterialCommunityIcons
               name="card-account-details-outline"
               size={40}
-              color="#718096"
+              color={COLORS.ASSIGN_PLACEHOLDER}
             />
 
             <Text style={styles.emptyTitle}>No card holders found</Text>
@@ -656,7 +657,7 @@ export default function AdminStudentIdentityCards({ navigation }) {
                   ]}
                 >
                   {pageLoading ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.pageButtonText}>Next</Text>
                   )}
@@ -676,13 +677,13 @@ export default function AdminStudentIdentityCards({ navigation }) {
               ]}
             >
               {downloadingCards ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <>
                   <MaterialCommunityIcons
                     name="download"
                     size={19}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.downloadButtonText}>

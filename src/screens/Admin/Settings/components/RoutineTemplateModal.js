@@ -498,7 +498,10 @@ export default function RoutineTemplateModal({
 
               {loadingTemplates ? (
                 <View style={styles.templatesLoading}>
-                  <ActivityIndicator size="small" color={COLORS.BLUE} />
+                  <ActivityIndicator
+                    size="small"
+                    color={COLORS.REFRESH_INDICATOR}
+                  />
 
                   <Text style={styles.loadingText}>
                     Loading day templates...
@@ -677,7 +680,7 @@ export default function RoutineTemplateModal({
                 ]}
               >
                 {saving ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.saveButtonText}>
                     {isEdit ? 'Save Changes' : 'Save'}

@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { COLORS } from './src/theme/colors';
 import Config from 'react-native-config';
 import Login from './src/screens/Login/Login';
 import Dashboard from './src/screens/Dashboard';
@@ -104,6 +105,7 @@ import TeacherFinancialAccoutingLeaveRegister from './src/screens/Teacher/Teache
 import AdminCreateExaminationWizard from './src/screens/Admin/Examinations/AdminCreateExaminationWizard';
 import AdminTutorialEvaluation from './src/screens/Admin/Examinations/AdminTutorialEvaluation';
 import AdminReorderOnlineCourses from './src/screens/Admin/CourseEditor/AdminReorderOnlineCourses';
+import AdminParents from './src/screens/Admin/Parents/AdminParents';
 const Stack = createNativeStackNavigator();
 
 const IS_SET_PAYMENT_SYSTEM =
@@ -117,24 +119,21 @@ export default function App() {
       <SafeAreaProvider>
         <NavigationContainer>
           <Stack.Navigator
-            // initialRouteName="OrgSelect"
             initialRouteName="Login"
             screenOptions={{
               headerShown: true,
-              headerStyle: { backgroundColor: '#0b1220' },
-              headerTintColor: '#e2e8f0',
+              headerStyle: {
+                backgroundColor: COLORS.HEADER_BG,
+              },
+              headerTintColor: COLORS.HEADER_TEXT,
             }}
           >
             {/* <Stack.Screen
               name="OrgSelect"
               component={OrgSelect}
               options={{ headerShown: false }}
-            /> */}
-            <Stack.Screen
-              name="Login"
-              component={Login}
-              options={{ headerShown: false }}
-            />
+            /> */}        
+            <Stack.Screen name="Login" component={Login} options={{ headerShown: false }} />
             <Stack.Screen
               name="PasswordRegistration"
               component={PasswordRegistration}
@@ -741,6 +740,13 @@ export default function App() {
               component={AdminReorderOnlineCourses}
               options={{
                 title: 'Reorder Online Courses',
+              }}
+            />
+            <Stack.Screen
+              name="AdminParents"
+              component={AdminParents}
+              options={{
+                title: 'Parents',
               }}
             />
           </Stack.Navigator>

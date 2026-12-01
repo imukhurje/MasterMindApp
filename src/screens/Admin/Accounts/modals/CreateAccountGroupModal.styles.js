@@ -1,5 +1,34 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+
+  BACKDROP: THEME_COLORS.ACCOUNTS_GROUP_OVERLAY,
+
+  MODAL: THEME_COLORS.MGMT_CARD,
+  CARD: THEME_COLORS.MGMT_CARD_DARK,
+
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  TEXT_SECONDARY: THEME_COLORS.MGMT_TEXT_SECONDARY,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+
+  LABEL: THEME_COLORS.ACCOUNTS_EYEBROW,
+
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  BORDER_BRIGHT: THEME_COLORS.ADMISSION_CONTROL_BORDER,
+
+  PRIMARY: THEME_COLORS.MGMT_PRIMARY,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+
+  PLACEHOLDER: THEME_COLORS.MGMT_EMPTY_ICON,
+
+  DANGER: THEME_COLORS.DANGER,
+
+  SELECTED_BG: THEME_COLORS.ACCOUNTS_GROUP_SELECTED_BG,
+};
+
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
@@ -7,7 +36,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: COLORS.BACKDROP,
 
     paddingHorizontal: 14,
     paddingVertical: 28,
@@ -16,10 +45,10 @@ export default StyleSheet.create({
   modal: {
     width: '100%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MODAL,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.BORDER_BRIGHT,
 
     borderRadius: 16,
 
@@ -37,7 +66,7 @@ export default StyleSheet.create({
     padding: 14,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.BORDER,
   },
 
   headerText: {
@@ -45,14 +74,14 @@ export default StyleSheet.create({
   },
 
   title: {
-    color: '#F1F5F9',
+    color: COLORS.TEXT,
 
     fontSize: 17,
     fontWeight: '900',
   },
 
   subtitle: {
-    color: '#DCE7F5',
+    color: COLORS.TEXT_SECONDARY,
 
     fontSize: 10,
     lineHeight: 16,
@@ -67,7 +96,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -89,7 +118,7 @@ export default StyleSheet.create({
   },
 
   label: {
-    color: '#B9C8DC',
+    color: COLORS.LABEL,
 
     fontSize: 10,
     fontWeight: '700',
@@ -100,12 +129,12 @@ export default StyleSheet.create({
   input: {
     minHeight: 44,
 
-    color: '#F1F5F9',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.BORDER,
 
     borderRadius: 9,
 
@@ -124,10 +153,10 @@ export default StyleSheet.create({
 
     gap: 6,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.BORDER,
 
     borderRadius: 9,
 
@@ -135,7 +164,7 @@ export default StyleSheet.create({
   },
 
   selectText: {
-    color: '#F1F5F9',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '700',
@@ -158,13 +187,13 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.BORDER_BRIGHT,
 
     borderRadius: 9,
   },
 
   cancelText: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -182,7 +211,7 @@ export default StyleSheet.create({
 
     paddingHorizontal: 14,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PRIMARY,
 
     borderRadius: 9,
   },
@@ -192,7 +221,7 @@ export default StyleSheet.create({
   },
 
   submitText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -204,7 +233,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: COLORS.BACKDROP,
 
     paddingHorizontal: 24,
   },
@@ -212,10 +241,10 @@ export default StyleSheet.create({
   selectionModal: {
     width: '100%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MODAL,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.BORDER_BRIGHT,
 
     borderRadius: 14,
 
@@ -232,7 +261,7 @@ export default StyleSheet.create({
   },
 
   selectionTitle: {
-    color: '#F1F5F9',
+    color: COLORS.TEXT,
 
     fontSize: 15,
     fontWeight: '900',
@@ -245,7 +274,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 8,
   },
@@ -261,21 +290,21 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
 
     borderTopWidth: 1,
-    borderTopColor: 'rgba(55,109,153,0.28)',
+    borderTopColor: COLORS.MGMT_DIVIDER_SOFT,
   },
 
   selectionOptionActive: {
-    backgroundColor: 'rgba(37,99,235,0.12)',
+    backgroundColor: COLORS.SELECTED_BG,
   },
 
   selectionOptionText: {
-    color: '#DCE7F5',
+    color: COLORS.TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
   },
 
   selectionOptionTextActive: {
-    color: '#7DD3FC',
+    color: COLORS.CYAN,
   },
 });

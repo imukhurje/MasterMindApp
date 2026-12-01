@@ -1,5 +1,4 @@
 // src/screens/Admin/DashboardPreferences/AdminDashboardPreferences.js
-
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
@@ -14,20 +13,22 @@ import DraggableFlatList, {
 } from 'react-native-draggable-flatlist';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { api, getBase } from '../../../api/client';
+import { COLORS } from '../../../theme/colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_ACTIVE = '#1D4A73';
-const BORDER = '#3B7197';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const PRIMARY = '#2563EB';
-const CHECKED = '#7DD3FC';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_ACTIVE = COLORS.DASHBOARD_PREF_ACTIVE;
+const BORDER = COLORS.BORDER_ACCENT;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const PRIMARY = COLORS.PROFILE_ACTION;
+const CHECKED = COLORS.NOTIFY_CHECKED;
 
+const DASHBOARD_REFRESH_KEY = 'dashboard_preferences_refresh_required';
 function getCardKey(item, index = 0) {
   return String(item?.key || item?.id || item?.link || index);
 }
-
 function Checkbox({ checked, onPress, disabled = false }) {
   return (
     <Pressable
@@ -51,7 +52,7 @@ function Checkbox({ checked, onPress, disabled = false }) {
       {checked ? (
         <Text
           style={{
-            color: '#082F49',
+            color: COLORS.NOTIFY_CHECKED_TEXT,
             fontSize: 16,
             fontWeight: '900',
             lineHeight: 18,
@@ -63,7 +64,6 @@ function Checkbox({ checked, onPress, disabled = false }) {
     </Pressable>
   );
 }
-
 const ADMIN_ALLOWED_LINKS = new Set([
   '/forum',
   '/attendance',
@@ -102,33 +102,24 @@ const ADMIN_ALLOWED_LINKS = new Set([
   '/plugins/financial-accounting/accounts',
   '/plugins/financial-accounting/payroll',
 ]);
-
 function normalizeDashboardLink(link) {
   const value = String(link || '').trim();
-
   if (!value) {
     return '';
   }
-
   const baseUrl = String(getBase() || '').replace(/\/+$/, '');
-
   if (baseUrl && value === baseUrl) {
     return '/';
   }
-
   if (baseUrl && value.startsWith(`${baseUrl}/`)) {
     return value.slice(baseUrl.length);
   }
-
   return value;
 }
-
 function isAllowedAdminCard(card) {
   const normalizedLink = normalizeDashboardLink(card?.link).toLowerCase();
-
   return ADMIN_ALLOWED_LINKS.has(normalizedLink);
 }
-
 export default function AdminDashboardPreferences({ navigation }) {
   const insets = useSafeAreaInsets();
   const [allCards, setAllCards] = useState([]);
@@ -139,14 +130,11 @@ export default function AdminDashboardPreferences({ navigation }) {
   const [refreshing, setRefreshing] = useState(false);
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
-
   const selectedCount = useMemo(
     () => cards.filter(card => card?.selected !== false).length,
     [cards],
   );
-
   const allSelected = cards.length > 0 && selectedCount === cards.length;
-
   const loadPreferences = useCallback(async ({ refresh = false } = {}) => {
     try {
       if (refresh) {
@@ -154,19 +142,15 @@ export default function AdminDashboardPreferences({ navigation }) {
       } else {
         setLoading(true);
       }
-
       const response = await api('/api/dashboard-preferences');
       const responseCards = Array.isArray(response?.cards)
         ? response.cards
         : [];
-
       const normalizedCards = responseCards.map(card => ({
         ...card,
         selected: card?.selected !== false,
       }));
-
       const allowedCards = normalizedCards.filter(isAllowedAdminCard);
-
       setAllCards(normalizedCards);
       setCards(allowedCards);
       setRole(String(response?.role || ''));
@@ -174,7 +158,6 @@ export default function AdminDashboardPreferences({ navigation }) {
       setDirty(false);
     } catch (error) {
       console.log('Dashboard preferences API error:', error);
-
       Alert.alert(
         'Dashboard preferences',
         error?.message || 'Could not load dashboard preferences.',
@@ -184,27 +167,21 @@ export default function AdminDashboardPreferences({ navigation }) {
       setRefreshing(false);
     }
   }, []);
-
   useEffect(() => {
     loadPreferences();
   }, [loadPreferences]);
-
   function toggleAll() {
     const nextSelectedValue = !allSelected;
-
     setCards(currentCards =>
       currentCards.map(card => ({
         ...card,
         selected: nextSelectedValue,
       })),
     );
-
     setDirty(true);
   }
-
   function toggleCard(targetCard) {
     const targetKey = getCardKey(targetCard);
-
     setCards(currentCards =>
       currentCards.map((card, index) =>
         getCardKey(card, index) === targetKey
@@ -215,26 +192,21 @@ export default function AdminDashboardPreferences({ navigation }) {
           : card,
       ),
     );
-
     setDirty(true);
   }
-
   function handleDragEnd(reorderedCards) {
     const cardsWithUpdatedOrder = reorderedCards.map((card, index) => ({
       ...card,
       order: (index + 1) * 30,
     }));
-
     setCards(cardsWithUpdatedOrder);
     setDirty(true);
   }
-
   function closeScreen() {
     if (!dirty) {
       navigation.goBack();
       return;
     }
-
     Alert.alert(
       'Discard changes?',
       'Your unsaved dashboard changes will be lost.',
@@ -251,43 +223,32 @@ export default function AdminDashboardPreferences({ navigation }) {
       ],
     );
   }
-
   async function savePreferences() {
     if (saving || !dirty) {
       return;
     }
-
     try {
       setSaving(true);
       let visibleCardIndex = 0;
-
       const mergedCards = allCards.map(originalCard => {
         if (!isAllowedAdminCard(originalCard)) {
           return originalCard;
         }
-
         const editedCard = cards[visibleCardIndex];
-
         visibleCardIndex += 1;
-
         return editedCard || originalCard;
       });
-
       const orderedCardKeys = mergedCards.map((card, index) =>
         getCardKey(card, index),
       );
-
       const hiddenCardKeys = mergedCards
         .filter(card => card?.selected === false)
         .map((card, index) => getCardKey(card, index));
-
       const payload = {
         ordered_card_keys: orderedCardKeys,
         hidden_card_keys: hiddenCardKeys,
       };
-
       console.log('Dashboard preferences payload:', payload);
-
       const response = await api('/api/dashboard-preferences', {
         method: 'PUT',
         headers: {
@@ -295,17 +256,13 @@ export default function AdminDashboardPreferences({ navigation }) {
         },
         body: JSON.stringify(payload),
       });
-
       if (response?.ok !== true) {
         throw new Error('Could not save dashboard preferences.');
       }
-
       const hiddenKeySet = new Set(hiddenCardKeys);
-
       const responseCards = Array.isArray(response?.cards)
         ? response.cards
         : mergedCards;
-
       const updatedAllCards = responseCards.map((card, index) => ({
         ...card,
         link: normalizeDashboardLink(card?.link),
@@ -314,9 +271,12 @@ export default function AdminDashboardPreferences({ navigation }) {
 
       setAllCards(updatedAllCards);
       setCards(updatedAllCards.filter(isAllowedAdminCard));
-
       setCustomized(true);
       setDirty(false);
+
+      // Notify Dashboard that preferences have changed.
+      // Dashboard will refresh only when it gains focus.
+      await AsyncStorage.setItem(DASHBOARD_REFRESH_KEY, '1');
 
       Alert.alert(
         'Preferences saved',
@@ -330,7 +290,6 @@ export default function AdminDashboardPreferences({ navigation }) {
       );
     } catch (error) {
       console.log('Save dashboard preferences error:', error);
-
       Alert.alert(
         'Save failed',
         error?.message || 'Could not save dashboard preferences.',
@@ -339,10 +298,8 @@ export default function AdminDashboardPreferences({ navigation }) {
       setSaving(false);
     }
   }
-
   function renderCard({ item, index, drag, isActive }) {
     const selected = item?.selected !== false;
-
     return (
       <ScaleDecorator>
         <View
@@ -355,7 +312,7 @@ export default function AdminDashboardPreferences({ navigation }) {
             backgroundColor: isActive ? CARD_ACTIVE : CARD,
             opacity: selected ? 1 : 0.58,
             elevation: isActive ? 7 : 0,
-            shadowColor: '#38BDF8',
+            shadowColor: COLORS.EDITOR_BLUE,
             shadowOffset: { width: 0, height: 4 },
             shadowOpacity: isActive ? 0.28 : 0,
             shadowRadius: 8,
@@ -376,7 +333,6 @@ export default function AdminDashboardPreferences({ navigation }) {
               onPress={() => toggleCard(item)}
               disabled={isActive}
             />
-
             <Text
               style={{
                 fontSize: 27,
@@ -385,7 +341,6 @@ export default function AdminDashboardPreferences({ navigation }) {
             >
               {item?.emoji || '📦'}
             </Text>
-
             <View style={{ flex: 1, paddingRight: 8 }}>
               <Text
                 numberOfLines={2}
@@ -398,7 +353,6 @@ export default function AdminDashboardPreferences({ navigation }) {
               >
                 {item?.name || 'Unknown item'}
               </Text>
-
               {/* <Text
                 numberOfLines={1}
                 ellipsizeMode="middle"
@@ -411,7 +365,6 @@ export default function AdminDashboardPreferences({ navigation }) {
                 {item?.link || ''}
               </Text> */}
             </View>
-
             <Pressable
               onLongPress={drag}
               delayLongPress={150}
@@ -427,7 +380,7 @@ export default function AdminDashboardPreferences({ navigation }) {
                 borderColor: CHECKED,
                 alignItems: 'center',
                 justifyContent: 'center',
-                backgroundColor: 'rgba(8, 47, 73, 0.35)',
+                backgroundColor: COLORS.DASHBOARD_PREF_HANDLE_BG,
                 opacity: pressed ? 0.7 : 1,
               })}
             >
@@ -447,7 +400,6 @@ export default function AdminDashboardPreferences({ navigation }) {
       </ScaleDecorator>
     );
   }
-
   if (loading) {
     return (
       <View
@@ -458,14 +410,13 @@ export default function AdminDashboardPreferences({ navigation }) {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={{ color: MUTED, marginTop: 12 }}>
           Loading dashboard preferences...
         </Text>
       </View>
     );
   }
-
   return (
     <View style={{ flex: 1, backgroundColor: BG }}>
       <View
@@ -486,7 +437,6 @@ export default function AdminDashboardPreferences({ navigation }) {
         >
           Customize Dashboard
         </Text>
-
         <Text
           style={{
             color: MUTED,
@@ -498,7 +448,6 @@ export default function AdminDashboardPreferences({ navigation }) {
           Long-press the drag handle to reorder cards and uncheck anything you
           want hidden.
         </Text>
-
         <View
           style={{
             flexDirection: 'row',
@@ -514,7 +463,6 @@ export default function AdminDashboardPreferences({ navigation }) {
             }}
           >
             <Checkbox checked={allSelected} onPress={toggleAll} />
-
             <Pressable
               onPress={toggleAll}
               hitSlop={8}
@@ -534,7 +482,6 @@ export default function AdminDashboardPreferences({ navigation }) {
               </Text>
             </Pressable>
           </View>
-
           <View style={{ alignItems: 'flex-end' }}>
             <Text
               style={{
@@ -545,7 +492,6 @@ export default function AdminDashboardPreferences({ navigation }) {
             >
               {selectedCount} of {cards.length} visible
             </Text>
-
             {role ? (
               <Text
                 style={{
@@ -578,8 +524,8 @@ export default function AdminDashboardPreferences({ navigation }) {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => loadPreferences({ refresh: true })}
-              tintColor={TEXT}
-              colors={[TEXT]}
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
           ListEmptyComponent={
@@ -594,7 +540,6 @@ export default function AdminDashboardPreferences({ navigation }) {
           }
         />
       </View>
-
       <View
         style={{
           flexShrink: 0,
@@ -607,7 +552,7 @@ export default function AdminDashboardPreferences({ navigation }) {
           paddingBottom: Math.max(insets.bottom, 12),
           borderTopWidth: 1,
           borderTopColor: BORDER,
-          backgroundColor: '#10213C',
+          backgroundColor: COLORS.NOTIFY_FOOTER_BG,
         }}
       >
         <Pressable
@@ -621,13 +566,12 @@ export default function AdminDashboardPreferences({ navigation }) {
             borderWidth: 1,
             borderColor: BORDER,
             alignItems: 'center',
-            backgroundColor: pressed ? '#183453' : CARD,
+            backgroundColor: pressed ? COLORS.DASHBOARD_PREF_PRESSED : CARD,
             opacity: saving ? 0.55 : 1,
           })}
         >
           <Text style={{ color: TEXT, fontWeight: '800' }}>Close</Text>
         </Pressable>
-
         <Pressable
           onPress={savePreferences}
           disabled={saving || !dirty}
@@ -637,14 +581,16 @@ export default function AdminDashboardPreferences({ navigation }) {
             paddingHorizontal: 16,
             borderRadius: 11,
             alignItems: 'center',
-            backgroundColor: pressed ? '#1D4ED8' : PRIMARY,
+            backgroundColor: pressed ? COLORS.PRIMARY : PRIMARY,
             opacity: saving || !dirty ? 0.45 : 1,
           })}
         >
           {saving ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
-            <Text style={{ color: TEXT, fontWeight: '800' }}>Save</Text>
+            <Text style={{ color: COLORS.BUTTON_TEXT, fontWeight: '800' }}>
+              Save
+            </Text>
           )}
         </Pressable>
       </View>

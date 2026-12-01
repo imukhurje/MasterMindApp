@@ -25,7 +25,7 @@ import CreateAccountGroupModal from '../modals/CreateAccountGroupModal';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './FinanceSettingsTab.styles';
+import styles, { COLORS } from './FinanceSettingsTab.styles';
 
 import CreateLedgerAccountModal from '../modals/CreateLedgerAccountModal';
 import RegistrationFormModal from '../modals/RegistrationFormModal';
@@ -1056,7 +1056,11 @@ export default function FinanceSettingsTab({
               pressed && styles.pressed,
             ]}
           >
-            <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="plus"
+              size={18}
+              color={COLORS.BUTTON_TEXT}
+            />
 
             <Text style={styles.primaryButtonText}>Create account group</Text>
           </Pressable>
@@ -1088,9 +1092,13 @@ export default function FinanceSettingsTab({
             ]}
           >
             {refreshingGroups ? (
-              <ActivityIndicator size="small" color="#F1F5F9" />
+              <ActivityIndicator size="small" color={COLORS.MGMT_TEXT} />
             ) : (
-              <MaterialCommunityIcons name="tools" size={17} color="#F1F5F9" />
+              <MaterialCommunityIcons
+                name="tools"
+                size={17}
+                color={COLORS.MGMT_TEXT}
+              />
             )}
 
             <Text style={styles.outlineButtonText}>
@@ -1112,7 +1120,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="calendar-range"
                 size={17}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
 
               <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -1133,7 +1141,7 @@ export default function FinanceSettingsTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={18}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1152,7 +1160,7 @@ export default function FinanceSettingsTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={18}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1164,7 +1172,7 @@ export default function FinanceSettingsTab({
               value={groupSearch}
               onChangeText={setGroupSearch}
               placeholder="Group code or name..."
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.filterInput}
               returnKeyType="search"
               onSubmitEditing={applyGroupFilters}
@@ -1199,7 +1207,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="filter-outline"
                 size={18}
-                color="#F1F5F9"
+                color={COLORS.MGMT_TEXT}
               />
 
               <Text style={styles.applyFilterButtonText}>Apply filters</Text>
@@ -1213,7 +1221,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="folder-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No account groups</Text>
@@ -1319,7 +1327,11 @@ export default function FinanceSettingsTab({
               pressed && styles.pressed,
             ]}
           >
-            <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="plus"
+              size={18}
+              color={COLORS.BUTTON_TEXT}
+            />
 
             <Text style={styles.primaryButtonText}>Create ledger account</Text>
           </Pressable>
@@ -1344,7 +1356,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="calendar-range"
                 size={17}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
 
               <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -1365,7 +1377,7 @@ export default function FinanceSettingsTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={18}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1384,7 +1396,7 @@ export default function FinanceSettingsTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={18}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1396,7 +1408,7 @@ export default function FinanceSettingsTab({
               value={ledgerSearch}
               onChangeText={setLedgerSearch}
               placeholder="Code, name, parent, group..."
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.filterInput}
               returnKeyType="search"
               onSubmitEditing={applyLedgerFilters}
@@ -1411,7 +1423,7 @@ export default function FinanceSettingsTab({
                   onChangeText={setLedgerMinBalance}
                   keyboardType="decimal-pad"
                   placeholder="Balance min"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.filterInputNoMargin}
                 />
               </View>
@@ -1424,7 +1436,7 @@ export default function FinanceSettingsTab({
                   onChangeText={setLedgerMaxBalance}
                   keyboardType="decimal-pad"
                   placeholder="Balance max"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.filterInputNoMargin}
                 />
               </View>
@@ -1441,7 +1453,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="filter-outline"
                 size={18}
-                color="#F1F5F9"
+                color={COLORS.MGMT_TEXT}
               />
 
               <Text style={styles.applyFilterButtonText}>Apply filters</Text>
@@ -1455,7 +1467,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="book-open-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No ledger accounts</Text>
@@ -1581,7 +1593,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="account-plus-outline"
                 size={17}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
 
               <Text style={styles.registrationActionText}>
@@ -1600,7 +1612,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="account-cash-outline"
                 size={17}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
 
               <Text style={styles.registrationActionText}>
@@ -1619,7 +1631,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="store-plus-outline"
                 size={17}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
 
               <Text style={styles.registrationActionText}>Create vendor</Text>
@@ -1636,7 +1648,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="bank-plus"
                 size={17}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
 
               <Text style={styles.registrationActionText}>Register bank</Text>
@@ -1657,7 +1669,7 @@ export default function FinanceSettingsTab({
             value={registrationSearch}
             onChangeText={setRegistrationSearch}
             placeholder="Type, name, email, phone"
-            placeholderTextColor="#718096"
+            placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
             style={styles.filterInput}
             returnKeyType="search"
             onSubmitEditing={applyRegistrationFilters}
@@ -1674,7 +1686,7 @@ export default function FinanceSettingsTab({
             <MaterialCommunityIcons
               name="filter-outline"
               size={18}
-              color="#F1F5F9"
+              color={COLORS.MGMT_TEXT}
             />
 
             <Text style={styles.applyFilterButtonText}>Apply filters</Text>
@@ -1687,7 +1699,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="account-search-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No registrations</Text>
@@ -1789,7 +1801,7 @@ export default function FinanceSettingsTab({
             <MaterialCommunityIcons
               name="cog-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.BUTTON_TEXT}
             />
 
             <Text style={styles.primaryButtonText}>Edit finance settings</Text>
@@ -1810,7 +1822,7 @@ export default function FinanceSettingsTab({
             value={financeSearch}
             onChangeText={setFinanceSearch}
             placeholder="Setting name or value"
-            placeholderTextColor="#718096"
+            placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
             style={styles.filterInput}
             returnKeyType="search"
             onSubmitEditing={applyFinanceFilters}
@@ -1827,7 +1839,7 @@ export default function FinanceSettingsTab({
             <MaterialCommunityIcons
               name="filter-outline"
               size={18}
-              color="#F1F5F9"
+              color={COLORS.MGMT_TEXT}
             />
 
             <Text style={styles.applyFilterButtonText}>Apply filters</Text>
@@ -1840,7 +1852,7 @@ export default function FinanceSettingsTab({
               <MaterialCommunityIcons
                 name="cog-off-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No settings found</Text>

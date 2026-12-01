@@ -17,6 +17,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import { api } from '../../api/client';
 
 import styles from './ClassRoom.styles';
+import { COLORS } from '../../theme/colors';
 
 function getClassLabel(item) {
   if (!item) {
@@ -208,7 +209,7 @@ export default function ClassRoom() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#60A5FA" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading classroom...</Text>
       </View>
@@ -228,8 +229,8 @@ export default function ClassRoom() {
                 refresh: true,
               })
             }
-            tintColor="#60A5FA"
-            colors={['#60A5FA']}
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         contentContainerStyle={styles.contentContainer}
@@ -239,7 +240,7 @@ export default function ClassRoom() {
             <MaterialCommunityIcons
               name="google-classroom"
               size={28}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
           </View>
 
@@ -258,7 +259,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="account-school-outline"
                 size={28}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
             </View>
 
@@ -317,7 +318,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="school-outline"
                 size={21}
-                color="#7DD3FC"
+                color={COLORS.MGMT_ACCENT}
               />
 
               <Text style={styles.sectionTitle}>My Class</Text>
@@ -330,7 +331,7 @@ export default function ClassRoom() {
                 <MaterialCommunityIcons
                   name="account-group-outline"
                   size={24}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </View>
 
@@ -361,7 +362,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="school-outline"
                 size={34}
-                color="#64748B"
+                color={COLORS.PLACEHOLDER}
               />
 
               <Text style={styles.emptyTitle}>Current class not matched</Text>
@@ -380,7 +381,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="video-outline"
                 size={21}
-                color="#7DD3FC"
+                color={COLORS.MGMT_ACCENT}
               />
 
               <Text style={styles.sectionTitle}>Classrooms</Text>
@@ -396,7 +397,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="video-off-outline"
                 size={36}
-                color="#64748B"
+                color={COLORS.PLACEHOLDER}
               />
 
               <Text style={styles.emptyTitle}>No classrooms available</Text>
@@ -415,7 +416,7 @@ export default function ClassRoom() {
                   <MaterialCommunityIcons
                     name="video-outline"
                     size={22}
-                    color="#7DD3FC"
+                    color={COLORS.MGMT_ACCENT}
                   />
                 </View>
 
@@ -441,7 +442,11 @@ export default function ClassRoom() {
         <View style={styles.sectionCard}>
           <View style={styles.sectionHeader}>
             <View style={styles.sectionHeaderLeft}>
-              <MaterialCommunityIcons name="google" size={20} color="#7DD3FC" />
+              <MaterialCommunityIcons
+                name="google"
+                size={20}
+                color={COLORS.MGMT_ACCENT}
+              />
 
               <Text style={styles.sectionTitle}>Google Video Account</Text>
             </View>
@@ -453,7 +458,7 @@ export default function ClassRoom() {
                 <MaterialCommunityIcons
                   name="video-account"
                   size={25}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
               </View>
 
@@ -478,7 +483,7 @@ export default function ClassRoom() {
                   <MaterialCommunityIcons
                     name="google"
                     size={24}
-                    color="#7DD3FC"
+                    color={COLORS.MGMT_ACCENT}
                   />
                 </View>
 
@@ -504,7 +509,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="format-list-bulleted"
                 size={21}
-                color="#7DD3FC"
+                color={COLORS.MGMT_ACCENT}
               />
 
               <Text style={styles.sectionTitle}>Available Classes</Text>
@@ -518,13 +523,17 @@ export default function ClassRoom() {
           </View>
 
           <View style={styles.searchBox}>
-            <MaterialCommunityIcons name="magnify" size={20} color="#8295AE" />
+            <MaterialCommunityIcons
+              name="magnify"
+              size={20}
+              color={COLORS.MUTED}
+            />
 
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder="Search class, section, academic year"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.PLACEHOLDER}
               style={styles.searchInput}
               autoCorrect={false}
             />
@@ -535,7 +544,7 @@ export default function ClassRoom() {
               <MaterialCommunityIcons
                 name="magnify-close"
                 size={34}
-                color="#64748B"
+                color={COLORS.PLACEHOLDER}
               />
 
               <Text style={styles.emptyTitle}>No classes found</Text>
@@ -561,7 +570,9 @@ export default function ClassRoom() {
                     <MaterialCommunityIcons
                       name="school-outline"
                       size={21}
-                      color={isCurrent ? '#FFFFFF' : '#7DD3FC'}
+                      color={
+                        isCurrent ? COLORS.BUTTON_TEXT : COLORS.MGMT_ACCENT
+                      }
                     />
                   </View>
 
@@ -579,7 +590,7 @@ export default function ClassRoom() {
                     <MaterialCommunityIcons
                       name="check-circle"
                       size={21}
-                      color="#34D399"
+                      color={COLORS.MGMT_INCOME}
                     />
                   )}
                 </View>

@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo, useState } from 'react';
-
 import {
   ActivityIndicator,
   Alert,
@@ -14,148 +13,99 @@ import {
   View,
   ScrollView,
 } from 'react-native';
-
 import { useFocusEffect } from '@react-navigation/native';
-
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-
 import { api } from '../../../api/client';
-
-import styles from './AdminTeachers.styles';
+import styles, { COLORS } from './AdminTeachers.styles';
 import TeacherIdentityCardsModal from './TeacherIdentityCardsModal';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Clipboard from '@react-native-clipboard/clipboard';
-
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Platform } from 'react-native';
 import { getOrg } from '../../../api/client';
-
 const PER_PAGE = 20;
-
 function normalizeClassGroup(item) {
   const name = String(item?.name || '').trim();
-
   const section = String(item?.section || '').trim();
-
   return {
     id: Number(item?.id),
-
     name,
-
     section,
-
     label: section ? `${name} (${section})` : name,
   };
 }
-
 function normalizeCourse(item) {
   return {
     id: Number(item?.id),
-
     title: String(item?.title || '').trim(),
   };
 }
-
 function normalizeTeacher(item) {
   return {
     id: Number(item?.id),
-
     userId: Number(item?.user_id),
-
     name: String(item?.name || 'Unnamed teacher'),
-
     email: String(item?.email || ''),
-
     phone: String(item?.phone ?? ''),
-
     address_line1: String(item?.address_line1 ?? ''),
     address_line2: String(item?.address_line2 ?? ''),
     city: String(item?.city ?? ''),
     state: String(item?.state ?? ''),
     postal_code: String(item?.postal_code ?? ''),
-
     department: String(item?.department ?? ''),
     designation: String(item?.designation ?? ''),
     bio: String(item?.bio ?? ''),
-
     isDraft: item?.is_draft === true,
-
     photoUrl: String(item?.photo_url || ''),
-
     classGroups: (Array.isArray(item?.class_groups) ? item.class_groups : [])
       .map(normalizeClassGroup)
       .filter(item => Number.isFinite(item.id)),
-
     courses: (Array.isArray(item?.courses) ? item.courses : [])
       .map(normalizeCourse)
       .filter(item => Number.isFinite(item.id)),
-
     credentialsMessage: String(item?.credentials_message || ''),
     personnelId: Number(item?.personnel_id ?? item?.id),
   };
 }
-
 function getInitials(name) {
   const parts = String(name || '')
     .trim()
     .split(/\s+/)
     .filter(Boolean);
-
   if (parts.length === 0) {
     return '?';
   }
-
   if (parts.length === 1) {
     return parts[0].slice(0, 2).toUpperCase();
   }
-
   return `${parts[0][0] || ''}${
     parts[parts.length - 1][0] || ''
   }`.toUpperCase();
 }
-
 export default function AdminTeachers({ navigation }) {
   const insets = useSafeAreaInsets();
-
   const { width } = useWindowDimensions();
-
   const [me, setMe] = useState(null);
-
   const [meta, setMeta] = useState(null);
-
   const [teachers, setTeachers] = useState([]);
-
   const [searchText, setSearchText] = useState('');
-
   const [appliedSearch, setAppliedSearch] = useState('');
-
   const [page, setPage] = useState(1);
-
   const [totalCount, setTotalCount] = useState(0);
-
   const [loading, setLoading] = useState(true);
-
   const [refreshing, setRefreshing] = useState(false);
-
   const [loadingMore, setLoadingMore] = useState(false);
-
   const [deletingTeacherId, setDeletingTeacherId] = useState(null);
-
   const [expandedFields, setExpandedFields] = useState({});
-
   const [identityCardsVisible, setIdentityCardsVisible] = useState(false);
-
   const [credentialsTeacher, setCredentialsTeacher] = useState(null);
   const [sendingCredentialsEmail, setSendingCredentialsEmail] = useState(false);
-
   const [credentialsMessageLoading, setCredentialsMessageLoading] =
     useState(false);
-
   const [securityTeacher, setSecurityTeacher] = useState(null);
   const [securityLoading, setSecurityLoading] = useState(false);
   const [securitySaving, setSecuritySaving] = useState(false);
-
   const [securityForm, setSecurityForm] = useState({
     userId: null,
     name: '',
@@ -164,27 +114,16 @@ export default function AdminTeachers({ navigation }) {
     password: '',
     hasExistingCredentials: false,
   });
-
   const [bulkCredentialsVisible, setBulkCredentialsVisible] = useState(false);
-
   const [bulkCredentialsLoading, setBulkCredentialsLoading] = useState(false);
-
   const [bulkCredentialsSaving, setBulkCredentialsSaving] = useState(false);
-
   const [bulkCredentialsRows, setBulkCredentialsRows] = useState([]);
-
   const [bulkPasswordVisible, setBulkPasswordVisible] = useState({});
-
   const [downloadingTeachers, setDownloadingTeachers] = useState(false);
-
   const [showSecurityPassword, setShowSecurityPassword] = useState(false);
-
   const numColumns = width >= 1000 ? 3 : width >= 650 ? 2 : 1;
-
   const totalPages = Math.max(1, Math.ceil(totalCount / PER_PAGE));
-
   const canManage = Boolean(meta?.can_manage);
-
   const loadTeachers = useCallback(
     async ({
       requestedPage = 1,
@@ -200,75 +139,55 @@ export default function AdminTeachers({ navigation }) {
         } else {
           setLoading(true);
         }
-
         const normalizedQuery = String(query || '').trim();
-
         const teachersUrl =
           `/api/teachers?q=${encodeURIComponent(normalizedQuery)}` +
           `&page=${encodeURIComponent(requestedPage)}` +
           `&per_page=${PER_PAGE}`;
-
         if (requestedPage === 1 && !append) {
           const [meResponse, metaResponse, teachersResponse] =
             await Promise.all([
               api('/api/me'),
-
               api('/api/teachers/meta'),
-
               api(teachersUrl),
             ]);
-
           setMe(meResponse || null);
-
           setMeta(metaResponse || null);
-
           const rows = Array.isArray(teachersResponse?.rows)
             ? teachersResponse.rows
             : [];
-
           setTeachers(
             rows.map(normalizeTeacher).filter(item => Number.isFinite(item.id)),
           );
-
           setTotalCount(Number(teachersResponse?.count) || 0);
-
           setPage(Number(teachersResponse?.page) || 1);
         } else {
           const response = await api(teachersUrl);
-
           const rows = (Array.isArray(response?.rows) ? response.rows : [])
             .map(normalizeTeacher)
             .filter(item => Number.isFinite(item.id));
-
           if (append) {
             setTeachers(current => {
               const map = new Map();
-
               current.forEach(teacher => {
                 map.set(teacher.id, teacher);
               });
-
               rows.forEach(teacher => {
                 map.set(teacher.id, teacher);
               });
-
               return Array.from(map.values());
             });
           } else {
             setTeachers(rows);
           }
-
           setTotalCount(Number(response?.count) || 0);
-
           setPage(Number(response?.page) || requestedPage);
         }
-
         navigation.setOptions({
           title: 'Teachers',
         });
       } catch (error) {
         console.log('Admin teachers load error:', error);
-
         Alert.alert('Teachers', error?.message || 'Could not load teachers.');
       } finally {
         setLoading(false);
@@ -278,7 +197,6 @@ export default function AdminTeachers({ navigation }) {
     },
     [navigation],
   );
-
   useFocusEffect(
     useCallback(() => {
       loadTeachers({
@@ -287,17 +205,13 @@ export default function AdminTeachers({ navigation }) {
       });
     }, [appliedSearch, loadTeachers]),
   );
-
   const resultLabel = useMemo(
     () => `${totalCount} ${totalCount === 1 ? 'teacher' : 'teachers'}`,
     [totalCount],
   );
-
   function submitSearch() {
     const query = searchText.trim();
-
     setAppliedSearch(query);
-
     if (query === appliedSearch) {
       loadTeachers({
         requestedPage: 1,
@@ -305,11 +219,9 @@ export default function AdminTeachers({ navigation }) {
       });
     }
   }
-
   function clearSearch() {
     setSearchText('');
     setAppliedSearch('');
-
     if (!appliedSearch) {
       loadTeachers({
         requestedPage: 1,
@@ -317,43 +229,33 @@ export default function AdminTeachers({ navigation }) {
       });
     }
   }
-
   function loadNextPage() {
     if (loading || loadingMore || page >= totalPages) {
       return;
     }
-
     loadTeachers({
       requestedPage: page + 1,
-
       query: appliedSearch,
-
       append: true,
     });
   }
-
   function openAddTeacher() {
     navigation.navigate('AdminTeacherForm', {
       mode: 'add',
     });
   }
-
   function openEditTeacher(teacher) {
     navigation.navigate('AdminTeacherForm', {
       mode: 'edit',
       teacher,
     });
   }
-
   function deleteTeacher(teacher) {
     const teacherId = Number(teacher?.id);
-
     if (!Number.isFinite(teacherId)) {
       Alert.alert('Delete Teacher', 'Teacher profile ID is missing.');
-
       return;
     }
-
     Alert.alert('Delete Teacher', 'Delete this teacher profile?', [
       {
         text: 'Cancel',
@@ -362,21 +264,17 @@ export default function AdminTeachers({ navigation }) {
       {
         text: 'Delete',
         style: 'destructive',
-
         onPress: () => confirmDeleteTeacher(teacher),
       },
     ]);
   }
-
   function toggleExpanded(teacherId, field) {
     const key = `${teacherId}_${field}`;
-
     setExpandedFields(current => ({
       ...current,
       [key]: !current[key],
     }));
   }
-
   function renderExpandableList({
     teacherId,
     field,
@@ -385,20 +283,15 @@ export default function AdminTeachers({ navigation }) {
     limit = 4,
   }) {
     const values = Array.isArray(items) ? items.filter(Boolean) : [];
-
     if (values.length === 0) {
       return <Text style={styles.infoValue}>{emptyText}</Text>;
     }
-
     const key = `${teacherId}_${field}`;
     const expanded = Boolean(expandedFields[key]);
-
     const visibleItems = expanded ? values : values.slice(0, limit);
-
     return (
       <Text style={styles.infoValue}>
         {visibleItems.join(', ')}
-
         {values.length > limit && (
           <Text
             onPress={() => toggleExpanded(teacherId, field)}
@@ -410,31 +303,23 @@ export default function AdminTeachers({ navigation }) {
       </Text>
     );
   }
-
   async function confirmDeleteTeacher(teacher) {
     const teacherId = Number(teacher?.id);
-
     if (!Number.isFinite(teacherId)) {
       return;
     }
-
     try {
       setDeletingTeacherId(teacherId);
-
       const response = await api(`/api/teachers/${teacherId}`, {
         method: 'DELETE',
       });
-
       if (response?.ok !== true) {
         throw new Error('Could not delete the teacher profile.');
       }
-
       setTeachers(current => current.filter(item => item.id !== teacherId));
-
       setTotalCount(current => Math.max(Number(current || 0) - 1, 0));
     } catch (error) {
       console.log('Delete teacher error:', error);
-
       Alert.alert(
         'Delete failed',
         error?.message || 'Could not delete the teacher profile.',
@@ -443,14 +328,8 @@ export default function AdminTeachers({ navigation }) {
       setDeletingTeacherId(null);
     }
   }
-
-  function handleShowCredentialsMessage(teacher) {
-    setCredentialsTeacher(teacher);
-  }
-
   async function handleShowCredentialsMessage(teacher) {
     const userId = Number(teacher?.userId);
-
     if (!Number.isInteger(userId) || userId <= 0) {
       Alert.alert(
         'Credentials Message',
@@ -458,15 +337,12 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     // Open the modal with an empty message initially.
     setCredentialsTeacher({
       ...teacher,
       credentialsMessage: '',
     });
-
     setCredentialsMessageLoading(true);
-
     try {
       const response = await api(
         `/api/personnel/${encodeURIComponent(
@@ -476,15 +352,12 @@ export default function AdminTeachers({ navigation }) {
           method: 'GET',
         },
       );
-
       const message = String(response?.message || '').trim();
-
       // Update the modal with the message returned by the backend.
       setCredentialsTeacher(current => {
         if (!current || Number(current.userId) !== userId) {
           return current;
         }
-
         return {
           ...current,
           credentialsMessage: message,
@@ -492,7 +365,6 @@ export default function AdminTeachers({ navigation }) {
       });
     } catch (error) {
       console.log('Teacher credentials message fetch error:', error?.message);
-
       Alert.alert(
         'Credentials Message',
         error?.data?.message ||
@@ -503,18 +375,14 @@ export default function AdminTeachers({ navigation }) {
       setCredentialsMessageLoading(false);
     }
   }
-
   function closeCredentialsModal() {
     if (sendingCredentialsEmail || credentialsMessageLoading) {
       return;
     }
-
     setCredentialsTeacher(null);
   }
-
   function handleCopyCredentials() {
     const message = credentialsTeacher?.credentialsMessage;
-
     if (!message) {
       Alert.alert(
         'Credentials Message',
@@ -522,11 +390,9 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     Clipboard.setString(message);
     Alert.alert('Copied', 'Credentials message copied successfully.');
   }
-
   async function handleSendCredentialsEmail() {
     if (
       !credentialsTeacher ||
@@ -535,17 +401,13 @@ export default function AdminTeachers({ navigation }) {
     ) {
       return;
     }
-
     const personnelId = Number(credentialsTeacher.userId);
-
     if (!Number.isInteger(personnelId) || personnelId <= 0) {
       Alert.alert('Credentials Email', 'Valid personnel ID is required.');
       return;
     }
-
     try {
       setSendingCredentialsEmail(true);
-
       const response = await api(
         `/api/personnel/${encodeURIComponent(personnelId)}/credentials/email`,
         {
@@ -555,22 +417,18 @@ export default function AdminTeachers({ navigation }) {
           }),
         },
       );
-
       if (response?.ok !== true) {
         throw new Error(
           response?.message || 'Could not send credentials email.',
         );
       }
-
       Alert.alert(
         'Email Sent',
         `Credentials email sent successfully for ${credentialsTeacher.name}.`,
       );
-
       setCredentialsTeacher(null);
     } catch (error) {
       console.log('Credentials email error:', error);
-
       Alert.alert(
         'Email Failed',
         error?.data?.message ||
@@ -581,10 +439,8 @@ export default function AdminTeachers({ navigation }) {
       setSendingCredentialsEmail(false);
     }
   }
-
   const handleGenerateCredentials = async () => {
     if (bulkCredentialsLoading || bulkCredentialsSaving) return;
-
     // Teacher user IDs, not teacher profile IDs.
     const userIds = [
       ...new Set(
@@ -593,7 +449,6 @@ export default function AdminTeachers({ navigation }) {
           .filter(id => Number.isInteger(id) && id > 0),
       ),
     ];
-
     if (userIds.length === 0) {
       Alert.alert(
         'Generate Credentials',
@@ -601,14 +456,11 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     setBulkCredentialsRows([]);
     setBulkPasswordVisible({});
     setBulkCredentialsVisible(true);
-
     try {
       setBulkCredentialsLoading(true);
-
       const response = await api('/api/personnel/credentials/preview', {
         method: 'POST',
         body: JSON.stringify({
@@ -616,13 +468,10 @@ export default function AdminTeachers({ navigation }) {
           user_ids: userIds,
         }),
       });
-
       if (!Array.isArray(response?.rows)) {
         throw new Error('Invalid credential preview response.');
       }
-
       const validUserIds = new Set(userIds);
-
       const rows = response.rows
         .filter(item => validUserIds.has(Number(item.user_id)))
         .map(item => ({
@@ -633,20 +482,16 @@ export default function AdminTeachers({ navigation }) {
           password: String(item.password || ''),
           has_existing_credentials: item.has_existing_credentials === true,
         }));
-
       if (rows.length === 0) {
         throw new Error('No credential previews were returned.');
       }
-
       setBulkCredentialsRows(rows);
     } catch (error) {
       console.log('[BULK CREDENTIAL PREVIEW ERROR]', {
         status: error?.status,
         message: error?.message,
       });
-
       setBulkCredentialsVisible(false);
-
       Alert.alert(
         'Generate Credentials',
         error?.message || 'Could not generate credentials.',
@@ -655,7 +500,6 @@ export default function AdminTeachers({ navigation }) {
       setBulkCredentialsLoading(false);
     }
   };
-
   const updateBulkCredential = (userId, field, value) => {
     setBulkCredentialsRows(previous =>
       previous.map(item =>
@@ -663,26 +507,20 @@ export default function AdminTeachers({ navigation }) {
       ),
     );
   };
-
   const closeBulkCredentialsModal = () => {
     if (bulkCredentialsSaving || bulkCredentialsLoading) return;
-
     setBulkCredentialsVisible(false);
     setBulkCredentialsRows([]);
     setBulkPasswordVisible({});
   };
-
   const handleSaveBulkCredentials = () => {
     if (bulkCredentialsSaving || bulkCredentialsLoading) return;
-
     if (bulkCredentialsRows.length === 0) return;
-
     const credentials = bulkCredentialsRows.map(row => ({
       user_id: row.user_id,
       username: row.username.trim(),
       password: row.password,
     }));
-
     if (credentials.some(row => !row.username || !row.password.trim())) {
       Alert.alert(
         'Validation',
@@ -690,9 +528,7 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     const usernames = credentials.map(row => row.username.toLowerCase());
-
     if (new Set(usernames).size !== usernames.length) {
       Alert.alert(
         'Duplicate Username',
@@ -700,11 +536,9 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     const existingCount = bulkCredentialsRows.filter(
       row => row.has_existing_credentials,
     ).length;
-
     if (existingCount > 0) {
       Alert.alert(
         'Replace Existing Credentials',
@@ -721,16 +555,13 @@ export default function AdminTeachers({ navigation }) {
       saveBulkCredentials();
     }
   };
-
   const saveBulkCredentials = async () => {
     if (bulkCredentialsSaving || bulkCredentialsLoading) return;
-
     const credentials = bulkCredentialsRows.map(row => ({
       user_id: Number(row.user_id),
       username: String(row.username || '').trim(),
       password: String(row.password || ''),
     }));
-
     if (
       credentials.length === 0 ||
       credentials.some(
@@ -747,10 +578,8 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     try {
       setBulkCredentialsSaving(true);
-
       const response = await api('/api/personnel/credentials', {
         method: 'POST',
         body: JSON.stringify({
@@ -758,11 +587,9 @@ export default function AdminTeachers({ navigation }) {
           credentials,
         }),
       });
-
       if (!Array.isArray(response?.rows)) {
         throw new Error('Invalid save credentials response.');
       }
-
       // Verify that all requested users were saved.
       const savedMap = new Map(
         response.rows.map(item => [
@@ -770,22 +597,18 @@ export default function AdminTeachers({ navigation }) {
           String(item.username || ''),
         ]),
       );
-
       const allSaved = credentials.every(
         item => savedMap.get(item.user_id) === item.username,
       );
-
       if (!allSaved) {
         throw new Error(
           'The server did not confirm all credentials. Review before retrying.',
         );
       }
-
       // Clear sensitive credentials after successful save.
       setBulkCredentialsRows([]);
       setBulkPasswordVisible({});
       setBulkCredentialsVisible(false);
-
       Alert.alert(
         'Credentials Saved',
         `${credentials.length} teacher credential(s) saved successfully.`,
@@ -795,7 +618,6 @@ export default function AdminTeachers({ navigation }) {
         status: error?.status,
         message: error?.message,
       });
-
       Alert.alert(
         'Save Failed',
         error?.message || 'Unable to save teacher credentials.',
@@ -804,33 +626,23 @@ export default function AdminTeachers({ navigation }) {
       setBulkCredentialsSaving(false);
     }
   };
-
   const handleDownloadTeachers = async () => {
     if (downloadingTeachers) return;
-
     let tempPath = null;
-
     try {
       setDownloadingTeachers(true);
-
       const org = await getOrg();
-
       const baseUrl = String(org?.base_url || '').replace(/\/+$/, '');
       const orgCode = String(org?.code || '');
-
       if (!baseUrl || !orgCode) {
         throw new Error('Organization configuration is missing.');
       }
-
       // Use the same authenticated token as api/client.js.
       const token = await AsyncStorage.getItem(`auth_token:${orgCode}`);
-
       if (!token) {
         throw new Error('Please log in before downloading.');
       }
-
       const url = `${baseUrl}/api/teachers/download.zip`;
-
       const response = await ReactNativeBlobUtil.config({
         fileCache: true,
         appendExt: 'zip',
@@ -838,17 +650,12 @@ export default function AdminTeachers({ navigation }) {
         Authorization: `Bearer ${token}`,
         Accept: 'application/zip',
       });
-
       tempPath = response.path();
-
       const status = Number(response.info()?.status);
-
       if (status < 200 || status >= 300) {
         throw new Error(`Download failed (HTTP ${status}).`);
       }
-
       const fileName = `teachers_${Date.now()}.zip`;
-
       if (Platform.OS === 'android') {
         if (Number(Platform.Version) >= 29) {
           await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
@@ -860,14 +667,11 @@ export default function AdminTeachers({ navigation }) {
             'Download',
             tempPath,
           );
-
           Alert.alert('Download Complete', `${fileName} saved in Downloads.`);
         } else {
           // Android 9 and below require legacy storage permission.
           const destination = `${ReactNativeBlobUtil.fs.dirs.DownloadDir}/${fileName}`;
-
           await ReactNativeBlobUtil.fs.cp(tempPath, destination);
-
           Alert.alert('Download Complete', `Saved to ${destination}`);
         }
       } else {
@@ -877,7 +681,6 @@ export default function AdminTeachers({ navigation }) {
       console.log('[TEACHERS ZIP DOWNLOAD ERROR]', {
         message: error?.message,
       });
-
       Alert.alert(
         'Download Failed',
         error?.message || 'Unable to download teacher data.',
@@ -888,14 +691,11 @@ export default function AdminTeachers({ navigation }) {
           await ReactNativeBlobUtil.fs.unlink(tempPath);
         } catch (_) {}
       }
-
       setDownloadingTeachers(false);
     }
   };
-
   async function handleTeacherSecurity(teacher) {
     const userId = Number(teacher?.userId);
-
     if (!Number.isInteger(userId) || userId <= 0) {
       Alert.alert(
         'Teacher Credentials',
@@ -903,12 +703,10 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     // Open the modal immediately and show a loading indicator.
     setSecurityTeacher(teacher);
     setSecurityLoading(true);
     setShowSecurityPassword(false);
-
     setSecurityForm({
       userId,
       name: teacher.name || '',
@@ -917,7 +715,6 @@ export default function AdminTeachers({ navigation }) {
       password: '',
       hasExistingCredentials: false,
     });
-
     try {
       const response = await api('/api/personnel/credentials/preview', {
         method: 'POST',
@@ -926,15 +723,11 @@ export default function AdminTeachers({ navigation }) {
           user_ids: [userId],
         }),
       });
-
       const rows = Array.isArray(response?.rows) ? response.rows : [];
-
       const credential = rows.find(row => Number(row?.user_id) === userId);
-
       if (!credential) {
         throw new Error('No credential preview was returned for this teacher.');
       }
-
       setSecurityForm({
         userId,
         name: String(credential.name || teacher.name || ''),
@@ -945,28 +738,23 @@ export default function AdminTeachers({ navigation }) {
       });
     } catch (error) {
       console.log('Teacher credential preview error:', error?.message);
-
       Alert.alert(
         'Credentials Preview Failed',
         error?.data?.message ||
           error?.message ||
           'Could not generate teacher credentials.',
       );
-
       setSecurityTeacher(null);
     } finally {
       setSecurityLoading(false);
     }
   }
-
   function closeSecurityModal() {
     if (securitySaving || securityLoading) {
       return;
     }
-
     setSecurityTeacher(null);
     setShowSecurityPassword(false);
-
     // Clear generated credentials from component state.
     setSecurityForm({
       userId: null,
@@ -977,31 +765,25 @@ export default function AdminTeachers({ navigation }) {
       hasExistingCredentials: false,
     });
   }
-
   function handleSaveTeacherCredentials() {
     if (securitySaving || securityLoading) {
       return;
     }
-
     const userId = Number(securityForm.userId);
     const username = securityForm.username.trim();
     const password = securityForm.password;
-
     if (!Number.isInteger(userId) || userId <= 0) {
       Alert.alert('Invalid Teacher', 'A valid teacher user ID is required.');
       return;
     }
-
     if (!username) {
       Alert.alert('Validation', 'Please enter a username.');
       return;
     }
-
     if (!password.trim()) {
       Alert.alert('Validation', 'Please enter a password.');
       return;
     }
-
     if (securityForm.hasExistingCredentials) {
       Alert.alert(
         'Replace Existing Credentials',
@@ -1019,19 +801,15 @@ export default function AdminTeachers({ navigation }) {
       );
       return;
     }
-
     saveTeacherCredentials();
   }
-
   async function saveTeacherCredentials() {
     if (securitySaving) {
       return;
     }
-
     const userId = Number(securityForm.userId);
     const username = securityForm.username.trim();
     const password = securityForm.password;
-
     if (
       !Number.isInteger(userId) ||
       userId <= 0 ||
@@ -1040,10 +818,8 @@ export default function AdminTeachers({ navigation }) {
     ) {
       return;
     }
-
     try {
       setSecuritySaving(true);
-
       const response = await api('/api/personnel/credentials', {
         method: 'POST',
         body: JSON.stringify({
@@ -1057,11 +833,8 @@ export default function AdminTeachers({ navigation }) {
           ],
         }),
       });
-
       const rows = Array.isArray(response?.rows) ? response.rows : [];
-
       const savedCredential = rows.find(row => Number(row?.user_id) === userId);
-
       if (
         !savedCredential ||
         String(savedCredential.username || '') !== username
@@ -1070,7 +843,6 @@ export default function AdminTeachers({ navigation }) {
           'The server did not confirm the saved teacher credentials.',
         );
       }
-
       // Clear the password from the modal state.
       setSecurityForm({
         userId: null,
@@ -1080,17 +852,14 @@ export default function AdminTeachers({ navigation }) {
         password: '',
         hasExistingCredentials: false,
       });
-
       setSecurityTeacher(null);
       setShowSecurityPassword(false);
-
       Alert.alert(
         'Credentials Saved',
         `Login credentials saved successfully for ${securityForm.name}.`,
       );
     } catch (error) {
       console.log('Save teacher credentials error:', error?.message);
-
       Alert.alert(
         'Save Failed',
         error?.data?.message ||
@@ -1101,15 +870,12 @@ export default function AdminTeachers({ navigation }) {
       setSecuritySaving(false);
     }
   }
-
   function renderTeacher({ item }) {
     const deleting = deletingTeacherId === item.id;
-
     return (
       <View
         style={[
           styles.teacherCard,
-
           {
             flex: numColumns > 1 ? 1 : undefined,
           },
@@ -1132,24 +898,20 @@ export default function AdminTeachers({ navigation }) {
                 </Text>
               )}
             </View>
-
             <View style={styles.teacherIdentity}>
               <View style={styles.teacherNameRow}>
                 <Text numberOfLines={2} style={styles.teacherName}>
                   {item.name}
                 </Text>
-
                 {item.isDraft && (
                   <View style={styles.draftBadge}>
                     <Text style={styles.draftBadgeText}>DRAFT</Text>
                   </View>
                 )}
               </View>
-
               <Text numberOfLines={2} style={styles.teacherEmail}>
                 {item.email || '—'}
               </Text>
-
               {item.designation ? (
                 <View style={styles.designationBadge}>
                   <Text style={styles.designationBadgeText}>
@@ -1159,35 +921,27 @@ export default function AdminTeachers({ navigation }) {
               ) : null}
             </View>
           </View>
-
           <View style={styles.infoSection}>
             {item.department ? (
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Department</Text>
-
                 <Text style={styles.infoValue}>{item.department}</Text>
               </View>
             ) : null}
-
             {/* {item.designation ? (
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Role</Text>
-
                 <Text style={styles.infoValue}>{item.designation}</Text>
               </View>
             ) : null} */}
-
             {item.phone ? (
               <View style={styles.infoRow}>
                 <Text style={styles.infoLabel}>Phone</Text>
-
                 <Text style={styles.infoValue}>{item.phone}</Text>
               </View>
             ) : null}
-
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Classes</Text>
-
               {renderExpandableList({
                 teacherId: item.id,
                 field: 'classes',
@@ -1196,10 +950,8 @@ export default function AdminTeachers({ navigation }) {
                 limit: 4,
               })}
             </View>
-
             <View style={styles.infoRow}>
               <Text style={styles.infoLabel}>Courses</Text>
-
               {renderExpandableList({
                 teacherId: item.id,
                 field: 'courses',
@@ -1209,13 +961,11 @@ export default function AdminTeachers({ navigation }) {
               })}
             </View>
           </View>
-
           {item.bio ? (
             <Text numberOfLines={3} style={styles.bioText}>
               {item.bio}
             </Text>
           ) : null}
-
           {canManage ? (
             <View style={styles.actionsRow}>
               {/* Edit Teacher */}
@@ -1228,7 +978,6 @@ export default function AdminTeachers({ navigation }) {
               >
                 <Text style={styles.editButtonText}>Edit</Text>
               </Pressable>
-
               {/* Show Credentials Message */}
               <Pressable
                 onPress={() => handleShowCredentialsMessage(item)}
@@ -1241,7 +990,6 @@ export default function AdminTeachers({ navigation }) {
                   Show Credentials Message
                 </Text>
               </Pressable>
-
               {/* Security Action */}
               <Pressable
                 onPress={() => handleTeacherSecurity(item)}
@@ -1253,10 +1001,9 @@ export default function AdminTeachers({ navigation }) {
                 <MaterialCommunityIcons
                   name="shield-outline"
                   size={19}
-                  color="#E2EAF5"
+                  color={COLORS.CLASSROOM_FIELD_LABEL}
                 />
               </Pressable>
-
               {/* Delete Teacher */}
               <Pressable
                 onPress={() => deleteTeacher(item)}
@@ -1268,7 +1015,7 @@ export default function AdminTeachers({ navigation }) {
                 ]}
               >
                 {deleting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -1279,22 +1026,18 @@ export default function AdminTeachers({ navigation }) {
       </View>
     );
   }
-
   if (loading && teachers.length === 0) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
-
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading teachers...</Text>
       </View>
     );
   }
-
   return (
     <View
       style={[
         styles.screen,
-
         {
           paddingBottom: Math.max(insets.bottom, 8),
         },
@@ -1311,19 +1054,16 @@ export default function AdminTeachers({ navigation }) {
           <MaterialCommunityIcons
             name="card-account-details-outline"
             size={18}
-            color="#FFFFFF"
+            color={COLORS.BUTTON_TEXT}
           />
-
           <Text style={styles.identityCardsButtonText}>Identity Cards</Text>
         </Pressable>
-
         <View style={styles.topRightActions}>
           <View style={styles.teacherCountBadge}>
             <Text style={styles.teacherCountText}>
               {teachers.length} teachers
             </Text>
           </View>
-
           <Pressable
             onPress={openAddTeacher}
             style={({ pressed }) => [
@@ -1331,13 +1071,15 @@ export default function AdminTeachers({ navigation }) {
               pressed && styles.pressed,
             ]}
           >
-            <MaterialCommunityIcons name="plus" size={17} color="#FFFFFF" />
-
+            <MaterialCommunityIcons
+              name="plus"
+              size={17}
+              color={COLORS.BUTTON_TEXT}
+            />
             <Text style={styles.addTeacherButtonText}>Add Teacher</Text>
           </Pressable>
         </View>
       </View>
-
       {canManage && (
         <View style={styles.teacherBulkActions}>
           <Pressable
@@ -1349,20 +1091,18 @@ export default function AdminTeachers({ navigation }) {
             ]}
           >
             {downloadingTeachers ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.TEXT} />
             ) : (
               <MaterialCommunityIcons
                 name="download"
                 size={18}
-                color="#FFFFFF"
+                color={COLORS.TEXT}
               />
             )}
-
             <Text style={styles.teacherBulkButtonText}>
               {downloadingTeachers ? 'Downloading...' : 'Download Data'}
             </Text>
           </Pressable>
-
           <Pressable
             onPress={handleGenerateCredentials}
             disabled={
@@ -1377,52 +1117,45 @@ export default function AdminTeachers({ navigation }) {
             <MaterialCommunityIcons
               name="account-key-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
-
             <Text style={styles.teacherBulkButtonText}>
               Generate Credentials
             </Text>
           </Pressable>
         </View>
       )}
-
       <View style={styles.searchCard}>
         <TextInput
           value={searchText}
           onChangeText={setSearchText}
           onSubmitEditing={submitSearch}
           placeholder="Search by name, email, department or designation..."
-          placeholderTextColor="#8091AA"
+          placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
           style={styles.searchInput}
         />
-
         <Pressable
           onPress={submitSearch}
           style={({ pressed }) => [
             styles.searchButton,
-
             pressed && styles.controlPressed,
           ]}
         >
           <Text style={styles.searchButtonText}>Search</Text>
         </Pressable>
-
         <Pressable
           onPress={clearSearch}
           style={({ pressed }) => [
             styles.clearButton,
-
             pressed && styles.controlPressed,
           ]}
         >
           <Text style={styles.clearButtonText}>Clear</Text>
         </Pressable>
       </View>
-
       <View style={styles.listContainer}>
         <FlatList
           key={`teachers-${numColumns}`}
@@ -1443,7 +1176,8 @@ export default function AdminTeachers({ navigation }) {
                   refresh: true,
                 })
               }
-              tintColor="#67D1F0"
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
           contentContainerStyle={
@@ -1452,7 +1186,6 @@ export default function AdminTeachers({ navigation }) {
           ListEmptyComponent={
             <View style={styles.emptyState}>
               <Text style={styles.emptyStateTitle}>No teachers found</Text>
-
               <Text style={styles.emptyStateText}>Try another search.</Text>
             </View>
           }
@@ -1463,14 +1196,12 @@ export default function AdminTeachers({ navigation }) {
                 disabled={loadingMore}
                 style={({ pressed }) => [
                   styles.loadMoreButton,
-
                   loadingMore && styles.controlDisabled,
-
                   pressed && !loadingMore && styles.controlPressed,
                 ]}
               >
                 {loadingMore ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.loadMoreButtonText}>Load More</Text>
                 )}
@@ -1479,17 +1210,14 @@ export default function AdminTeachers({ navigation }) {
           }
         />
       </View>
-
       <View style={styles.hiddenMetadata}>
         <Text>{me?.id || ''}</Text>
-
         <Text>{meta?.role || ''}</Text>
       </View>
       <TeacherIdentityCardsModal
         visible={identityCardsVisible}
         onClose={() => setIdentityCardsVisible(false)}
       />
-
       <Modal
         visible={Boolean(credentialsTeacher)}
         transparent
@@ -1502,7 +1230,6 @@ export default function AdminTeachers({ navigation }) {
               <Text style={styles.credentialsModalTitle}>
                 Credentials Message — {credentialsTeacher?.name || ''}
               </Text>
-
               <Pressable
                 onPress={closeCredentialsModal}
                 disabled={sendingCredentialsEmail || credentialsMessageLoading}
@@ -1511,11 +1238,10 @@ export default function AdminTeachers({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
-
             <ScrollView
               style={styles.credentialsMessageContainer}
               contentContainerStyle={{ flexGrow: 1 }}
@@ -1528,8 +1254,10 @@ export default function AdminTeachers({ navigation }) {
                     justifyContent: 'center',
                   }}
                 >
-                  <ActivityIndicator size="large" color="#60A5FA" />
-
+                  <ActivityIndicator
+                    size="large"
+                    color={COLORS.BORDER_SELECTED}
+                  />
                   <Text
                     style={[styles.credentialsMessageText, { marginTop: 12 }]}
                   >
@@ -1543,7 +1271,6 @@ export default function AdminTeachers({ navigation }) {
                 </Text>
               )}
             </ScrollView>
-
             <View style={styles.credentialsModalFooter}>
               <Pressable
                 onPress={handleCopyCredentials}
@@ -1561,11 +1288,10 @@ export default function AdminTeachers({ navigation }) {
                 <MaterialCommunityIcons
                   name="content-copy"
                   size={16}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
                 <Text style={styles.credentialsFooterButtonText}>Copy</Text>
               </Pressable>
-
               <Pressable
                 onPress={handleSendCredentialsEmail}
                 disabled={
@@ -1582,7 +1308,7 @@ export default function AdminTeachers({ navigation }) {
                 ]}
               >
                 {sendingCredentialsEmail ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.TEXT} />
                 ) : (
                   <Text style={styles.credentialsFooterButtonText}>
                     Send Email
@@ -1593,7 +1319,6 @@ export default function AdminTeachers({ navigation }) {
           </View>
         </View>
       </Modal>
-
       {/* Bulk Teacher Credentials Modal */}
       <Modal
         visible={bulkCredentialsVisible}
@@ -1614,7 +1339,6 @@ export default function AdminTeachers({ navigation }) {
                   unique across every account type.
                 </Text>
               </View>
-
               <Pressable
                 onPress={closeBulkCredentialsModal}
                 disabled={bulkCredentialsLoading || bulkCredentialsSaving}
@@ -1623,14 +1347,13 @@ export default function AdminTeachers({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
-
             {bulkCredentialsLoading ? (
               <View style={styles.bulkLoading}>
-                <ActivityIndicator size="large" color="#7DD3FC" />
+                <ActivityIndicator size="large" color={COLORS.MGMT_ACCENT} />
                 <Text style={styles.bulkModalSubtitle}>
                   Generating credentials...
                 </Text>
@@ -1648,11 +1371,9 @@ export default function AdminTeachers({ navigation }) {
                     style={styles.bulkTeacherCard}
                   >
                     <Text style={styles.bulkTeacherName}>{row.name}</Text>
-
                     <Text style={styles.bulkTeacherEmail}>
                       {row.email || 'No email'}
                     </Text>
-
                     <Text
                       style={
                         row.has_existing_credentials
@@ -1664,9 +1385,7 @@ export default function AdminTeachers({ navigation }) {
                         ? 'Replaces existing credentials'
                         : 'New credentials'}
                     </Text>
-
                     <Text style={styles.bulkInputLabel}>Username</Text>
-
                     <TextInput
                       value={row.username}
                       onChangeText={value =>
@@ -1677,9 +1396,7 @@ export default function AdminTeachers({ navigation }) {
                       autoCorrect={false}
                       style={styles.bulkInput}
                     />
-
                     <Text style={styles.bulkInputLabel}>Password</Text>
-
                     <View style={styles.bulkPasswordRow}>
                       <TextInput
                         value={row.password}
@@ -1692,7 +1409,6 @@ export default function AdminTeachers({ navigation }) {
                         autoCorrect={false}
                         style={styles.bulkPasswordInput}
                       />
-
                       <Pressable
                         onPress={() =>
                           setBulkPasswordVisible(previous => ({
@@ -1709,7 +1425,7 @@ export default function AdminTeachers({ navigation }) {
                               : 'eye-outline'
                           }
                           size={19}
-                          color="#AFC0D8"
+                          color={COLORS.TEXT_LIGHT}
                         />
                       </Pressable>
                     </View>
@@ -1717,7 +1433,6 @@ export default function AdminTeachers({ navigation }) {
                 ))}
               </ScrollView>
             )}
-
             {/* Fixed Footer */}
             <View style={styles.bulkModalFooter}>
               <Pressable
@@ -1727,7 +1442,6 @@ export default function AdminTeachers({ navigation }) {
               >
                 <Text style={styles.bulkButtonText}>Close</Text>
               </Pressable>
-
               <Pressable
                 onPress={handleSaveBulkCredentials}
                 disabled={
@@ -1744,16 +1458,22 @@ export default function AdminTeachers({ navigation }) {
                 ]}
               >
                 {bulkCredentialsSaving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
-                  <Text style={styles.bulkButtonText}>Save Credentials</Text>
+                  <Text
+                    style={[
+                      styles.bulkButtonText,
+                      { color: COLORS.BUTTON_TEXT },
+                    ]}
+                  >
+                    Save Credentials
+                  </Text>
                 )}
               </Pressable>
             </View>
           </View>
         </View>
       </Modal>
-
       <Modal
         visible={Boolean(securityTeacher)}
         transparent
@@ -1768,13 +1488,11 @@ export default function AdminTeachers({ navigation }) {
                 <Text style={styles.securityModalTitle}>
                   Generate Teacher Credentials
                 </Text>
-
                 <Text style={styles.securityModalSubtitle}>
                   Review usernames and passwords before saving. Usernames are
                   unique across every account type.
                 </Text>
               </View>
-
               <Pressable
                 onPress={closeSecurityModal}
                 disabled={securityLoading || securitySaving}
@@ -1787,14 +1505,16 @@ export default function AdminTeachers({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
-
             {securityLoading ? (
               <View style={styles.securityLoadingContainer}>
-                <ActivityIndicator size="large" color="#60A5FA" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.BORDER_SELECTED}
+                />
                 <Text style={styles.securityLoadingText}>
                   Generating credential preview...
                 </Text>
@@ -1806,27 +1526,22 @@ export default function AdminTeachers({ navigation }) {
                   <Text style={[styles.securityTableHeading, { flex: 1.2 }]}>
                     Teacher
                   </Text>
-
                   <Text style={[styles.securityTableHeading, { flex: 1 }]}>
                     Username
                   </Text>
-
                   <Text style={[styles.securityTableHeading, { flex: 1 }]}>
                     Password
                   </Text>
                 </View>
-
                 {/* Teacher Details */}
                 <View style={styles.securityTableBody}>
                   <View style={styles.securityTeacherInfo}>
                     <Text style={styles.securityTeacherName} numberOfLines={2}>
                       {securityForm.name}
                     </Text>
-
                     <Text style={styles.securityTeacherEmail} numberOfLines={2}>
                       {securityForm.email}
                     </Text>
-
                     {securityForm.hasExistingCredentials ? (
                       <Text style={styles.securityExistingText}>
                         Replaces existing credentials
@@ -1837,11 +1552,9 @@ export default function AdminTeachers({ navigation }) {
                       </Text>
                     )}
                   </View>
-
                   {/* Username Input */}
                   <View style={styles.securityInputSection}>
                     <Text style={styles.securityInputLabel}>Username</Text>
-
                     <TextInput
                       value={securityForm.username}
                       onChangeText={value =>
@@ -1854,15 +1567,13 @@ export default function AdminTeachers({ navigation }) {
                       autoCapitalize="none"
                       autoCorrect={false}
                       placeholder="Username"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.securityInput}
                     />
                   </View>
-
                   {/* Password Input */}
                   <View style={styles.securityInputSection}>
                     <Text style={styles.securityInputLabel}>Password</Text>
-
                     <View style={styles.securityPasswordBox}>
                       <TextInput
                         value={securityForm.password}
@@ -1877,10 +1588,9 @@ export default function AdminTeachers({ navigation }) {
                         autoCapitalize="none"
                         autoCorrect={false}
                         placeholder="Password"
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         style={styles.securityPasswordInput}
                       />
-
                       <Pressable
                         onPress={() =>
                           setShowSecurityPassword(current => !current)
@@ -1894,13 +1604,12 @@ export default function AdminTeachers({ navigation }) {
                               : 'eye-outline'
                           }
                           size={18}
-                          color="#AFC0D8"
+                          color={COLORS.TEXT_LIGHT}
                         />
                       </Pressable>
                     </View>
                   </View>
                 </View>
-
                 {/* Footer */}
                 <View style={styles.securityModalFooter}>
                   <Pressable
@@ -1913,7 +1622,6 @@ export default function AdminTeachers({ navigation }) {
                   >
                     <Text style={styles.securityCancelText}>Close</Text>
                   </Pressable>
-
                   <Pressable
                     onPress={handleSaveTeacherCredentials}
                     disabled={
@@ -1930,7 +1638,10 @@ export default function AdminTeachers({ navigation }) {
                     ]}
                   >
                     {securitySaving ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.securitySaveText}>
                         Save Credentials

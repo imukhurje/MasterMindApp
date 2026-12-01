@@ -11,17 +11,19 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { api } from '../../../api/client';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const CARD_DARK = '#111827';
-const TEXT = '#FFFFFF';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const BORDER_SOFT = '#1F2937';
-const GREEN = '#22C55E';
-const GREEN_DARK = '#064E3B';
-const RED = '#EF4444';
-const BLUE = '#2563EB';
+import { COLORS } from '../../../theme/colors';
+
+const BG = COLORS.BG;
+const CARD = COLORS.CARD;
+const CARD_DARK = COLORS.AI_INNER;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER;
+const BORDER_SOFT = COLORS.BORDER_SOFT;
+const GREEN = COLORS.CTA;
+const GREEN_DARK = COLORS.AI_ALREADY_BG;
+const RED = COLORS.DANGER;
+const BLUE = COLORS.PROFILE_ACTION;
 
 export default function AIPromptQuestions() {
   const navigation = useNavigation();
@@ -247,7 +249,7 @@ export default function AIPromptQuestions() {
   if (loading) {
     return (
       <View style={styles.loader}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loaderText}>Loading generated questions...</Text>
       </View>
     );
@@ -314,7 +316,7 @@ export default function AIPromptQuestions() {
             style={[styles.addButton, addingToBank && styles.disabledButton]}
           >
             {addingToBank ? (
-              <ActivityIndicator color="#000000" />
+              <ActivityIndicator color={COLORS.SHADOW} />
             ) : (
               <Text style={styles.addButtonText}>Add to Question Bank</Text>
             )}
@@ -326,6 +328,7 @@ export default function AIPromptQuestions() {
 }
 
 const styles = StyleSheet.create({
+  disabledButton: { opacity: 0.6 },
   container: {
     flex: 1,
     backgroundColor: BG,
@@ -372,7 +375,7 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   closeText: {
-    color: '#000',
+    color: COLORS.SHADOW,
     fontSize: 24,
     fontWeight: '900',
     lineHeight: 26,
@@ -413,7 +416,7 @@ const styles = StyleSheet.create({
   },
   alreadyAddedCard: {
     backgroundColor: GREEN_DARK,
-    borderColor: '#15803D',
+    borderColor: COLORS.AI_ALREADY_BORDER,
   },
   selectedCard: {
     borderColor: BLUE,
@@ -449,7 +452,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   alreadyBadgeText: {
-    color: '#DCFCE7',
+    color: COLORS.AI_COMPLETED_TEXT,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -521,7 +524,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   secondaryButton: {
-    backgroundColor: '#334155',
+    backgroundColor: COLORS.AI_CONTROL,
     paddingVertical: 11,
     paddingHorizontal: 14,
     borderRadius: 10,
@@ -537,7 +540,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   addButtonText: {
-    color: '#000',
+    color: COLORS.SHADOW,
     fontWeight: '900',
   },
 });

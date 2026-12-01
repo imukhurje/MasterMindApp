@@ -2,14 +2,20 @@
 
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BG: '#081321',
-  CARD: '#102742',
-  CARD_DARK: '#0B1A2E',
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-  BORDER: '#376D99',
-  PRIMARY: '#3B82F6',
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  CARD_DARK: THEME_COLORS.MGMT_CARD_DARK,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  PRIMARY: THEME_COLORS.ACTION,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
 };
 
 export default StyleSheet.create({
@@ -45,24 +51,24 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     paddingHorizontal: 6,
   },
 
   tabButtonActive: {
-    backgroundColor: '#73D8F3',
+    backgroundColor: COLORS.BILLING_TAB_BG,
   },
 
   tabText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
   tabTextActive: {
-    color: '#062238',
+    color: COLORS.BILLING_TAB_TEXT,
   },
 
   listContent: {
@@ -71,7 +77,7 @@ export default StyleSheet.create({
   },
 
   selectorGrid: {
-    backgroundColor: '#10233D',
+    backgroundColor: COLORS.BILLING_FILTER_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 14,
@@ -84,7 +90,7 @@ export default StyleSheet.create({
   },
 
   filterLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 12,
     fontWeight: '800',
     marginBottom: 6,
@@ -95,16 +101,16 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
     paddingHorizontal: 12,
   },
 
   multiSelectPlaceholder: {
     flex: 1,
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 13,
   },
 
@@ -120,21 +126,21 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 4,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 999,
     paddingHorizontal: 9,
     paddingVertical: 5,
-    backgroundColor: '#10253E',
+    backgroundColor: COLORS.BILLING_CHIP_BG,
   },
 
   filterChipText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 10,
     fontWeight: '700',
   },
 
   searchPanel: {
-    backgroundColor: '#10233D',
+    backgroundColor: COLORS.BILLING_FILTER_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 14,
@@ -148,31 +154,31 @@ export default StyleSheet.create({
 
   dropdown: {
     minHeight: 48,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
     paddingHorizontal: 12,
   },
 
   dropdownContainer: {
-    backgroundColor: '#0B1C32',
-    borderColor: '#4E92C7',
+    backgroundColor: COLORS.CARD_DARK,
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
   },
 
   dropdownSelectedText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
   },
 
   dropdownItemText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
   },
 
   dropdownPlaceholder: {
-    color: '#718096',
+    color: COLORS.MGMT_EMPTY_ICON,
     fontSize: 13,
   },
 
@@ -185,16 +191,16 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
     paddingHorizontal: 12,
   },
 
   studentSearchInput: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     paddingVertical: 0,
   },
@@ -215,7 +221,7 @@ export default StyleSheet.create({
   },
 
   generateButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
     textAlign: 'center',
@@ -226,13 +232,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
     paddingHorizontal: 16,
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -261,13 +267,13 @@ export default StyleSheet.create({
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 5,
-    backgroundColor: '#123D32',
+    backgroundColor: COLORS.BILLING_PAID_BG,
     borderWidth: 1,
-    borderColor: '#22C55E',
+    borderColor: COLORS.CTA,
   },
 
   generatedBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 9,
     fontWeight: '800',
   },
@@ -311,18 +317,18 @@ export default StyleSheet.create({
   },
 
   missingBadge: {
-    borderColor: '#4E92C7',
-    backgroundColor: '#10253E',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
+    backgroundColor: COLORS.BILLING_CHIP_BG,
   },
 
   paidBadge: {
-    borderColor: '#22C55E',
-    backgroundColor: '#123D32',
+    borderColor: COLORS.CTA,
+    backgroundColor: COLORS.BILLING_PAID_BG,
   },
 
   unpaidBadge: {
-    borderColor: '#F59E0B',
-    backgroundColor: '#3B2A10',
+    borderColor: COLORS.WARNING,
+    backgroundColor: COLORS.BILLING_UNPAID_BG,
   },
 
   statusBadgeText: {
@@ -331,20 +337,20 @@ export default StyleSheet.create({
   },
 
   missingBadgeText: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
   },
 
   paidBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
   },
 
   unpaidBadgeText: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
   },
 
   paymentDivider: {
     height: 1,
-    backgroundColor: '#274664',
+    backgroundColor: COLORS.BILLING_ROW_BORDER,
     marginVertical: 10,
   },
 
@@ -360,7 +366,7 @@ export default StyleSheet.create({
   },
 
   monthValue: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '800',
     marginTop: 3,
@@ -376,7 +382,7 @@ export default StyleSheet.create({
   },
 
   amountValue: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '900',
     marginTop: 3,
@@ -419,7 +425,7 @@ export default StyleSheet.create({
   },
 
   loadMoreText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -456,16 +462,16 @@ export default StyleSheet.create({
   selectorBackdrop: {
     flex: 1,
     justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.75)',
+    backgroundColor: COLORS.OVERLAY,
     padding: 16,
   },
 
   selectorModal: {
     width: '100%',
     maxHeight: '80%',
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 16,
     padding: 13,
   },
@@ -478,7 +484,7 @@ export default StyleSheet.create({
   },
 
   selectorTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
@@ -487,7 +493,7 @@ export default StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 9,
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -498,16 +504,16 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
     paddingHorizontal: 10,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     marginBottom: 8,
   },
 
   selectorSearchInput: {
     flex: 1,
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
     paddingVertical: 0,
   },
@@ -522,17 +528,17 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderBottomColor: '#294B69',
+    borderBottomColor: COLORS.MGMT_BORDER_SOFT,
     paddingHorizontal: 10,
   },
 
   selectorOptionSelected: {
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
   },
 
   selectorOptionText: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 12,
     paddingRight: 8,
   },
@@ -544,7 +550,7 @@ export default StyleSheet.create({
   },
 
   selectorOptionAction: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
   },
 
@@ -565,7 +571,7 @@ export default StyleSheet.create({
   },
 
   selectorDoneText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -595,7 +601,7 @@ export default StyleSheet.create({
 
     gap: 7,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 10,
 
@@ -604,7 +610,7 @@ export default StyleSheet.create({
   },
 
   downloadReportButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',

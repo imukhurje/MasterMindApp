@@ -30,7 +30,7 @@ import {
 } from '@react-native-documents/picker';
 
 import { api, getToken } from '../../../api/client';
-import styles from './AdminPrivateMessages.styles';
+import styles, { COLORS } from './AdminPrivateMessages.styles';
 
 function normalizePrivateMessage(item) {
   return {
@@ -577,7 +577,7 @@ export default function AdminPrivateMessages({ navigation }) {
                         : 'file-outline'
                     }
                     size={30}
-                    color="#7DD3FC"
+                    color={COLORS.MGMT_ACCENT}
                   />
                 </View>
               )}
@@ -610,7 +610,7 @@ export default function AdminPrivateMessages({ navigation }) {
                 <MaterialCommunityIcons
                   name="reply"
                   size={15}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
 
                 <Text style={styles.replyPrivateButtonText}>
@@ -666,7 +666,7 @@ export default function AdminPrivateMessages({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading private messages...</Text>
       </View>
@@ -697,7 +697,11 @@ export default function AdminPrivateMessages({ navigation }) {
             pressed && styles.controlPressed,
           ]}
         >
-          <MaterialCommunityIcons name="arrow-left" size={21} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="arrow-left"
+            size={21}
+            color={COLORS.TEXT}
+          />
         </Pressable>
 
         <View style={styles.privateAvatar}>
@@ -734,7 +738,8 @@ export default function AdminPrivateMessages({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListEmptyComponent={
@@ -785,7 +790,11 @@ export default function AdminPrivateMessages({ navigation }) {
           ) : null}
 
           <View style={styles.searchBox}>
-            <MaterialCommunityIcons name="magnify" size={18} color="#8DA4BE" />
+            <MaterialCommunityIcons
+              name="magnify"
+              size={18}
+              color={COLORS.TEXT_LIGHT}
+            />
 
             <TextInput
               value={recipientSearch}
@@ -797,7 +806,7 @@ export default function AdminPrivateMessages({ navigation }) {
                 }, 150);
               }}
               placeholder="Search users by name or email..."
-              placeholderTextColor="#7D8EA7"
+              placeholderTextColor={COLORS.NOTIFY_SETTINGS_PLACEHOLDER}
               autoCapitalize="none"
               autoCorrect={false}
               style={styles.searchInput}
@@ -839,7 +848,7 @@ export default function AdminPrivateMessages({ navigation }) {
                   : 'image-outline'
               }
               size={22}
-              color="#7DD3FC"
+              color={COLORS.MGMT_ACCENT}
             />
 
             <View style={styles.selectedMediaInfo}>
@@ -852,7 +861,11 @@ export default function AdminPrivateMessages({ navigation }) {
               onPress={() => setSelectedMedia(null)}
               style={styles.removeMediaButton}
             >
-              <MaterialCommunityIcons name="close" size={18} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={18}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
         ) : null}
@@ -865,7 +878,7 @@ export default function AdminPrivateMessages({ navigation }) {
             pressed && styles.controlPressed,
           ]}
         >
-          <MaterialCommunityIcons name="plus" size={22} color="#FFFFFF" />
+          <MaterialCommunityIcons name="plus" size={22} color={COLORS.TEXT} />
         </Pressable>
 
         <View style={styles.inputRow}>
@@ -876,7 +889,7 @@ export default function AdminPrivateMessages({ navigation }) {
             multiline
             maxLength={2000}
             placeholder="Type a private message..."
-            placeholderTextColor="#73849E"
+            placeholderTextColor={COLORS.HTML_MODAL_PLACEHOLDER}
             style={styles.messageInput}
           />
 
@@ -892,7 +905,7 @@ export default function AdminPrivateMessages({ navigation }) {
             ]}
           >
             {sending ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.sendButtonText}>Send privately</Text>
             )}

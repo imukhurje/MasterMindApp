@@ -614,7 +614,7 @@ export default function AttendanceFrequencySettings() {
         ]}
       >
         {saving ? (
-          <ActivityIndicator size="small" color={COLORS.TEXT} />
+          <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
         ) : (
           <Text style={styles.saveButtonText}>Save Class Frequencies</Text>
         )}

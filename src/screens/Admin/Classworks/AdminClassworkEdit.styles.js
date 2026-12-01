@@ -1,478 +1,243 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#081524';
-const CARD = '#102844';
-const INPUT = '#0D2138';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3E79A8';
-const PRIMARY = '#3B82F6';
+const {
+  ADMISSION_BG: BG,
+  ADMISSION_SURFACE: CARD,
+  CLASSWORK_INPUT: INPUT,
+  PROFILE_TEXT: TEXT,
+  TEXT_LIGHT: MUTED,
+  CLASSWORK_BORDER: BORDER,
+  ACTION: PRIMARY,
+} = COLORS;
 
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
-
-  content: {
-    padding: 14,
-    paddingBottom: 30,
-  },
-
-  pageTitle: {
-    color: TEXT,
-    fontSize: 18,
-    fontWeight: '900',
-  },
-
-  metaText: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 4,
-  },
-
-  field: {
-    marginTop: 17,
-  },
-
-  label: {
-    color: TEXT,
-    fontSize: 13,
-    fontWeight: '800',
-    marginBottom: 7,
-  },
-
+  screen: { flex: 1, backgroundColor: BG },
+  content: { padding: 14, paddingBottom: 30 },
+  pageTitle: { color: TEXT, fontSize: 18, fontWeight: '900' },
+  metaText: { color: MUTED, fontSize: 11, marginTop: 4 },
+  field: { marginTop: 17 },
+  label: { color: TEXT, fontSize: 13, fontWeight: '800', marginBottom: 7 },
   input: {
     minHeight: 46,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 11,
-
     backgroundColor: INPUT,
-
     color: TEXT,
     fontSize: 13,
-
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
-
-  noteInput: {
-    minHeight: 140,
-    paddingTop: 12,
-  },
-
+  noteInput: { minHeight: 140, paddingTop: 12 },
   divider: {
     height: 1,
-    backgroundColor: 'rgba(62,121,168,0.35)',
-
+    backgroundColor: COLORS.CLASSWORK_DIVIDER,
     marginTop: 20,
   },
-
-  section: {
-    paddingTop: 18,
-  },
-
-  sectionTitle: {
-    color: TEXT,
-    fontSize: 15,
-    fontWeight: '900',
-  },
-
-  sectionSubtitle: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 3,
-  },
-
+  section: { paddingTop: 18 },
+  sectionTitle: { color: TEXT, fontSize: 15, fontWeight: '900' },
+  sectionSubtitle: { color: MUTED, fontSize: 11, marginTop: 3 },
   attachmentControls: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     marginTop: 13,
   },
-
   chooseButton: {
     flex: 1,
     minHeight: 43,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 10,
-
     backgroundColor: INPUT,
-
     marginRight: 9,
   },
-
-  chooseButtonText: {
-    color: TEXT,
-    fontSize: 12,
-    fontWeight: '700',
-  },
-
+  chooseButtonText: { color: TEXT, fontSize: 12, fontWeight: '700' },
   uploadButton: {
     minHeight: 43,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 10,
-
     backgroundColor: CARD,
-
     paddingHorizontal: 16,
   },
-
-  uploadButtonText: {
-    color: TEXT,
-    fontSize: 12,
-    fontWeight: '900',
-  },
-
-  emptyText: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 13,
-  },
-
-  messageRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-
-    marginTop: 13,
-  },
-
+  uploadButtonText: { color: TEXT, fontSize: 12, fontWeight: '900' },
+  emptyText: { color: MUTED, fontSize: 11, marginTop: 13 },
+  messageRow: { flexDirection: 'row', alignItems: 'flex-end', marginTop: 13 },
   messageInput: {
     flex: 1,
     minHeight: 46,
     maxHeight: 100,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 10,
-
     backgroundColor: INPUT,
-
     color: TEXT,
     fontSize: 12,
-
     paddingHorizontal: 12,
     paddingVertical: 10,
-
     marginRight: 8,
   },
-
   sendButton: {
     minWidth: 67,
     minHeight: 46,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderRadius: 10,
-
     backgroundColor: PRIMARY,
   },
-
   sendButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-
   bottomActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-
     marginTop: 20,
   },
-
   cancelButton: {
     minHeight: 43,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 10,
-
     backgroundColor: INPUT,
-
     paddingHorizontal: 15,
-
     marginRight: 9,
   },
-
-  cancelButtonText: {
-    color: TEXT,
-    fontSize: 12,
-    fontWeight: '800',
-  },
-
+  cancelButtonText: { color: TEXT, fontSize: 12, fontWeight: '800' },
   saveButton: {
     minHeight: 43,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderRadius: 10,
-
     backgroundColor: PRIMARY,
-
     paddingHorizontal: 17,
   },
-
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-  selectedFilesList: {
-    marginTop: 12,
-  },
-
+  selectedFilesList: { marginTop: 12 },
   selectedFileCard: {
     minHeight: 54,
-
     flexDirection: 'row',
     alignItems: 'center',
-
-    backgroundColor: '#0D2138',
-
+    backgroundColor: INPUT,
     borderWidth: 1,
-    borderColor: '#315D86',
-
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 11,
     paddingVertical: 8,
-
     marginBottom: 8,
   },
-
-  selectedFileInfo: {
-    flex: 1,
-    minWidth: 0,
-  },
-
-  selectedFileName: {
-    color: '#F8FAFC',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
-  selectedFileSize: {
-    color: '#AFC0D8',
-    fontSize: 9,
-    marginTop: 3,
-  },
-
+  selectedFileInfo: { flex: 1, minWidth: 0 },
+  selectedFileName: { color: TEXT, fontSize: 11, fontWeight: '800' },
+  selectedFileSize: { color: MUTED, fontSize: 9, marginTop: 3 },
   removeSelectedFileButton: {
     width: 30,
     height: 30,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderRadius: 8,
-
-    backgroundColor: '#7F1D1D',
-
+    backgroundColor: COLORS.CLASSWORK_REMOVE_BG,
     marginLeft: 10,
   },
-
   removeSelectedFileText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 19,
     lineHeight: 21,
     fontWeight: '700',
   },
-  attachmentsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginTop: 12,
-  },
-
-  attachmentCard: {
-    width: '48%',
-    minHeight: 78,
-
-    backgroundColor: '#0D2138',
-
-    borderWidth: 1,
-    borderColor: '#315D86',
-
-    borderRadius: 11,
-
-    padding: 11,
-
-    marginRight: '2%',
-    marginBottom: 8,
-  },
-
-  attachmentName: {
-    color: '#F8FAFC',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
-  attachmentSize: {
-    color: '#AFC0D8',
-    fontSize: 9,
-    marginTop: 6,
-  },
-
+  attachmentsGrid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
   pendingFiles: {
     marginTop: 12,
-
     borderWidth: 1,
-    borderColor: '#315D86',
-
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
     borderRadius: 10,
-
-    backgroundColor: '#0D2138',
-
+    backgroundColor: INPUT,
     padding: 10,
   },
-
   pendingFilesTitle: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 10,
     fontWeight: '800',
     marginBottom: 7,
   },
-
   pendingFileRow: {
     flexDirection: 'row',
     alignItems: 'center',
-
     paddingVertical: 6,
   },
-
-  pendingFileName: {
-    flex: 1,
-    color: '#F8FAFC',
-    fontSize: 10,
-  },
-
+  pendingFileName: { flex: 1, color: TEXT, fontSize: 10 },
   pendingRemove: {
-    color: '#F87171',
+    color: COLORS.DANGER_TEXT,
     fontSize: 10,
     fontWeight: '800',
     marginLeft: 10,
   },
-
-  messagesList: {
-    marginTop: 12,
-  },
-
+  messagesList: { marginTop: 12 },
   messageCard: {
-    backgroundColor: '#0D2138',
-
+    backgroundColor: INPUT,
     borderWidth: 1,
-    borderColor: '#315D86',
-
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
     borderRadius: 11,
-
     paddingHorizontal: 12,
     paddingVertical: 10,
-
     marginBottom: 8,
   },
-
-  messageBody: {
-    color: '#F8FAFC',
-    fontSize: 12,
-    lineHeight: 18,
-  },
-
-  messageMeta: {
-    color: '#93C5FD',
-    fontSize: 9,
-    marginTop: 6,
-  },
-
-  buttonDisabled: {
-    opacity: 0.45,
-  },
+  messageBody: { color: TEXT, fontSize: 12, lineHeight: 18 },
+  messageMeta: { color: COLORS.TEXT_ACCENT, fontSize: 9, marginTop: 6 },
+  buttonDisabled: { opacity: 0.45 },
+  controlPressed: { opacity: 0.72 },
   attachmentCard: {
     width: '48%',
     minHeight: 82,
-
     flexDirection: 'row',
     alignItems: 'center',
-
-    backgroundColor: '#0D2138',
-
+    backgroundColor: INPUT,
     borderWidth: 1,
-    borderColor: '#315D86',
-
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
     borderRadius: 11,
-
     paddingHorizontal: 11,
     paddingVertical: 10,
-
     marginRight: '2%',
     marginBottom: 8,
   },
-
-  attachmentContent: {
-    flex: 1,
-    minWidth: 0,
-  },
-
-  attachmentName: {
-    color: '#F8FAFC',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
-  attachmentSize: {
-    color: '#AFC0D8',
-    fontSize: 9,
-    marginTop: 5,
-  },
-
+  attachmentContent: { flex: 1, minWidth: 0 },
+  attachmentName: { color: TEXT, fontSize: 11, fontWeight: '800' },
+  attachmentSize: { color: MUTED, fontSize: 9, marginTop: 5 },
   attachmentDeleteButton: {
     width: 34,
     height: 34,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderRadius: 9,
-
-    backgroundColor: 'rgba(239, 68, 68, 0.10)',
-
+    backgroundColor: COLORS.DANGER_BG,
     marginLeft: 8,
   },
   subjectSelectBox: {
     minHeight: 46,
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: BORDER,
     borderRadius: 11,
-    backgroundColor: '#0D2138',
+    backgroundColor: INPUT,
     paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  subjectSelectText: { flex: 1, color: '#F8FAFC', fontSize: 13 },
+  subjectSelectText: { flex: 1, color: TEXT, fontSize: 13 },
   subjectRetry: { marginTop: 8 },
-  subjectRetryText: { color: '#FCA5A5', fontSize: 11 },
+  subjectRetryText: { color: COLORS.DANGER_LIGHT, fontSize: 11 },
   selectedSubjectsRow: {
     marginTop: 10,
     flexDirection: 'row',
@@ -484,25 +249,29 @@ export default StyleSheet.create({
     flexDirection: 'row',
     gap: 6,
     alignItems: 'center',
-    backgroundColor: '#173E66',
+    backgroundColor: COLORS.CLASSWORK_SUBJECT_BG,
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: BORDER,
     borderRadius: 8,
     paddingHorizontal: 9,
   },
-  selectedSubjectText: { color: '#DCEBFF', fontSize: 11, fontWeight: '700' },
+  selectedSubjectText: {
+    color: COLORS.NOTIFY_CHIP_ICON,
+    fontSize: 11,
+    fontWeight: '700',
+  },
   subjectModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2,8,23,0.78)',
+    backgroundColor: COLORS.CLASSWORK_MODAL_OVERLAY,
     justifyContent: 'center',
     paddingHorizontal: 18,
   },
   subjectModalCard: {
     maxHeight: '76%',
-    backgroundColor: '#102844',
+    backgroundColor: CARD,
     borderRadius: 17,
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: BORDER,
     overflow: 'hidden',
   },
   subjectModalHeader: {
@@ -511,18 +280,22 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     padding: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#315D86',
+    borderBottomColor: COLORS.NOTIFY_INPUT_BORDER,
   },
-  subjectModalTitle: { color: '#F8FAFC', fontSize: 16, fontWeight: '900' },
+  subjectModalTitle: { color: TEXT, fontSize: 16, fontWeight: '900' },
   subjectModalToolbar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 14,
   },
-  subjectCount: { color: '#AFC0D8', fontSize: 11 },
-  subjectSelectAll: { color: '#60A5FA', fontSize: 11, fontWeight: '800' },
+  subjectCount: { color: MUTED, fontSize: 11 },
+  subjectSelectAll: {
+    color: COLORS.BORDER_SELECTED,
+    fontSize: 11,
+    fontWeight: '800',
+  },
   subjectModalList: { maxHeight: 400 },
-  subjectEmptyText: { color: '#AFC0D8', padding: 15 },
+  subjectEmptyText: { color: MUTED, padding: 15 },
   subjectOption: {
     minHeight: 48,
     flexDirection: 'row',
@@ -530,21 +303,52 @@ export default StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#315D86',
+    borderBottomColor: COLORS.NOTIFY_INPUT_BORDER,
   },
-  subjectOptionText: {
-    flex: 1,
-    color: '#F8FAFC',
-    fontSize: 12,
-    fontWeight: '700',
-  },
+  subjectOptionText: { flex: 1, color: TEXT, fontSize: 12, fontWeight: '700' },
   subjectDoneButton: {
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     minHeight: 44,
     margin: 14,
     borderRadius: 9,
   },
-  subjectDoneText: { color: '#FFFFFF', fontSize: 12, fontWeight: '900' },
+  subjectDoneText: {
+    color: COLORS.BUTTON_TEXT,
+    fontSize: 12,
+    fontWeight: '900',
+  },
+
+  questionsHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+
+  questionsInfo: {
+    flex: 1,
+    minWidth: 0,
+  },
+
+  assignQuestionsButton: {
+    minHeight: 42,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+
+    backgroundColor: INPUT,
+    borderWidth: 1,
+    borderColor: BORDER,
+    borderRadius: 10,
+  },
+
+  assignQuestionsText: {
+    color: TEXT,
+    fontSize: 11,
+    fontWeight: '800',
+  },
 });

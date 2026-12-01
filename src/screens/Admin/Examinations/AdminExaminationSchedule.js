@@ -14,7 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminExaminationSchedule.styles';
+import styles, { COLORS } from './AdminExaminationSchedule.styles';
 
 const WEEK_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
@@ -1050,7 +1050,7 @@ export default function AdminExaminationSchedule({
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading schedule...</Text>
       </View>
@@ -1114,6 +1114,7 @@ export default function AdminExaminationSchedule({
 
             {monthLoading ? (
               <ActivityIndicator
+                color={COLORS.REFRESH_INDICATOR}
                 size="small"
                 style={{
                   marginLeft: 8,
@@ -1365,7 +1366,10 @@ export default function AdminExaminationSchedule({
                             ]}
                           >
                             {scheduledActionLoading ? (
-                              <ActivityIndicator size="small" color="#FFFFFF" />
+                              <ActivityIndicator
+                                size="small"
+                                color={COLORS.BUTTON_TEXT}
+                              />
                             ) : (
                               <Text style={styles.moveButtonText}>Move</Text>
                             )}
@@ -1407,7 +1411,7 @@ export default function AdminExaminationSchedule({
 
             {slotTemplatesLoading ? (
               <View style={styles.modalLoading}>
-                <ActivityIndicator />
+                <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
                 <Text style={styles.modalLoadingText}>
                   Loading slot templates...
                 </Text>
@@ -1493,7 +1497,7 @@ export default function AdminExaminationSchedule({
                       value={slotStartTime}
                       onChangeText={setSlotStartTime}
                       placeholder="10:30"
-                      placeholderTextColor="#64748B"
+                      placeholderTextColor={COLORS.PLACEHOLDER}
                       maxLength={5}
                       style={styles.timeInput}
                     />
@@ -1506,7 +1510,7 @@ export default function AdminExaminationSchedule({
                       value={slotEndTime}
                       onChangeText={setSlotEndTime}
                       placeholder="11:30"
-                      placeholderTextColor="#64748B"
+                      placeholderTextColor={COLORS.PLACEHOLDER}
                       maxLength={5}
                       style={styles.timeInput}
                     />
@@ -1519,7 +1523,7 @@ export default function AdminExaminationSchedule({
                   value={slotLabel}
                   onChangeText={setSlotLabel}
                   placeholder="e.g., Morning"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   style={styles.timeInput}
                 />
               </View>
@@ -1553,7 +1557,7 @@ export default function AdminExaminationSchedule({
                 ]}
               >
                 {slotSaving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.modalSaveText}>
                     Save template & Continue
@@ -1694,7 +1698,7 @@ export default function AdminExaminationSchedule({
                 ]}
               >
                 {slotSaving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.modalSaveText}>Save</Text>
                 )}
@@ -1723,7 +1727,7 @@ export default function AdminExaminationSchedule({
 
             {moveTemplatesLoading ? (
               <View style={styles.modalLoading}>
-                <ActivityIndicator />
+                <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
 
                 <Text style={styles.modalLoadingText}>
                   Loading time slots...

@@ -14,7 +14,7 @@ import { Calendar } from 'react-native-calendars';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './SubmitPaymentModal.styles';
+import styles, { COLORS } from './SubmitPaymentModal.styles';
 
 function getTodayIso() {
   const date = new Date();
@@ -164,7 +164,7 @@ export default function SubmitPaymentModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -188,7 +188,7 @@ export default function SubmitPaymentModal({
                     <MaterialCommunityIcons
                       name="information-outline"
                       size={20}
-                      color="#7DD3FC"
+                      color={COLORS.MGMT_ACCENT}
                     />
 
                     <Text style={styles.warningText}>
@@ -219,7 +219,7 @@ export default function SubmitPaymentModal({
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={21}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               )}
@@ -232,7 +232,7 @@ export default function SubmitPaymentModal({
                 keyboardType="decimal-pad"
                 editable={Boolean(selectedPayableId)}
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={[
                   styles.input,
                   !selectedPayableId && styles.disabledField,
@@ -252,7 +252,11 @@ export default function SubmitPaymentModal({
                   <MaterialCommunityIcons
                     name="bank-outline"
                     size={18}
-                    color={paymentMethod === 'bank' ? '#FFFFFF' : '#A8B6C9'}
+                    color={
+                      paymentMethod === 'bank'
+                        ? COLORS.BUTTON_TEXT
+                        : COLORS.MGMT_MUTED
+                    }
                   />
 
                   <Text
@@ -275,7 +279,11 @@ export default function SubmitPaymentModal({
                   <MaterialCommunityIcons
                     name="cash"
                     size={18}
-                    color={paymentMethod === 'cash' ? '#FFFFFF' : '#A8B6C9'}
+                    color={
+                      paymentMethod === 'cash'
+                        ? COLORS.BUTTON_TEXT
+                        : COLORS.MGMT_MUTED
+                    }
                   />
 
                   <Text
@@ -302,7 +310,7 @@ export default function SubmitPaymentModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -316,7 +324,7 @@ export default function SubmitPaymentModal({
                     ? 'Bank transfer / cheque reference'
                     : 'Optional reference'
                 }
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -338,12 +346,15 @@ export default function SubmitPaymentModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="cash-check"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 
@@ -376,7 +387,7 @@ export default function SubmitPaymentModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -405,7 +416,7 @@ export default function SubmitPaymentModal({
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={20}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               ))}
@@ -433,7 +444,7 @@ export default function SubmitPaymentModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -448,28 +459,28 @@ export default function SubmitPaymentModal({
               markedDates={{
                 [paymentDate]: {
                   selected: true,
-                  selectedColor: '#2563EB',
+                  selectedColor: COLORS.MGMT_PRIMARY,
                 },
               }}
               enableSwipeMonths
               theme={{
-                calendarBackground: '#0B1A2E',
+                calendarBackground: COLORS.MGMT_CARD_DARK,
 
-                textSectionTitleColor: '#A8B6C9',
+                textSectionTitleColor: COLORS.MGMT_MUTED,
 
-                selectedDayBackgroundColor: '#2563EB',
+                selectedDayBackgroundColor: COLORS.MGMT_PRIMARY,
 
-                selectedDayTextColor: '#FFFFFF',
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-                todayTextColor: '#7DD3FC',
+                todayTextColor: COLORS.MGMT_ACCENT,
 
-                dayTextColor: '#F1F5F9',
+                dayTextColor: COLORS.MGMT_TEXT,
 
-                textDisabledColor: '#52647A',
+                textDisabledColor: COLORS.ACCOUNTS_CALENDAR_DISABLED,
 
-                monthTextColor: '#F1F5F9',
+                monthTextColor: COLORS.MGMT_TEXT,
 
-                arrowColor: '#7DD3FC',
+                arrowColor: COLORS.MGMT_ACCENT,
               }}
             />
           </View>

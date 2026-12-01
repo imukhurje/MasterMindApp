@@ -20,13 +20,21 @@ const XLSX_MIME =
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 /*
+
  * Convert UTC API timestamp to India time.
+
  *
+
  * Example:
+
  * 2026-08-24T05:57:19Z
+
  * ->
+
  * 24/08/2026, 11:27:19
+
  */
+
 function formatIndiaDateTime(value) {
   if (!value) {
     return '—';
@@ -39,12 +47,19 @@ function formatIndiaDateTime(value) {
   }
 
   /*
+
    * India = UTC + 05:30.
+
    *
+
    * Using UTC getters after manually
+
    * adding the offset keeps the result
+
    * independent of device timezone.
+
    */
+
   const indiaTime = new Date(sourceDate.getTime() + 5.5 * 60 * 60 * 1000);
 
   const pad = number => String(number).padStart(2, '0');
@@ -89,6 +104,7 @@ function formatFileSize(bytes) {
 function sanitizeFilename(value) {
   const filename = String(value || 'student-access-archive.xlsx')
     .trim()
+
     .replace(/[\\/:*?"<>|]/g, '_');
 
   if (filename.toLowerCase().endsWith('.xlsx')) {
@@ -125,8 +141,11 @@ export default function StudentAccessArchivesSettings() {
   const [deletingId, setDeletingId] = useState(null);
 
   /*
+
    * Load archives.
+
    */
+
   const loadArchives = useCallback(async (showRefreshLoader = false) => {
     try {
       if (showRefreshLoader) {
@@ -162,11 +181,17 @@ export default function StudentAccessArchivesSettings() {
   }, [loadArchives]);
 
   /*
+
    * Direct XLSX download.
+
    *
+
    * This endpoint does not return JSON.
+
    * It returns the file directly.
+
    */
+
   async function handleDownload(archive) {
     if (!archive?.id || downloadingId) {
       return;
@@ -175,6 +200,7 @@ export default function StudentAccessArchivesSettings() {
     if (archive?.available === false) {
       Alert.alert(
         'Archive Unavailable',
+
         'This archive file is no longer available for download.',
       );
 
@@ -206,10 +232,15 @@ export default function StudentAccessArchivesSettings() {
 
       if (Platform.OS === 'android') {
         /*
+
          * Android Download Manager handles
+
          * the file directly and shows a
+
          * system download notification.
+
          */
+
         await RNBlobUtil.config({
           addAndroidDownloads: {
             useDownloadManager: true,
@@ -228,6 +259,7 @@ export default function StudentAccessArchivesSettings() {
 
         Alert.alert(
           'Download Started',
+
           `${filename} has been sent to your Downloads folder.`,
         );
 
@@ -235,10 +267,15 @@ export default function StudentAccessArchivesSettings() {
       }
 
       /*
+
        * iOS:
+
        * Save to the app Documents folder
+
        * and open the document viewer.
+
        */
+
       const path = `${RNBlobUtil.fs.dirs.DocumentDir}/${filename}`;
 
       const response = await RNBlobUtil.config({
@@ -259,8 +296,10 @@ export default function StudentAccessArchivesSettings() {
 
       Alert.alert(
         'Download Failed',
+
         getErrorMessage(
           error,
+
           'Could not download the student access archive.',
         ),
       );
@@ -276,17 +315,21 @@ export default function StudentAccessArchivesSettings() {
 
     Alert.alert(
       'Delete Archive',
+
       `Are you sure you want to permanently delete "${
         archive?.filename || 'this archive'
       }"?`,
+
       [
         {
           text: 'Cancel',
+
           style: 'cancel',
         },
 
         {
           text: 'Delete',
+
           style: 'destructive',
 
           onPress: () => deleteArchive(archive),
@@ -296,8 +339,11 @@ export default function StudentAccessArchivesSettings() {
   }
 
   /*
+
    * Delete archive.
+
    */
+
   async function deleteArchive(archive) {
     if (!archive?.id || deletingId) {
       return;
@@ -310,31 +356,45 @@ export default function StudentAccessArchivesSettings() {
 
       const response = await api(
         `/api/settings/v1/student-access-archives/${archiveId}`,
+
         {
           method: 'DELETE',
         },
       );
 
       /*
+
        * Some DELETE APIs may return
+
        * { ok: true } while others may
+
        * return an empty successful body.
+
        *
+
        * api() will already throw for a
+
        * non-2xx response, so reaching
+
        * here means the delete succeeded.
+
        */
+
       console.log('Delete student access archive response:', response);
 
       /*
+
        * Remove immediately for a faster UI.
+
        */
+
       setArchives(previous =>
         previous.filter(item => Number(item?.id) !== archiveId),
       );
 
       Alert.alert(
         'Archive Deleted',
+
         'The student access archive has been deleted successfully.',
       );
     } catch (error) {
@@ -342,8 +402,10 @@ export default function StudentAccessArchivesSettings() {
 
       Alert.alert(
         'Could not delete archive',
+
         getErrorMessage(
           error,
+
           'The student access archive could not be deleted.',
         ),
       );
@@ -353,13 +415,16 @@ export default function StudentAccessArchivesSettings() {
   }
 
   /*
+
    * Initial loading state.
+
    */
+
   if (loading) {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={COLORS.BLUE} />
+          <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>
             Loading student access archives...
@@ -370,8 +435,11 @@ export default function StudentAccessArchivesSettings() {
   }
 
   /*
+
    * Load error.
+
    */
+
   if (loadError && archives.length === 0) {
     return (
       <View style={styles.section}>
@@ -511,7 +579,9 @@ export default function StudentAccessArchivesSettings() {
 
                     <Text style={styles.periodText}>
                       {formatIndiaDateTime(archive.period_started_at)}
+
                       {'  –  '}
+
                       {formatIndiaDateTime(archive.period_ended_at)}
                     </Text>
                   </View>
@@ -596,7 +666,10 @@ export default function StudentAccessArchivesSettings() {
                     ]}
                   >
                     {isDeleting ? (
-                      <ActivityIndicator size="small" color={COLORS.TEXT} />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.deleteButtonText}>Delete</Text>
                     )}

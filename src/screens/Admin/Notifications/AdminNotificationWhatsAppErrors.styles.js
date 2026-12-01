@@ -1,14 +1,32 @@
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const BORDER = '#3B7197';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to WhatsApp Send Errors colors
+export const COLORS = {
+  ...THEME_COLORS,
+
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.NOTIFY_DROPDOWN_BG,
+
+  TEXT: THEME_COLORS.PROFILE_TEXT,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  BORDER_SOFT: THEME_COLORS.BORDER,
+
+  PRIMARY: THEME_COLORS.PROFILE_ACTION,
+  ACCENT: THEME_COLORS.NOTIFY_CHECKED,
+
+  ERROR_BG: THEME_COLORS.NOTIFY_WHATSAPP_ERROR_BG,
+  ERROR_BORDER: THEME_COLORS.DANGER,
+  ERROR_TEXT: THEME_COLORS.DANGER_LIGHT,
+};
 
 export default StyleSheet.create({
   container: {
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
     gap: 14,
     paddingVertical: 12,
   },
@@ -26,22 +44,22 @@ export default StyleSheet.create({
   },
 
   title: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 15,
     fontWeight: '700',
   },
 
   subtitle: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 12,
   },
 
   refreshButton: {
     width: 38,
     height: 38,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
@@ -54,27 +72,31 @@ export default StyleSheet.create({
     gap: 12,
   },
 
+  /*
+   * Existing table styles
+   */
+
   tableContainer: {
     width: '100%',
     minWidth: 0,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
     borderRadius: 13,
     overflow: 'hidden',
-    backgroundColor: '#0B162B',
+    backgroundColor: COLORS.CARD_DARK,
   },
 
   tableHeader: {
     minHeight: 47,
-    backgroundColor: '#1D3B5C',
+    backgroundColor: COLORS.NOTIFY_WHATSAPP_TABLE_HEADER,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: BORDER,
+    borderBottomColor: COLORS.BORDER,
   },
 
   headerText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
     paddingHorizontal: 10,
@@ -85,11 +107,11 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER_SOFT,
   },
 
   cellText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     paddingHorizontal: 10,
   },
@@ -122,19 +144,23 @@ export default StyleSheet.create({
   },
 
   emptyText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 12,
     lineHeight: 19,
   },
+
+  /*
+   * Mobile error cards
+   */
 
   mobileList: {
     gap: 12,
   },
 
   mobileCard: {
-    backgroundColor: '#0B162B',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 12,
     padding: 14,
     gap: 12,
@@ -150,14 +176,14 @@ export default StyleSheet.create({
 
   mobileDate: {
     flex: 1,
-    color: TEXT,
+    color: COLORS.TEXT,
     fontWeight: '700',
     fontSize: 12,
   },
 
   errorBadge: {
-    backgroundColor: '#3B1828',
-    borderColor: '#EF4444',
+    backgroundColor: COLORS.ERROR_BG,
+    borderColor: COLORS.ERROR_BORDER,
     borderWidth: 1,
     borderRadius: 15,
     paddingHorizontal: 9,
@@ -165,7 +191,7 @@ export default StyleSheet.create({
   },
 
   errorBadgeText: {
-    color: '#FCA5A5',
+    color: COLORS.ERROR_TEXT,
     fontWeight: '700',
     fontSize: 10,
   },
@@ -178,18 +204,22 @@ export default StyleSheet.create({
   },
 
   mobileDetailLabel: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
     flex: 1,
   },
 
   mobileDetailValue: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '600',
     flex: 1.6,
     textAlign: 'right',
   },
+
+  /*
+   * Pagination
+   */
 
   paginationRow: {
     flexDirection: 'row',
@@ -200,7 +230,7 @@ export default StyleSheet.create({
   },
 
   paginationInfo: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
@@ -214,8 +244,8 @@ export default StyleSheet.create({
     minHeight: 36,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: BORDER,
-    backgroundColor: CARD,
+    borderColor: COLORS.BORDER,
+    backgroundColor: COLORS.CARD,
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
@@ -226,7 +256,7 @@ export default StyleSheet.create({
   },
 
   pageButtonText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -235,14 +265,14 @@ export default StyleSheet.create({
     minHeight: 36,
     minWidth: 43,
     paddingHorizontal: 7,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PRIMARY,
     borderRadius: 9,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   pageBadgeText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },

@@ -296,7 +296,7 @@ export default function EventsCalendarSettings() {
   if (loading) {
     return (
       <View style={styles.stateContainer}>
-        <ActivityIndicator size="large" color={COLORS.BLUE} />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.stateText}>Loading events...</Text>
       </View>
@@ -427,7 +427,10 @@ export default function EventsCalendarSettings() {
                         ]}
                       >
                         {deleting ? (
-                          <ActivityIndicator size="small" color={COLORS.TEXT} />
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.BUTTON_TEXT}
+                          />
                         ) : (
                           <Text style={styles.actionIcon}>🗑</Text>
                         )}

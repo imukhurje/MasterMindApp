@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminRoleAssignments.styles';
+import styles, { COLORS } from './AdminRoleAssignments.styles';
 
 const PER_PAGE = 20;
 
@@ -475,7 +475,10 @@ export default function AdminRoleAssignments({ navigation }) {
 
             {updating ? (
               <View style={styles.roleUpdatingBox}>
-                <ActivityIndicator size="small" color="#67D1F0" />
+                <ActivityIndicator
+                  size="small"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.roleUpdatingText}>Updating role...</Text>
               </View>
@@ -490,8 +493,12 @@ export default function AdminRoleAssignments({ navigation }) {
                 selectedTextStyle={styles.dropdownSelectedText}
                 itemTextStyle={styles.dropdownItemText}
                 placeholderStyle={styles.dropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor={locked ? '#718096' : '#D7E3F4'}
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={
+                  locked
+                    ? COLORS.MGMT_EMPTY_ICON
+                    : COLORS.ADMISSION_DROPDOWN_ICON
+                }
                 data={coreRoleOptions}
                 labelField="label"
                 valueField="value"
@@ -516,7 +523,7 @@ export default function AdminRoleAssignments({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading role assignments...</Text>
       </View>
@@ -548,7 +555,8 @@ export default function AdminRoleAssignments({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -584,7 +592,7 @@ export default function AdminRoleAssignments({ navigation }) {
                             <MaterialCommunityIcons
                               name="close"
                               size={14}
-                              color="#DCE7F5"
+                              color={COLORS.MGMT_TEXT_SECONDARY}
                             />
                           </Pressable>
                         </View>
@@ -599,7 +607,7 @@ export default function AdminRoleAssignments({ navigation }) {
                   <MaterialCommunityIcons
                     name={roleFilterOpen ? 'chevron-up' : 'chevron-down'}
                     size={20}
-                    color="#D7E3F4"
+                    color={COLORS.ADMISSION_DROPDOWN_ICON}
                   />
                 </Pressable>
 
@@ -609,14 +617,14 @@ export default function AdminRoleAssignments({ navigation }) {
                       <MaterialCommunityIcons
                         name="magnify"
                         size={18}
-                        color="#94A3B8"
+                        color={COLORS.MUTED}
                       />
 
                       <TextInput
                         value={roleFilterSearch}
                         onChangeText={setRoleFilterSearch}
                         placeholder="Type to filter core roles..."
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         autoCapitalize="none"
                         autoCorrect={false}
                         style={styles.roleFilterSearchInput}
@@ -653,7 +661,7 @@ export default function AdminRoleAssignments({ navigation }) {
                               <MaterialCommunityIcons
                                 name="check"
                                 size={17}
-                                color="#93C5FD"
+                                color={COLORS.TEXT_ACCENT}
                               />
                             ) : null}
                           </Pressable>
@@ -686,7 +694,7 @@ export default function AdminRoleAssignments({ navigation }) {
                   <MaterialCommunityIcons
                     name="magnify"
                     size={19}
-                    color="#94A3B8"
+                    color={COLORS.MUTED}
                   />
 
                   <TextInput
@@ -695,7 +703,7 @@ export default function AdminRoleAssignments({ navigation }) {
                     onSubmitEditing={handleSearch}
                     returnKeyType="search"
                     placeholder="Search by name, email, or phone..."
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.searchInput}
                   />
                 </View>
@@ -713,7 +721,10 @@ export default function AdminRoleAssignments({ navigation }) {
                     ]}
                   >
                     {searching ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.PROFILE_TEXT}
+                      />
                     ) : (
                       <Text style={styles.searchButtonText}>Search</Text>
                     )}
@@ -746,7 +757,7 @@ export default function AdminRoleAssignments({ navigation }) {
             <MaterialCommunityIcons
               name="account-cog-outline"
               size={40}
-              color="#718096"
+              color={COLORS.MGMT_EMPTY_ICON}
             />
 
             <Text style={styles.emptyTitle}>No users found</Text>
@@ -770,7 +781,7 @@ export default function AdminRoleAssignments({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.PROFILE_TEXT} />
               ) : (
                 <Text style={styles.loadMoreText}>Load More</Text>
               )}

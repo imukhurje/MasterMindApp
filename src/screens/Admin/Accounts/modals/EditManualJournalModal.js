@@ -11,7 +11,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './EditManualJournalModal.styles';
+import styles, { COLORS } from './EditManualJournalModal.styles';
 
 import DatePickerModal from './DatePickerModal';
 
@@ -139,7 +139,7 @@ export default function EditManualJournalModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -162,7 +162,7 @@ export default function EditManualJournalModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
 
@@ -172,7 +172,7 @@ export default function EditManualJournalModal({
                 value={reference}
                 onChangeText={setReference}
                 placeholder="ADJ-JUNE-01"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -182,7 +182,7 @@ export default function EditManualJournalModal({
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Journal description"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -213,7 +213,7 @@ export default function EditManualJournalModal({
                         }
                         keyboardType="decimal-pad"
                         placeholder="0.00"
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         style={styles.input}
                       />
                     </View>
@@ -228,7 +228,7 @@ export default function EditManualJournalModal({
                         }
                         keyboardType="decimal-pad"
                         placeholder="0.00"
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         style={styles.input}
                       />
                     </View>
@@ -245,7 +245,7 @@ export default function EditManualJournalModal({
                   <MaterialCommunityIcons
                     name="content-save-edit-outline"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.submitText}>Post journal correction</Text>

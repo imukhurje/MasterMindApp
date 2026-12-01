@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminStudents.styles';
+import styles, { COLORS } from './AdminStudents.styles';
 
 import { Dropdown } from 'react-native-element-dropdown';
 
@@ -1120,7 +1120,7 @@ export default function AdminStudents({ navigation }) {
                   <MaterialCommunityIcons
                     name="email-outline"
                     size={14}
-                    color="#AFC0D8"
+                    color={COLORS.TEXT_LIGHT}
                   />
                   <Text style={styles.contactText}>{item.email}</Text>
                 </View>
@@ -1130,7 +1130,7 @@ export default function AdminStudents({ navigation }) {
                 <MaterialCommunityIcons
                   name="phone-outline"
                   size={14}
-                  color="#AFC0D8"
+                  color={COLORS.TEXT_LIGHT}
                 />
                 <Text style={styles.contactText}>
                   {item?.phone || 'No phone'}
@@ -1178,7 +1178,7 @@ export default function AdminStudents({ navigation }) {
                     isSelected ? 'checkbox-marked' : 'checkbox-blank-outline'
                   }
                   size={22}
-                  color={isSelected ? '#93C5FD' : '#94A3B8'}
+                  color={isSelected ? COLORS.TEXT_ACCENT : COLORS.MUTED}
                 />
               </Pressable>
             </View>
@@ -1208,7 +1208,7 @@ export default function AdminStudents({ navigation }) {
                   <MaterialCommunityIcons
                     name="pencil"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -1277,7 +1277,7 @@ export default function AdminStudents({ navigation }) {
                 ]}
               >
                 {deletingStudentId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -1309,7 +1309,7 @@ export default function AdminStudents({ navigation }) {
                 <MaterialCommunityIcons
                   name="shield-outline"
                   size={18}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
             </View>
@@ -1333,7 +1333,7 @@ export default function AdminStudents({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading students...</Text>
       </View>
@@ -1361,7 +1361,8 @@ export default function AdminStudents({ navigation }) {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         contentContainerStyle={styles.listContent}
@@ -1379,7 +1380,7 @@ export default function AdminStudents({ navigation }) {
                   <MaterialCommunityIcons
                     name="account-plus-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.primaryHeaderButtonText}>
@@ -1397,7 +1398,7 @@ export default function AdminStudents({ navigation }) {
                   <MaterialCommunityIcons
                     name="card-account-details-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
 
                   <Text style={styles.secondaryHeaderButtonText}>
@@ -1460,7 +1461,7 @@ export default function AdminStudents({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={20}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
@@ -1469,7 +1470,7 @@ export default function AdminStudents({ navigation }) {
                   onSubmitEditing={handleSearch}
                   returnKeyType="search"
                   placeholder="Search students"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.ASSIGN_PLACEHOLDER}
                   autoCapitalize="none"
                   autoCorrect={false}
                   style={styles.searchInput}
@@ -1480,7 +1481,7 @@ export default function AdminStudents({ navigation }) {
                     <MaterialCommunityIcons
                       name="close-circle"
                       size={20}
-                      color="#94A3B8"
+                      color={COLORS.MUTED}
                     />
                   </Pressable>
                 ) : null}
@@ -1498,12 +1499,12 @@ export default function AdminStudents({ navigation }) {
                 ]}
               >
                 {searching ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <MaterialCommunityIcons
                     name="magnify"
                     size={21}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 )}
               </Pressable>
@@ -1519,8 +1520,8 @@ export default function AdminStudents({ navigation }) {
                   itemTextStyle={styles.dropdownItemText}
                   selectedTextStyle={styles.dropdownSelectedText}
                   placeholderStyle={styles.dropdownPlaceholder}
-                  activeColor="#173B60"
-                  iconColor="#D7E3F4"
+                  activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                  iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                   data={classOptions}
                   labelField="label"
                   valueField="value"
@@ -1541,8 +1542,8 @@ export default function AdminStudents({ navigation }) {
                   itemTextStyle={styles.dropdownItemText}
                   selectedTextStyle={styles.dropdownSelectedText}
                   placeholderStyle={styles.dropdownPlaceholder}
-                  activeColor="#173B60"
-                  iconColor="#D7E3F4"
+                  activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                  iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                   data={statusOptions}
                   labelField="label"
                   valueField="value"
@@ -1567,7 +1568,7 @@ export default function AdminStudents({ navigation }) {
             <MaterialCommunityIcons
               name="account-school-outline"
               size={38}
-              color="#6B7D95"
+              color={COLORS.PLACEHOLDER}
             />
 
             <Text style={styles.emptyTitle}>No students found</Text>
@@ -1589,7 +1590,7 @@ export default function AdminStudents({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.TEXT} />
               ) : (
                 <Text style={styles.loadMoreText}>Load More</Text>
               )}
@@ -1627,12 +1628,19 @@ export default function AdminStudents({ navigation }) {
                 pressed && styles.controlPressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
 
             {credentialsLoading ? (
               <View style={styles.credentialsLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.credentialsLoadingText}>
                   Generating credentials...
@@ -1724,7 +1732,7 @@ export default function AdminStudents({ navigation }) {
                             <MaterialCommunityIcons
                               name="message-text-outline"
                               size={19}
-                              color="#FFFFFF"
+                              color={COLORS.TEXT}
                             />
                           </Pressable>
 
@@ -1739,7 +1747,7 @@ export default function AdminStudents({ navigation }) {
                             <MaterialCommunityIcons
                               name="email-outline"
                               size={19}
-                              color="#FFFFFF"
+                              color={COLORS.TEXT}
                             />
                           </Pressable>
                         </View>
@@ -1753,7 +1761,7 @@ export default function AdminStudents({ navigation }) {
                     <MaterialCommunityIcons
                       name="check-circle-outline"
                       size={18}
-                      color="#86EFAC"
+                      color={COLORS.SUCCESS_TEXT}
                     />
 
                     <Text style={styles.credentialsSuccessText}>
@@ -1787,7 +1795,10 @@ export default function AdminStudents({ navigation }) {
                       ]}
                     >
                       {credentialsSaving ? (
-                        <ActivityIndicator size="small" color="#FFFFFF" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.credentialsSaveText}>
                           Save Credentials
@@ -1826,12 +1837,19 @@ export default function AdminStudents({ navigation }) {
                 pressed && styles.controlPressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
 
             {credentialsMessageLoading ? (
               <View style={styles.credentialsMessageLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.credentialsLoadingText}>
                   Loading credentials message...
@@ -1861,7 +1879,7 @@ export default function AdminStudents({ navigation }) {
                     <MaterialCommunityIcons
                       name="content-copy"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.credentialsMessageButtonText}>
@@ -1890,13 +1908,13 @@ export default function AdminStudents({ navigation }) {
                     ]}
                   >
                     {sendingCredentialsEmail ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
                     ) : (
                       <>
                         <MaterialCommunityIcons
                           name="email-outline"
                           size={18}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
 
                         <Text style={styles.credentialsMessageButtonText}>
@@ -1939,7 +1957,7 @@ export default function AdminStudents({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1978,7 +1996,7 @@ export default function AdminStudents({ navigation }) {
                       <MaterialCommunityIcons
                         name={selected ? 'radiobox-marked' : 'radiobox-blank'}
                         size={21}
-                        color={selected ? '#7DD3FC' : '#94A3B8'}
+                        color={selected ? COLORS.MGMT_ACCENT : COLORS.MUTED}
                       />
                     </Pressable>
                   );
@@ -2005,9 +2023,16 @@ export default function AdminStudents({ navigation }) {
                 ]}
               >
                 {savingCombination ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
-                  <Text style={styles.combinationButtonText}>Save</Text>
+                  <Text
+                    style={[
+                      styles.combinationButtonText,
+                      styles.combinationSaveText,
+                    ]}
+                  >
+                    Save
+                  </Text>
                 )}
               </Pressable>
             </View>

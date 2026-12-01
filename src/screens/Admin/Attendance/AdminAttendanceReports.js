@@ -21,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api, absoluteUrl, getToken } from '../../../api/client';
-import styles from './AdminAttendanceReports.styles';
+import styles, { COLORS } from './AdminAttendanceReports.styles';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
 const RANGE_OPTIONS = [
@@ -83,7 +83,11 @@ function SelectionModal({
             <Text style={styles.modalTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.modalClose}>
-              <MaterialCommunityIcons name="close" size={21} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={21}
+                color={COLORS.TEXT}
+              />
             </Pressable>
           </View>
 
@@ -120,7 +124,7 @@ function SelectionModal({
                     <MaterialCommunityIcons
                       name="check-circle"
                       size={20}
-                      color="#60A5FA"
+                      color={COLORS.BORDER_SELECTED}
                     />
                   ) : null}
                 </Pressable>
@@ -463,7 +467,7 @@ export default function AdminAttendanceReports({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading reports...</Text>
       </View>
@@ -492,7 +496,8 @@ export default function AdminAttendanceReports({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -519,7 +524,7 @@ export default function AdminAttendanceReports({ navigation }) {
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={21}
-                    color="#E2E8F0"
+                    color={COLORS.REORDER_TEXT}
                   />
                 </Pressable>
               </View>
@@ -536,7 +541,7 @@ export default function AdminAttendanceReports({ navigation }) {
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={21}
-                    color="#E2E8F0"
+                    color={COLORS.REORDER_TEXT}
                   />
                 </Pressable>
               </View>
@@ -585,7 +590,10 @@ export default function AdminAttendanceReports({ navigation }) {
               >
                 {downloadingReport ? (
                   <>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
 
                     <Text style={styles.downloadButtonText}>
                       Downloading...
@@ -596,7 +604,7 @@ export default function AdminAttendanceReports({ navigation }) {
                     <MaterialCommunityIcons
                       name="download-outline"
                       size={19}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
 
                     <Text style={styles.downloadButtonText}>
@@ -617,7 +625,10 @@ export default function AdminAttendanceReports({ navigation }) {
 
             {reportLoading ? (
               <View style={styles.reportLoading}>
-                <ActivityIndicator size="small" color="#67D1F0" />
+                <ActivityIndicator
+                  size="small"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.reportLoadingText}>Loading report...</Text>
               </View>
@@ -630,7 +641,7 @@ export default function AdminAttendanceReports({ navigation }) {
               <MaterialCommunityIcons
                 name="account-school-outline"
                 size={32}
-                color="#7D93AD"
+                color={COLORS.ATTENDANCE_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No students / no data</Text>

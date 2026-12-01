@@ -25,7 +25,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminAdmissions.styles';
+import styles, { COLORS } from './AdminAdmissions.styles';
 
 const PER_PAGE = 50;
 
@@ -892,7 +892,10 @@ export default function AdminAdmissions({ navigation }) {
               <Text style={styles.statusActionLabel}>Passed</Text>
 
               {isUpdating ? (
-                <ActivityIndicator size="small" color="#67D1F0" />
+                <ActivityIndicator
+                  size="small"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
               ) : (
                 <Switch
                   value={false}
@@ -903,10 +906,10 @@ export default function AdminAdmissions({ navigation }) {
                     }
                   }}
                   trackColor={{
-                    false: '#52657D',
-                    true: '#2563EB',
+                    false: COLORS.ADMISSION_SWITCH_OFF,
+                    true: COLORS.BLUE,
                   }}
-                  thumbColor="#F8FAFC"
+                  thumbColor={COLORS.ADMISSION_SWITCH_THUMB}
                 />
               )}
             </View>
@@ -922,7 +925,10 @@ export default function AdminAdmissions({ navigation }) {
               {loadingAllocationAdmissionId === Number(item?.id) ||
               removingScheduleAdmissionId === Number(item?.id) ? (
                 <View style={styles.scheduleLoaderBox}>
-                  <ActivityIndicator size="small" color="#67D1F0" />
+                  <ActivityIndicator
+                    size="small"
+                    color={COLORS.REFRESH_INDICATOR}
+                  />
 
                   <Text style={styles.scheduleLoadingText}>Loading...</Text>
                 </View>
@@ -953,10 +959,10 @@ export default function AdminAdmissions({ navigation }) {
                     }
                   }}
                   trackColor={{
-                    false: '#52657D',
-                    true: '#22C55E',
+                    false: COLORS.ADMISSION_SWITCH_OFF,
+                    true: COLORS.CTA,
                   }}
-                  thumbColor="#F8FAFC"
+                  thumbColor={COLORS.ADMISSION_SWITCH_THUMB}
                 />
               )}
             </View>
@@ -1018,7 +1024,7 @@ export default function AdminAdmissions({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading admissions...</Text>
       </View>
@@ -1050,7 +1056,8 @@ export default function AdminAdmissions({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -1069,7 +1076,10 @@ export default function AdminAdmissions({ navigation }) {
               >
                 {materializingAdmissions ? (
                   <>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
 
                     <Text style={styles.completeScheduledButtonText}>
                       Processing...
@@ -1080,7 +1090,7 @@ export default function AdminAdmissions({ navigation }) {
                     <MaterialCommunityIcons
                       name="calendar-check-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
 
                     <Text style={styles.completeScheduledButtonText}>
@@ -1106,8 +1116,8 @@ export default function AdminAdmissions({ navigation }) {
                 itemTextStyle={styles.dropdownItemText}
                 selectedTextStyle={styles.dropdownSelectedText}
                 placeholderStyle={styles.dropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#D7E3F4"
+                activeColor={COLORS.SECONDARY_BUTTON}
+                iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                 data={academicYearOptions}
                 labelField="label"
                 valueField="value"
@@ -1124,14 +1134,14 @@ export default function AdminAdmissions({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={19}
-                  color="#94A3B8"
+                  color={COLORS.SEARCH_ICON}
                 />
 
                 <TextInput
                   value={searchText}
                   onChangeText={setSearchText}
                   placeholder="Student, parent or application no."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   style={styles.searchInput}
                 />
               </View>
@@ -1146,8 +1156,8 @@ export default function AdminAdmissions({ navigation }) {
                 itemTextStyle={styles.dropdownItemText}
                 selectedTextStyle={styles.dropdownSelectedText}
                 placeholderStyle={styles.dropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#D7E3F4"
+                activeColor={COLORS.SECONDARY_BUTTON}
+                iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                 data={classLevelOptions}
                 labelField="label"
                 valueField="value"
@@ -1166,8 +1176,8 @@ export default function AdminAdmissions({ navigation }) {
                 itemTextStyle={styles.dropdownItemText}
                 selectedTextStyle={styles.dropdownSelectedText}
                 placeholderStyle={styles.dropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#D7E3F4"
+                activeColor={COLORS.SECONDARY_BUTTON}
+                iconColor={COLORS.ADMISSION_DROPDOWN_ICON}
                 data={STATUS_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -1187,7 +1197,7 @@ export default function AdminAdmissions({ navigation }) {
                 <MaterialCommunityIcons
                   name="filter-remove-outline"
                   size={17}
-                  color="#FFFFFF"
+                  color={COLORS.SECONDARY_TEXT}
                 />
 
                 <Text style={styles.clearButtonText}>Clear Filters</Text>
@@ -1206,7 +1216,7 @@ export default function AdminAdmissions({ navigation }) {
             <MaterialCommunityIcons
               name="account-school-outline"
               size={40}
-              color="#718096"
+              color={COLORS.PLACEHOLDER}
             />
 
             <Text style={styles.emptyTitle}>No admission applications</Text>
@@ -1238,7 +1248,7 @@ export default function AdminAdmissions({ navigation }) {
                   <MaterialCommunityIcons
                     name="chevron-left"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.SECONDARY_TEXT}
                   />
 
                   <Text style={styles.pageButtonText}>Prev</Text>
@@ -1260,7 +1270,10 @@ export default function AdminAdmissions({ navigation }) {
                   ]}
                 >
                   {pageLoading ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.SECONDARY_TEXT}
+                    />
                   ) : (
                     <>
                       <Text style={styles.pageButtonText}>Next</Text>
@@ -1268,7 +1281,7 @@ export default function AdminAdmissions({ navigation }) {
                       <MaterialCommunityIcons
                         name="chevron-right"
                         size={17}
-                        color="#FFFFFF"
+                        color={COLORS.SECONDARY_TEXT}
                       />
                     </>
                   )}
@@ -1345,7 +1358,7 @@ export default function AdminAdmissions({ navigation }) {
                   onChangeText={setScheduleRollNo}
                   editable={!schedulingAdmission}
                   placeholder="Enter roll number"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   autoCapitalize="none"
                   autoCorrect={false}
                   style={styles.scheduleRollInput}
@@ -1378,7 +1391,7 @@ export default function AdminAdmissions({ navigation }) {
                 ]}
               >
                 {schedulingAdmission ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.allocationConfirmText}>OK</Text>
                 )}

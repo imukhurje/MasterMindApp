@@ -20,7 +20,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminAccounts.styles';
+import styles, { COLORS } from './AdminAccounts.styles';
 
 import AccountsHelpModal from './modals/AccountsHelpModal';
 import AccountsReceivableTab from './tabs/AccountsReceivableTab';
@@ -69,7 +69,7 @@ function SummaryCard({ icon, title, description }) {
   return (
     <View style={styles.summaryCard}>
       <View style={styles.summaryIcon}>
-        <MaterialCommunityIcons name={icon} size={21} color="#7DD3FC" />
+        <MaterialCommunityIcons name={icon} size={21} color={COLORS.CYAN} />
       </View>
 
       <Text style={styles.summaryTitle}>{title}</Text>
@@ -82,7 +82,11 @@ function SummaryCard({ icon, title, description }) {
 function EmptyCard({ icon = 'inbox-outline', title, description }) {
   return (
     <View style={styles.emptyCard}>
-      <MaterialCommunityIcons name={icon} size={30} color="#718096" />
+      <MaterialCommunityIcons
+        name={icon}
+        size={30}
+        color={COLORS.MGMT_EMPTY_ICON}
+      />
 
       <Text style={styles.emptyTitle}>{title}</Text>
 
@@ -397,7 +401,7 @@ export default function AdminAccounts() {
   if (loading) {
     return (
       <View style={styles.loadingScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading accounts workspace...</Text>
       </View>
@@ -424,7 +428,8 @@ export default function AdminAccounts() {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
       >
@@ -448,7 +453,11 @@ export default function AdminAccounts() {
                 pressed && styles.pressed,
               ]}
             >
-              <MaterialCommunityIcons name="help" size={21} color="#F1F5F9" />
+              <MaterialCommunityIcons
+                name="help"
+                size={21}
+                color={COLORS.TEXT}
+              />
             </Pressable>
           </View>
 

@@ -1,14 +1,22 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to existing screen colors
 export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#142B49',
-  CARD_DARK: '#0B1C32',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  RED: '#EF4444',
+  ...THEME_COLORS,
+
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+  RED: THEME_COLORS.DANGER,
 };
 
 export const styles = StyleSheet.create({
@@ -53,7 +61,7 @@ export const styles = StyleSheet.create({
   },
 
   inlineError: {
-    backgroundColor: '#3F1D2A',
+    backgroundColor: COLORS.EDITOR_ERROR_BG,
     borderWidth: 1,
     borderColor: COLORS.RED,
     borderRadius: 12,
@@ -62,7 +70,7 @@ export const styles = StyleSheet.create({
   },
 
   inlineErrorText: {
-    color: '#FCA5A5',
+    color: COLORS.EDITOR_ERROR_TEXT,
     fontSize: 13,
   },
 

@@ -1,17 +1,26 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 const COLORS = {
-  CARD: '#142B49',
-  CARD_DARK: '#0B1C32',
-  FIELD: '#0E203A',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  RED: '#EF4444',
-  GREEN: '#22C55E',
-  ORANGE: '#F59E0B',
-  OVERLAY: 'rgba(2, 8, 23, 0.86)',
+  ...THEME_COLORS,
+
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+  FIELD: THEME_COLORS.COURSE_MODAL_FIELD,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
+  ORANGE: THEME_COLORS.WARNING,
+
+  OVERLAY: THEME_COLORS.COURSE_IMAGE_OVERLAY,
 };
 
 export const styles = StyleSheet.create({
@@ -60,13 +69,13 @@ export const styles = StyleSheet.create({
   },
 
   uploadButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
   pendingSection: {
-    backgroundColor: '#102747',
+    backgroundColor: COLORS.CREATE_METHOD_SELECTED_BG,
     borderWidth: 1,
     borderColor: COLORS.BLUE,
     borderRadius: 14,
@@ -130,7 +139,7 @@ export const styles = StyleSheet.create({
   },
 
   uploadSelectedButtonText: {
-    color: '#052E16',
+    color: COLORS.SUBJECT_ATTACHED_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -183,7 +192,7 @@ export const styles = StyleSheet.create({
   },
 
   removePendingButtonText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -320,7 +329,7 @@ export const styles = StyleSheet.create({
     borderRadius: 17,
     padding: 14,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 8,
@@ -364,7 +373,7 @@ export const styles = StyleSheet.create({
   },
 
   modalCloseText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 23,
     lineHeight: 25,
   },
@@ -386,8 +395,8 @@ export const styles = StyleSheet.create({
   },
 
   typeModalOptionSelected: {
-    backgroundColor: '#173C65',
-    borderColor: '#78D2F7',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
+    borderColor: COLORS.CREATE_RADIO_SELECTED,
   },
 
   typeRadio: {
@@ -402,13 +411,13 @@ export const styles = StyleSheet.create({
   },
 
   typeRadioSelected: {
-    borderColor: '#78D2F7',
+    borderColor: COLORS.CREATE_RADIO_SELECTED,
   },
 
   typeRadioInner: {
     width: 11,
     height: 11,
-    backgroundColor: '#78D2F7',
+    backgroundColor: COLORS.CREATE_RADIO_SELECTED,
     borderRadius: 6,
   },
 
@@ -431,14 +440,14 @@ export const styles = StyleSheet.create({
   },
 
   typeNumberBadge: {
-    backgroundColor: '#273850',
+    backgroundColor: COLORS.CREATE_COMING_SOON_BG,
     borderRadius: 10,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },
 
   typeNumberBadgeText: {
-    color: '#CBD5E1',
+    color: COLORS.SUBJECT_DESCRIPTION,
     fontSize: 9,
     fontWeight: '800',
   },

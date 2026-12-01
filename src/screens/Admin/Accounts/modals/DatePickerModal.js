@@ -6,7 +6,7 @@ import { Calendar } from 'react-native-calendars';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './DatePickerModal.styles';
+import styles, { COLORS } from './DatePickerModal.styles';
 
 export default function DatePickerModal({
   visible,
@@ -37,7 +37,11 @@ export default function DatePickerModal({
             </View>
 
             <Pressable onPress={onClose} style={styles.calendarClose}>
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -51,29 +55,30 @@ export default function DatePickerModal({
                 ? {
                     [selectedDate]: {
                       selected: true,
-                      selectedColor: '#2563EB',
+                      selectedColor: COLORS.MGMT_PRIMARY,
+                      selectedTextColor: COLORS.BUTTON_TEXT,
                     },
                   }
                 : {}
             }
             enableSwipeMonths
             theme={{
-              calendarBackground: '#0B1A2E',
+              calendarBackground: COLORS.MGMT_CARD_DARK,
 
-              textSectionTitleColor: '#A8B6C9',
+              textSectionTitleColor: COLORS.MGMT_MUTED,
 
-              selectedDayBackgroundColor: '#2563EB',
-              selectedDayTextColor: '#FFFFFF',
+              selectedDayBackgroundColor: COLORS.MGMT_PRIMARY,
+              selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-              todayTextColor: '#7DD3FC',
+              todayTextColor: COLORS.MGMT_ACCENT,
 
-              dayTextColor: '#F1F5F9',
+              dayTextColor: COLORS.MGMT_TEXT,
 
-              textDisabledColor: '#52647A',
+              textDisabledColor: COLORS.ACCOUNTS_CALENDAR_DISABLED,
 
-              monthTextColor: '#F1F5F9',
+              monthTextColor: COLORS.MGMT_TEXT,
 
-              arrowColor: '#7DD3FC',
+              arrowColor: COLORS.MGMT_ACCENT,
 
               textDayFontWeight: '600',
               textMonthFontWeight: '900',

@@ -1,14 +1,22 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 export const COLORS = {
-  CARD_DARK: '#0B1C32',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  GREEN: '#22C55E',
-  RED: '#EF4444',
-  ORANGE: '#F59E0B',
+  ...THEME_COLORS,
+
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+  GREEN: THEME_COLORS.CTA,
+  RED: THEME_COLORS.DANGER,
+  ORANGE: THEME_COLORS.WARNING,
 };
 
 export const styles = StyleSheet.create({
@@ -30,7 +38,7 @@ export const styles = StyleSheet.create({
     opacity: 0.96,
     elevation: 8,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 5,
@@ -40,7 +48,7 @@ export const styles = StyleSheet.create({
   },
 
   chapterCardInactive: {
-    borderColor: '#40516A',
+    borderColor: COLORS.CHAPTER_INACTIVE_BORDER,
   },
 
   chapterHeader: {
@@ -53,13 +61,13 @@ export const styles = StyleSheet.create({
     minHeight: 68,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
     borderRightWidth: 1,
-    borderRightColor: '#294466',
+    borderRightColor: COLORS.EDITOR_DIVIDER,
   },
 
   dragHandlePressed: {
-    backgroundColor: '#173C65',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
   },
 
   dragHandleActive: {
@@ -86,7 +94,7 @@ export const styles = StyleSheet.create({
   },
 
   chapterHeaderPressed: {
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
   },
 
   chapterPosition: {
@@ -100,7 +108,7 @@ export const styles = StyleSheet.create({
   },
 
   chapterPositionText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -130,16 +138,16 @@ export const styles = StyleSheet.create({
   },
 
   inactiveBadge: {
-    backgroundColor: '#252D3B',
+    backgroundColor: COLORS.CHAPTER_INACTIVE_BADGE_BG,
     borderWidth: 1,
-    borderColor: '#59677D',
+    borderColor: COLORS.CHAPTER_INACTIVE_BADGE_BORDER,
     borderRadius: 10,
     paddingHorizontal: 7,
     paddingVertical: 2,
   },
 
   inactiveBadgeText: {
-    color: '#B7C1D1',
+    color: COLORS.CHAPTER_INACTIVE_BADGE_TEXT,
     fontSize: 9,
     fontWeight: '800',
   },
@@ -161,9 +169,9 @@ export const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 10,
     paddingVertical: 9,
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
     borderTopWidth: 1,
-    borderTopColor: '#294466',
+    borderTopColor: COLORS.EDITOR_DIVIDER,
   },
 
   /*
@@ -183,13 +191,13 @@ export const styles = StyleSheet.create({
   },
 
   statusButtonActive: {
-    backgroundColor: '#102E29',
-    borderColor: '#217A5B',
+    backgroundColor: COLORS.CHAPTER_ACTIVE_BG,
+    borderColor: COLORS.CHAPTER_ACTIVE_BORDER,
   },
 
   statusButtonInactive: {
-    backgroundColor: '#232A38',
-    borderColor: '#56647A',
+    backgroundColor: COLORS.CHAPTER_INACTIVE_BG,
+    borderColor: COLORS.CHAPTER_INACTIVE_STATUS_BORDER,
   },
 
   statusIcon: {
@@ -203,17 +211,17 @@ export const styles = StyleSheet.create({
   },
 
   statusIconInactive: {
-    color: '#A7B2C3',
+    color: COLORS.CHAPTER_INACTIVE_ICON,
   },
 
   statusButtonText: {
-    color: '#D8FFE9',
+    color: COLORS.CHAPTER_ACTIVE_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
   statusButtonTextInactive: {
-    color: '#C1CAD8',
+    color: COLORS.CHAPTER_INACTIVE_TEXT,
   },
 
   actionButton: {
@@ -240,7 +248,7 @@ export const styles = StyleSheet.create({
   },
 
   actionButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -254,9 +262,9 @@ export const styles = StyleSheet.create({
   },
 
   editContainer: {
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
     borderTopWidth: 1,
-    borderTopColor: '#294466',
+    borderTopColor: COLORS.EDITOR_DIVIDER,
     padding: 11,
   },
 
@@ -280,7 +288,7 @@ export const styles = StyleSheet.create({
   },
 
   editError: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 11,
     marginTop: 7,
   },
@@ -321,14 +329,14 @@ export const styles = StyleSheet.create({
   },
 
   saveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
 
   materialContainer: {
     borderTopWidth: 1,
-    borderTopColor: '#294466',
+    borderTopColor: COLORS.EDITOR_DIVIDER,
     padding: 11,
   },
 
@@ -342,7 +350,7 @@ export const styles = StyleSheet.create({
   materialRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
     borderRadius: 11,
     padding: 10,
     marginBottom: 8,
@@ -352,7 +360,7 @@ export const styles = StyleSheet.create({
     width: 39,
     height: 39,
     borderRadius: 10,
-    backgroundColor: '#173C65',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
@@ -381,7 +389,7 @@ export const styles = StyleSheet.create({
   },
 
   materialType: {
-    color: '#7DD3FC',
+    color: COLORS.EDITOR_SLUG,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -400,7 +408,7 @@ export const styles = StyleSheet.create({
   },
 
   externalUrl: {
-    color: '#7DD3FC',
+    color: COLORS.EDITOR_SLUG,
     fontSize: 10,
     marginTop: 5,
   },

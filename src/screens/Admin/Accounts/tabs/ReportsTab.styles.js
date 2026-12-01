@@ -1,436 +1,292 @@
-// src/screens/Admin/Accounts/tabs/ReportsTab.styles.js
-
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
 
 export default StyleSheet.create({
-  areaContent: {
-    gap: 12,
-  },
-
-  secondaryTabs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-
-    gap: 8,
-  },
-
+  areaContent: { gap: 12 },
+  secondaryTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   secondaryTabActive: {
     minHeight: 38,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 5,
-
     paddingHorizontal: 13,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.MGMT_PRIMARY,
     borderRadius: 9,
   },
-
   secondaryTabTextActive: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
   sectionCard: {
-    backgroundColor: '#102E4A',
-
+    backgroundColor: COLORS.FINANCE_ROLE_CARD_BG,
     borderWidth: 1,
-    borderColor: '#3B82B4',
-
+    borderColor: COLORS.FINANCE_ROLE_CARD_BORDER,
     borderRadius: 14,
-
     padding: 13,
   },
-
-  sectionTitle: {
-    color: '#F1F5F9',
-
-    fontSize: 15,
-    fontWeight: '900',
-  },
-
+  sectionTitle: { color: COLORS.MGMT_TEXT, fontSize: 15, fontWeight: '900' },
   sectionDescription: {
-    color: '#B8C7DA',
-
+    color: COLORS.FINANCE_ROLE_DESCRIPTION,
     fontSize: 10,
     lineHeight: 16,
-
     marginTop: 4,
   },
-
   primaryButton: {
     alignSelf: 'flex-start',
-
     minHeight: 42,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 6,
-
     marginTop: 13,
-
     paddingHorizontal: 13,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.MGMT_PRIMARY,
     borderRadius: 9,
   },
-
   primaryButtonText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
-  filterHeader: {
-    alignItems: 'flex-start',
-
-    marginTop: 13,
-    marginBottom: 2,
-  },
-
+  filterHeader: { alignItems: 'flex-start', marginTop: 13, marginBottom: 2 },
   clearDateButton: {
-    minHeight: 38,
-
+    flex: 1,
+    minWidth: 0,
+    minHeight: 42,
     flexDirection: 'row',
-
     alignItems: 'center',
-
+    justifyContent: 'center',
     gap: 5,
-
-    paddingHorizontal: 11,
-
+    paddingHorizontal: 6,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
-
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
   },
-
   clearDateButtonText: {
-    color: '#F1F5F9',
-
+    color: COLORS.MGMT_TEXT,
     fontSize: 9,
     fontWeight: '800',
+    flexShrink: 1,
   },
-
-  filterRow: {
-    flexDirection: 'row',
-
-    gap: 8,
-
-    marginTop: 8,
-  },
-
-  filterField: {
-    flex: 1,
-  },
-
+  filterRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  filterField: { flex: 1 },
   filterLabel: {
-    color: '#B8C7DA',
-
+    color: COLORS.FINANCE_ROLE_DESCRIPTION,
     fontSize: 9,
     fontWeight: '700',
-
     marginTop: 9,
     marginBottom: 5,
   },
-
   dateButton: {
     minHeight: 44,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'space-between',
-
     gap: 6,
-
     paddingHorizontal: 10,
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#376D99',
-
+    borderColor: COLORS.MGMT_BORDER,
     borderRadius: 9,
   },
-
-  dateButtonText: {
-    color: '#F1F5F9',
-
-    fontSize: 10,
-    fontWeight: '700',
-  },
-
-  placeholder: {
-    color: '#718096',
-  },
-
+  dateButtonText: { color: COLORS.MGMT_TEXT, fontSize: 10, fontWeight: '700' },
+  placeholder: { color: COLORS.MGMT_EMPTY_ICON },
   filterInput: {
     minHeight: 44,
-
-    color: '#F1F5F9',
-
-    backgroundColor: '#0B1A2E',
-
+    color: COLORS.MGMT_TEXT,
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#376D99',
-
+    borderColor: COLORS.MGMT_BORDER,
     borderRadius: 9,
-
     paddingHorizontal: 10,
-
     fontSize: 10,
   },
-
   filterInputNoMargin: {
     minHeight: 44,
-
-    color: '#F1F5F9',
-
-    backgroundColor: '#0B1A2E',
-
+    color: COLORS.MGMT_TEXT,
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#376D99',
-
+    borderColor: COLORS.MGMT_BORDER,
     borderRadius: 9,
-
     paddingHorizontal: 10,
-
     fontSize: 10,
   },
-
   applyFilterButton: {
+    flex: 1,
+    minWidth: 0,
     minHeight: 42,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 6,
-
-    marginTop: 12,
-
+    paddingHorizontal: 8,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
-
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
   },
-
   applyFilterButtonText: {
-    color: '#FFFFFF',
-
+    color: COLORS.TEXT,
     fontSize: 10,
     fontWeight: '900',
+    flexShrink: 1,
   },
-
   divider: {
     height: 1,
-
-    backgroundColor: '#1F5277',
-
+    backgroundColor: COLORS.FINANCE_ROLE_DIVIDER,
     marginVertical: 13,
   },
-
   emptyCard: {
     alignItems: 'center',
-
     paddingVertical: 23,
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#315E84',
-
+    borderColor: COLORS.FINANCE_ROLE_INNER_BORDER,
     borderRadius: 11,
   },
-
   emptyTitle: {
-    color: '#F1F5F9',
-
+    color: COLORS.MGMT_TEXT,
     fontSize: 12,
     fontWeight: '900',
-
     marginTop: 7,
   },
-
   emptyText: {
-    color: '#8EA1B8',
-
+    color: COLORS.FINANCE_ROLE_PLACEHOLDER,
     fontSize: 9,
-
     marginTop: 4,
   },
-
-  cardList: {
-    gap: 9,
-  },
-
+  cardList: { gap: 9 },
   reportCard: {
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#315E84',
-
+    borderColor: COLORS.FINANCE_ROLE_INNER_BORDER,
     borderRadius: 11,
-
     padding: 11,
   },
-
-  reportCardHeader: {
-    flexDirection: 'row',
-
-    alignItems: 'center',
-
-    gap: 8,
-  },
-
-  reportCardTitle: {
-    color: '#F1F5F9',
-
-    fontSize: 11,
-    fontWeight: '900',
-  },
-
+  reportCardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  reportCardTitle: { color: COLORS.MGMT_TEXT, fontSize: 11, fontWeight: '900' },
   reportCardDate: {
-    color: '#8EA1B8',
-
+    color: COLORS.FINANCE_ROLE_PLACEHOLDER,
     fontSize: 9,
-
     marginTop: 3,
   },
-
   dataDivider: {
     height: 1,
-
-    backgroundColor: '#244C6B',
-
+    backgroundColor: COLORS.FINANCE_ROLE_DATA_DIVIDER,
     marginVertical: 9,
   },
-
-  amountRow: {
-    flexDirection: 'row',
-
-    gap: 10,
-  },
-
-  amountItem: {
-    flex: 1,
-  },
-
+  amountRow: { flexDirection: 'row', gap: 10 },
+  amountItem: { flex: 1 },
   amountLabel: {
-    color: '#8195AE',
-
+    color: COLORS.FINANCE_ROLE_INFO_LABEL,
     fontSize: 8,
     fontWeight: '700',
   },
-
   debitValue: {
-    color: '#34D399',
-
+    color: COLORS.MGMT_INCOME,
     fontSize: 11,
     fontWeight: '900',
-
     marginTop: 3,
   },
-
   creditValue: {
-    color: '#FBBF24',
-
+    color: COLORS.WARNING_TEXT,
     fontSize: 11,
     fontWeight: '900',
-
     marginTop: 3,
   },
-
   resultCount: {
-    color: '#9FB1C8',
-
+    color: COLORS.FINANCE_ROLE_USER_MUTED,
     fontSize: 9,
-
     marginTop: 12,
   },
-
-  pressed: {
-    opacity: 0.78,
-  },
+  pressed: { opacity: 0.78 },
   downloadRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-
     gap: 8,
-
     marginTop: 12,
   },
-
   downloadPrimaryButton: {
     minHeight: 42,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 6,
-
     paddingHorizontal: 13,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.MGMT_PRIMARY,
     borderRadius: 9,
   },
-
   downloadPrimaryText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
   downloadOutlineButton: {
     minHeight: 42,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 6,
-
     paddingHorizontal: 13,
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
   },
-
   downloadOutlineText: {
-    color: '#F1F5F9',
-
+    color: COLORS.MGMT_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
-  buttonDisabled: {
-    opacity: 0.5,
+  buttonDisabled: { opacity: 0.5 },
+  filterActionsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 12,
+  },
+  pageTotalsContainer: {
+    marginTop: 12,
+    padding: 13,
+    backgroundColor: COLORS.ACCOUNTS_REPORT_TOTAL_BG,
+    borderRadius: 9,
+  },
+  pageTotalsTitle: {
+    color: COLORS.ACCOUNTS_REPORT_TOTAL_TEXT,
+    fontSize: 13,
+    fontWeight: '900',
+    marginBottom: 10,
+  },
+  pageTotalsRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  pageTotalsItem: { flex: 1 },
+  pageTotalsLabel: {
+    color: COLORS.ACCOUNTS_REPORT_TOTAL_LABEL,
+    fontSize: 10,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  pageTotalsValue: {
+    color: COLORS.ACCOUNTS_REPORT_TOTAL_TEXT,
+    fontSize: 15,
+    fontWeight: '900',
+  },
+  reportSubtitle: {
+    color: COLORS.MUTED,
+    fontSize: 10,
+    lineHeight: 16,
+    marginTop: 6,
+  },
+  reportMetricsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  reportMetricItem: { width: '46%', minWidth: 0 },
+  reportMetricValue: {
+    color: COLORS.MGMT_TEXT,
+    fontSize: 11,
+    fontWeight: '900',
+    marginTop: 4,
   },
 });

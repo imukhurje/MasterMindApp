@@ -11,13 +11,14 @@ import {
 } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { api } from '../../api/client';
+import { COLORS } from '../../theme/colors';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const PRIMARY = '#2563eb';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER;
+const PRIMARY = COLORS.TEXT_ACCENT;
 
 const WEEKDAYS = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
 
@@ -31,14 +32,12 @@ const fmtMonthLabel = (year, month, nameFromApi) => {
 };
 
 // Convert JS Sunday=0..Saturday=6 to Monday=0..Sunday=6
-const toMondayIndex = (jsDay) => (jsDay + 6) % 7;
+const toMondayIndex = jsDay => (jsDay + 6) % 7;
 
 const buildMonthGrid = (days = []) => {
   if (!days.length) return [];
 
-  const sorted = [...days].sort(
-    (a, b) => new Date(a.date) - new Date(b.date),
-  );
+  const sorted = [...days].sort((a, b) => new Date(a.date) - new Date(b.date));
 
   const first = sorted[0];
   const firstDate = new Date(first.date);
@@ -48,7 +47,7 @@ const buildMonthGrid = (days = []) => {
   const weeks = [];
   let current = new Array(firstIndex).fill(null);
 
-  sorted.forEach((day) => {
+  sorted.forEach(day => {
     if (current.length === 7) {
       weeks.push(current);
       current = [];
@@ -74,11 +73,11 @@ const isSameDay = (isoDate, base = new Date()) => {
   );
 };
 
-const getDayColors = (day) => {
+const getDayColors = day => {
   if (!day) {
     return {
       bg: 'transparent',
-      border: '#1f2937',
+      border: COLORS.STUDENT_HW_DARK_BUTTON,
       text: MUTED,
     };
   }
@@ -89,16 +88,16 @@ const getDayColors = (day) => {
   // dark-theme friendly tints
   if (status === 'present') {
     return {
-      bg: 'rgba(34,197,94,0.25)',
-      border: '#22c55e',
-      text: '#bbf7d0',
+      bg: COLORS.STUDENT_ATT_PRESENT_BG,
+      border: COLORS.STUDENT_ATT_PRESENT_BORDER,
+      text: COLORS.STUDENT_ATT_PRESENT_TEXT,
     };
   }
   if (status === 'absent') {
     return {
-      bg: 'rgba(248,113,113,0.25)',
-      border: '#f97373',
-      text: '#fee2e2',
+      bg: COLORS.STUDENT_ATT_ABSENT_BG,
+      border: COLORS.STUDENT_ATT_ABSENT_BORDER,
+      text: COLORS.STUDENT_ATT_ABSENT_TEXT,
     };
   }
   if (status === 'off') {
@@ -106,23 +105,23 @@ const getDayColors = (day) => {
     if (jsDay === 0) {
       // Sunday
       return {
-        bg: 'rgba(59,130,246,0.35)',
-        border: '#3b82f6',
-        text: '#dbeafe',
+        bg: COLORS.STUDENT_ATT_SUNDAY_BG,
+        border: COLORS.STUDENT_ATT_SUNDAY_BORDER,
+        text: COLORS.STUDENT_ATT_SUNDAY_TEXT,
       };
     }
     // Holiday / weekend
     return {
-      bg: 'rgba(56,189,248,0.30)',
-      border: '#0ea5e9',
-      text: '#e0f2fe',
+      bg: COLORS.STUDENT_ATT_HOLIDAY_BG,
+      border: COLORS.STUDENT_ATT_HOLIDAY_BORDER,
+      text: COLORS.STUDENT_ATT_HOLIDAY_TEXT,
     };
   }
 
   // Not updated / normal day
   return {
     bg: 'transparent',
-    border: '#1f2937',
+    border: COLORS.STUDENT_HW_DARK_BUTTON,
     text: TEXT,
   };
 };
@@ -148,13 +147,10 @@ export default function AttendanceCalendar() {
   const mounted = useRef(true);
 
   const params = route.params || {};
-  const ward =
-    params.ward || null; // { id, name, class_group_id, class_label }
+  const ward = params.ward || null; // { id, name, class_group_id, class_label }
 
   const now = new Date();
-  const [year, setYear] = useState(
-    Number(params.year) || now.getFullYear(),
-  );
+  const [year, setYear] = useState(Number(params.year) || now.getFullYear());
   const [month, setMonth] = useState(
     Number(params.month) || now.getMonth() + 1,
   );
@@ -187,7 +183,7 @@ export default function AttendanceCalendar() {
       setBusy(true);
       clearToast();
       const url = `/api/attendance/calendar?student_id=${ward.id}&year=${year}&month=${month}&class_group_id=${ward.class_group_id}`;
-      console.log("url==>", url);
+      console.log('url==>', url);
       const res = await api(url);
       if (!mounted.current) return;
       setCalendar(res || null);
@@ -201,8 +197,8 @@ export default function AttendanceCalendar() {
     }
   };
 
-  const changeMonth = (delta) => {
-    setYear((prevYear) => {
+  const changeMonth = delta => {
+    setYear(prevYear => {
       // use functional form so month & year change together cleanly
       let y = prevYear;
       let m = month + delta;
@@ -250,16 +246,12 @@ export default function AttendanceCalendar() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
 
-  const monthLabel = fmtMonthLabel(
-    year,
-    month,
-    calendar?.month_name || null,
-  );
+  const monthLabel = fmtMonthLabel(year, month, calendar?.month_name || null);
 
   return (
     <View style={{ flex: 1, backgroundColor: BG }}>
@@ -280,17 +272,11 @@ export default function AttendanceCalendar() {
             >
               Attendance
             </Text>
-            {
-              ward?.name ? (
-              <Text
-                style={{ color: MUTED, marginTop: 2 }}
-                numberOfLines={2}
-              >
+            {ward?.name ? (
+              <Text style={{ color: MUTED, marginTop: 2 }} numberOfLines={2}>
                 {ward.name} , {ward.class_label}
               </Text>
-              ) : null
-            }
-            
+            ) : null}
           </View>
         </View>
       </View>
@@ -324,7 +310,9 @@ export default function AttendanceCalendar() {
                 paddingVertical: 4,
                 paddingHorizontal: 8,
                 borderRadius: 8,
-                backgroundColor: pressed ? '#1f2937' : '#0b1120',
+                backgroundColor: pressed
+                  ? COLORS.STUDENT_HW_DARK_BUTTON
+                  : COLORS.CARD,
                 borderWidth: 1,
                 borderColor: BORDER,
               })}
@@ -348,7 +336,9 @@ export default function AttendanceCalendar() {
                 paddingVertical: 4,
                 paddingHorizontal: 8,
                 borderRadius: 8,
-                backgroundColor: pressed ? '#1f2937' : '#0b1120',
+                backgroundColor: pressed
+                  ? COLORS.STUDENT_HW_DARK_BUTTON
+                  : COLORS.CARD,
                 borderWidth: 1,
                 borderColor: BORDER,
               })}
@@ -359,11 +349,11 @@ export default function AttendanceCalendar() {
 
           {/* Weekday header */}
           <View style={styles.weekHeader}>
-            {WEEKDAYS.map((d) => (
+            {WEEKDAYS.map(d => (
               <View key={d} style={styles.weekHeaderCell}>
                 <Text
                   style={{
-                    color: '#f97316',
+                    color: COLORS.WARNING_TEXT,
                     fontWeight: '700',
                     fontSize: 13,
                   }}
@@ -376,82 +366,79 @@ export default function AttendanceCalendar() {
 
           {/* Calendar grid */}
           {weeks.map((week, wIdx) => (
-          <View key={`w-${wIdx}`} style={styles.weekRow}>
-            {week.map((day, dIdx) => {
-              const dayNum = day ? new Date(day.date).getDate() : '';
-              const colors = getDayColors(day);
+            <View key={`w-${wIdx}`} style={styles.weekRow}>
+              {week.map((day, dIdx) => {
+                const dayNum = day ? new Date(day.date).getDate() : '';
+                const colors = getDayColors(day);
 
-              const isToday = day && isSameDay(day.date, today);
-              const status = day ? String(day.status || 'none').toLowerCase() : 'none';
+                const isToday = day && isSameDay(day.date, today);
+                const status = day
+                  ? String(day.status || 'none').toLowerCase()
+                  : 'none';
 
-              // Start with normal status-based colours
-              let bgColor = colors.bg;
-              let borderColor = colors.border;
-              let textColor = colors.text;
+                // Start with normal status-based colours
+                let bgColor = colors.bg;
+                let borderColor = colors.border;
+                let textColor = colors.text;
 
-              if (isToday) {
-                if (status === 'present' || status === 'absent') {
-                  // ✅ Present/Absent wins: keep status colours
-                  // (optional) you can just slightly emphasize border if you want:
-                  // borderColor = '#facc15';
-                } else {
-                  // ✅ For holidays / Sundays / not-updated, use "today" highlight
-                  bgColor = 'rgba(250,204,21,0.22)'; // soft amber
-                  borderColor = '#facc15';
-                  textColor = '#fef9c3';
+                if (isToday) {
+                  if (status === 'present' || status === 'absent') {
+                    // ✅ Present/Absent wins: keep status colours
+                    // (optional) you can just slightly emphasize border if you want:
+                    // borderColor = COLORS.STUDENT_ATT_TODAY_BORDER;
+                  } else {
+                    // ✅ For holidays / Sundays / not-updated, use "today" highlight
+                    bgColor = COLORS.STUDENT_ATT_TODAY_BG; // soft amber
+                    borderColor = COLORS.STUDENT_ATT_TODAY_BORDER;
+                    textColor = COLORS.STUDENT_ATT_TODAY_TEXT;
+                  }
                 }
-              }
 
-              return (
-                <View
-                  key={`d-${wIdx}-${dIdx}`}
-                  style={[
-                    styles.dayCell,
-                    {
-                      backgroundColor: bgColor,
-                      borderColor,
-                    },
-                  ]}
-                >
-                  <Text
-                    style={{
-                      color: textColor,
-                      fontWeight: '700',
-                      fontSize: 13,
-                    }}
+                return (
+                  <View
+                    key={`d-${wIdx}-${dIdx}`}
+                    style={[
+                      styles.dayCell,
+                      {
+                        backgroundColor: bgColor,
+                        borderColor,
+                      },
+                    ]}
                   >
-                    {dayNum}
-                  </Text>
-                </View>
-              );
-            })}
-          </View>
-        ))}
-
-
+                    <Text
+                      style={{
+                        color: textColor,
+                        fontWeight: '700',
+                        fontSize: 13,
+                      }}
+                    >
+                      {dayNum}
+                    </Text>
+                  </View>
+                );
+              })}
+            </View>
+          ))}
 
           {/* Legend + button */}
           <View style={{ marginTop: 16 }}>
             <LegendItem
               label="Present"
-              color="rgba(34,197,94,0.75)"
+              color={COLORS.STUDENT_ATT_LEGEND_PRESENT}
             />
             <LegendItem
               label="Absent"
-              color="rgba(248,113,113,0.8)"
+              color={COLORS.STUDENT_ATT_LEGEND_ABSENT}
             />
             <LegendItem
               label="Holiday"
-              color="rgba(56,189,248,0.8)"
+              color={COLORS.STUDENT_ATT_LEGEND_HOLIDAY}
             />
             <LegendItem
               label="Sunday"
-              color="rgba(59,130,246,0.9)"
+              color={COLORS.STUDENT_ATT_LEGEND_SUNDAY}
             />
-            <LegendItem
-              label="Not Updated"
-              color="transparent"
-            />
+            <LegendItem label="Not Updated" color="transparent" />
           </View>
 
           <Pressable
@@ -461,7 +448,7 @@ export default function AttendanceCalendar() {
                 studentName: ward.name,
                 classLabel: ward.class_label,
                 classGroupId: ward.class_group_id,
-                year: year, 
+                year: year,
               })
             }
             style={({ pressed }) => ({
@@ -469,13 +456,15 @@ export default function AttendanceCalendar() {
               alignSelf: 'stretch',
               paddingVertical: 10,
               borderRadius: 8,
-              backgroundColor: pressed ? '#1d4ed8' : '#2563eb',
+              backgroundColor: pressed
+                ? COLORS.ACTION_DARK
+                : COLORS.PROFILE_ACTION,
               alignItems: 'center',
             })}
           >
             <Text
               style={{
-                color: '#f9fafb',
+                color: COLORS.BUTTON_TEXT,
                 fontWeight: '700',
                 fontSize: 14,
               }}
@@ -503,7 +492,7 @@ const styles = StyleSheet.create({
     borderColor: PRIMARY,
   },
   toastErr: {
-    borderColor: '#ef4444',
+    borderColor: COLORS.DANGER,
   },
   toastText: {
     color: TEXT,
@@ -538,6 +527,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#020617',
+    backgroundColor: COLORS.CARD_DARK,
   },
 });

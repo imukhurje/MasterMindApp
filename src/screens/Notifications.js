@@ -11,13 +11,10 @@ import {
 } from 'react-native';
 import { api } from '../api/client';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const CTA = '#22C55E';
-const INFO = '#2563eb';
+import { COLORS } from '../theme/colors';
+
+const { BG, CARD, TEXT, MUTED, BORDER, CTA } = COLORS;
+const INFO = COLORS.INFO_BADGE_TEXT;
 
 const TABS = ['all', 'unread', 'read'];
 
@@ -27,7 +24,7 @@ const EmojiText = ({ children, size = 22, style }) => (
       {
         fontSize: size,
         includeFontPadding: false,
-        textShadowColor: 'rgba(255,255,255,0.35)',
+        textShadowColor: COLORS.NOTIFICATIONS_EMOJI_SHADOW,
         textShadowOffset: { width: 0, height: 0 },
         textShadowRadius: 6,
       },
@@ -55,7 +52,7 @@ const NotificationRow = ({ item, onOpen, onToggleRead }) => {
   return (
     <Pressable
       android_ripple={{
-        color: 'rgba(255,255,255,0.06)',
+        color: COLORS.NOTIFICATIONS_RIPPLE,
       }}
       style={{
         paddingHorizontal: 14,
@@ -87,9 +84,9 @@ const NotificationRow = ({ item, onOpen, onToggleRead }) => {
                   paddingHorizontal: 10,
                   paddingVertical: 3,
                   borderRadius: 999,
-                  backgroundColor: 'rgba(37,99,235,0.12)',
+                  backgroundColor: COLORS.INFO_BADGE_BG,
                   borderWidth: 1,
-                  borderColor: '#2e4ea8',
+                  borderColor: COLORS.INFO_BADGE_BORDER,
                 }}
               >
                 <Text style={{ color: INFO, fontWeight: '700', fontSize: 12 }}>
@@ -126,7 +123,7 @@ const NotificationRow = ({ item, onOpen, onToggleRead }) => {
               borderRadius: 10,
               backgroundColor: unread
                 ? pressed
-                  ? '#16a34a'
+                  ? COLORS.NOTIFICATIONS_CTA_PRESSED
                   : CTA
                 : 'transparent',
               borderWidth: unread ? 0 : 1,
@@ -134,7 +131,12 @@ const NotificationRow = ({ item, onOpen, onToggleRead }) => {
               alignSelf: 'flex-end',
             })}
           >
-            <Text style={{ color: unread ? BG : MUTED, fontWeight: '700' }}>
+            <Text
+              style={{
+                color: unread ? COLORS.CHECKBOX_CHECK : MUTED,
+                fontWeight: '700',
+              }}
+            >
               {unread ? 'Mark as Read' : 'Mark as Un-read'}
             </Text>
           </Pressable>
@@ -326,7 +328,7 @@ export default function Notifications() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -365,10 +367,12 @@ export default function Notifications() {
               paddingVertical: 8,
               paddingHorizontal: 12,
               borderRadius: 10,
-              backgroundColor: pressed ? '#16a34a' : CTA,
+              backgroundColor: pressed ? COLORS.NOTIFICATIONS_CTA_PRESSED : CTA,
             })}
           >
-            <Text style={{ color: BG, fontWeight: '700' }}>Mark all read</Text>
+            <Text style={{ color: COLORS.CHECKBOX_CHECK, fontWeight: '700' }}>
+              Mark all read
+            </Text>
           </Pressable>
         )}
       </View>
@@ -390,14 +394,15 @@ export default function Notifications() {
               paddingVertical: 8,
               paddingHorizontal: 12,
               borderRadius: 10,
-              backgroundColor: tab === t ? CTA : pressed ? '#1F2937' : CARD,
+              backgroundColor:
+                tab === t ? CTA : pressed ? COLORS.BORDER_SOFT : CARD,
               borderWidth: 1,
               borderColor: BORDER,
             })}
           >
             <Text
               style={{
-                color: tab === t ? BG : TEXT,
+                color: tab === t ? COLORS.CHECKBOX_CHECK : TEXT,
                 fontWeight: '700',
                 textTransform: 'capitalize',
               }}
@@ -414,9 +419,9 @@ export default function Notifications() {
           marginHorizontal: 16,
           marginTop: 6,
           borderWidth: 1,
-          borderColor: '#3B7197',
+          borderColor: COLORS.BORDER_ACCENT,
           borderRadius: 16,
-          backgroundColor: '#142B49',
+          backgroundColor: COLORS.CARD_LIGHT,
           overflow: 'hidden',
         }}
       >
@@ -427,7 +432,7 @@ export default function Notifications() {
             <View
               style={{
                 height: 1,
-                backgroundColor: '#334155',
+                backgroundColor: COLORS.BORDER,
                 marginHorizontal: 14,
               }}
             />
@@ -461,7 +466,8 @@ export default function Notifications() {
           )}
           refreshControl={
             <RefreshControl
-              tintColor="#fff"
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
               refreshing={refreshing}
               onRefresh={onRefresh}
             />
@@ -475,7 +481,7 @@ export default function Notifications() {
                   paddingVertical: 16,
                 }}
               >
-                <ActivityIndicator />
+                <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
               </View>
             ) : null
           }

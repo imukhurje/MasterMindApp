@@ -17,7 +17,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminForumAccess.styles';
+import styles, { COLORS } from './AdminForumAccess.styles';
 
 const FILTER_OPTIONS = [
   {
@@ -372,7 +372,7 @@ export default function AdminForumAccess({ navigation }) {
           ]}
         >
           {updating ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
             <Text style={styles.accessButtonText}>
               {item.blocked ? 'Unblock' : 'Block'}
@@ -386,7 +386,7 @@ export default function AdminForumAccess({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading forum users...</Text>
       </View>
@@ -415,7 +415,7 @@ export default function AdminForumAccess({ navigation }) {
           value={searchText}
           onChangeText={setSearchText}
           placeholder="Search parents and students..."
-          placeholderTextColor="#8091AA"
+          placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
           autoCapitalize="none"
           autoCorrect={false}
           clearButtonMode="while-editing"
@@ -458,7 +458,8 @@ export default function AdminForumAccess({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         contentContainerStyle={

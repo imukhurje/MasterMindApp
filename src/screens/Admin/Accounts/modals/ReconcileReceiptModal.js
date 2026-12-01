@@ -13,7 +13,7 @@ import { Calendar } from 'react-native-calendars';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './ReconcileReceiptModal.styles';
+import styles, { COLORS } from './ReconcileReceiptModal.styles';
 
 function getTodayIso() {
   const date = new Date();
@@ -145,7 +145,7 @@ export default function ReconcileReceiptModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -186,7 +186,7 @@ export default function ReconcileReceiptModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -197,7 +197,7 @@ export default function ReconcileReceiptModal({
                 onChangeText={setStatementAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -207,7 +207,7 @@ export default function ReconcileReceiptModal({
                 value={statementReference}
                 onChangeText={setStatementReference}
                 placeholder="Bank statement reference"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -222,7 +222,7 @@ export default function ReconcileReceiptModal({
                     ? 'Not needed for an exact match'
                     : 'Enter difference reason'
                 }
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={[styles.input, exactMatch && styles.disabledField]}
               />
 
@@ -237,7 +237,7 @@ export default function ReconcileReceiptModal({
                     ? 'No adjustment needed'
                     : 'Select adjustment account if needed'
                 }
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={[styles.input, exactMatch && styles.disabledField]}
               />
 
@@ -249,7 +249,7 @@ export default function ReconcileReceiptModal({
                     exactMatch ? 'check-circle-outline' : 'alert-circle-outline'
                   }
                   size={21}
-                  color={exactMatch ? '#34D399' : '#FBBF24'}
+                  color={exactMatch ? COLORS.MGMT_INCOME : COLORS.WARNING_TEXT}
                 />
 
                 <Text style={styles.checkText}>{reconciliationText}</Text>
@@ -269,7 +269,7 @@ export default function ReconcileReceiptModal({
                   <MaterialCommunityIcons
                     name="bank-check"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.submitText}>
@@ -300,7 +300,7 @@ export default function ReconcileReceiptModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -315,28 +315,28 @@ export default function ReconcileReceiptModal({
               markedDates={{
                 [statementDate]: {
                   selected: true,
-                  selectedColor: '#2563EB',
+                  selectedColor: COLORS.MGMT_PRIMARY,
                 },
               }}
               enableSwipeMonths
               theme={{
-                calendarBackground: '#0B1A2E',
+                calendarBackground: COLORS.MGMT_CARD_DARK,
 
-                textSectionTitleColor: '#A8B6C9',
+                textSectionTitleColor: COLORS.MGMT_MUTED,
 
-                selectedDayBackgroundColor: '#2563EB',
+                selectedDayBackgroundColor: COLORS.MGMT_PRIMARY,
 
-                selectedDayTextColor: '#FFFFFF',
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-                todayTextColor: '#7DD3FC',
+                todayTextColor: COLORS.MGMT_ACCENT,
 
-                dayTextColor: '#F1F5F9',
+                dayTextColor: COLORS.MGMT_TEXT,
 
-                textDisabledColor: '#52647A',
+                textDisabledColor: COLORS.ACCOUNTS_CALENDAR_DISABLED,
 
-                monthTextColor: '#F1F5F9',
+                monthTextColor: COLORS.MGMT_TEXT,
 
-                arrowColor: '#7DD3FC',
+                arrowColor: COLORS.MGMT_ACCENT,
               }}
             />
           </View>

@@ -19,14 +19,16 @@ import {
   errorCodes,
 } from '@react-native-documents/picker';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const CARD_DARK = '#111827';
-const TEXT = '#FFFFFF';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const BORDER_SOFT = '#1F2937';
-const GREEN = '#22C55E';
+import { COLORS } from '../../../theme/colors';
+
+const BG = COLORS.BG;
+const CARD = COLORS.CARD;
+const CARD_DARK = COLORS.AI_INNER;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER;
+const BORDER_SOFT = COLORS.BORDER_SOFT;
+const GREEN = COLORS.CTA;
 
 export default function AINewPrompt() {
   const navigation = useNavigation();
@@ -590,7 +592,7 @@ export default function AINewPrompt() {
   if (loading) {
     return (
       <View style={styles.loader}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loaderText}>Loading new prompt...</Text>
       </View>
     );
@@ -663,7 +665,7 @@ export default function AINewPrompt() {
           selectedTextStyle={styles.dropdownSelectedText}
           itemTextStyle={styles.dropdownItemText}
           containerStyle={styles.dropdownContainer}
-          activeColor="#1E3A8A"
+          activeColor={COLORS.AI_DROPDOWN_ACTIVE}
           data={modelOptions}
           labelField="label"
           valueField="value"
@@ -776,7 +778,7 @@ export default function AINewPrompt() {
           itemTextStyle={styles.dropdownItemText}
           inputSearchStyle={styles.dropdownSearchInput}
           containerStyle={styles.dropdownContainer}
-          activeColor="#1E3A8A"
+          activeColor={COLORS.AI_DROPDOWN_ACTIVE}
           data={classOptions}
           search
           searchPlaceholder="Type to search classes..."
@@ -798,7 +800,7 @@ export default function AINewPrompt() {
           itemTextStyle={styles.dropdownItemText}
           inputSearchStyle={styles.dropdownSearchInput}
           containerStyle={styles.dropdownContainer}
-          activeColor="#1E3A8A"
+          activeColor={COLORS.AI_DROPDOWN_ACTIVE}
           data={courseOptions}
           search
           searchPlaceholder="Type to search courses..."
@@ -825,7 +827,7 @@ export default function AINewPrompt() {
               itemTextStyle={styles.dropdownItemText}
               inputSearchStyle={styles.dropdownSearchInput}
               containerStyle={styles.dropdownContainer}
-              activeColor="#1E3A8A"
+              activeColor={COLORS.AI_DROPDOWN_ACTIVE}
               data={onlineCourseOptions}
               search
               searchPlaceholder="Type to search online courses..."
@@ -855,7 +857,7 @@ export default function AINewPrompt() {
               itemTextStyle={styles.dropdownItemText}
               inputSearchStyle={styles.dropdownSearchInput}
               containerStyle={styles.dropdownContainer}
-              activeColor="#1E3A8A"
+              activeColor={COLORS.AI_DROPDOWN_ACTIVE}
               data={chapterOptions}
               search
               searchPlaceholder="Search chapter..."
@@ -906,7 +908,7 @@ export default function AINewPrompt() {
             ]}
           >
             {estimatingCost ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={COLORS.TEXT} />
             ) : (
               <Text style={styles.buttonText}>Estimate Cost</Text>
             )}
@@ -1015,12 +1017,12 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     alignItems: 'center',
     justifyContent: 'center',
   },
   closeText: {
-    color: '#000',
+    color: COLORS.SHADOW,
     fontSize: 24,
     fontWeight: '900',
     lineHeight: 25,
@@ -1079,7 +1081,7 @@ const styles = StyleSheet.create({
   },
   selectedChip: {
     borderRadius: 8,
-    backgroundColor: '#1E293B',
+    backgroundColor: COLORS.AI_NOTICE_INFO,
     borderColor: BORDER,
   },
   radioGroup: {
@@ -1111,7 +1113,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   chooseFileButton: {
-    backgroundColor: '#334155',
+    backgroundColor: COLORS.AI_CONTROL,
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 8,
@@ -1156,7 +1158,7 @@ const styles = StyleSheet.create({
     marginTop: 18,
   },
   secondaryButton: {
-    backgroundColor: '#334155',
+    backgroundColor: COLORS.AI_CONTROL,
     paddingVertical: 11,
     paddingHorizontal: 14,
     borderRadius: 10,
@@ -1174,7 +1176,7 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   submitButtonText: {
-    color: '#000',
+    color: COLORS.SHADOW,
     fontWeight: '900',
   },
   onlineChapterInfoCard: {
@@ -1207,7 +1209,7 @@ const styles = StyleSheet.create({
   selectedFileRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#111827',
+    backgroundColor: COLORS.AI_INNER,
     borderWidth: 1,
     borderColor: BORDER_SOFT,
     borderRadius: 10,
@@ -1223,12 +1225,12 @@ const styles = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 8,
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     alignItems: 'center',
     justifyContent: 'center',
   },
   removeFileText: {
-    color: '#000',
+    color: COLORS.SHADOW,
     fontSize: 18,
     fontWeight: '900',
   },
@@ -1242,23 +1244,20 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   noticeWarning: {
-    backgroundColor: '#9A3412',
-    borderColor: '#F59E0B',
+    backgroundColor: COLORS.AI_NOTICE_WARNING,
+    borderColor: COLORS.WARNING,
   },
   noticeSuccess: {
-    backgroundColor: '#1E293B',
-    borderColor: '#3B82F6',
+    backgroundColor: COLORS.AI_NOTICE_INFO,
+    borderColor: COLORS.ACTION,
   },
   noticeError: {
-    backgroundColor: '#450A0A',
-    borderColor: '#EF4444',
+    backgroundColor: COLORS.AI_ERROR_BG,
+    borderColor: COLORS.DANGER,
   },
   noticeText: {
     color: TEXT,
     fontWeight: '700',
-  },
-  disabledButton: {
-    opacity: 0.6,
   },
   promptActionRow: {
     flexDirection: 'row',
@@ -1268,13 +1267,10 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   promptActionButton: {
-    backgroundColor: '#334155',
+    backgroundColor: COLORS.AI_CONTROL,
     paddingVertical: 10,
     paddingHorizontal: 14,
     borderRadius: 10,
-  },
-  disabledButton: {
-    opacity: 0.6,
   },
   disabledButton: {
     opacity: 0.6,

@@ -1,14 +1,16 @@
 // src/screens/Admin/Examinations/AdminExaminationDetails.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const CHECKED = '#7DD3FC';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const CHECKED = COLORS.MGMT_ACCENT;
 
 export default StyleSheet.create({
   screen: {
@@ -65,18 +67,18 @@ export default StyleSheet.create({
   },
 
   statusDraft: {
-    backgroundColor: 'rgba(100, 116, 139, 0.18)',
-    borderColor: 'rgba(148, 163, 184, 0.48)',
+    backgroundColor: COLORS.EXAM_DRAFT_BG,
+    borderColor: COLORS.EXAM_DETAIL_DRAFT_BORDER,
   },
 
   statusPublished: {
-    backgroundColor: 'rgba(34, 197, 94, 0.15)',
-    borderColor: 'rgba(74, 222, 128, 0.48)',
+    backgroundColor: COLORS.EXAM_DETAIL_PUBLISHED_BG,
+    borderColor: COLORS.EXAM_DETAIL_PUBLISHED_BORDER,
   },
 
   statusResultPublished: {
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
-    borderColor: 'rgba(96, 165, 250, 0.50)',
+    backgroundColor: COLORS.EXAM_RESULT_BG,
+    borderColor: COLORS.EXAM_DETAIL_RESULT_BORDER,
   },
 
   statusText: {
@@ -109,7 +111,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.38)',
+    backgroundColor: COLORS.EXAM_DETAIL_INFO_BG,
     padding: 10,
     marginBottom: 10,
     gap: 8,
@@ -142,7 +144,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.30)',
+    backgroundColor: COLORS.EXAM_LIST_BG,
     overflow: 'hidden',
   },
 
@@ -238,9 +240,9 @@ export default StyleSheet.create({
 
   paperCard: {
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.75)',
+    borderColor: COLORS.EXAM_DETAIL_PAPER_BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(11, 28, 50, 0.82)',
+    backgroundColor: COLORS.EXAM_DETAIL_PAPER_BG,
     padding: 12,
     marginBottom: 10,
   },
@@ -340,7 +342,7 @@ export default StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.78)',
+    backgroundColor: COLORS.NOTIFY_OVERLAY,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 22,
@@ -454,11 +456,11 @@ export default StyleSheet.create({
     borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   statusModalCloseIcon: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 27,
     lineHeight: 29,
     fontWeight: '400',
@@ -482,11 +484,11 @@ export default StyleSheet.create({
     borderColor: BORDER,
     borderRadius: 10,
     paddingHorizontal: 12,
-    backgroundColor: 'rgba(20, 43, 73, 0.28)',
+    backgroundColor: COLORS.EXAM_DETAIL_OPTION_BG,
   },
 
   statusOptionSelected: {
-    backgroundColor: 'rgba(37, 99, 235, 0.22)',
+    backgroundColor: COLORS.EXAM_OPTION_SELECTED_BG,
     borderColor: CHECKED,
   },
 
@@ -554,21 +556,21 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 13,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   statusSaveButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '900',
   },
   actionsButtonActive: {
     borderColor: CHECKED,
-    backgroundColor: '#17375D',
+    backgroundColor: COLORS.EXAM_DETAILS_ACTION_ACTIVE,
   },
 
   actionsMenuOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.20)',
+    backgroundColor: COLORS.EXAM_ACTIONS_OVERLAY,
   },
 
   actionsDropdown: {
@@ -583,7 +585,7 @@ export default StyleSheet.create({
 
     elevation: 12,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 6,
@@ -604,7 +606,7 @@ export default StyleSheet.create({
   },
 
   actionsDropdownItemPressed: {
-    backgroundColor: '#1D4A73',
+    backgroundColor: COLORS.EXAM_DETAILS_ACTION_PRESSED,
   },
 
   actionsDropdownItemText: {
@@ -615,16 +617,16 @@ export default StyleSheet.create({
 
   actionsDropdownDeactivateItem: {
     marginBottom: 0,
-    borderColor: '#EF4444',
-    backgroundColor: '#EF4444',
+    borderColor: COLORS.DANGER,
+    backgroundColor: COLORS.DANGER,
   },
 
   actionsDropdownDeactivatePressed: {
-    backgroundColor: '#B91C1C',
+    backgroundColor: COLORS.DANGER_PRESSED,
   },
 
   actionsDropdownDeactivateText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 14,
     fontWeight: '900',
   },
@@ -640,13 +642,13 @@ export default StyleSheet.create({
   },
 
   evaluationIconBoxSuccess: {
-    backgroundColor: 'rgba(34, 197, 94, 0.14)',
-    borderColor: 'rgba(34, 197, 94, 0.55)',
+    backgroundColor: COLORS.EXAM_PUBLISHED_BG,
+    borderColor: COLORS.EXAM_EVALUATION_SUCCESS_BORDER,
   },
 
   evaluationIconBoxPending: {
-    backgroundColor: 'rgba(239, 68, 68, 0.14)',
-    borderColor: 'rgba(239, 68, 68, 0.55)',
+    backgroundColor: COLORS.DANGER_BG,
+    borderColor: COLORS.EXAM_EVALUATION_ERROR_BORDER,
   },
 
   evaluationIcon: {
@@ -656,11 +658,11 @@ export default StyleSheet.create({
   },
 
   evaluationIconSuccess: {
-    color: '#22C55E',
+    color: COLORS.CTA,
   },
 
   evaluationIconPending: {
-    color: '#EF4444',
+    color: COLORS.DANGER,
   },
   paperTopRow: {
     flexDirection: 'row',
@@ -676,7 +678,7 @@ export default StyleSheet.create({
   paperInfoItem: {
     flex: 1,
     borderRadius: 9,
-    backgroundColor: 'rgba(20, 43, 73, 0.45)',
+    backgroundColor: COLORS.EXAM_STUDENT_BG,
     paddingHorizontal: 9,
     paddingVertical: 7,
   },
@@ -684,7 +686,7 @@ export default StyleSheet.create({
   scheduleBlock: {
     marginTop: 12,
     borderRadius: 10,
-    backgroundColor: 'rgba(20, 43, 73, 0.42)',
+    backgroundColor: COLORS.NOTIFY_FILTER_BG,
     paddingHorizontal: 10,
     paddingVertical: 9,
   },
@@ -703,18 +705,18 @@ export default StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#38BDF8',
+    backgroundColor: COLORS.EDITOR_BLUE,
     marginRight: 8,
   },
 
   scheduleDotEnd: {
-    backgroundColor: '#818CF8',
+    backgroundColor: COLORS.EXAM_SCHEDULE_END,
   },
 
   scheduleConnector: {
     width: 1,
     height: 10,
-    backgroundColor: 'rgba(148, 163, 184, 0.50)',
+    backgroundColor: COLORS.EXAM_SCHEDULE_CONNECTOR,
     marginLeft: 3.5,
   },
 
@@ -751,13 +753,13 @@ export default StyleSheet.create({
   },
 
   evaluationBadgeSuccess: {
-    borderColor: 'rgba(34, 197, 94, 0.65)',
-    backgroundColor: 'rgba(34, 197, 94, 0.12)',
+    borderColor: COLORS.EXAM_EVALUATION_BADGE_BORDER,
+    backgroundColor: COLORS.EXAM_EVALUATION_BADGE_BG,
   },
 
   evaluationBadgePending: {
-    borderColor: 'rgba(245, 158, 11, 0.65)',
-    backgroundColor: 'rgba(245, 158, 11, 0.12)',
+    borderColor: COLORS.EXAM_EVALUATION_PENDING_BORDER,
+    backgroundColor: COLORS.ACCOUNTS_UNBALANCED_BG,
   },
 
   evaluationBadgeIcon: {
@@ -766,11 +768,11 @@ export default StyleSheet.create({
   },
 
   evaluationBadgeIconSuccess: {
-    color: '#22C55E',
+    color: COLORS.CTA,
   },
 
   evaluationBadgeIconPending: {
-    color: '#F59E0B',
+    color: COLORS.WARNING,
   },
 
   evaluationBadgeText: {
@@ -779,10 +781,10 @@ export default StyleSheet.create({
   },
 
   evaluationBadgeTextSuccess: {
-    color: '#4ADE80',
+    color: COLORS.EXAM_EVALUATED_TEXT,
   },
 
   evaluationBadgeTextPending: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
   },
 });

@@ -1,13 +1,16 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const INPUT = '#0B1C32';
-const BORDER = '#3B7197';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const INPUT = COLORS.CARD_DARK;
+const BORDER = COLORS.BORDER_ACCENT;
+const TEXT = COLORS.PROFILE_TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
 
 export default StyleSheet.create({
+  controlPressed: { opacity: 0.72 },
   screen: { flex: 1, backgroundColor: BG },
   center: {
     flex: 1,
@@ -28,7 +31,12 @@ export default StyleSheet.create({
     padding: 13,
     gap: 8,
   },
-  label: { color: '#E2E8F0', fontSize: 11, fontWeight: '700', marginTop: 10 },
+  label: {
+    color: COLORS.REORDER_TEXT,
+    fontSize: 11,
+    fontWeight: '700',
+    marginTop: 10,
+  },
   input: {
     minHeight: 44,
     color: TEXT,
@@ -51,20 +59,20 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
-  arrow: { color: '#7DD3FC', fontSize: 18 },
+  arrow: { color: COLORS.MGMT_ACCENT, fontSize: 18 },
   bodyText: { color: TEXT, fontSize: 12, flexShrink: 1 },
   subjectCard: {
     marginTop: 7,
     padding: 10,
     backgroundColor: INPUT,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     borderWidth: 1,
     borderRadius: 10,
     gap: 4,
   },
   primaryButton: {
     minHeight: 44,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
@@ -84,21 +92,22 @@ export default StyleSheet.create({
   },
   removeButton: {
     minHeight: 36,
-    backgroundColor: '#DC3545',
+    backgroundColor: COLORS.REORDER_CLOSE_BG,
     borderRadius: 8,
     paddingHorizontal: 12,
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-end',
   },
-  buttonText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  secondaryButtonText: { color: COLORS.TEXT, fontSize: 12, fontWeight: '800' },
+  buttonText: { color: COLORS.BUTTON_TEXT, fontSize: 12, fontWeight: '800' },
   checkboxRow: {
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
     paddingVertical: 4,
   },
-  checkbox: { color: '#7DD3FC', fontSize: 20 },
+  checkbox: { color: COLORS.MGMT_ACCENT, fontSize: 20 },
   sectionHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -112,7 +121,7 @@ export default StyleSheet.create({
     padding: 10,
     backgroundColor: INPUT,
     borderRadius: 9,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     borderWidth: 1,
   },
   studentCard: {
@@ -140,7 +149,7 @@ export default StyleSheet.create({
   modalOverlay: {
     flex: 1,
     justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: COLORS.EXAM_TUTORIAL_OVERLAY,
     padding: 16,
   },
   backdrop: { ...StyleSheet.absoluteFillObject },
@@ -160,7 +169,7 @@ export default StyleSheet.create({
     minHeight: 45,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: COLORS.BORDER,
     backgroundColor: CARD,
     borderRadius: 8,
     marginBottom: 6,
@@ -172,17 +181,17 @@ export default StyleSheet.create({
   },
 
   marksStudentCard: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
     padding: 12,
     gap: 11,
   },
 
   marksAbsentCard: {
-    backgroundColor: 'rgba(100,116,139,0.14)',
-    borderColor: '#64748B',
+    backgroundColor: COLORS.EXAM_TUTORIAL_ABSENT_BG,
+    borderColor: COLORS.CHECKBOX_BORDER,
   },
 
   marksStudentHeader: {
@@ -192,7 +201,7 @@ export default StyleSheet.create({
     gap: 10,
     paddingBottom: 9,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
   },
 
   marksStudentInfo: {
@@ -200,13 +209,13 @@ export default StyleSheet.create({
   },
 
   marksStudentName: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
 
   marksRoll: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     marginTop: 4,
   },
@@ -223,25 +232,25 @@ export default StyleSheet.create({
     width: 20,
     height: 20,
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   absentCheckboxChecked: {
-    backgroundColor: '#60A5FA',
-    borderColor: '#60A5FA',
+    backgroundColor: COLORS.BORDER_SELECTED,
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   absentTick: {
-    color: '#0F172A',
+    color: COLORS.EXAM_TUTORIAL_ABSENT_TICK,
     fontSize: 13,
     fontWeight: '900',
   },
 
   absentLabel: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -258,13 +267,13 @@ export default StyleSheet.create({
   },
 
   subjectMarksName: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
 
   subjectFullMarks: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 9,
     marginTop: 3,
   },
@@ -272,17 +281,17 @@ export default StyleSheet.create({
   studentMarkInput: {
     width: 115,
     minHeight: 42,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     paddingHorizontal: 10,
   },
 
   studentMarkInputDisabled: {
-    backgroundColor: '#111827',
+    backgroundColor: COLORS.EXAM_TUTORIAL_DISABLED_BG,
     opacity: 0.45,
   },
 
@@ -295,7 +304,7 @@ export default StyleSheet.create({
 
   reviewMarksButton: {
     minHeight: 42,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 9,
     justifyContent: 'center',
     alignItems: 'center',
@@ -303,16 +312,16 @@ export default StyleSheet.create({
   },
 
   reviewMarksButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   newEvaluationButton: {
     minHeight: 42,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
     justifyContent: 'center',
     alignItems: 'center',
@@ -320,15 +329,15 @@ export default StyleSheet.create({
   },
 
   newEvaluationButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
 
   marksReviewCard: {
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderRadius: 12,
     padding: 14,
     marginTop: 12,
@@ -336,12 +345,12 @@ export default StyleSheet.create({
   },
 
   reviewSubjectText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
   },
 
   reviewNotice: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
     fontSize: 10,
     lineHeight: 16,
     marginTop: 10,
@@ -353,22 +362,22 @@ export default StyleSheet.create({
   },
 
   confirmTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
 
   confirmDescription: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     lineHeight: 18,
   },
 
   confirmDetailsCard: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     padding: 12,
     gap: 12,
   },
@@ -378,18 +387,18 @@ export default StyleSheet.create({
   },
 
   confirmDetailLabel: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
   },
 
   confirmDetailValue: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
 
   confirmSectionLabel: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     fontWeight: '900',
     marginTop: 5,
@@ -397,16 +406,16 @@ export default StyleSheet.create({
 
   confirmStudentCard: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 12,
     gap: 10,
   },
 
   confirmAbsentCard: {
-    backgroundColor: 'rgba(100,116,139,0.14)',
-    borderColor: '#64748B',
+    backgroundColor: COLORS.EXAM_TUTORIAL_ABSENT_BG,
+    borderColor: COLORS.CHECKBOX_BORDER,
   },
 
   confirmStudentHeader: {
@@ -415,31 +424,31 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingBottom: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#334155',
+    borderBottomColor: COLORS.BORDER,
     gap: 10,
   },
 
   confirmStudentName: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
 
   confirmStudentRoll: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     marginTop: 4,
   },
 
   confirmAbsentBadge: {
     borderRadius: 8,
-    backgroundColor: '#374151',
+    backgroundColor: COLORS.EXAM_TUTORIAL_ABSENT_BADGE,
     paddingHorizontal: 9,
     paddingVertical: 5,
   },
 
   confirmAbsentBadgeText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 9,
     fontWeight: '800',
   },
@@ -452,19 +461,19 @@ export default StyleSheet.create({
   },
 
   confirmSubjectName: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '700',
   },
 
   confirmFullMarks: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 9,
     marginTop: 3,
   },
 
   confirmMarkValue: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '900',
     textAlign: 'right',
@@ -472,7 +481,7 @@ export default StyleSheet.create({
   },
 
   confirmAbsentText: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 12,
   },
 
@@ -489,9 +498,9 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     paddingHorizontal: 14,
   },
 
@@ -500,12 +509,12 @@ export default StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     paddingHorizontal: 14,
   },
 
   confirmButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -519,25 +528,25 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#142B49',
+    borderColor: COLORS.BORDER_ACCENT,
+    backgroundColor: COLORS.CARD_LIGHT,
   },
 
   openMarksheetButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
   readOnlyInput: {
-    backgroundColor: '#101E33',
-    borderColor: '#334155',
-    color: '#CBD5E1',
+    backgroundColor: COLORS.EXAM_TUTORIAL_PANEL,
+    borderColor: COLORS.BORDER,
+    color: COLORS.FIELD_LABEL,
     opacity: 0.75,
   },
 
   readOnlyField: {
-    backgroundColor: '#101E33',
-    borderColor: '#334155',
+    backgroundColor: COLORS.EXAM_TUTORIAL_PANEL,
+    borderColor: COLORS.BORDER,
     opacity: 0.65,
   },
 

@@ -2,8 +2,10 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Linking,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -11,9 +13,13 @@ import {
   View,
 } from 'react-native';
 
-import { api } from '../../../../api/client';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import ReactNativeBlobUtil from 'react-native-blob-util';
+
+import { api, getOrg } from '../../../../api/client';
 import EvaluationQuestionCard from './EvaluationQuestionCard';
-import styles from './HomeworkEvaluationModal.styles';
+import styles, { COLORS } from './HomeworkEvaluationModal.styles';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 function formatDate(value) {
   if (!value) return '—';
@@ -29,6 +35,127 @@ function formatDate(value) {
     hour: '2-digit',
     minute: '2-digit',
   });
+}
+
+const getAttachmentName = file => {
+  return String(
+    file?.original_name ||
+      file?.name ||
+      file?.filename ||
+      `homework_attachment_${file?.id || 'file'}`,
+  )
+    .split(/[\\/]/)
+    .pop()
+    .replace(/[^a-zA-Z0-9._() -]/g, '_');
+};
+
+const getAttachmentMime = file => {
+  const name = getAttachmentName(file).toLowerCase();
+
+  const declared = String(
+    file?.mime_type || file?.mime || file?.content_type || '',
+  ).toLowerCase();
+
+  if (declared && declared !== 'application/octet-stream') {
+    return declared;
+  }
+
+  if (/\.jpe?g$/.test(name)) return 'image/jpeg';
+  if (/\.png$/.test(name)) return 'image/png';
+  if (/\.webp$/.test(name)) return 'image/webp';
+  if (/\.gif$/.test(name)) return 'image/gif';
+  if (/\.pdf$/.test(name)) return 'application/pdf';
+
+  return 'application/octet-stream';
+};
+
+const extensionForMime = mime => {
+  switch (mime) {
+    case 'image/jpeg':
+      return 'jpg';
+    case 'image/png':
+      return 'png';
+    case 'image/webp':
+      return 'webp';
+    case 'image/gif':
+      return 'gif';
+    case 'application/pdf':
+      return 'pdf';
+    default:
+      return 'bin';
+  }
+};
+
+// Download bytes using the current school's Bearer token.
+async function fetchHomeworkAttachment(homeworkId, file, download = false) {
+  const attachmentId = Number(file?.id);
+
+  if (
+    !Number.isInteger(Number(homeworkId)) ||
+    Number(homeworkId) <= 0 ||
+    !Number.isInteger(attachmentId) ||
+    attachmentId <= 0
+  ) {
+    throw new Error('Invalid homework or attachment ID.');
+  }
+
+  const org = await getOrg();
+
+  if (!org?.code || !org?.base_url) {
+    throw new Error('School configuration is missing.');
+  }
+
+  const authToken = await AsyncStorage.getItem(`auth_token:${org.code}`);
+
+  if (!authToken) {
+    throw new Error('Session expired. Please log in again.');
+  }
+
+  const baseUrl = org.base_url.replace(/\/+$/, '');
+
+  const endpoint =
+    `/api/homeworks/${homeworkId}` +
+    `/attachments/${attachmentId}/stream` +
+    (download ? '?download=1' : '');
+
+  const mime = getAttachmentMime(file);
+  const extension = extensionForMime(mime);
+
+  const result = await ReactNativeBlobUtil.config({
+    fileCache: true,
+    appendExt: extension,
+  }).fetch('GET', `${baseUrl}${endpoint}`, {
+    Authorization: `Bearer ${authToken}`,
+    Accept: '*/*',
+  });
+
+  const info = result.info();
+  const status = Number(info?.status || 0);
+  const contentType = String(
+    info?.headers?.['Content-Type'] || info?.headers?.['content-type'] || '',
+  ).toLowerCase();
+
+  if (
+    status < 200 ||
+    status >= 300 ||
+    contentType.includes('text/html') ||
+    contentType.includes('application/json')
+  ) {
+    try {
+      await ReactNativeBlobUtil.fs.unlink(result.path());
+    } catch (_) {}
+
+    throw new Error(`Could not load attachment (HTTP ${status}).`);
+  }
+
+  return {
+    path: result.path(),
+    mime:
+      contentType && contentType.split(';')[0] !== 'application/octet-stream'
+        ? contentType.split(';')[0]
+        : mime,
+    name: getAttachmentName(file),
+  };
 }
 
 export default function HomeworkEvaluationModal({
@@ -56,6 +183,9 @@ export default function HomeworkEvaluationModal({
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState('');
   const [detailError, setDetailError] = useState('');
+  const [previewFile, setPreviewFile] = useState(null);
+  const [openingAttachmentId, setOpeningAttachmentId] = useState(null);
+  const [downloadingAttachmentId, setDownloadingAttachmentId] = useState(null);
 
   // Initial Homework API calls
   useEffect(() => {
@@ -238,6 +368,146 @@ export default function HomeworkEvaluationModal({
     }
   }
 
+  async function handleOpenHomeworkAttachment(file) {
+    const attachmentId = Number(file?.id);
+
+    if (openingAttachmentId != null) return;
+
+    try {
+      setOpeningAttachmentId(attachmentId);
+
+      const result = await fetchHomeworkAttachment(homeworkId, file, false);
+
+      if (result.mime.startsWith('image/')) {
+        setPreviewFile({
+          uri: `file://${result.path}`,
+          path: result.path,
+          name: result.name,
+        });
+        return;
+      }
+
+      // PDF / other document:
+      // open the cached local file with an installed viewer.
+      if (Platform.OS === 'android') {
+        try {
+          await ReactNativeBlobUtil.android.actionViewIntent(
+            result.path,
+            result.mime,
+          );
+        } finally {
+          // Keep cached file until the external viewer
+          // has had an opportunity to open it.
+        }
+      } else {
+        Alert.alert(
+          'Preview',
+          'This file type does not have an in-app preview.',
+        );
+      }
+    } catch (error) {
+      Alert.alert(
+        'Open Attachment',
+        error?.message || 'Could not open attachment.',
+      );
+    } finally {
+      setOpeningAttachmentId(null);
+    }
+  }
+
+  async function closeImagePreview() {
+    const oldFile = previewFile;
+
+    setPreviewFile(null);
+
+    if (oldFile?.path) {
+      try {
+        await ReactNativeBlobUtil.fs.unlink(oldFile.path);
+      } catch (_) {}
+    }
+  }
+
+  async function handleDownloadHomeworkAttachment(file) {
+    const attachmentId = Number(file?.id);
+
+    if (downloadingAttachmentId != null) return;
+
+    let tempPath = null;
+
+    try {
+      setDownloadingAttachmentId(attachmentId);
+
+      if (Platform.OS !== 'android') {
+        throw new Error(
+          'This download method is currently configured for Android.',
+        );
+      }
+
+      const result = await fetchHomeworkAttachment(homeworkId, file, true);
+
+      tempPath = result.path;
+
+      const originalName = result.name;
+      const extension = extensionForMime(result.mime);
+
+      const safeName = /\.[a-z0-9]{1,8}$/i.test(originalName)
+        ? originalName
+        : `${originalName}.${extension}`;
+
+      // Avoid replacing an earlier download.
+      const uniqueName = `${homeworkId}_${attachmentId}_${Date.now()}_${safeName}`;
+
+      if (Platform.Version >= 29) {
+        // Android 10+: save to public Downloads via MediaStore.
+
+        const savedUri =
+          await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
+            {
+              name: uniqueName,
+              parentFolder: 'HomeWork',
+              mimeType: result.mime,
+            },
+            'Download',
+            result.path,
+          );
+
+        console.log('[HOMEWORK DOWNLOAD SAVED]', {
+          uri: savedUri,
+          fileName: uniqueName,
+        });
+
+        Alert.alert('Download Complete', 'File saved to Downloads / HomeWork.');
+      } else {
+        // Android 9 and below:
+        // Keep a persistent app-specific local copy.
+        // Public Downloads access needs an additional
+        // legacy storage-permission implementation.
+        const destination =
+          `${ReactNativeBlobUtil.fs.dirs.DocumentDir}/` + uniqueName;
+
+        await ReactNativeBlobUtil.fs.cp(result.path, destination);
+
+        Alert.alert(
+          'Download Complete',
+          'File saved to the app local storage.',
+        );
+      }
+    } catch (error) {
+      Alert.alert(
+        'Download Failed',
+        error?.message || 'Could not download attachment.',
+      );
+    } finally {
+      if (tempPath) {
+        try {
+          await ReactNativeBlobUtil.fs.unlink(tempPath);
+        } catch (_) {}
+      }
+
+      setDownloadingAttachmentId(null);
+    }
+  }
+
   async function saveAttemptNotes() {
     const attemptId = Number(attemptDetail?.attempt?.id);
 
@@ -323,7 +593,7 @@ export default function HomeworkEvaluationModal({
 
         {loading ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color="#60A5FA" />
+            <ActivityIndicator size="large" color={COLORS.BORDER_SELECTED} />
             <Text style={styles.muted}>Loading homework submissions...</Text>
           </View>
         ) : error ? (
@@ -352,18 +622,87 @@ export default function HomeworkEvaluationModal({
                 {attachments.length} attachment(s)
               </Text>
 
-              {attachments.map((file, index) => (
-                <Pressable
-                  key={`homework-attachment-${file.id ?? 'none'}-${index}`}
-                  onPress={() => handleOpenFile(file)}
-                  style={styles.fileButton}
-                >
-                  <Text style={styles.fileText}>
-                    {file.name || 'Homework attachment'}
-                  </Text>
-                  <Text style={styles.fileText}>Open</Text>
-                </Pressable>
-              ))}
+              {attachments.map((file, index) => {
+                const isOpening = openingAttachmentId === Number(file.id);
+
+                const isDownloading =
+                  downloadingAttachmentId === Number(file.id);
+
+                return (
+                  <View
+                    key={`homework-attachment-${file.id ?? 'none'}-${index}`}
+                    style={styles.attachmentRow}
+                  >
+                    <View style={styles.attachmentInfo}>
+                      <MaterialCommunityIcons
+                        name="file-outline"
+                        size={19}
+                        color={COLORS.PRIMARY}
+                      />
+
+                      <Text numberOfLines={2} style={styles.attachmentFileName}>
+                        {file.original_name ||
+                          file.name ||
+                          'Homework attachment'}
+                      </Text>
+                    </View>
+
+                    <View style={styles.attachmentActions}>
+                      <Pressable
+                        disabled={isOpening || isDownloading}
+                        onPress={() => handleOpenHomeworkAttachment(file)}
+                        style={[
+                          styles.attachmentActionButton,
+                          (isOpening || isDownloading) &&
+                            styles.attachmentDisabled,
+                        ]}
+                      >
+                        {isOpening ? (
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.PRIMARY}
+                          />
+                        ) : (
+                          <MaterialCommunityIcons
+                            name="eye-outline"
+                            size={16}
+                            color={COLORS.TEXT}
+                          />
+                        )}
+
+                        <Text style={styles.attachmentActionText}>Open</Text>
+                      </Pressable>
+
+                      <Pressable
+                        disabled={isDownloading || isOpening}
+                        onPress={() => handleDownloadHomeworkAttachment(file)}
+                        style={[
+                          styles.attachmentDownloadButton,
+                          (isDownloading || isOpening) &&
+                            styles.attachmentDisabled,
+                        ]}
+                      >
+                        {isDownloading ? (
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.BUTTON_TEXT}
+                          />
+                        ) : (
+                          <MaterialCommunityIcons
+                            name="download-outline"
+                            size={16}
+                            color={COLORS.BUTTON_TEXT}
+                          />
+                        )}
+
+                        <Text style={styles.attachmentDownloadText}>
+                          Download
+                        </Text>
+                      </Pressable>
+                    </View>
+                  </View>
+                );
+              })}
             </View>
 
             {/* Student Search */}
@@ -371,7 +710,7 @@ export default function HomeworkEvaluationModal({
               value={search}
               onChangeText={setSearch}
               placeholder="Search student..."
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor={COLORS.MUTED}
               style={styles.searchInput}
             />
 
@@ -424,7 +763,10 @@ export default function HomeworkEvaluationModal({
                 </Text>
 
                 {loadingDetail ? (
-                  <ActivityIndicator size="large" color="#60A5FA" />
+                  <ActivityIndicator
+                    size="large"
+                    color={COLORS.BORDER_SELECTED}
+                  />
                 ) : detailError ? (
                   <Text style={styles.errorText}>{detailError}</Text>
                 ) : attemptDetail ? (
@@ -483,7 +825,7 @@ export default function HomeworkEvaluationModal({
                         value={notesForParent}
                         onChangeText={setNotesForParent}
                         placeholder="Optional"
-                        placeholderTextColor="#8091AA"
+                        placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
                         editable={!savingAttemptNotes}
                         multiline
                         textAlignVertical="top"
@@ -498,7 +840,7 @@ export default function HomeworkEvaluationModal({
                         value={notesForStudent}
                         onChangeText={setNotesForStudent}
                         placeholder="Optional"
-                        placeholderTextColor="#8091AA"
+                        placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
                         editable={!savingAttemptNotes}
                         multiline
                         textAlignVertical="top"
@@ -514,7 +856,7 @@ export default function HomeworkEvaluationModal({
                             savingAttemptNotes && { opacity: 0.5 },
                           ]}
                         >
-                          <Text style={styles.attemptNotesButtonText}>
+                          <Text style={styles.attemptNotesCloseText}>
                             Close
                           </Text>
                         </Pressable>
@@ -528,7 +870,10 @@ export default function HomeworkEvaluationModal({
                           ]}
                         >
                           {savingAttemptNotes ? (
-                            <ActivityIndicator size="small" color="#FFFFFF" />
+                            <ActivityIndicator
+                              size="small"
+                              color={COLORS.BUTTON_TEXT}
+                            />
                           ) : (
                             <Text style={styles.attemptNotesButtonText}>
                               Save Notes
@@ -542,6 +887,34 @@ export default function HomeworkEvaluationModal({
               </View>
             )}
           </ScrollView>
+        )}
+
+        {/* In-app image preview */}
+        {previewFile && (
+          <View style={styles.imagePreviewOverlay}>
+            <View style={styles.imagePreviewHeader}>
+              <Text numberOfLines={1} style={styles.imagePreviewTitle}>
+                {previewFile.name}
+              </Text>
+
+              <Pressable
+                onPress={closeImagePreview}
+                style={styles.imagePreviewClose}
+              >
+                <MaterialCommunityIcons
+                  name="close"
+                  size={23}
+                  color={COLORS.TEXT}
+                />
+              </Pressable>
+            </View>
+
+            <Image
+              source={{ uri: previewFile.uri }}
+              style={styles.imagePreviewImage}
+              resizeMode="contain"
+            />
+          </View>
         )}
       </View>
     </Modal>

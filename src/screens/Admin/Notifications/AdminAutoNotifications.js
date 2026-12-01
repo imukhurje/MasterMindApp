@@ -21,7 +21,7 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../api/client';
-import styles from './AdminAutoNotifications.styles';
+import styles, { COLORS } from './AdminAutoNotifications.styles';
 
 const PER_PAGE = 20;
 
@@ -50,7 +50,7 @@ function FilterDropdown({ value, options, onChange, placeholder }) {
         <MaterialCommunityIcons
           name={open ? 'chevron-up' : 'chevron-down'}
           size={20}
-          color="#F8FAFC"
+          color={COLORS.TEXT}
         />
       </Pressable>
 
@@ -846,7 +846,7 @@ export default function AdminAutoNotifications() {
   if (initialLoading) {
     return (
       <View style={styles.centered}>
-        <ActivityIndicator size="large" color="#7DD3FC" />
+        <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
         <Text style={styles.mutedText}>Loading auto notifications...</Text>
       </View>
     );
@@ -880,7 +880,7 @@ export default function AdminAutoNotifications() {
           value={searchText}
           onChangeText={setSearchText}
           placeholder="Search name or template..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={COLORS.SEARCH_MUTED}
           autoCorrect={false}
           style={styles.searchInput}
           returnKeyType="search"
@@ -893,7 +893,9 @@ export default function AdminAutoNotifications() {
           </Pressable>
 
           <Pressable onPress={clearFilters} style={styles.secondaryButton}>
-            <Text style={styles.actionText}>Clear</Text>
+            <Text style={[styles.actionText, styles.secondaryButtonText]}>
+              Clear
+            </Text>
           </Pressable>
 
           <Pressable
@@ -914,11 +916,15 @@ export default function AdminAutoNotifications() {
                   gap: 7,
                 }}
               >
-                <ActivityIndicator size="small" color="#FFFFFF" />
-                <Text style={styles.actionText}>Running...</Text>
+                <ActivityIndicator size="small" color={COLORS.SECONDARY_TEXT} />
+                <Text style={[styles.actionText, styles.secondaryButtonText]}>
+                  Running...
+                </Text>
               </View>
             ) : (
-              <Text style={styles.actionText}>Run Now</Text>
+              <Text style={[styles.actionText, styles.secondaryButtonText]}>
+                Run Now
+              </Text>
             )}
           </Pressable>
         </View>
@@ -931,7 +937,11 @@ export default function AdminAutoNotifications() {
             pressed && { opacity: 0.75 },
           ]}
         >
-          <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="plus"
+            size={18}
+            color={COLORS.BUTTON_TEXT}
+          />
           <Text style={styles.actionText}>Add Notification</Text>
         </Pressable>
       </View>
@@ -948,7 +958,7 @@ export default function AdminAutoNotifications() {
       <View style={styles.tableCard}>
         {rulesLoading ? (
           <View style={styles.emptyState}>
-            <ActivityIndicator color="#7DD3FC" size="large" />
+            <ActivityIndicator color={COLORS.NOTIFY_CHECKED} size="large" />
             <Text style={styles.mutedText}>Loading rules...</Text>
           </View>
         ) : filteredRules.length === 0 ? (
@@ -1003,7 +1013,7 @@ export default function AdminAutoNotifications() {
                       <MaterialCommunityIcons
                         name="pencil"
                         size={18}
-                        color="#FFFFFF"
+                        color={COLORS.BUTTON_TEXT}
                       />
                     </Pressable>
 
@@ -1020,12 +1030,15 @@ export default function AdminAutoNotifications() {
                       ]}
                     >
                       {deletingRuleId === Number(rule.id) ? (
-                        <ActivityIndicator size="small" color="#FFFFFF" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <MaterialCommunityIcons
                           name="delete-outline"
                           size={19}
-                          color="#FFFFFF"
+                          color={COLORS.BUTTON_TEXT}
                         />
                       )}
                     </Pressable>
@@ -1090,7 +1103,7 @@ export default function AdminAutoNotifications() {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#F8FAFC"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
@@ -1109,7 +1122,7 @@ export default function AdminAutoNotifications() {
                   value={notificationName}
                   onChangeText={setNotificationName}
                   placeholder="e.g. Birthday greeting"
-                  placeholderTextColor="#8193AD"
+                  placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                   style={styles.addFormInput}
                 />
               </View>
@@ -1129,7 +1142,7 @@ export default function AdminAutoNotifications() {
                   <MaterialCommunityIcons
                     name={eventDropdownOpen ? 'chevron-up' : 'chevron-down'}
                     size={21}
-                    color="#E2E8F0"
+                    color={COLORS.REORDER_TEXT}
                   />
                 </Pressable>
 
@@ -1155,7 +1168,7 @@ export default function AdminAutoNotifications() {
                           <MaterialCommunityIcons
                             name="check"
                             size={18}
-                            color="#7DD3FC"
+                            color={COLORS.NOTIFY_CHECKED}
                           />
                         )}
                       </Pressable>
@@ -1187,7 +1200,7 @@ export default function AdminAutoNotifications() {
                             setOccasionMonthDay(cleaned.slice(0, 5));
                           }}
                           placeholder="12-25"
-                          placeholderTextColor="#8193AD"
+                          placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                           keyboardType="numbers-and-punctuation"
                           maxLength={5}
                           style={styles.addFormInput}
@@ -1204,7 +1217,7 @@ export default function AdminAutoNotifications() {
                           value={occasionName}
                           onChangeText={setOccasionName}
                           placeholder="e.g. Christmas"
-                          placeholderTextColor="#8193AD"
+                          placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                           style={styles.addFormInput}
                         />
                       </View>
@@ -1233,7 +1246,7 @@ export default function AdminAutoNotifications() {
                               : 'chevron-down'
                           }
                           size={20}
-                          color="#E2E8F0"
+                          color={COLORS.REORDER_TEXT}
                         />
                       </Pressable>
 
@@ -1266,7 +1279,7 @@ export default function AdminAutoNotifications() {
                                 <MaterialCommunityIcons
                                   name="check"
                                   size={18}
-                                  color="#7DD3FC"
+                                  color={COLORS.NOTIFY_CHECKED}
                                 />
                               )}
                             </Pressable>
@@ -1291,7 +1304,7 @@ export default function AdminAutoNotifications() {
                       placeholder={
                         notificationEvent === 'bill_overdue' ? '7' : '3'
                       }
-                      placeholderTextColor="#8193AD"
+                      placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                       style={styles.addFormInput}
                       maxLength={4}
                     />
@@ -1317,7 +1330,7 @@ export default function AdminAutoNotifications() {
                   value={messageTemplate}
                   onChangeText={setMessageTemplate}
                   placeholder="Write the notification message..."
-                  placeholderTextColor="#8193AD"
+                  placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                   multiline
                   textAlignVertical="top"
                   style={styles.addTemplateInput}
@@ -1368,7 +1381,11 @@ export default function AdminAutoNotifications() {
                         : 'checkbox-blank-outline'
                     }
                     size={22}
-                    color={notificationSendEmail ? '#7DD3FC' : '#94A3B8'}
+                    color={
+                      notificationSendEmail
+                        ? COLORS.NOTIFY_CHECKED
+                        : COLORS.SEARCH_MUTED
+                    }
                   />
 
                   <Text style={styles.addCheckboxLabel}>Send Email</Text>
@@ -1391,7 +1408,11 @@ export default function AdminAutoNotifications() {
                       : 'checkbox-blank-outline'
                   }
                   size={22}
-                  color={notificationActive ? '#7DD3FC' : '#94A3B8'}
+                  color={
+                    notificationActive
+                      ? COLORS.NOTIFY_CHECKED
+                      : COLORS.SEARCH_MUTED
+                  }
                 />
 
                 <Text style={styles.addActiveLabel}>Active</Text>
@@ -1404,7 +1425,11 @@ export default function AdminAutoNotifications() {
                 onPress={closeAddNotificationModal}
                 style={styles.addCancelButton}
               >
-                <Text style={styles.addButtonText}>Cancel</Text>
+                <Text
+                  style={[styles.addButtonText, styles.secondaryButtonText]}
+                >
+                  Cancel
+                </Text>
               </Pressable>
 
               <Pressable
@@ -1419,7 +1444,7 @@ export default function AdminAutoNotifications() {
                 ]}
               >
                 {savingNotification ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.addButtonText}>
                     {editingRuleId !== null

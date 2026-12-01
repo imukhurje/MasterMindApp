@@ -2,28 +2,39 @@
 
 import { StyleSheet } from 'react-native';
 
-const BG = '#081524';
-const CARD = '#102844';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.ADMISSION_BG,
+  CARD: THEME_COLORS.ADMISSION_SURFACE,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+  TEXT: THEME_COLORS.ADMISSION_TITLE,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  BLUE: THEME_COLORS.PROFILE_ACTION,
+  SEARCH_ICON: THEME_COLORS.MUTED,
+  SECONDARY_TEXT: THEME_COLORS.TEXT,
+  PLACEHOLDER: THEME_COLORS.ASSIGN_PLACEHOLDER,
+  SECONDARY_BUTTON: THEME_COLORS.ADMISSION_SECONDARY_BUTTON,
+  CONTROL_BORDER: THEME_COLORS.ADMISSION_CONTROL_BORDER,
+};
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
   },
 
   centeredScreen: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   loadingText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 13,
     marginTop: 10,
   },
@@ -40,10 +51,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
 
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 14,
 
@@ -51,13 +62,13 @@ export default StyleSheet.create({
   },
 
   headerTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 19,
     fontWeight: '900',
   },
 
   headerSubtitle: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 4,
@@ -70,10 +81,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 11,
 
@@ -81,23 +92,23 @@ export default StyleSheet.create({
   },
 
   totalValue: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
     fontSize: 18,
     fontWeight: '900',
   },
 
   totalLabel: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 9,
     fontWeight: '800',
     marginTop: 2,
   },
 
   filtersCard: {
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 14,
 
@@ -107,7 +118,7 @@ export default StyleSheet.create({
   },
 
   filterLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 13,
     fontWeight: '800',
     marginBottom: 6,
@@ -120,10 +131,10 @@ export default StyleSheet.create({
   dropdown: {
     minHeight: 48,
 
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -131,10 +142,10 @@ export default StyleSheet.create({
   },
 
   dropdownContainer: {
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -142,18 +153,18 @@ export default StyleSheet.create({
   },
 
   dropdownItemText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 13,
   },
 
   dropdownSelectedText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '700',
   },
 
   dropdownPlaceholder: {
-    color: '#718096',
+    color: COLORS.PLACEHOLDER,
     fontSize: 13,
   },
 
@@ -163,10 +174,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -176,7 +187,7 @@ export default StyleSheet.create({
   searchInput: {
     flex: 1,
 
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 8,
@@ -192,10 +203,10 @@ export default StyleSheet.create({
 
     alignSelf: 'flex-end',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -205,7 +216,7 @@ export default StyleSheet.create({
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.SECONDARY_TEXT,
     fontSize: 11,
     fontWeight: '900',
     marginLeft: 6,
@@ -221,21 +232,21 @@ export default StyleSheet.create({
   },
 
   listTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
 
   listMeta: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
   admissionCard: {
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 14,
 
@@ -255,14 +266,14 @@ export default StyleSheet.create({
   },
 
   studentName: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 16,
     lineHeight: 21,
     fontWeight: '900',
   },
 
   applicationNo: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 10,
     marginTop: 4,
   },
@@ -281,26 +292,27 @@ export default StyleSheet.create({
   },
 
   statusBadgeText: {
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
 
   admittedBadge: {
-    backgroundColor: '#3A3015',
-    borderColor: '#D99A00',
+    backgroundColor: COLORS.ADMISSION_SCHEDULED_BG,
+    borderColor: COLORS.ADMISSION_SCHEDULED_BORDER,
   },
 
   admittedBadgeText: {
-    color: '#FBBF24',
+    color: COLORS.ADMISSION_LIST_ADMITTED_TEXT,
   },
 
   rejectedBadge: {
-    backgroundColor: '#132743',
-    borderColor: '#4E92C7',
+    backgroundColor: COLORS.ADMISSION_LIST_REJECTED_BG,
+    borderColor: COLORS.CONTROL_BORDER,
   },
 
   rejectedBadgeText: {
-    color: '#DCE7F5',
+    color: COLORS.ADMISSION_LIST_REJECTED_TEXT,
   },
 
   infoBlock: {
@@ -308,22 +320,22 @@ export default StyleSheet.create({
   },
 
   infoText: {
-    color: '#C6D4E8',
+    color: COLORS.ADMISSION_LIST_INFO_TEXT,
     fontSize: 12,
     lineHeight: 19,
     marginBottom: 2,
   },
 
   infoLabel: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontWeight: '800',
   },
 
   declineBox: {
-    backgroundColor: '#2A1820',
+    backgroundColor: COLORS.ADMISSION_DECLINE_BG,
 
     borderWidth: 1,
-    borderColor: '#B9475F',
+    borderColor: COLORS.ADMISSION_DECLINE_BORDER,
 
     borderRadius: 9,
 
@@ -333,13 +345,13 @@ export default StyleSheet.create({
   },
 
   declineLabel: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 10,
     fontWeight: '900',
   },
 
   declineText: {
-    color: '#FDE2E7',
+    color: COLORS.ADMISSION_DECLINE_TEXT,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 3,
@@ -355,10 +367,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 14,
 
@@ -366,24 +378,24 @@ export default StyleSheet.create({
   },
 
   emptyTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 15,
     fontWeight: '900',
     marginTop: 9,
   },
 
   emptyText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
     textAlign: 'center',
     marginTop: 5,
   },
 
   paginationCard: {
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
 
     borderRadius: 12,
 
@@ -393,7 +405,7 @@ export default StyleSheet.create({
   },
 
   paginationInfo: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
     textAlign: 'center',
   },
@@ -414,10 +426,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -425,13 +437,13 @@ export default StyleSheet.create({
   },
 
   pageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.SECONDARY_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   pageNumber: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -455,10 +467,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.BLUE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -468,27 +480,27 @@ export default StyleSheet.create({
   },
 
   completeScheduledButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
     marginLeft: 7,
   },
   submittedBadge: {
-    backgroundColor: '#16334D',
-    borderColor: '#67D1F0',
+    backgroundColor: COLORS.ADMISSION_SUBMITTED_BG,
+    borderColor: COLORS.ADMISSION_SUBMITTED_BORDER,
   },
 
   submittedBadgeText: {
-    color: '#D8F5FF',
+    color: COLORS.ADMISSION_LIST_SUBMITTED_TEXT,
   },
 
   passedBadge: {
-    backgroundColor: '#063F32',
-    borderColor: '#10B981',
+    backgroundColor: COLORS.ADMISSION_PASSED_BG,
+    borderColor: COLORS.ADMISSION_PASSED_BORDER,
   },
 
   passedBadgeText: {
-    color: '#D1FAE5',
+    color: COLORS.ADMISSION_LIST_PASSED_TEXT,
   },
 
   statusActionRow: {
@@ -500,7 +512,7 @@ export default StyleSheet.create({
   },
 
   statusActionLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 11,
     fontWeight: '700',
 
@@ -511,7 +523,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.REORDER_OVERLAY,
 
     paddingHorizontal: 18,
   },
@@ -519,10 +531,10 @@ export default StyleSheet.create({
   allocationModal: {
     width: '100%',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
 
     borderRadius: 16,
 
@@ -530,14 +542,14 @@ export default StyleSheet.create({
   },
 
   allocationModalTitle: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
 
     fontSize: 17,
     fontWeight: '900',
   },
 
   allocationModalSubtitle: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
 
     fontSize: 12,
     lineHeight: 17,
@@ -555,10 +567,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
 
     borderRadius: 11,
 
@@ -569,8 +581,8 @@ export default StyleSheet.create({
   },
 
   allocationOptionSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#173B60',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.SECONDARY_BUTTON,
   },
 
   allocationRadio: {
@@ -581,7 +593,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 2,
-    borderColor: '#93C5FD',
+    borderColor: COLORS.TEXT_ACCENT,
 
     borderRadius: 10,
 
@@ -592,7 +604,7 @@ export default StyleSheet.create({
     width: 10,
     height: 10,
 
-    backgroundColor: '#60A5FA',
+    backgroundColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 5,
   },
@@ -603,14 +615,14 @@ export default StyleSheet.create({
   },
 
   allocationOptionId: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
 
     fontSize: 10,
     fontWeight: '800',
   },
 
   allocationOptionLabel: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
 
     fontSize: 13,
     fontWeight: '800',
@@ -632,7 +644,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -642,7 +654,7 @@ export default StyleSheet.create({
   },
 
   allocationCancelText: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -655,7 +667,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.BLUE,
 
     borderRadius: 10,
 
@@ -663,7 +675,7 @@ export default StyleSheet.create({
   },
 
   allocationConfirmText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -674,7 +686,7 @@ export default StyleSheet.create({
   },
 
   scheduleLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 10,
     fontWeight: '700',
     marginLeft: 6,
@@ -685,7 +697,7 @@ export default StyleSheet.create({
   },
 
   scheduleRollLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 13,
     fontWeight: '800',
@@ -696,25 +708,25 @@ export default StyleSheet.create({
   scheduleRollInput: {
     minHeight: 48,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.CONTROL_BORDER,
 
     borderRadius: 10,
 
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
     fontSize: 14,
 
     paddingHorizontal: 12,
     paddingVertical: 10,
   },
   scheduledBadge: {
-    backgroundColor: '#172E4A',
-    borderColor: '#60A5FA',
+    backgroundColor: COLORS.ADMISSION_LIST_SCHEDULED_BG,
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   scheduledBadgeText: {
-    color: '#DBEAFE',
+    color: COLORS.ADMISSION_LIST_SCHEDULED_TEXT,
   },
 });

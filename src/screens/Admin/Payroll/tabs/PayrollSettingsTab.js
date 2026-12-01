@@ -17,7 +17,7 @@ import SalaryHeadModal from '../modals/SalaryHeadModal';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './PayrollTabs.styles';
+import styles, { COLORS } from './PayrollTabs.styles';
 import StaffSalarySettings from './StaffSalarySettings';
 import GeneralPayrollSettings from './GeneralPayrollSettings';
 const BASE = '/api/plugins/financial-accounting/simplified-payroll';
@@ -372,12 +372,16 @@ export default function PayrollSettingsTab({
           value={search}
           onChangeText={setSearch}
           placeholder="Name, code, type"
-          placeholderTextColor="#718096"
+          placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
           style={styles.input}
         />
 
         <Pressable onPress={openAddSalaryHead} style={styles.primaryButton}>
-          <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="plus"
+            size={18}
+            color={COLORS.BUTTON_TEXT}
+          />
 
           <Text style={styles.primaryButtonText}>Add Head</Text>
         </Pressable>
@@ -443,7 +447,7 @@ export default function PayrollSettingsTab({
                 <MaterialCommunityIcons
                   name="pencil-outline"
                   size={16}
-                  color="#E2E8F0"
+                  color={COLORS.REORDER_TEXT}
                 />
 
                 <Text style={styles.outlineButtonText}>Edit</Text>
@@ -459,12 +463,16 @@ export default function PayrollSettingsTab({
                 ]}
               >
                 {updatingHeadActiveId === item.id ? (
-                  <ActivityIndicator size="small" color="#E2E8F0" />
+                  <ActivityIndicator size="small" color={COLORS.REORDER_TEXT} />
                 ) : (
                   <MaterialCommunityIcons
                     name={item.is_active ? 'cancel' : 'check-circle-outline'}
                     size={16}
-                    color={item.is_active ? '#FCA5A5' : '#6EE7B7'}
+                    color={
+                      item.is_active
+                        ? COLORS.DANGER_LIGHT
+                        : COLORS.ACCOUNTS_STATUS_TEXT
+                    }
                   />
                 )}
 

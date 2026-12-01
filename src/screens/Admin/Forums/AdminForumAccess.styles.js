@@ -1,52 +1,30 @@
 import { StyleSheet } from 'react-native';
-
-const BG = '#0F172A';
-const CARD = '#112441';
-const CARD_DARK = '#08172D';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
-
+  screen: { flex: 1, backgroundColor: COLORS.BG },
   centeredScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
   },
-
-  loadingText: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 10,
-  },
-
+  loadingText: { color: COLORS.TEXT_LIGHT, fontSize: 11, marginTop: 10 },
   headerSection: {
     paddingHorizontal: 14,
     paddingTop: 14,
     paddingBottom: 14,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59, 113, 151, 0.45)',
+    borderBottomColor: COLORS.EXAM_COUNT_DIVIDER,
   },
-
-  pageTitle: {
-    color: TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
+  pageTitle: { color: COLORS.PROFILE_TEXT, fontSize: 16, fontWeight: '900' },
   pageSubtitle: {
-    color: '#C6D7ED',
+    color: COLORS.FORUM_SUBTITLE,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 7,
   },
-
   filtersRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -55,68 +33,48 @@ export default StyleSheet.create({
     paddingTop: 10,
     paddingBottom: 8,
   },
-
   searchInput: {
     flex: 1,
     minHeight: 44,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: CARD,
-    color: TEXT,
+    backgroundColor: COLORS.FORUM_LIST_CARD,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 11,
     paddingHorizontal: 11,
   },
-
   filterButton: {
     width: 165,
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderRadius: 9,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.FORUM_LIST_CARD,
     paddingHorizontal: 10,
   },
-
   filterButtonText: {
     flex: 1,
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 10,
     fontWeight: '700',
   },
-
-  filterArrow: {
-    color: TEXT,
-    fontSize: 13,
-  },
-
-  resultSummary: {
-    paddingHorizontal: 12,
-    paddingBottom: 5,
-  },
-
-  resultSummaryText: {
-    color: MUTED,
-    fontSize: 9,
-  },
-
-  listContent: {
-    paddingBottom: 20,
-  },
-
+  filterArrow: { color: COLORS.PROFILE_TEXT, fontSize: 13 },
+  resultSummary: { paddingHorizontal: 12, paddingBottom: 5 },
+  resultSummaryText: { color: COLORS.TEXT_LIGHT, fontSize: 9 },
+  listContent: { paddingBottom: 20 },
   userRow: {
     minHeight: 82,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59, 113, 151, 0.32)',
-    backgroundColor: 'rgba(17, 36, 65, 0.58)',
+    borderBottomColor: COLORS.ACCOUNTS_BANK_DIVIDER,
+    backgroundColor: COLORS.FORUM_USER_ROW_BG,
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-
   avatar: {
     width: 42,
     height: 42,
@@ -124,176 +82,117 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 21,
-    backgroundColor: '#66C4E2',
+    backgroundColor: COLORS.FORUM_CLASS_AVATAR,
     marginRight: 11,
   },
-
-  avatarText: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '900',
-  },
-
-  userContent: {
-    flex: 1,
-    minWidth: 0,
-    paddingRight: 8,
-  },
-
-  userName: {
-    color: TEXT,
-    fontSize: 12,
-    fontWeight: '900',
-  },
-
-  userEmail: {
-    color: MUTED,
-    fontSize: 9,
-    marginTop: 3,
-  },
-
+  avatarText: { color: COLORS.BUTTON_TEXT, fontSize: 13, fontWeight: '900' },
+  userContent: { flex: 1, minWidth: 0, paddingRight: 8 },
+  userName: { color: COLORS.PROFILE_TEXT, fontSize: 12, fontWeight: '900' },
+  userEmail: { color: COLORS.TEXT_LIGHT, fontSize: 9, marginTop: 3 },
   roleBadge: {
     alignSelf: 'flex-start',
     borderRadius: 8,
-    backgroundColor: 'rgba(34, 211, 238, 0.15)',
+    backgroundColor: COLORS.FORUM_ROLE_BG,
     paddingHorizontal: 6,
     paddingVertical: 3,
     marginTop: 5,
   },
-
   roleBadgeText: {
-    color: '#67D1F0',
+    color: COLORS.REFRESH_INDICATOR,
     fontSize: 7,
     fontWeight: '900',
   },
-
   accessButton: {
     minWidth: 74,
     minHeight: 38,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderRadius: 9,
-    backgroundColor: 'rgba(20, 43, 73, 0.60)',
+    backgroundColor: COLORS.HOMEWORK_PREVIEW_BG,
     paddingHorizontal: 12,
   },
-
   unblockButton: {
-    borderColor: '#F59E0B',
-    backgroundColor: 'rgba(245, 158, 11, 0.10)',
+    borderColor: COLORS.WARNING,
+    backgroundColor: COLORS.ACCOUNTS_SUPPLIER_PENDING_BG,
   },
-
   accessButtonText: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
-
   modalOverlay: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 18,
-    backgroundColor: 'rgba(0, 0, 0, 0.68)',
+    backgroundColor: COLORS.HOMEWORK_STUDENT_OVERLAY,
   },
-
-  modalBackdrop: {
-    ...StyleSheet.absoluteFillObject,
-  },
-
+  modalBackdrop: { ...StyleSheet.absoluteFillObject },
   filterModal: {
     width: '100%',
     maxWidth: 360,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 14,
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.QUIZ_QUESTION_CARD,
     padding: 12,
   },
-
   modalTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     fontWeight: '900',
     marginBottom: 10,
   },
-
   filterOption: {
     minHeight: 46,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.50)',
+    borderColor: COLORS.FORUM_FILTER_BORDER,
     borderRadius: 8,
     paddingHorizontal: 10,
     marginBottom: 6,
   },
-
   filterOptionSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.NOTIFY_AUTO_FILTER_SELECTED,
   },
-
-  filterOptionText: {
-    flex: 1,
-    color: TEXT,
-    fontSize: 11,
-  },
-
-  filterOptionTextSelected: {
-    fontWeight: '900',
-  },
-
+  filterOptionText: { flex: 1, color: COLORS.PROFILE_TEXT, fontSize: 11 },
+  filterOptionTextSelected: { fontWeight: '900' },
   filterCheck: {
-    color: '#60A5FA',
+    color: COLORS.BORDER_SELECTED,
     fontSize: 14,
     fontWeight: '900',
   },
-
   modalCloseButton: {
     minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 8,
     marginTop: 4,
   },
-
   modalCloseButtonText: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 10,
     fontWeight: '800',
   },
-
-  emptyListContent: {
-    flexGrow: 1,
-  },
-
+  emptyListContent: { flexGrow: 1 },
   emptyState: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
   },
-
   emptyStateTitle: {
-    color: TEXT,
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     fontWeight: '900',
   },
-
-  emptyStateText: {
-    color: MUTED,
-    fontSize: 10,
-    marginTop: 5,
-  },
-
-  controlPressed: {
-    opacity: 0.72,
-  },
-  controlDisabled: {
-    opacity: 0.45,
-  },
+  emptyStateText: { color: COLORS.TEXT_LIGHT, fontSize: 10, marginTop: 5 },
+  controlPressed: { opacity: 0.72 },
+  controlDisabled: { opacity: 0.45 },
 });

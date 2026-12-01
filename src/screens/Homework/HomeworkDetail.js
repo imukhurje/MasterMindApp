@@ -192,7 +192,7 @@ export default function HomeworkDetail() {
     Number.isFinite(dueTimestamp) &&
     (Number.isFinite(countdown) ? countdown <= 0 : dueTimestamp <= Date.now());
 
-  const isReadOnly = submitted || dueOver;
+  const isReadOnly = submitted || pane?.attempt?.locked === true || dueOver;
 
   const [newUploads, setNewUploads] = useState([]);
   const [answerFiles, setAnswerFiles] = useState([]);
@@ -462,13 +462,30 @@ export default function HomeworkDetail() {
 
       setPane(p || {});
       setAttachments(parseAttachments(atts));
+
+      const attemptStatus = String(p?.attempt?.status || '')
+        .trim()
+        .toLowerCase();
+
       const alreadySubmitted =
+        attemptStatus === 'submitted' ||
+        attemptStatus === 'evaluated' ||
+        p?.attempt?.locked === true ||
+        Boolean(p?.attempt?.submitted_at) ||
         p?.is_submitted === true ||
         p?.is_submitted === 1 ||
         Boolean(p?.submitted_at) ||
         String(p?.status || '').toLowerCase() === 'submitted';
 
       setSubmitted(alreadySubmitted);
+
+      console.log('[HOMEWORK ATTEMPT STATE]', {
+        homeworkId: id,
+        attemptId: p?.attempt?.id,
+        attemptStatus,
+        locked: p?.attempt?.locked,
+        alreadySubmitted,
+      });
 
       await fetchAnswerFiles();
 
@@ -787,7 +804,7 @@ export default function HomeworkDetail() {
   if (busy) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -836,7 +853,7 @@ export default function HomeworkDetail() {
               ]}
             >
               {saving ? (
-                <ActivityIndicator />
+                <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
               ) : (
                 <Text style={styles.actionButtonText}>Save All</Text>
               )}
@@ -859,7 +876,7 @@ export default function HomeworkDetail() {
               ]}
             >
               {submitting ? (
-                <ActivityIndicator color={BG} />
+                <ActivityIndicator color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.submitButtonText}>Submit Homework</Text>
               )}
@@ -1273,7 +1290,7 @@ export default function HomeworkDetail() {
                         editable={!isReadOnly}
                         multiline
                         placeholder="Type your answer…"
-                        placeholderTextColor="#64748B"
+                        placeholderTextColor={COLORS.PLACEHOLDER}
                         style={[
                           styles.subjectiveInput,
 

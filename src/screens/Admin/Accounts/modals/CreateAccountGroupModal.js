@@ -12,7 +12,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './CreateAccountGroupModal.styles';
+import styles, { COLORS } from './CreateAccountGroupModal.styles';
 
 const CATEGORY_OPTIONS = [
   {
@@ -70,7 +70,11 @@ function SelectionModal({
             <Text style={styles.selectionTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.selectionClose}>
-              <MaterialCommunityIcons name="close" size={20} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={20}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -101,7 +105,7 @@ function SelectionModal({
                   <MaterialCommunityIcons
                     name="check"
                     size={20}
-                    color="#7DD3FC"
+                    color={COLORS.CYAN}
                   />
                 )}
               </Pressable>
@@ -210,7 +214,7 @@ export default function CreateAccountGroupModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -225,7 +229,7 @@ export default function CreateAccountGroupModal({
                     onChangeText={setCode}
                     autoCapitalize="characters"
                     placeholder="DEBTORS"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.input}
                   />
                 </View>
@@ -237,7 +241,7 @@ export default function CreateAccountGroupModal({
                     value={name}
                     onChangeText={setName}
                     placeholder="Debtors"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.input}
                   />
                 </View>
@@ -256,7 +260,7 @@ export default function CreateAccountGroupModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MUTED}
                     />
                   </Pressable>
                 </View>
@@ -273,7 +277,7 @@ export default function CreateAccountGroupModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MUTED}
                     />
                   </Pressable>
                 </View>
@@ -298,12 +302,15 @@ export default function CreateAccountGroupModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="plus-circle-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 

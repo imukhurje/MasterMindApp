@@ -1,39 +1,25 @@
-// src/screens/Admin/Attendance/AdminAttendanceReports.styles.js
-
 import { StyleSheet } from 'react-native';
-
-const BG = '#081524';
-const CARD = '#102844';
-const CARD_DARK = '#09192D';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3E79A8';
-const PRIMARY = '#3B82F6';
-
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
+const {
+  ADMISSION_BG: BG,
+  ADMISSION_SURFACE: CARD,
+  ATTENDANCE_CARD_DARK: CARD_DARK,
+  PROFILE_TEXT: TEXT,
+  TEXT_LIGHT: MUTED,
+  CLASSWORK_BORDER: BORDER,
+  ACTION: PRIMARY,
+} = COLORS;
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
-
+  screen: { flex: 1, backgroundColor: BG },
   centeredScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: BG,
   },
-
-  loadingText: {
-    color: MUTED,
-    fontSize: 13,
-    marginTop: 10,
-  },
-
-  listContent: {
-    padding: 12,
-    paddingBottom: 24,
-  },
-
+  loadingText: { color: MUTED, fontSize: 13, marginTop: 10 },
+  listContent: { padding: 12, paddingBottom: 24 },
   filterCard: {
     backgroundColor: CARD,
     borderWidth: 1,
@@ -41,13 +27,7 @@ export default StyleSheet.create({
     borderRadius: 15,
     padding: 14,
   },
-
-  pageTitle: {
-    color: TEXT,
-    fontSize: 18,
-    fontWeight: '900',
-  },
-
+  pageTitle: { color: TEXT, fontSize: 18, fontWeight: '900' },
   pageSubtitle: {
     color: MUTED,
     fontSize: 12,
@@ -55,306 +35,162 @@ export default StyleSheet.create({
     marginTop: 4,
     marginBottom: 6,
   },
-
-  filterSection: {
-    marginTop: 12,
-  },
-
+  filterSection: { marginTop: 12 },
   filterLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 13,
     fontWeight: '700',
     marginBottom: 6,
   },
-
   selectBox: {
     minHeight: 50,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
-    backgroundColor: '#0C2039',
-
+    backgroundColor: COLORS.ATTENDANCE_SELECT_BG,
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 13,
   },
-
-  selectText: {
-    flex: 1,
-    color: TEXT,
-    fontSize: 14,
-    paddingRight: 8,
-  },
-
+  selectText: { flex: 1, color: TEXT, fontSize: 14, paddingRight: 8 },
   summaryCard: {
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 15,
-
     padding: 14,
-
     marginTop: 12,
     marginBottom: 16,
   },
-
   summaryTopRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
   },
-
-  summaryClass: {
-    color: TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
-  summaryRange: {
-    color: MUTED,
-    fontSize: 12,
-    marginTop: 4,
-  },
-
+  summaryClass: { color: TEXT, fontSize: 16, fontWeight: '900' },
+  summaryRange: { color: MUTED, fontSize: 12, marginTop: 4 },
   totalClassBadge: {
     minWidth: 78,
-
     alignItems: 'center',
-
-    backgroundColor: '#0C2039',
-
+    backgroundColor: COLORS.ATTENDANCE_SELECT_BG,
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 10,
     paddingVertical: 8,
-
     marginLeft: 10,
   },
-
-  totalClassValue: {
-    color: TEXT,
-    fontSize: 18,
-    fontWeight: '900',
-  },
-
-  totalClassLabel: {
-    color: MUTED,
-    fontSize: 9,
-    marginTop: 2,
-  },
-
+  totalClassValue: { color: TEXT, fontSize: 18, fontWeight: '900' },
+  totalClassLabel: { color: MUTED, fontSize: 9, marginTop: 2 },
   rangeText: {
-    color: '#C6D5E8',
+    color: COLORS.ATTENDANCE_RANGE_TEXT,
     fontSize: 12,
     marginTop: 12,
   },
-
   downloadButton: {
     minHeight: 44,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
     backgroundColor: PRIMARY,
-
     borderRadius: 10,
-
     marginTop: 14,
   },
-
   downloadButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
     marginLeft: 6,
   },
-
   studentsHeading: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     marginBottom: 10,
   },
-
-  studentsTitle: {
-    color: TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
+  studentsTitle: { color: TEXT, fontSize: 16, fontWeight: '900' },
   studentCountBadge: {
     minWidth: 32,
     height: 28,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 999,
-
     paddingHorizontal: 8,
   },
-
-  studentCountText: {
-    color: TEXT,
-    fontSize: 11,
-    fontWeight: '900',
-  },
-
+  studentCountText: { color: TEXT, fontSize: 11, fontWeight: '900' },
   studentCard: {
     backgroundColor: CARD_DARK,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 13,
-
     padding: 13,
   },
-
   studentTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-
   studentIdentity: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     minWidth: 0,
   },
-
   rollBadge: {
     width: 42,
     height: 42,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#1D426B',
-
+    backgroundColor: COLORS.ATTENDANCE_ROLL_BG,
     borderRadius: 10,
-
     marginRight: 10,
   },
-
-  rollBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '900',
-  },
-
-  studentText: {
-    flex: 1,
-    minWidth: 0,
-  },
-
-  studentName: {
-    color: TEXT,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-
-  classText: {
-    color: MUTED,
-    fontSize: 11,
-    marginTop: 4,
-  },
-
-  percentBadge: {
-    alignItems: 'flex-end',
-    marginLeft: 8,
-  },
-
+  rollBadgeText: { color: TEXT, fontSize: 14, fontWeight: '900' },
+  studentText: { flex: 1, minWidth: 0 },
+  studentName: { color: TEXT, fontSize: 14, fontWeight: '900' },
+  classText: { color: MUTED, fontSize: 11, marginTop: 4 },
+  percentBadge: { alignItems: 'flex-end', marginLeft: 8 },
   percentValue: {
-    color: '#67D1F0',
+    color: COLORS.REFRESH_INDICATOR,
     fontSize: 16,
     fontWeight: '900',
   },
-
-  percentLabel: {
-    color: MUTED,
-    fontSize: 9,
-    marginTop: 2,
-  },
-
+  percentLabel: { color: MUTED, fontSize: 9, marginTop: 2 },
   studentStatsRow: {
     flexDirection: 'row',
-
     borderTopWidth: 1,
-    borderTopColor: 'rgba(62,121,168,0.30)',
-
+    borderTopColor: COLORS.NOTIFY_AUTO_DIVIDER,
     marginTop: 12,
     paddingTop: 10,
   },
-
-  studentStat: {
-    flex: 1,
-  },
-
-  studentStatLabel: {
-    color: MUTED,
-    fontSize: 10,
-  },
-
+  studentStat: { flex: 1 },
+  studentStatLabel: { color: MUTED, fontSize: 10 },
   studentStatValue: {
     color: TEXT,
     fontSize: 14,
     fontWeight: '900',
     marginTop: 3,
   },
-
-  separator: {
-    height: 9,
-  },
-
+  separator: { height: 9 },
   reportLoading: {
     flexDirection: 'row',
     alignItems: 'center',
-
     paddingVertical: 12,
   },
-
-  reportLoadingText: {
-    color: MUTED,
-    fontSize: 12,
-    marginLeft: 8,
-  },
-
+  reportLoadingText: { color: MUTED, fontSize: 12, marginLeft: 8 },
   emptyCard: {
     alignItems: 'center',
-
     backgroundColor: CARD_DARK,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 13,
-
     padding: 24,
   },
-
-  emptyTitle: {
-    color: TEXT,
-    fontSize: 14,
-    fontWeight: '900',
-    marginTop: 8,
-  },
-
+  emptyTitle: { color: TEXT, fontSize: 14, fontWeight: '900', marginTop: 8 },
   emptyText: {
     color: MUTED,
     fontSize: 11,
@@ -362,97 +198,53 @@ export default StyleSheet.create({
     textAlign: 'center',
     marginTop: 5,
   },
-
   modalOverlay: {
     flex: 1,
-
     justifyContent: 'center',
-
-    backgroundColor: 'rgba(2,8,23,0.82)',
-
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
     paddingHorizontal: 18,
   },
-
   modalCard: {
     width: '100%',
     maxHeight: '72%',
-
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 15,
-
     overflow: 'hidden',
   },
-
   modalHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     paddingHorizontal: 14,
     paddingVertical: 12,
-
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(62,121,168,0.35)',
+    borderBottomColor: COLORS.CLASSWORK_DIVIDER,
   },
-
-  modalTitle: {
-    color: TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
+  modalTitle: { color: TEXT, fontSize: 16, fontWeight: '900' },
   modalClose: {
     width: 34,
     height: 34,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderRadius: 8,
-
-    backgroundColor: '#183A5C',
+    backgroundColor: COLORS.NOTIFY_SELECTED_BG,
   },
-
-  optionList: {
-    maxHeight: 430,
-  },
-
+  optionList: { maxHeight: 430 },
   optionRow: {
     minHeight: 52,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     paddingHorizontal: 14,
     paddingVertical: 10,
-
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(62,121,168,0.22)',
+    borderBottomColor: COLORS.ATTENDANCE_OPTION_DIVIDER,
   },
-
-  optionRowSelected: {
-    backgroundColor: 'rgba(59,130,246,0.15)',
-  },
-
-  optionText: {
-    flex: 1,
-
-    color: TEXT,
-
-    fontSize: 13,
-  },
-
-  optionTextSelected: {
-    color: '#BFDBFE',
-    fontWeight: '900',
-  },
-
-  controlPressed: {
-    opacity: 0.72,
-  },
+  optionRowSelected: { backgroundColor: COLORS.ATTENDANCE_SELECTED_BG },
+  optionText: { flex: 1, color: TEXT, fontSize: 13 },
+  optionTextSelected: { color: COLORS.DOCUMENT_LINK, fontWeight: '900' },
+  controlPressed: { opacity: 0.72 },
+  controlDisabled: { opacity: 0.45 },
 });

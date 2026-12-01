@@ -1,11 +1,19 @@
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BG: '#081321',
-  CARD: '#102742',
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-  BORDER: '#376D99',
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  CARD_DARK: THEME_COLORS.MGMT_CARD_DARK,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  PRIMARY: THEME_COLORS.ACTION,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
 };
 
 export default StyleSheet.create({
@@ -36,10 +44,10 @@ export default StyleSheet.create({
 
     gap: 8,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -51,7 +59,7 @@ export default StyleSheet.create({
   searchInput: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 13,
 
@@ -71,7 +79,7 @@ export default StyleSheet.create({
   },
 
   listSummaryHint: {
-    color: '#67D1F0',
+    color: COLORS.REFRESH_INDICATOR,
     fontSize: 9,
   },
 
@@ -81,10 +89,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0C1B30',
+    backgroundColor: COLORS.BILLING_STUDENT_ROW,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -105,7 +113,7 @@ export default StyleSheet.create({
   },
 
   studentMeta: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 10,
 
@@ -121,7 +129,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#67D1F0',
+    backgroundColor: COLORS.REFRESH_INDICATOR,
   },
 
   emptyCard: {
@@ -160,7 +168,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -168,7 +176,7 @@ export default StyleSheet.create({
   },
 
   loadMoreText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -187,7 +195,7 @@ export default StyleSheet.create({
   },
   detailsScreen: {
     flex: 1,
-    backgroundColor: '#081321',
+    backgroundColor: COLORS.MGMT_BG,
   },
 
   detailsContent: {
@@ -206,7 +214,7 @@ export default StyleSheet.create({
     gap: 6,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -216,7 +224,7 @@ export default StyleSheet.create({
   },
 
   backToStudentsText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -240,14 +248,14 @@ export default StyleSheet.create({
   },
 
   detailsStudentName: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 16,
     fontWeight: '900',
   },
 
   detailsStudentMeta: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 11,
 
@@ -263,7 +271,7 @@ export default StyleSheet.create({
 
     gap: 5,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 10,
 
@@ -271,7 +279,7 @@ export default StyleSheet.create({
   },
 
   addStudentChargeText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -280,13 +288,13 @@ export default StyleSheet.create({
   detailsDivider: {
     height: 1,
 
-    backgroundColor: 'rgba(55,109,153,0.45)',
+    backgroundColor: COLORS.QUESTION_FILTER_DIVIDER,
 
     marginVertical: 16,
   },
 
   detailsSectionTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
@@ -297,7 +305,7 @@ export default StyleSheet.create({
   },
 
   detailsSectionDescription: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 10,
     lineHeight: 15,
@@ -315,10 +323,10 @@ export default StyleSheet.create({
 
     gap: 10,
 
-    backgroundColor: '#0C1B30',
+    backgroundColor: COLORS.BILLING_STUDENT_ROW,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 10,
 
@@ -348,24 +356,24 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#67D1F0',
+    borderColor: COLORS.REFRESH_INDICATOR,
 
     borderRadius: 2,
   },
 
   chargeCheckboxChecked: {
-    backgroundColor: '#67D1F0',
+    backgroundColor: COLORS.REFRESH_INDICATOR,
   },
 
   studentChargeName: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
   },
 
   studentChargeCycle: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
 
@@ -374,7 +382,7 @@ export default StyleSheet.create({
 
   studentChargeAmountBadge: {
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 999,
 
@@ -383,7 +391,7 @@ export default StyleSheet.create({
   },
 
   studentChargeAmountText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '700',
@@ -391,7 +399,7 @@ export default StyleSheet.create({
 
   studentChargesEmpty: {
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 10,
 
@@ -403,7 +411,7 @@ export default StyleSheet.create({
   additionalChargesEmpty: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 10,
 
@@ -415,16 +423,16 @@ export default StyleSheet.create({
   },
 
   studentChargesEmptyText: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 11,
     textAlign: 'center',
   },
   additionalChargeCard: {
-    backgroundColor: '#0C1B30',
+    backgroundColor: COLORS.BILLING_STUDENT_ROW,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 10,
 
@@ -459,7 +467,7 @@ export default StyleSheet.create({
     gap: 5,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -467,7 +475,7 @@ export default StyleSheet.create({
   },
 
   additionalChargeEditText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -482,7 +490,7 @@ export default StyleSheet.create({
 
     gap: 5,
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 9,
 
@@ -490,7 +498,7 @@ export default StyleSheet.create({
   },
 
   additionalChargeDeleteText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -503,7 +511,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.76)',
+    backgroundColor: COLORS.BILLING_MODAL_OVERLAY,
 
     paddingHorizontal: 10,
     paddingVertical: 22,
@@ -513,10 +521,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '94%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 15,
 
@@ -533,11 +541,11 @@ export default StyleSheet.create({
     paddingHorizontal: 15,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   studentChargeModalTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 16,
     fontWeight: '900',
@@ -550,7 +558,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -561,7 +569,7 @@ export default StyleSheet.create({
   },
 
   studentChargeFieldLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     fontWeight: '700',
@@ -576,10 +584,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -589,7 +597,7 @@ export default StyleSheet.create({
   studentChargePickerValue: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
   },
@@ -597,7 +605,7 @@ export default StyleSheet.create({
   studentChargePickerPlaceholder: {
     flex: 1,
 
-    color: '#94A3B8',
+    color: COLORS.MUTED,
 
     fontSize: 12,
   },
@@ -605,10 +613,10 @@ export default StyleSheet.create({
   studentChargeCatalogPanel: {
     marginTop: 4,
 
-    backgroundColor: '#102A49',
+    backgroundColor: COLORS.BILLING_PICKER_BG,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -627,7 +635,7 @@ export default StyleSheet.create({
     paddingHorizontal: 11,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(55,109,153,0.35)',
+    borderBottomColor: COLORS.MGMT_DIVIDER,
   },
 
   studentChargeCatalogOptionDisabled: {
@@ -637,24 +645,24 @@ export default StyleSheet.create({
   studentChargeCatalogText: {
     flex: 1,
 
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
   },
 
   studentChargeCatalogTextDisabled: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
   },
 
   newChargeOptionText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
   },
 
   alreadyAttachedText: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
 
     fontSize: 9,
   },
@@ -664,10 +672,10 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -675,7 +683,7 @@ export default StyleSheet.create({
   },
 
   newChargeModeText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '700',
@@ -684,12 +692,12 @@ export default StyleSheet.create({
   studentChargeInput: {
     minHeight: 48,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -701,10 +709,10 @@ export default StyleSheet.create({
   studentChargeDropdown: {
     minHeight: 48,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -712,22 +720,22 @@ export default StyleSheet.create({
   },
 
   studentChargeDropdownContainer: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
   },
 
   studentChargeDropdownSelected: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
   },
 
   studentChargeDropdownItem: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
   },
@@ -750,7 +758,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -760,7 +768,7 @@ export default StyleSheet.create({
   },
 
   studentChargeCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -773,7 +781,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -781,14 +789,14 @@ export default StyleSheet.create({
   },
 
   studentChargeSaveText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
   },
 
   studentChargeDropdownPlaceholder: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 12,
   },
 });

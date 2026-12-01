@@ -1,117 +1,76 @@
-// src/screens/Admin/Billing/AdminBillingPaymentDetails.styles.js
-
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
 
-const COLORS = {
-  BG: '#081321',
-  CARD: '#102742',
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-  BORDER: '#376D99',
-  PRIMARY: '#3B82F6',
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  CARD_DARK: THEME_COLORS.MGMT_CARD_DARK,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  PRIMARY: THEME_COLORS.ACTION,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
 };
-
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: COLORS.BG,
-  },
-
-  content: {
-    padding: 14,
-  },
-
+  screen: { flex: 1, backgroundColor: COLORS.BG },
+  content: { padding: 14 },
   centeredScreen: {
     flex: 1,
     backgroundColor: COLORS.BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  loadingText: {
-    color: COLORS.MUTED,
-    fontSize: 12,
-    marginTop: 9,
-  },
-
+  loadingText: { color: COLORS.MUTED, fontSize: 12, marginTop: 9 },
   headerCard: {
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 15,
     padding: 14,
     marginBottom: 12,
   },
-
-  headerTop: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-
-  studentName: {
-    color: COLORS.TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
-  studentMeta: {
-    color: COLORS.MUTED,
-    fontSize: 11,
-    marginTop: 4,
-  },
-
+  headerTop: { flexDirection: 'row', alignItems: 'flex-start' },
+  studentName: { color: COLORS.TEXT, fontSize: 16, fontWeight: '900' },
+  studentMeta: { color: COLORS.MUTED, fontSize: 11, marginTop: 4 },
   billingMonth: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 11,
     fontWeight: '700',
     marginTop: 9,
   },
-
   missingBadge: {
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 999,
-    backgroundColor: '#10253E',
+    backgroundColor: COLORS.BILLING_CHIP_BG,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },
-
   missingBadgeText: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 9,
     fontWeight: '800',
   },
-
   billStatusBadge: {
     borderWidth: 1,
     borderRadius: 999,
     paddingHorizontal: 9,
     paddingVertical: 5,
   },
-
   paidBadge: {
-    backgroundColor: '#123D32',
-    borderColor: '#22C55E',
+    backgroundColor: COLORS.BILLING_PAID_BG,
+    borderColor: COLORS.CTA,
   },
-
   unpaidBadge: {
-    backgroundColor: '#3B2A10',
-    borderColor: '#F59E0B',
+    backgroundColor: COLORS.BILLING_UNPAID_BG,
+    borderColor: COLORS.WARNING,
   },
-
-  billStatusText: {
-    fontSize: 9,
-    fontWeight: '900',
-  },
-
-  paidText: {
-    color: '#86EFAC',
-  },
-
-  unpaidText: {
-    color: '#FBBF24',
-  },
-
+  billStatusText: { fontSize: 9, fontWeight: '900' },
+  paidText: { color: COLORS.SUCCESS_TEXT },
+  unpaidText: { color: COLORS.WARNING_TEXT },
   detailCard: {
     backgroundColor: COLORS.CARD,
     borderWidth: 1,
@@ -120,78 +79,51 @@ export default StyleSheet.create({
     padding: 13,
     marginBottom: 12,
   },
-
   sectionTitle: {
     color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '900',
     marginBottom: 10,
   },
-
   emptyDescription: {
     color: COLORS.MUTED,
     fontSize: 11,
     lineHeight: 17,
     marginBottom: 12,
   },
-
   chargeRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 10,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#294B69',
+    borderBottomColor: COLORS.MGMT_BORDER_SOFT,
   },
-
-  chargeCaption: {
-    flex: 1,
-    color: '#DCE7F5',
-    fontSize: 11,
-  },
-
-  chargeAmount: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '800',
-  },
-
+  chargeCaption: { flex: 1, color: COLORS.MGMT_TEXT_SECONDARY, fontSize: 11 },
+  chargeAmount: { color: COLORS.TEXT, fontSize: 11, fontWeight: '800' },
   totalRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingTop: 13,
   },
-
-  totalLabel: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '900',
-  },
-
-  totalValue: {
-    color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '900',
-  },
-
+  totalLabel: { color: COLORS.TEXT, fontSize: 14, fontWeight: '900' },
+  totalValue: { color: COLORS.TEXT, fontSize: 15, fontWeight: '900' },
   infoBox: {
     flexDirection: 'row',
     gap: 8,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
     padding: 11,
     marginTop: 12,
   },
-
   infoText: {
     flex: 1,
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 10,
     lineHeight: 16,
   },
-
   primaryButton: {
     minHeight: 44,
     alignItems: 'center',
@@ -200,362 +132,212 @@ export default StyleSheet.create({
     borderRadius: 9,
     marginTop: 13,
   },
-
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-
   metaRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 10,
     paddingVertical: 6,
   },
-
-  metaLabel: {
-    color: COLORS.MUTED,
-    fontSize: 10,
-  },
-
+  metaLabel: { color: COLORS.MUTED, fontSize: 10 },
   metaValue: {
     flex: 1,
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 10,
     fontWeight: '700',
     textAlign: 'right',
   },
-
   divider: {
     height: 1,
-    backgroundColor: '#294B69',
+    backgroundColor: COLORS.MGMT_BORDER_SOFT,
     marginVertical: 11,
   },
-
-  controlPressed: {
-    opacity: 0.72,
-  },
-
-  controlDisabled: {
-    opacity: 0.45,
-  },
-
+  controlPressed: { opacity: 0.72 },
+  controlDisabled: { opacity: 0.45 },
   billActionsCard: {
     backgroundColor: COLORS.CARD,
-
     borderWidth: 1,
     borderColor: COLORS.BORDER,
-
     borderRadius: 15,
-
     padding: 13,
-
     marginBottom: 12,
   },
-
   billActionButton: {
     minHeight: 46,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 8,
-
-    backgroundColor: '#143657',
-
+    backgroundColor: COLORS.BILLING_ACTION_BG,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 14,
-
     marginBottom: 9,
   },
-
-  billActionButtonText: {
-    color: '#FFFFFF',
-
-    fontSize: 12,
-    fontWeight: '900',
-  },
-
+  billActionButtonText: { color: COLORS.TEXT, fontSize: 12, fontWeight: '900' },
   regenerateDisabledButton: {
-    backgroundColor: '#102238',
-
-    borderColor: '#3D526B',
+    backgroundColor: COLORS.BILLING_DISABLED_BG,
+    borderColor: COLORS.BILLING_DISABLED_BORDER,
   },
-
   regenerateDisabledText: {
-    color: '#94A3B8',
-
+    color: THEME_COLORS.MUTED,
     fontSize: 12,
     fontWeight: '900',
   },
-
   paidInfoBox: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-
     gap: 8,
-
     marginTop: 3,
-
-    backgroundColor: 'rgba(34, 197, 94, 0.08)',
-
+    backgroundColor: COLORS.BILLING_PAID_INFO_BG,
     borderWidth: 1,
-    borderColor: 'rgba(34, 197, 94, 0.35)',
-
+    borderColor: COLORS.BILLING_PAID_INFO_BORDER,
     borderRadius: 10,
-
     padding: 10,
   },
-
   paidInfoText: {
     flex: 1,
-
-    color: '#BBF7D0',
-
+    color: COLORS.BILLING_PAID_INFO_TEXT,
     fontSize: 10,
     lineHeight: 15,
   },
   markPaidButton: {
     minHeight: 46,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 8,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 10,
-
     paddingHorizontal: 14,
-
     marginBottom: 9,
   },
-
   markPaidButtonText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-
   regenerateButton: {
     minHeight: 46,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 8,
-
-    backgroundColor: '#143657',
-
+    backgroundColor: COLORS.BILLING_ACTION_BG,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 14,
   },
-
-  regenerateButtonText: {
-    color: '#FFFFFF',
-
-    fontSize: 12,
-    fontWeight: '900',
-  },
-
+  regenerateButtonText: { color: COLORS.TEXT, fontSize: 12, fontWeight: '900' },
   markPaidBackdrop: {
     flex: 1,
-
     justifyContent: 'center',
-
-    backgroundColor: 'rgba(0,0,0,0.75)',
-
+    backgroundColor: COLORS.OVERLAY,
     paddingHorizontal: 14,
   },
-
   markPaidModal: {
     width: '100%',
-
-    backgroundColor: '#102742',
-
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 15,
-
     padding: 14,
   },
-
   markPaidHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     marginBottom: 14,
   },
-
-  markPaidTitle: {
-    color: '#FFFFFF',
-
-    fontSize: 17,
-    fontWeight: '900',
-  },
-
+  markPaidTitle: { color: COLORS.TEXT, fontSize: 17, fontWeight: '900' },
   markPaidCloseButton: {
     width: 38,
     height: 38,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#EF4444',
-
+    backgroundColor: COLORS.DANGER,
     borderRadius: 10,
   },
-
   markPaidDescription: {
-    color: '#C7D4E6',
-
+    color: COLORS.BILLING_PAID_DESCRIPTION,
     fontSize: 12,
     lineHeight: 18,
-
     marginBottom: 13,
   },
-
   markPaidLabel: {
-    color: '#DCE7F5',
-
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 12,
     fontWeight: '700',
-
     marginBottom: 6,
     marginTop: 8,
   },
-
   markPaidDropdown: {
     minHeight: 49,
-
-    backgroundColor: '#102844',
-
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 12,
   },
-
   markPaidDropdownContainer: {
-    backgroundColor: '#0B1C32',
-
+    backgroundColor: THEME_COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     overflow: 'hidden',
   },
-
-  markPaidSelectedText: {
-    color: '#F8FAFC',
-
-    fontSize: 13,
-  },
-
-  markPaidItemText: {
-    color: '#F8FAFC',
-
-    fontSize: 13,
-  },
-
-  markPaidPlaceholder: {
-    color: '#718096',
-
-    fontSize: 13,
-  },
-
+  markPaidSelectedText: { color: COLORS.PROFILE_TEXT, fontSize: 13 },
+  markPaidItemText: { color: COLORS.PROFILE_TEXT, fontSize: 13 },
+  markPaidPlaceholder: { color: COLORS.MGMT_EMPTY_ICON, fontSize: 13 },
   markPaidHelp: {
-    color: '#AFC0D8',
-
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     lineHeight: 15,
-
     marginTop: 6,
   },
-
   markPaidInput: {
     minHeight: 48,
-
-    color: '#FFFFFF',
-
-    backgroundColor: '#102844',
-
+    color: COLORS.TEXT,
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 12,
-
     fontSize: 13,
   },
-
   markPaidActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-
     marginTop: 18,
   },
-
   markPaidCancelButton: {
     minHeight: 44,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 17,
-
     marginRight: 8,
   },
-
-  markPaidCancelText: {
-    color: '#FFFFFF',
-
-    fontSize: 12,
-    fontWeight: '900',
-  },
-
+  markPaidCancelText: { color: COLORS.TEXT, fontSize: 12, fontWeight: '900' },
   markPaidConfirmButton: {
     minWidth: 105,
     minHeight: 44,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 10,
-
     paddingHorizontal: 17,
   },
-
   markPaidConfirmText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },

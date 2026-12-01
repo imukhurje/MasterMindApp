@@ -14,6 +14,7 @@ import {
 } from 'react-native';
 
 import { useFocusEffect } from '@react-navigation/native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -23,28 +24,39 @@ import { api, absoluteUrl, getToken } from '../../../api/client';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
 import SalaryCalculationTab from './tabs/SalaryCalculationTab';
+
 import StaffAdvanceTab from './tabs/StaffAdvanceTab';
+
 import PayrollSettingsTab from './tabs/PayrollSettingsTab';
+
 import RepaymentAdjustmentModal from './modals/RepaymentAdjustmentModal';
+
 import NewAdvanceModal from './modals/NewAdvanceModal';
+
 import SalaryCalculationModal from './modals/SalaryCalculationModal';
+
 import PayrollRunReviewModal from './modals/PayrollRunReviewModal';
 
-import styles from './AdminPayroll.styles';
+import styles, { COLORS } from './AdminPayroll.styles';
 
 const BASE = '/api/plugins/financial-accounting/simplified-payroll';
 
 const MAIN_TABS = [
   {
     key: 'salary_calculation',
+
     label: 'Salary Calculation',
   },
+
   {
     key: 'staff_advance',
+
     label: 'Staff-wise Advance',
   },
+
   {
     key: 'settings',
+
     label: 'Settings',
   },
 ];
@@ -52,14 +64,19 @@ const MAIN_TABS = [
 const SETTINGS_TABS = [
   {
     key: 'heads',
+
     label: 'Salary Heads',
   },
+
   {
     key: 'staff_salary',
+
     label: 'Staff Salary',
   },
+
   {
     key: 'general',
+
     label: 'General',
   },
 ];
@@ -73,6 +90,7 @@ function formatMoney(value, symbol = '₹') {
 
   return `${symbol}${amount.toLocaleString('en-IN', {
     minimumFractionDigits: 2,
+
     maximumFractionDigits: 2,
   })}`;
 }
@@ -81,9 +99,13 @@ export default function AdminPayroll({ navigation }) {
   const insets = useSafeAreaInsets();
 
   /*
+
    * Screenshot currently shows Settings active,
+
    * so Settings is the default tab.
+
    */
+
   const [activeArea, setActiveArea] = useState('settings');
 
   const [settingsSection, setSettingsSection] = useState('heads');
@@ -105,20 +127,31 @@ export default function AdminPayroll({ navigation }) {
 
   const [payrollSettings, setPayrollSettings] = useState({
     heads: [],
+
     staff: [],
+
     settings: [],
+
     general: null,
   });
 
   const [advancesData, setAdvancesData] = useState({
     staff: [],
+
     advances: [],
+
     balances: [],
+
     net_pay: null,
+
     account_mapping: null,
+
     asset_accounts: [],
+
     bank_accounts: [],
+
     payment_accounts: [],
+
     currency_symbol: '₹',
   });
 
@@ -127,8 +160,11 @@ export default function AdminPayroll({ navigation }) {
 
   const [calculationsData, setCalculationsData] = useState({
     staff: [],
+
     calculations: [],
+
     eligible_period: null,
+
     completed_run: null,
   });
 
@@ -187,6 +223,7 @@ export default function AdminPayroll({ navigation }) {
 
       Alert.alert(
         'Staff Advance',
+
         error?.message || 'Could not load staff advance details.',
       );
 
@@ -206,8 +243,11 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Main initial API calls.
+
          */
+
         const responses = await Promise.allSettled([
           api('/api/me', {
             method: 'GET',
@@ -307,12 +347,19 @@ export default function AdminPayroll({ navigation }) {
         });
 
         /*
+
          * The current API response has Dipak Mondal
+
          * as the first staff member with id 8.
+
          *
+
          * Do not hardcode 8. Use the selected staff
+
          * or the first available staff dynamically.
+
          */
+
         const firstStaffId =
           Number(
             settingsResponse?.staff?.[0]?.id ||
@@ -327,12 +374,19 @@ export default function AdminPayroll({ navigation }) {
           setSelectedAdvanceStaffId(targetStaffId);
 
           /*
+
            * This becomes:
+
            *
+
            * /advances?user_id=8
+
            *
+
            * with the current sample response.
+
            */
+
           await loadSelectedStaffAdvance(targetStaffId);
         }
       } catch (error) {
@@ -340,13 +394,16 @@ export default function AdminPayroll({ navigation }) {
 
         Alert.alert(
           'Payroll',
+
           error?.message || 'Could not load payroll data.',
         );
       } finally {
         setLoading(false);
+
         setRefreshing(false);
       }
     },
+
     [loadSelectedStaffAdvance],
   );
 
@@ -400,6 +457,7 @@ export default function AdminPayroll({ navigation }) {
 
       setPayrollRunReviewData({
         period: response?.period || null,
+
         rows: Array.isArray(response?.rows) ? response.rows : [],
       });
 
@@ -409,6 +467,7 @@ export default function AdminPayroll({ navigation }) {
 
       Alert.alert(
         'Payroll Run Review',
+
         error?.data?.message ||
           error?.response?.data?.message ||
           error?.message ||
@@ -467,6 +526,7 @@ export default function AdminPayroll({ navigation }) {
         setSavingCalculationDraft(false);
       }
     },
+
     [savingCalculationDraft, reloadCalculations],
   );
 
@@ -480,9 +540,13 @@ export default function AdminPayroll({ navigation }) {
         setSettlingCalculation(true);
 
         /*
+
          * Step 1:
+
          * Save/update the draft first.
+
          */
+
         const draftResponse = await api(`${BASE}/calculations/draft`, {
           method: 'POST',
 
@@ -501,18 +565,27 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Step 2:
+
          * Reload calculations after draft save.
+
          */
+
         const afterDraftResponse = await reloadCalculations();
 
         let draftCalculation = draftResponse?.calculation || null;
 
         /*
+
          * Fallback:
+
          * locate the calculation returned by GET
+
          * using employee + salary period.
+
          */
+
         if (!draftCalculation?.id) {
           const calculations = Array.isArray(afterDraftResponse?.calculations)
             ? afterDraftResponse.calculations
@@ -535,11 +608,16 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Step 3:
+
          * Settle the saved calculation.
+
          */
+
         const settleResponse = await api(
           `${BASE}/calculations/${draftCalculation.id}/settle`,
+
           {
             method: 'POST',
 
@@ -564,11 +642,17 @@ export default function AdminPayroll({ navigation }) {
         );
 
         /*
+
          * Step 4 + Step 5:
+
          * Refresh employee advances and calculations.
+
          *
+
          * Do not hardcode user_id=8.
+
          */
+
         const refreshResults = await Promise.allSettled([
           api(`${BASE}/advances?user_id=${encodeURIComponent(settledUserId)}`, {
             method: 'GET',
@@ -583,9 +667,13 @@ export default function AdminPayroll({ navigation }) {
             : null;
 
         /*
+
          * Update advance panel only when that
+
          * employee is currently selected there.
+
          */
+
         if (
           advanceRefresh &&
           Number(selectedAdvanceStaffId) === Number(settledUserId)
@@ -602,6 +690,7 @@ export default function AdminPayroll({ navigation }) {
         setSettlingCalculation(false);
       }
     },
+
     [settlingCalculation, reloadCalculations, selectedAdvanceStaffId],
   );
 
@@ -627,6 +716,7 @@ export default function AdminPayroll({ navigation }) {
 
       await loadSelectedStaffAdvance(id);
     },
+
     [loadSelectedStaffAdvance],
   );
 
@@ -662,6 +752,7 @@ export default function AdminPayroll({ navigation }) {
 
       Alert.alert(
         'Salary Calculation',
+
         error?.data?.message ||
           error?.response?.data?.message ||
           error?.message ||
@@ -682,16 +773,19 @@ export default function AdminPayroll({ navigation }) {
 
       if (!payload?.user_id) {
         Alert.alert('New Advance', 'Please select an employee.');
+
         return;
       }
 
       if (!payload?.amount || Number(payload.amount) <= 0) {
         Alert.alert('New Advance', 'Please enter a valid amount.');
+
         return;
       }
 
       if (!payload?.issued_on) {
         Alert.alert('New Advance', 'Please select the advance date.');
+
         return;
       }
 
@@ -703,6 +797,7 @@ export default function AdminPayroll({ navigation }) {
 
       if (!payload?.reference?.trim()) {
         Alert.alert('New Advance', 'Reference is required.');
+
         return;
       }
 
@@ -713,6 +808,7 @@ export default function AdminPayroll({ navigation }) {
       ) {
         Alert.alert(
           'New Advance',
+
           'First adjustment period and fixed repayment amount are required.',
         );
 
@@ -739,13 +835,19 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Close the modal first.
+
          */
+
         setNewAdvanceVisible(false);
 
         /*
+
          * Keep the same employee selected after refresh.
+
          */
+
         const currentStaffId = Number(payload.user_id);
 
         selectedStaffIdRef.current = currentStaffId;
@@ -753,14 +855,23 @@ export default function AdminPayroll({ navigation }) {
         setSelectedAdvanceStaffId(currentStaffId);
 
         /*
+
          * Refresh the full Payroll workspace.
+
          *
+
          * This reloads:
+
          * - payroll settings
+
          * - advances
+
          * - selected employee advance details
+
          * - calculations
+
          */
+
         await loadWorkspace({
           refresh: true,
         });
@@ -782,7 +893,9 @@ export default function AdminPayroll({ navigation }) {
 
         if (validationErrors) {
           const firstError = Object.values(validationErrors)
+
             .flat()
+
             .find(Boolean);
 
           if (firstError) {
@@ -797,12 +910,14 @@ export default function AdminPayroll({ navigation }) {
         setCreatingAdvance(false);
       }
     },
+
     [creatingAdvance, loadWorkspace],
   );
 
   const reloadPayrollSettings = useCallback(async () => {
     const response = await api(
       '/api/plugins/financial-accounting/simplified-payroll/settings',
+
       {
         method: 'GET',
       },
@@ -856,6 +971,7 @@ export default function AdminPayroll({ navigation }) {
 
         const response = await api(
           `${BASE}/advances/${numericAdvanceId}/repayment-override`,
+
           {
             method: 'PUT',
 
@@ -865,6 +981,7 @@ export default function AdminPayroll({ navigation }) {
 
             body: JSON.stringify({
               repayment_period: repaymentPeriod,
+
               amount: numericAmount.toFixed(2),
             }),
           },
@@ -877,11 +994,17 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Reload the currently selected employee's advances.
+
          *
+
          * Example:
+
          * /advances?user_id=8
+
          */
+
         if (selectedAdvanceStaffId) {
           await loadSelectedStaffAdvance(selectedAdvanceStaffId);
         }
@@ -901,7 +1024,9 @@ export default function AdminPayroll({ navigation }) {
 
         if (validationErrors) {
           const firstError = Object.values(validationErrors)
+
             .flat()
+
             .find(Boolean);
 
           if (firstError) {
@@ -916,9 +1041,12 @@ export default function AdminPayroll({ navigation }) {
         setSavingRepaymentAdjustment(false);
       }
     },
+
     [
       savingRepaymentAdjustment,
+
       selectedAdvanceStaffId,
+
       loadSelectedStaffAdvance,
     ],
   );
@@ -932,6 +1060,7 @@ export default function AdminPayroll({ navigation }) {
       if (!payload?.salary_frequency || !payload?.payroll_starts_on) {
         Alert.alert(
           'Payroll Schedule',
+
           'Salary frequency and payroll start date are required.',
         );
 
@@ -943,6 +1072,7 @@ export default function AdminPayroll({ navigation }) {
 
         const response = await api(
           '/api/plugins/financial-accounting/simplified-payroll/settings/general',
+
           {
             method: 'PUT',
 
@@ -965,17 +1095,26 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Reload payroll settings because the backend
+
          * returns the updated general configuration here.
+
          */
+
         await reloadPayrollSettings();
 
         /*
+
          * Payroll schedule affects eligible calculation
+
          * periods, so calculations should also be refreshed.
+
          */
+
         const calculationsResponse = await api(
           '/api/plugins/financial-accounting/simplified-payroll/calculations',
+
           {
             method: 'GET',
           },
@@ -1012,7 +1151,9 @@ export default function AdminPayroll({ navigation }) {
 
         if (validationErrors) {
           const firstError = Object.values(validationErrors)
+
             .flat()
+
             .find(Boolean);
 
           if (firstError) {
@@ -1027,6 +1168,7 @@ export default function AdminPayroll({ navigation }) {
         setSavingPayrollSchedule(false);
       }
     },
+
     [savingPayrollSchedule, reloadPayrollSettings],
   );
 
@@ -1043,6 +1185,7 @@ export default function AdminPayroll({ navigation }) {
       ) {
         Alert.alert(
           'Advance Account Mapping',
+
           'Receivable, cash, and bank accounts are required.',
         );
 
@@ -1054,6 +1197,7 @@ export default function AdminPayroll({ navigation }) {
 
         const response = await api(
           '/api/plugins/financial-accounting/simplified-payroll/advances/account-mapping',
+
           {
             method: 'PUT',
 
@@ -1078,8 +1222,11 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Immediately update mapping from PUT response.
+
          */
+
         if (response?.account_mapping) {
           setAdvancesData(current => ({
             ...current,
@@ -1089,10 +1236,15 @@ export default function AdminPayroll({ navigation }) {
         }
 
         /*
+
          * Reload advance workspace after mapping change.
+
          *
+
          * Use the currently selected employee.
+
          */
+
         const userId = selectedAdvanceStaffId;
 
         const advancesResponse = await api(
@@ -1101,6 +1253,7 @@ export default function AdminPayroll({ navigation }) {
                 userId,
               )}`
             : '/api/plugins/financial-accounting/simplified-payroll/advances',
+
           {
             method: 'GET',
           },
@@ -1110,6 +1263,7 @@ export default function AdminPayroll({ navigation }) {
 
         Alert.alert(
           'Advance Account Mapping',
+
           'Advance account mapping saved successfully.',
         );
 
@@ -1128,7 +1282,9 @@ export default function AdminPayroll({ navigation }) {
 
         if (validationErrors) {
           const firstError = Object.values(validationErrors)
+
             .flat()
+
             .find(Boolean);
 
           if (firstError) {
@@ -1143,6 +1299,7 @@ export default function AdminPayroll({ navigation }) {
         setSavingAdvanceMapping(false);
       }
     },
+
     [savingAdvanceMapping, selectedAdvanceStaffId],
   );
 
@@ -1174,6 +1331,7 @@ export default function AdminPayroll({ navigation }) {
       if (validLines.length === 0) {
         Alert.alert(
           'Staff Salary',
+
           'Please add at least one salary component.',
         );
 
@@ -1201,6 +1359,7 @@ export default function AdminPayroll({ navigation }) {
 
         const response = await api(
           '/api/plugins/financial-accounting/simplified-payroll/settings/staff-salary-settings',
+
           {
             method: 'POST',
 
@@ -1237,7 +1396,9 @@ export default function AdminPayroll({ navigation }) {
 
         if (validationErrors) {
           const firstError = Object.values(validationErrors)
+
             .flat()
+
             .find(Boolean);
 
           if (firstError) {
@@ -1252,6 +1413,7 @@ export default function AdminPayroll({ navigation }) {
         setSavingStaffSalarySetting(false);
       }
     },
+
     [savingStaffSalarySetting, reloadPayrollSettings],
   );
 
@@ -1263,6 +1425,7 @@ export default function AdminPayroll({ navigation }) {
         await loadCalculations();
       }
     },
+
     [loadCalculations],
   );
 
@@ -1273,6 +1436,7 @@ export default function AdminPayroll({ navigation }) {
   const totalAdvanceOutstanding = useMemo(() => {
     return advancesData.balances.reduce(
       (total, item) => total + (Number(item?.outstanding_balance) || 0),
+
       0,
     );
   }, [advancesData.balances]);
@@ -1334,6 +1498,7 @@ export default function AdminPayroll({ navigation }) {
       if (!Number.isFinite(payslipId)) {
         Alert.alert(
           'Payslip',
+
           'Payslip is not available for this salary calculation.',
         );
 
@@ -1365,6 +1530,7 @@ export default function AdminPayroll({ navigation }) {
 
         const response = await ReactNativeBlobUtil.config({
           fileCache: true,
+
           appendExt: 'pdf',
         }).fetch('GET', url, headers);
 
@@ -1392,6 +1558,7 @@ export default function AdminPayroll({ navigation }) {
           calculation?.payslip?.slip_number || `Payslip-${payslipId}`,
         )
           .trim()
+
           .replace(/[\\/:*?"<>|]/g, '-');
 
         const fileName = `${slipNumber}.pdf`;
@@ -1401,10 +1568,14 @@ export default function AdminPayroll({ navigation }) {
             await ReactNativeBlobUtil.MediaCollection.copyToMediaStore(
               {
                 name: fileName,
+
                 parentFolder: 'Payroll',
+
                 mimeType: 'application/pdf',
               },
+
               'Download',
+
               tempPath,
             );
 
@@ -1414,6 +1585,7 @@ export default function AdminPayroll({ navigation }) {
 
           Alert.alert(
             'Download Complete',
+
             `Payslip saved in:\n\nDownloads/Payroll\n\n${fileName}`,
           );
 
@@ -1430,6 +1602,7 @@ export default function AdminPayroll({ navigation }) {
 
         Alert.alert(
           'Download Payslip',
+
           error?.message || 'Could not download the payslip.',
         );
       } finally {
@@ -1448,6 +1621,7 @@ export default function AdminPayroll({ navigation }) {
         setDownloadingPayslipId(null);
       }
     },
+
     [downloadingPayslipId],
   );
 
@@ -1489,6 +1663,7 @@ export default function AdminPayroll({ navigation }) {
             }}
             onEditAdvance={advance => {
               // Keep your existing repayment adjustment modal logic here.
+
               setRepaymentAdvanceId?.(Number(advance.id));
             }}
           />
@@ -1521,12 +1696,13 @@ export default function AdminPayroll({ navigation }) {
       <View
         style={[
           styles.loadingContainer,
+
           {
             paddingTop: insets.top,
           },
         ]}
       >
-        <ActivityIndicator size="large" color="#60A5FA" />
+        <ActivityIndicator size="large" color={COLORS.BORDER_SELECTED} />
 
         <Text style={styles.loadingText}>Loading payroll...</Text>
       </View>
@@ -1537,6 +1713,7 @@ export default function AdminPayroll({ navigation }) {
     <View
       style={[
         styles.container,
+
         {
           paddingTop: insets.top,
         },
@@ -1586,6 +1763,7 @@ export default function AdminPayroll({ navigation }) {
                     <Text
                       style={[
                         styles.subTabText,
+
                         active && styles.subTabTextActive,
                       ]}
                     >
@@ -1604,6 +1782,7 @@ export default function AdminPayroll({ navigation }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.bodyScrollContent,
+
           {
             paddingBottom: Math.max(insets.bottom, 18) + 20,
           },
@@ -1616,13 +1795,14 @@ export default function AdminPayroll({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#60A5FA"
-            colors={['#60A5FA']}
+            tintColor={COLORS.BORDER_SELECTED}
+            colors={[COLORS.BORDER_SELECTED]}
           />
         }
       >
         {renderActiveArea()}
       </ScrollView>
+
       <RepaymentAdjustmentModal
         visible={Boolean(repaymentAdvanceId && selectedRepaymentAdvance)}
         advance={selectedRepaymentAdvance}
@@ -1639,6 +1819,7 @@ export default function AdminPayroll({ navigation }) {
         }}
         onSubmit={handleSaveRepaymentAdjustment}
       />
+
       <NewAdvanceModal
         visible={newAdvanceVisible}
         staff={selectedAdvanceStaff}
@@ -1651,6 +1832,7 @@ export default function AdminPayroll({ navigation }) {
         }}
         onSubmit={handleCreateAdvance}
       />
+
       <SalaryCalculationModal
         visible={Boolean(editingCalculation)}
         calculation={editingCalculation}
@@ -1667,6 +1849,7 @@ export default function AdminPayroll({ navigation }) {
         onSaveDraft={handleSaveCalculationDraft}
         onPostSettlement={handlePostSalarySettlement}
       />
+
       <PayrollRunReviewModal
         visible={payrollRunReviewVisible}
         data={payrollRunReviewData}

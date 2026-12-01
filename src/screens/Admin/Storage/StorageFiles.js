@@ -1,5 +1,4 @@
 // src/screens/Admin/Storage/StorageFiles.js
-
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
@@ -12,38 +11,32 @@ import {
 } from 'react-native';
 import { api } from '../../../api/client';
 import LinearGradient from 'react-native-linear-gradient';
+import { COLORS } from '../../../theme/colors';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#94A3B8';
-const BORDER = '#3B7197';
-const DANGER = '#EF4444';
-const DANGER_DARK = '#B91C1C';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER_ACCENT;
+const DANGER = COLORS.DANGER;
+const DANGER_DARK = COLORS.DANGER_PRESSED;
 const PER_PAGE = 20;
-
 function formatBytes(value) {
   const bytes = Number(value || 0);
-
   if (!Number.isFinite(bytes) || bytes <= 0) {
     return '0 B';
   }
-
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
-
   const unitIndex = Math.min(
     Math.floor(Math.log(bytes) / Math.log(1024)),
     units.length - 1,
   );
-
   const size = bytes / 1024 ** unitIndex;
   const decimals = unitIndex === 0 ? 0 : 1;
-
   return `${size.toFixed(decimals)} ${units[unitIndex]}`;
 }
-
-function TrashIcon({ color = '#FFFFFF' }) {
+function TrashIcon({ color = COLORS.BUTTON_TEXT }) {
   return (
     <View
       style={{
@@ -64,7 +57,6 @@ function TrashIcon({ color = '#FFFFFF' }) {
           backgroundColor: color,
         }}
       />
-
       {/* Lid */}
       <View
         style={{
@@ -76,7 +68,6 @@ function TrashIcon({ color = '#FFFFFF' }) {
           backgroundColor: color,
         }}
       />
-
       {/* Bin body */}
       <View
         style={{
@@ -102,7 +93,6 @@ function TrashIcon({ color = '#FFFFFF' }) {
             backgroundColor: color,
           }}
         />
-
         <View
           style={{
             width: 1.5,
@@ -115,7 +105,6 @@ function TrashIcon({ color = '#FFFFFF' }) {
     </View>
   );
 }
-
 export default function StorageFiles() {
   const [files, setFiles] = useState([]);
   const [storageLabel, setStorageLabel] = useState('');
@@ -130,39 +119,31 @@ export default function StorageFiles() {
   const [refreshing, setRefreshing] = useState(false);
   const [changingPage, setChangingPage] = useState(false);
   const [deletingKey, setDeletingKey] = useState(null);
-
   const loadStorageUsage = useCallback(async () => {
     try {
       const response = await api('/api/storage-usage');
-
       setStorageLabel(response?.label?.replace(/^\s*\[|\]\s*$/g, '') || '');
     } catch (error) {
       console.log('Storage usage API error:', error);
       setStorageLabel('');
     }
   }, []);
-
   const loadStorageFiles = useCallback(
     async ({ showInitialLoader = false, showRefreshLoader = false } = {}) => {
       try {
         if (showInitialLoader) {
           setLoading(true);
         }
-
         if (showRefreshLoader) {
           setRefreshing(true);
         }
-
         const response = await api(
           `/api/storage-files?page=${page}&per_page=${PER_PAGE}`,
         );
-
         const responseFiles = Array.isArray(response?.data)
           ? response.data
           : [];
-
         const responseMeta = response?.meta || {};
-
         setFiles(responseFiles);
         setMeta({
           page: Number(responseMeta?.page || page),
@@ -172,7 +153,6 @@ export default function StorageFiles() {
         });
       } catch (error) {
         console.log('Storage files API error:', error);
-
         Alert.alert(
           'Storage files',
           error?.message || 'Could not load storage information.',
@@ -185,46 +165,36 @@ export default function StorageFiles() {
     },
     [page],
   );
-
   useEffect(() => {
     loadStorageUsage();
   }, [loadStorageUsage]);
-
   useEffect(() => {
     loadStorageFiles({ showInitialLoader: page === 1 });
   }, [loadStorageFiles]);
-
   function onRefresh() {
     Promise.all([
       loadStorageUsage(),
       loadStorageFiles({ showRefreshLoader: true }),
     ]).catch(() => {});
   }
-
   function goToPreviousPage() {
     if (changingPage || page <= 1) {
       return;
     }
-
     setChangingPage(true);
     setPage(currentPage => Math.max(currentPage - 1, 1));
   }
-
   function goToNextPage() {
     if (changingPage || page >= meta.last_page) {
       return;
     }
-
     setChangingPage(true);
     setPage(currentPage => Math.min(currentPage + 1, meta.last_page));
   }
-
   async function deleteStorageFile(item) {
     const fileKey = getFileKey(item);
-
     try {
       setDeletingKey(fileKey);
-
       const response = await api('/api/storage-files', {
         method: 'DELETE',
         headers: {
@@ -235,25 +205,20 @@ export default function StorageFiles() {
           path: item?.path,
         }),
       });
-
       const isLastItemOnPage = files.length === 1 && page > 1;
-
       await loadStorageUsage();
-
       if (isLastItemOnPage) {
         setChangingPage(true);
         setPage(currentPage => Math.max(currentPage - 1, 1));
       } else {
         await loadStorageFiles();
       }
-
       Alert.alert(
         'File deleted',
         response?.message || 'The file was deleted successfully.',
       );
     } catch (error) {
       console.log('Delete storage file error:', error);
-
       Alert.alert(
         'Delete failed',
         error?.message || 'The file could not be deleted.',
@@ -262,12 +227,10 @@ export default function StorageFiles() {
       setDeletingKey(null);
     }
   }
-
   function confirmDelete(item) {
     if (deletingKey) {
       return;
     }
-
     Alert.alert(
       'Delete file',
       'Are you sure you want to permanently delete this file? This action cannot be undone.',
@@ -284,17 +247,14 @@ export default function StorageFiles() {
       ],
     );
   }
-
   function getFileKey(file) {
     return `${file?.disk || ''}:${file?.path || ''}`;
   }
-
   function renderFile({ item, index }) {
     const serialNumber = (meta.page - 1) * meta.per_page + index + 1;
     const fileKey = getFileKey(item);
     const isDeleting = deletingKey === fileKey;
     const anotherFileIsDeleting = Boolean(deletingKey) && !isDeleting;
-
     return (
       <View
         style={{
@@ -303,7 +263,7 @@ export default function StorageFiles() {
           borderBottomWidth: 1,
           borderBottomColor: BORDER,
           backgroundColor:
-            index % 2 === 0 ? 'rgba(20, 43, 73, 0.18)' : 'transparent',
+            index % 2 === 0 ? COLORS.STORAGE_ROW_BG : 'transparent',
         }}
       >
         <View
@@ -336,7 +296,6 @@ export default function StorageFiles() {
               {serialNumber}
             </Text>
           </View>
-
           {/* File information */}
           <View
             style={{
@@ -357,7 +316,6 @@ export default function StorageFiles() {
             >
               {item?.name || item?.path || 'Unknown file'}
             </Text>
-
             <View
               style={{
                 flexDirection: 'row',
@@ -371,7 +329,7 @@ export default function StorageFiles() {
                   paddingVertical: 4,
                   paddingHorizontal: 8,
                   borderRadius: 7,
-                  backgroundColor: 'rgba(59, 113, 151, 0.18)',
+                  backgroundColor: COLORS.INFO_BADGE_BG,
                   borderWidth: 1,
                   borderColor: BORDER,
                   marginRight: 8,
@@ -379,7 +337,7 @@ export default function StorageFiles() {
               >
                 <Text
                   style={{
-                    color: '#BFDBFE',
+                    color: COLORS.DOCUMENT_LINK,
                     fontSize: 10,
                     fontWeight: '700',
                     textTransform: 'uppercase',
@@ -388,7 +346,6 @@ export default function StorageFiles() {
                   {item?.disk || 'Unknown'}
                 </Text>
               </View>
-
               <Text
                 style={{
                   color: MUTED,
@@ -400,7 +357,6 @@ export default function StorageFiles() {
               </Text>
             </View>
           </View>
-
           {/* Delete action */}
           <Pressable
             onPress={() => confirmDelete(item)}
@@ -414,9 +370,7 @@ export default function StorageFiles() {
               marginLeft: 6,
               borderRadius: 12,
               opacity: anotherFileIsDeleting ? 0.4 : pressed ? 0.82 : 1,
-
               elevation: 5,
-
               shadowColor: DANGER,
               shadowOffset: {
                 width: 0,
@@ -429,7 +383,9 @@ export default function StorageFiles() {
             {({ pressed }) => (
               <LinearGradient
                 colors={
-                  pressed ? [DANGER_DARK, '#991B1B'] : ['#F87171', DANGER]
+                  pressed
+                    ? [DANGER_DARK, COLORS.STORAGE_DELETE_END]
+                    : [COLORS.STORAGE_DELETE_START, DANGER]
                 }
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
@@ -439,11 +395,11 @@ export default function StorageFiles() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderWidth: 1,
-                  borderColor: 'rgba(255, 255, 255, 0.18)',
+                  borderColor: COLORS.STORAGE_DELETE_BORDER,
                 }}
               >
                 {isDeleting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <TrashIcon />
                 )}
@@ -454,7 +410,6 @@ export default function StorageFiles() {
       </View>
     );
   }
-
   if (loading) {
     return (
       <View
@@ -465,14 +420,13 @@ export default function StorageFiles() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={{ color: MUTED, marginTop: 12 }}>
           Loading storage files...
         </Text>
       </View>
     );
   }
-
   return (
     <View
       style={{
@@ -491,7 +445,6 @@ export default function StorageFiles() {
         >
           Storage files
         </Text>
-
         <Text
           style={{
             color: MUTED,
@@ -501,7 +454,6 @@ export default function StorageFiles() {
         >
           Files stored in the public and private upload areas.
         </Text>
-
         <View
           style={{
             flexDirection: 'row',
@@ -534,7 +486,6 @@ export default function StorageFiles() {
               </Text>
             </View>
           ) : null}
-
           <Text
             style={{
               color: MUTED,
@@ -546,7 +497,6 @@ export default function StorageFiles() {
           </Text>
         </View>
       </View>
-
       <View
         style={{
           flex: 1,
@@ -568,8 +518,8 @@ export default function StorageFiles() {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor={TEXT}
-              colors={[TEXT]}
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
           ListEmptyComponent={
@@ -592,7 +542,6 @@ export default function StorageFiles() {
           }
         />
       </View>
-
       <View
         style={{
           flexDirection: 'row',
@@ -616,17 +565,15 @@ export default function StorageFiles() {
         >
           <Text style={{ color: TEXT, fontWeight: '700' }}>Previous</Text>
         </Pressable>
-
         <View style={{ alignItems: 'center' }}>
           {changingPage ? (
-            <ActivityIndicator size="small" />
+            <ActivityIndicator size="small" color={COLORS.REFRESH_INDICATOR} />
           ) : (
             <Text style={{ color: MUTED, fontSize: 12 }}>
               Page {meta.page} of {meta.last_page}
             </Text>
           )}
         </View>
-
         <Pressable
           onPress={goToNextPage}
           disabled={page >= meta.last_page || changingPage}

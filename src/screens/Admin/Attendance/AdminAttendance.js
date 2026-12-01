@@ -25,7 +25,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminAttendance.styles';
+import styles, { COLORS } from './AdminAttendance.styles';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Calendar } from 'react-native-calendars';
 
@@ -161,7 +161,11 @@ function SelectionModal({
             <Text style={styles.selectionTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.selectionClose}>
-              <MaterialCommunityIcons name="close" size={20} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={20}
+                color={COLORS.TEXT}
+              />
             </Pressable>
           </View>
 
@@ -198,7 +202,7 @@ function SelectionModal({
                     <MaterialCommunityIcons
                       name="check-circle"
                       size={20}
-                      color="#60A5FA"
+                      color={COLORS.BORDER_SELECTED}
                     />
                   ) : null}
                 </Pressable>
@@ -1316,7 +1320,10 @@ export default function AdminAttendance({ navigation }) {
                   ]}
                 >
                   {isOpening ? (
-                    <ActivityIndicator size="small" color="#67D1F0" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.REFRESH_INDICATOR}
+                    />
                   ) : (
                     <Text style={styles.slotChipText}>
                       {slot?.start_time}
@@ -1360,7 +1367,7 @@ export default function AdminAttendance({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading attendance...</Text>
       </View>
@@ -1405,7 +1412,7 @@ export default function AdminAttendance({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.loadMoreButtonText}>Load More</Text>
               )}
@@ -1418,7 +1425,8 @@ export default function AdminAttendance({ navigation }) {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -1449,7 +1457,7 @@ export default function AdminAttendance({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={25}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1483,7 +1491,7 @@ export default function AdminAttendance({ navigation }) {
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={21}
-                    color="#E2E8F0"
+                    color={COLORS.REORDER_TEXT}
                   />
                 </Pressable>
               </View>
@@ -1513,7 +1521,7 @@ export default function AdminAttendance({ navigation }) {
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={21}
-                      color="#E2E8F0"
+                      color={COLORS.REORDER_TEXT}
                     />
                   </Pressable>
                 </View>
@@ -1538,7 +1546,7 @@ export default function AdminAttendance({ navigation }) {
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#E2E8F0"
+                  color={COLORS.REORDER_TEXT}
                 />
               </Pressable>
             </View>
@@ -1558,7 +1566,10 @@ export default function AdminAttendance({ navigation }) {
                   ]}
                 >
                   {loadingTimeslots ? (
-                    <ActivityIndicator size="small" color="#67D1F0" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.REFRESH_INDICATOR}
+                    />
                   ) : (
                     <>
                       <Text
@@ -1578,7 +1589,7 @@ export default function AdminAttendance({ navigation }) {
                       <MaterialCommunityIcons
                         name="chevron-down"
                         size={21}
-                        color="#E2E8F0"
+                        color={COLORS.REORDER_TEXT}
                       />
                     </>
                   )}
@@ -1623,7 +1634,7 @@ export default function AdminAttendance({ navigation }) {
                 ]}
               >
                 {creatingSheet ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.modalCreateText}>Create</Text>
                 )}
@@ -1657,7 +1668,7 @@ export default function AdminAttendance({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={20}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
@@ -1668,29 +1679,29 @@ export default function AdminAttendance({ navigation }) {
               markedDates={{
                 [attendanceDate]: {
                   selected: true,
-                  selectedColor: '#3B82F6',
+                  selectedColor: COLORS.ACTION,
                 },
               }}
               theme={{
-                calendarBackground: '#102844',
+                calendarBackground: COLORS.ADMISSION_SURFACE,
 
-                backgroundColor: '#102844',
+                backgroundColor: COLORS.ADMISSION_SURFACE,
 
-                textSectionTitleColor: '#AFC0D8',
+                textSectionTitleColor: COLORS.TEXT_LIGHT,
 
-                dayTextColor: '#F8FAFC',
+                dayTextColor: COLORS.PROFILE_TEXT,
 
-                monthTextColor: '#F8FAFC',
+                monthTextColor: COLORS.PROFILE_TEXT,
 
-                textDisabledColor: '#51657D',
+                textDisabledColor: COLORS.ATTENDANCE_CALENDAR_DISABLED,
 
-                selectedDayBackgroundColor: '#3B82F6',
+                selectedDayBackgroundColor: COLORS.ACTION,
 
-                selectedDayTextColor: '#FFFFFF',
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-                todayTextColor: '#67D1F0',
+                todayTextColor: COLORS.REFRESH_INDICATOR,
 
-                arrowColor: '#67D1F0',
+                arrowColor: COLORS.REFRESH_INDICATOR,
 
                 textMonthFontWeight: '900',
 

@@ -1,6 +1,8 @@
 // src/screens/Admin/Payroll/tabs/PayrollTabs.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../../theme/colors';
+export { COLORS };
 
 export default StyleSheet.create({
   areaContent: {
@@ -12,9 +14,9 @@ export default StyleSheet.create({
     flexWrap: 'wrap',
     gap: 7,
     padding: 11,
-    backgroundColor: '#102B48',
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 14,
   },
 
@@ -26,51 +28,51 @@ export default StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 9,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
-    backgroundColor: '#0A1B30',
+    backgroundColor: COLORS.PAYROLL_TAB_BG,
   },
 
   secondaryTabActive: {
-    backgroundColor: '#2563EB',
-    borderColor: '#4B8CFF',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    borderColor: COLORS.PAYROLL_TAB_ACTIVE_BORDER,
   },
 
   secondaryTabText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 9,
     fontWeight: '800',
     textAlign: 'center',
   },
 
   secondaryTabTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   sectionCard: {
     padding: 13,
-    backgroundColor: '#102B48',
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 14,
   },
 
   sectionTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     lineHeight: 22,
     fontWeight: '900',
   },
 
   sectionDescription: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 6,
   },
 
   subSectionTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 15,
     lineHeight: 20,
     fontWeight: '900',
@@ -78,7 +80,7 @@ export default StyleSheet.create({
   },
 
   fieldLabel: {
-    color: '#C8D6E8',
+    color: COLORS.PAYROLL_LABEL,
     fontSize: 11,
     lineHeight: 16,
     fontWeight: '700',
@@ -88,12 +90,12 @@ export default StyleSheet.create({
 
   input: {
     minHeight: 46,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     paddingHorizontal: 12,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
 
@@ -106,28 +108,28 @@ export default StyleSheet.create({
     gap: 7,
     paddingHorizontal: 14,
     marginTop: 10,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 9,
   },
 
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   divider: {
     height: 1,
-    backgroundColor: '#244D6E',
+    backgroundColor: COLORS.PAYROLL_DIVIDER,
     marginVertical: 13,
   },
 
   dataCard: {
     padding: 11,
     marginBottom: 9,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 11,
   },
 
@@ -138,14 +140,14 @@ export default StyleSheet.create({
   },
 
   dataCardTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     lineHeight: 19,
     fontWeight: '900',
   },
 
   dataCardSubtitle: {
-    color: '#8FA5BE',
+    color: COLORS.PAYROLL_SECONDARY_MUTED,
     fontSize: 10,
     lineHeight: 14,
     marginTop: 3,
@@ -158,19 +160,19 @@ export default StyleSheet.create({
   },
 
   activeBadge: {
-    backgroundColor: '#064E3B',
+    backgroundColor: COLORS.PAYROLL_ACTIVE_BADGE,
   },
 
   inactiveBadge: {
-    backgroundColor: '#4B1D2A',
+    backgroundColor: COLORS.PAYROLL_INACTIVE_BADGE,
   },
 
   draftBadge: {
-    backgroundColor: '#5B4300',
+    backgroundColor: COLORS.PAYROLL_DRAFT_BADGE,
   },
 
   statusText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
@@ -186,19 +188,19 @@ export default StyleSheet.create({
     width: '48%',
     minHeight: 50,
     padding: 8,
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
     borderRadius: 8,
   },
 
   infoLabel: {
-    color: '#8FA5BE',
+    color: COLORS.PAYROLL_SECONDARY_MUTED,
     fontSize: 10,
     lineHeight: 14,
     fontWeight: '700',
   },
 
   infoValue: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '800',
@@ -206,35 +208,35 @@ export default StyleSheet.create({
   },
 
   positiveValue: {
-    color: '#34D399',
+    color: COLORS.MGMT_INCOME,
     fontSize: 13,
     fontWeight: '900',
     marginTop: 4,
   },
 
   warningValue: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
     fontSize: 13,
     fontWeight: '900',
     marginTop: 4,
   },
 
   netValue: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 14,
     fontWeight: '900',
     marginTop: 4,
   },
 
   bigValue: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 17,
     fontWeight: '900',
     marginTop: 4,
   },
 
   smallText: {
-    color: '#8FA5BE',
+    color: COLORS.PAYROLL_SECONDARY_MUTED,
     fontSize: 10,
     marginTop: 3,
   },
@@ -254,25 +256,25 @@ export default StyleSheet.create({
     gap: 5,
     paddingHorizontal: 11,
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 8,
   },
 
   outlineButtonText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
 
   resultCount: {
-    color: '#91A5BD',
+    color: COLORS.PAYROLL_RESULT_MUTED,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 7,
   },
 
   emptyText: {
-    color: '#91A5BD',
+    color: COLORS.PAYROLL_RESULT_MUTED,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
@@ -285,20 +287,20 @@ export default StyleSheet.create({
     gap: 9,
     padding: 10,
     marginTop: 12,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 9,
   },
 
   noticeTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
 
   noticeText: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 3,
@@ -314,25 +316,25 @@ export default StyleSheet.create({
     maxWidth: '48%',
     paddingHorizontal: 10,
     paddingVertical: 8,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 20,
   },
 
   staffChipActive: {
-    backgroundColor: '#2563EB',
-    borderColor: '#60A5FA',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   staffChipText: {
-    color: '#C8D6E8',
+    color: COLORS.PAYROLL_LABEL,
     fontSize: 11,
     fontWeight: '800',
   },
 
   staffChipTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   loadingSection: {
@@ -342,7 +344,7 @@ export default StyleSheet.create({
   },
 
   loadingText: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 11,
     marginTop: 8,
   },
@@ -359,9 +361,9 @@ export default StyleSheet.create({
     minHeight: 69,
     justifyContent: 'center',
     padding: 10,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 9,
   },
 
@@ -371,13 +373,13 @@ export default StyleSheet.create({
     gap: 7,
     padding: 9,
     marginTop: 9,
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
     borderRadius: 8,
   },
 
   noteText: {
     flex: 1,
-    color: '#C8D6E8',
+    color: COLORS.PAYROLL_LABEL,
     fontSize: 11,
     lineHeight: 16,
   },
@@ -386,11 +388,11 @@ export default StyleSheet.create({
   },
 
   deactivateText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
   },
 
   activateText: {
-    color: '#6EE7B7',
+    color: COLORS.ACCOUNTS_STATUS_TEXT,
   },
   advanceSearchSection: {
     marginTop: 8,
@@ -406,10 +408,10 @@ export default StyleSheet.create({
 
     paddingHorizontal: 11,
 
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
 
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
 
     borderRadius: 9,
   },
@@ -421,7 +423,7 @@ export default StyleSheet.create({
 
     paddingVertical: 0,
 
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 13,
   },
@@ -447,18 +449,18 @@ export default StyleSheet.create({
 
     padding: 10,
 
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
 
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
 
     borderRadius: 11,
   },
 
   advanceEmployeeCardActive: {
-    backgroundColor: '#143858',
+    backgroundColor: COLORS.PAYROLL_SELECTED_BG,
 
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   advanceEmployeeCardPressed: {
@@ -472,7 +474,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#163653',
+    backgroundColor: COLORS.PAYROLL_CONTROL_BG,
 
     borderRadius: 17,
   },
@@ -482,7 +484,7 @@ export default StyleSheet.create({
   },
 
   advanceEmployeeName: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 12,
     lineHeight: 17,
@@ -491,11 +493,11 @@ export default StyleSheet.create({
   },
 
   advanceEmployeeNameActive: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
   },
 
   advanceEmployeeRole: {
-    color: '#91A5BD',
+    color: COLORS.PAYROLL_RESULT_MUTED,
 
     fontSize: 10,
     lineHeight: 15,
@@ -506,7 +508,7 @@ export default StyleSheet.create({
   },
 
   advanceEmployeeRoleActive: {
-    color: '#CFE7FF',
+    color: COLORS.PAYROLL_SELECTED_ROLE,
   },
 
   advanceLedgerHeader: {
@@ -524,7 +526,7 @@ export default StyleSheet.create({
   },
 
   advanceSelectedEmployee: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
 
     fontSize: 12,
     lineHeight: 17,
@@ -543,10 +545,10 @@ export default StyleSheet.create({
 
     paddingHorizontal: 13,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderWidth: 1,
-    borderColor: '#4B8CFF',
+    borderColor: COLORS.PAYROLL_TAB_ACTIVE_BORDER,
 
     borderRadius: 9,
   },
@@ -556,7 +558,7 @@ export default StyleSheet.create({
   },
 
   newAdvanceButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -575,10 +577,10 @@ export default StyleSheet.create({
 
     marginBottom: 9,
 
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
 
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
 
     borderRadius: 10,
   },
@@ -588,7 +590,7 @@ export default StyleSheet.create({
   },
 
   advanceSummaryLabel: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 12,
     lineHeight: 17,
@@ -597,7 +599,7 @@ export default StyleSheet.create({
   },
 
   advanceSummarySubLabel: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
 
     fontSize: 11,
     lineHeight: 16,
@@ -606,7 +608,7 @@ export default StyleSheet.create({
   },
 
   advanceSummaryValue: {
-    color: '#34D399',
+    color: COLORS.MGMT_INCOME,
 
     fontSize: 14,
 
@@ -614,7 +616,7 @@ export default StyleSheet.create({
   },
 
   advanceOutstandingValue: {
-    color: '#FBBF24',
+    color: COLORS.WARNING_TEXT,
 
     fontSize: 14,
 
@@ -626,10 +628,10 @@ export default StyleSheet.create({
 
     marginBottom: 10,
 
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
 
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
 
     borderRadius: 11,
   },
@@ -646,7 +648,7 @@ export default StyleSheet.create({
   },
 
   advanceReference: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
     lineHeight: 17,
@@ -655,7 +657,7 @@ export default StyleSheet.create({
   },
 
   advanceRecordNote: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
 
     fontSize: 11,
     lineHeight: 16,
@@ -666,7 +668,7 @@ export default StyleSheet.create({
   advanceRecordDivider: {
     height: 1,
 
-    backgroundColor: '#1E4362',
+    backgroundColor: COLORS.PAYROLL_ACTION_BG,
 
     marginVertical: 10,
   },
@@ -685,7 +687,7 @@ export default StyleSheet.create({
 
     padding: 8,
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderRadius: 8,
   },
@@ -695,13 +697,13 @@ export default StyleSheet.create({
 
     padding: 10,
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderRadius: 8,
   },
 
   repaymentScheduleTitle: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -717,17 +719,17 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
 
     borderBottomWidth: 1,
-    borderBottomColor: '#1E4362',
+    borderBottomColor: COLORS.PAYROLL_ACTION_BG,
   },
 
   repaymentPeriod: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
 
     fontSize: 11,
   },
 
   repaymentAmount: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 11,
 
@@ -746,7 +748,7 @@ export default StyleSheet.create({
   advanceJournalText: {
     flex: 1,
 
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
 
     fontSize: 10,
     lineHeight: 15,
@@ -758,16 +760,16 @@ export default StyleSheet.create({
     paddingVertical: 25,
     paddingHorizontal: 12,
 
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
 
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
 
     borderRadius: 10,
   },
 
   advanceEmptyTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 13,
 
@@ -777,7 +779,7 @@ export default StyleSheet.create({
   },
 
   advanceEmptyText: {
-    color: '#91A5BD',
+    color: COLORS.PAYROLL_RESULT_MUTED,
 
     fontSize: 11,
     lineHeight: 16,
@@ -804,10 +806,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#123250',
+    backgroundColor: COLORS.PAYROLL_SECTION_BG,
 
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
 
     borderRadius: 9,
   },
@@ -823,9 +825,9 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
     padding: 13,
-    backgroundColor: '#102B48',
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 14,
   },
 
@@ -835,7 +837,7 @@ export default StyleSheet.create({
   },
 
   salaryEligiblePeriod: {
-    color: '#C7D7EA',
+    color: COLORS.PAYROLL_DETAIL_TEXT,
     fontSize: 14,
     lineHeight: 20,
     marginTop: 9,
@@ -843,7 +845,7 @@ export default StyleSheet.create({
   },
 
   salaryCalculationDescription: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 5,
@@ -857,13 +859,13 @@ export default StyleSheet.create({
     gap: 7,
     paddingHorizontal: 13,
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 9,
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
   },
 
   completePayrollButtonText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -873,15 +875,15 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 8,
     padding: 11,
-    backgroundColor: '#063C36',
+    backgroundColor: COLORS.PAYROLL_COMPLETED_BG,
     borderWidth: 1,
-    borderColor: '#059669',
+    borderColor: COLORS.PAYROLL_COMPLETED_BORDER,
     borderRadius: 10,
   },
 
   salaryCompletedNoticeText: {
     flex: 1,
-    color: '#D1FAE5',
+    color: COLORS.ADMISSION_LIST_PASSED_TEXT,
     fontSize: 12,
     lineHeight: 18,
     fontWeight: '700',
@@ -889,9 +891,9 @@ export default StyleSheet.create({
 
   salaryEmployeeSection: {
     padding: 13,
-    backgroundColor: '#102B48',
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 14,
   },
 
@@ -902,9 +904,9 @@ export default StyleSheet.create({
     gap: 8,
     paddingHorizontal: 11,
     marginBottom: 12,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
 
@@ -912,7 +914,7 @@ export default StyleSheet.create({
     flex: 1,
     minHeight: 45,
     paddingVertical: 0,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
   },
 
@@ -929,15 +931,15 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 9,
     padding: 10,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 11,
   },
 
   salaryEmployeeCardActive: {
-    backgroundColor: '#153B5C',
-    borderColor: '#60A5FA',
+    backgroundColor: COLORS.PAYROLL_EMPLOYEE_SELECTED,
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   salaryEmployeeAvatar: {
@@ -945,7 +947,7 @@ export default StyleSheet.create({
     height: 36,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#163653',
+    backgroundColor: COLORS.PAYROLL_CONTROL_BG,
     borderRadius: 18,
   },
 
@@ -961,14 +963,14 @@ export default StyleSheet.create({
 
   salaryEmployeeName: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     lineHeight: 18,
     fontWeight: '900',
   },
 
   salaryEmployeeRole: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 3,
@@ -977,9 +979,9 @@ export default StyleSheet.create({
 
   salaryHistorySection: {
     padding: 13,
-    backgroundColor: '#102B48',
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 14,
   },
 
@@ -991,7 +993,7 @@ export default StyleSheet.create({
   },
 
   salarySelectedStaff: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 13,
     lineHeight: 18,
     marginTop: -4,
@@ -1003,21 +1005,21 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 9,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
   },
 
   salaryHistoryCard: {
     padding: 11,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 11,
   },
 
   salaryHistoryTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 15,
     lineHeight: 20,
     fontWeight: '900',
@@ -1027,9 +1029,9 @@ export default StyleSheet.create({
   salaryHistoryItem: {
     padding: 11,
     marginBottom: 10,
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
     borderWidth: 1,
-    borderColor: '#315F84',
+    borderColor: COLORS.PAYROLL_STAT_BORDER,
     borderRadius: 10,
   },
 
@@ -1040,7 +1042,7 @@ export default StyleSheet.create({
   },
 
   salaryHistoryPeriod: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     lineHeight: 18,
     fontWeight: '900',
@@ -1055,15 +1057,15 @@ export default StyleSheet.create({
   },
 
   salaryDraftStatus: {
-    backgroundColor: '#5B4300',
+    backgroundColor: COLORS.PAYROLL_DRAFT_BADGE,
   },
 
   salaryPaidStatus: {
-    backgroundColor: '#064E3B',
+    backgroundColor: COLORS.PAYROLL_ACTIVE_BADGE,
   },
 
   salaryHistoryStatusText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
@@ -1074,9 +1076,9 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 9,
-    backgroundColor: '#143858',
+    backgroundColor: COLORS.PAYROLL_SELECTED_BG,
   },
 
   salaryTotalsGrid: {
@@ -1091,7 +1093,7 @@ export default StyleSheet.create({
     minHeight: 57,
     justifyContent: 'center',
     padding: 8,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderRadius: 8,
   },
 
@@ -1106,7 +1108,7 @@ export default StyleSheet.create({
     minHeight: 55,
     justifyContent: 'center',
     padding: 8,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderRadius: 8,
   },
 
@@ -1116,13 +1118,13 @@ export default StyleSheet.create({
     gap: 7,
     padding: 9,
     marginTop: 9,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderRadius: 8,
   },
 
   salaryReasonText: {
     flex: 1,
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 11,
     lineHeight: 17,
   },
@@ -1133,20 +1135,20 @@ export default StyleSheet.create({
     justifyContent: 'center',
     gap: 6,
     paddingHorizontal: 13,
-    backgroundColor: '#143858',
+    backgroundColor: COLORS.PAYROLL_SELECTED_BG,
     borderWidth: 1,
-    borderColor: '#4B89B6',
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 9,
   },
 
   payslipButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
     lineHeight: 18,
     fontWeight: '900',
   },
   unsavedCalculationText: {
-    color: '#C8D6E8',
+    color: COLORS.PAYROLL_LABEL,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 7,

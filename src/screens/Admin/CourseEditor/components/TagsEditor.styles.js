@@ -1,12 +1,20 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 export const COLORS = {
-  CARD_DARK: '#0B1C32',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  GREEN: '#22C55E',
+  ...THEME_COLORS,
+
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+  GREEN: THEME_COLORS.CTA,
 };
 
 export const styles = StyleSheet.create({
@@ -51,7 +59,7 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#17233B',
+    backgroundColor: COLORS.SELECT_CLEAR_BG,
   },
 
   clearButtonText: {
@@ -61,7 +69,7 @@ export const styles = StyleSheet.create({
   },
 
   suggestionContainer: {
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.SELECT_SUGGESTION_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 12,
@@ -76,11 +84,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: '#294466',
+    borderBottomColor: COLORS.EDITOR_DIVIDER,
   },
 
   suggestionRowPressed: {
-    backgroundColor: '#173C65',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
   },
 
   suggestionInfo: {
@@ -108,7 +116,7 @@ export const styles = StyleSheet.create({
   },
 
   addButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -132,7 +140,7 @@ export const styles = StyleSheet.create({
   },
 
   createIconText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 22,
     fontWeight: '700',
     lineHeight: 24,
@@ -163,7 +171,7 @@ export const styles = StyleSheet.create({
   },
 
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 12,
     marginTop: 7,
   },
@@ -198,7 +206,7 @@ export const styles = StyleSheet.create({
     width: 27,
     height: 27,
     borderRadius: 14,
-    backgroundColor: '#17233B',
+    backgroundColor: COLORS.SELECT_CLEAR_BG,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 7,

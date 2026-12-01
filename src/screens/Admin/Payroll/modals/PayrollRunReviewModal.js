@@ -13,7 +13,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './PayrollRunReviewModal.styles';
+import styles, { COLORS } from './PayrollRunReviewModal.styles';
 
 function normalizeStatus(value) {
   return String(value || '')
@@ -64,7 +64,11 @@ export default function PayrollRunReviewModal({
     if (status === 'verified') {
       return (
         <View style={styles.verifiedIcon}>
-          <MaterialCommunityIcons name="check" size={16} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="check"
+            size={16}
+            color={COLORS.BUTTON_TEXT}
+          />
         </View>
       );
     }
@@ -187,13 +191,17 @@ export default function PayrollRunReviewModal({
                 pressed && styles.buttonPressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={23} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={23}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
           {loading ? (
             <View style={styles.loadingContainer}>
-              <ActivityIndicator size="large" color="#60A5FA" />
+              <ActivityIndicator size="large" color={COLORS.BORDER_SELECTED} />
 
               <Text style={styles.loadingText}>
                 Loading payroll run review...
@@ -209,14 +217,14 @@ export default function PayrollRunReviewModal({
                     <MaterialCommunityIcons
                       name="magnify"
                       size={20}
-                      color="#8FA5BE"
+                      color={COLORS.PAYROLL_SECONDARY_MUTED}
                     />
 
                     <TextInput
                       value={search}
                       onChangeText={setSearch}
                       placeholder="Name or designation"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.searchInput}
                     />
                   </View>
@@ -234,7 +242,7 @@ export default function PayrollRunReviewModal({
                       <MaterialCommunityIcons
                         name="refresh"
                         size={20}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
 
                       <Text style={styles.refreshButtonText}>Refresh</Text>
@@ -259,7 +267,7 @@ export default function PayrollRunReviewModal({
                     <MaterialCommunityIcons
                       name="check-all"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text numberOfLines={1} style={styles.verifyAllButtonText}>
@@ -278,7 +286,7 @@ export default function PayrollRunReviewModal({
                     <MaterialCommunityIcons
                       name="file-document-alert-outline"
                       size={34}
-                      color="#718096"
+                      color={COLORS.MGMT_EMPTY_ICON}
                     />
 
                     <Text style={styles.emptyTitle}>No payroll records</Text>

@@ -1,19 +1,30 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 export const COLORS = {
-  CARD: '#142B49',
-  CARD_DARK: '#0B1C32',
-  FIELD: '#0E203A',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  BLUE: '#3B82F6',
-  GREEN: '#22C55E',
-  GREEN_DARK: '#123A2A',
-  ORANGE: '#F59E0B',
-  ORANGE_DARK: '#402E0A',
-  ERROR: '#F87171',
-  ERROR_BG: '#3A1721',
+  ...THEME_COLORS,
+
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+  FIELD: THEME_COLORS.COURSE_MODAL_FIELD,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.ACTION,
+
+  GREEN: THEME_COLORS.CTA,
+  GREEN_DARK: THEME_COLORS.SUBJECT_ATTACHED_BG,
+
+  ORANGE: THEME_COLORS.WARNING,
+  ORANGE_DARK: THEME_COLORS.SUBJECT_PENDING_BG,
+
+  ERROR: THEME_COLORS.DANGER_TEXT,
+  ERROR_BG: THEME_COLORS.COURSE_MODAL_ERROR_BG,
 };
 
 export const styles = StyleSheet.create({
@@ -90,7 +101,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#284C70',
+    borderColor: COLORS.SUBJECT_CARD_BORDER,
     borderRadius: 11,
     paddingHorizontal: 11,
     paddingVertical: 10,
@@ -98,7 +109,7 @@ export const styles = StyleSheet.create({
 
   subjectCardSelected: {
     borderColor: COLORS.BLUE,
-    backgroundColor: '#102E52',
+    backgroundColor: COLORS.SUBJECT_CARD_SELECTED_BG,
   },
 
   subjectCardAttached: {
@@ -127,7 +138,7 @@ export const styles = StyleSheet.create({
   },
 
   checkboxText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -145,7 +156,7 @@ export const styles = StyleSheet.create({
   },
 
   subjectDescription: {
-    color: '#CBD5E1',
+    color: COLORS.SUBJECT_DESCRIPTION,
     fontSize: 10,
     lineHeight: 14,
     marginTop: 3,
@@ -166,7 +177,7 @@ export const styles = StyleSheet.create({
   },
 
   attachedBadgeText: {
-    color: '#052E16',
+    color: COLORS.SUBJECT_ATTACHED_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
@@ -181,7 +192,7 @@ export const styles = StyleSheet.create({
   },
 
   pendingBadgeText: {
-    color: '#FCD34D',
+    color: COLORS.REORDER_UNSAVED_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },

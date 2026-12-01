@@ -15,7 +15,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../../api/client';
 
-import styles from './FinanceRoleAssignmentSection.styles';
+import styles, { COLORS } from './FinanceRoleAssignmentSection.styles';
 
 const BASE = '/api/plugins/financial-accounting';
 
@@ -249,7 +249,7 @@ export default function FinanceRoleAssignmentSection({
           <MaterialCommunityIcons
             name="information-outline"
             size={21}
-            color="#7DD3FC"
+            color={COLORS.MGMT_ACCENT}
           />
 
           <Text style={styles.informationText}>
@@ -272,9 +272,13 @@ export default function FinanceRoleAssignmentSection({
           ]}
         >
           {reloading ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
-            <MaterialCommunityIcons name="reload" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="reload"
+              size={18}
+              color={COLORS.TEXT}
+            />
           )}
 
           <Text style={styles.reloadButtonText}>
@@ -297,7 +301,7 @@ export default function FinanceRoleAssignmentSection({
           value={search}
           onChangeText={setSearch}
           placeholder="Employee code, name, email, or role"
-          placeholderTextColor="#718096"
+          placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
           returnKeyType="search"
           onSubmitEditing={applyFilters}
           style={styles.searchInput}
@@ -325,7 +329,7 @@ export default function FinanceRoleAssignmentSection({
                   <MaterialCommunityIcons
                     name="check"
                     size={14}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 )}
 
@@ -354,7 +358,7 @@ export default function FinanceRoleAssignmentSection({
           <MaterialCommunityIcons
             name="filter-outline"
             size={18}
-            color="#FFFFFF"
+            color={COLORS.TEXT}
           />
 
           <Text style={styles.applyButtonText}>Apply filters</Text>
@@ -466,8 +470,8 @@ export default function FinanceRoleAssignmentSection({
                       size={15}
                       color={
                         item?.role_source === 'inherited'
-                          ? '#7DD3FC'
-                          : '#CBD5E1'
+                          ? COLORS.MGMT_ACCENT
+                          : COLORS.FINANCE_ROLE_NO_ACCESS_ICON
                       }
                     />
 
@@ -486,7 +490,7 @@ export default function FinanceRoleAssignmentSection({
                     itemTextStyle={styles.dropdownItemText}
                     selectedTextStyle={styles.dropdownSelectedText}
                     placeholderStyle={styles.dropdownPlaceholder}
-                    activeColor="#183B5D"
+                    activeColor={COLORS.FINANCE_ROLE_DROPDOWN_ACTIVE}
                     data={financeRoleOptions}
                     labelField="label"
                     valueField="value"
@@ -499,7 +503,7 @@ export default function FinanceRoleAssignmentSection({
                       <MaterialCommunityIcons
                         name="chevron-down"
                         size={20}
-                        color="#A8B6C9"
+                        color={COLORS.MGMT_MUTED}
                       />
                     )}
                   />
@@ -517,7 +521,7 @@ export default function FinanceRoleAssignmentSection({
                       <MaterialCommunityIcons
                         name="content-save-outline"
                         size={17}
-                        color="#FFFFFF"
+                        color={COLORS.BUTTON_TEXT}
                       />
 
                       <Text style={styles.saveButtonText}>Save</Text>
@@ -535,7 +539,7 @@ export default function FinanceRoleAssignmentSection({
                       <MaterialCommunityIcons
                         name="close-circle-outline"
                         size={17}
-                        color="#DCE7F5"
+                        color={COLORS.MGMT_TEXT_SECONDARY}
                       />
 
                       <Text style={styles.clearButtonText}>Clear</Text>

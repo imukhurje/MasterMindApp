@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
+
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
@@ -7,7 +11,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
 
     paddingHorizontal: 16,
     paddingVertical: 28,
@@ -17,10 +21,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '84%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
@@ -38,7 +42,7 @@ export default StyleSheet.create({
     padding: 14,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   headerText: {
@@ -46,14 +50,14 @@ export default StyleSheet.create({
   },
 
   title: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
   },
 
   subtitle: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
 
@@ -67,7 +71,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -93,10 +97,10 @@ export default StyleSheet.create({
 
     minHeight: 78,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 12,
 
@@ -104,13 +108,13 @@ export default StyleSheet.create({
   },
 
   detailLabel: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
   },
 
   detailValue: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     lineHeight: 17,
@@ -121,10 +125,10 @@ export default StyleSheet.create({
   },
 
   linesCard: {
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 12,
 
@@ -134,7 +138,7 @@ export default StyleSheet.create({
   },
 
   linesTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 12,
     fontWeight: '800',
@@ -151,7 +155,7 @@ export default StyleSheet.create({
   },
 
   lineNumber: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -162,14 +166,14 @@ export default StyleSheet.create({
   },
 
   lineText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     lineHeight: 16,
   },
 
   lineDescription: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
     lineHeight: 14,
@@ -178,7 +182,7 @@ export default StyleSheet.create({
   },
 
   emptyText: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 10,
   },

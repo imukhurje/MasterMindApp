@@ -692,7 +692,7 @@ export default function PeriodModal({
                 ]}
               >
                 {saving ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.addButtonText}>
                     {isEdit ? 'Save Changes' : 'Add'}

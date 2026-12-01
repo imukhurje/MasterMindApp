@@ -13,7 +13,7 @@ import {
 
 import { useNavigation, useRoute } from '@react-navigation/native';
 
-import styles from './AdminClassworkEdit.styles';
+import styles, { COLORS } from './AdminClassworkEdit.styles';
 
 import {
   pick,
@@ -24,6 +24,7 @@ import {
 
 import { api } from '../../../api/client';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import AssignQuestionsModal from './AssignQuestionsModal';
 
 function formatCreatedAt(value) {
   if (!value) {
@@ -80,7 +81,9 @@ export default function AdminClassworkEdit() {
   const [subjects, setSubjects] = useState([]);
   const [selectedSubjectIds, setSelectedSubjectIds] = useState(() =>
     Array.isArray(classwork?.courses)
-      ? classwork.courses.map(course => Number(course.id)).filter(Number.isFinite)
+      ? classwork.courses
+          .map(course => Number(course.id))
+          .filter(Number.isFinite)
       : [],
   );
   const [subjectsLoading, setSubjectsLoading] = useState(false);
@@ -99,6 +102,7 @@ export default function AdminClassworkEdit() {
 
   const [deletingFileId, setDeletingFileId] = useState(null);
   const [savingChanges, setSavingChanges] = useState(false);
+  const [questionsModalVisible, setQuestionsModalVisible] = useState(false);
 
   const classText = useMemo(() => {
     const name = String(classwork?.class_name || '').trim();
@@ -123,16 +127,23 @@ export default function AdminClassworkEdit() {
     setSubjectsError(false);
     try {
       const response = await api(
-        `/api/classworks/courses?class_group_id=${encodeURIComponent(classGroupId)}`,
+        `/api/classworks/courses?class_group_id=${encodeURIComponent(
+          classGroupId,
+        )}`,
       );
       const rows = Array.isArray(response?.courses) ? response.courses : [];
-      setSubjects(rows.filter(row => Number.isFinite(Number(row?.id))).map(row => ({
-        id: Number(row.id),
-        label: String(row.label || row.title || `Subject ${row.id}`),
-      })));
+      setSubjects(
+        rows
+          .filter(row => Number.isFinite(Number(row?.id)))
+          .map(row => ({
+            id: Number(row.id),
+            label: String(row.label || row.title || `Subject ${row.id}`),
+          })),
+      );
     } catch (error) {
       console.log('[EDIT CLASSWORK SUBJECTS]', {
-        status: error?.status, message: error?.message,
+        status: error?.status,
+        message: error?.message,
       });
       setSubjectsError(true);
     } finally {
@@ -146,9 +157,11 @@ export default function AdminClassworkEdit() {
 
   const toggleSubject = useCallback(subjectId => {
     const numericId = Number(subjectId);
-    setSelectedSubjectIds(previous => previous.includes(numericId)
-      ? previous.filter(value => value !== numericId)
-      : [...previous, numericId]);
+    setSelectedSubjectIds(previous =>
+      previous.includes(numericId)
+        ? previous.filter(value => value !== numericId)
+        : [...previous, numericId],
+    );
   }, []);
 
   const selectedSubjects = useMemo(() => {
@@ -156,10 +169,12 @@ export default function AdminClassworkEdit() {
       ? classwork.courses.map(course => ({
           id: Number(course.id),
           label: String(course.label || course.title || `Subject ${course.id}`),
-        })) : [];
+        }))
+      : [];
     const options = [...subjects];
     courseFallback.forEach(course => {
-      if (!options.some(option => option.id === course.id)) options.push(course);
+      if (!options.some(option => option.id === course.id))
+        options.push(course);
     });
     return options.filter(option => selectedSubjectIds.includes(option.id));
   }, [subjects, selectedSubjectIds, classwork]);
@@ -412,7 +427,10 @@ export default function AdminClassworkEdit() {
     }
 
     if (subjectsLoading || subjectsError) {
-      Alert.alert('Classwork', 'Subjects are not ready. Please retry loading them.');
+      Alert.alert(
+        'Classwork',
+        'Subjects are not ready. Please retry loading them.',
+      );
       return;
     }
 
@@ -485,22 +503,33 @@ export default function AdminClassworkEdit() {
           <Pressable
             disabled={subjectsLoading || savingChanges || subjectsError}
             onPress={() => setSubjectModalVisible(true)}
-            style={[styles.subjectSelectBox, (subjectsLoading || subjectsError) && styles.buttonDisabled]}
+            style={[
+              styles.subjectSelectBox,
+              (subjectsLoading || subjectsError) && styles.buttonDisabled,
+            ]}
           >
             <Text style={styles.subjectSelectText} numberOfLines={1}>
               {subjectsLoading
                 ? 'Loading subjects...'
                 : selectedSubjectIds.length
-                  ? `${selectedSubjectIds.length} subjects selected`
-                  : 'Select subjects'}
+                ? `${selectedSubjectIds.length} subjects selected`
+                : 'Select subjects'}
             </Text>
-            {subjectsLoading
-              ? <ActivityIndicator size="small" color="#60A5FA" />
-              : <MaterialCommunityIcons name="chevron-down" size={22} color="#AFC0D8" />}
+            {subjectsLoading ? (
+              <ActivityIndicator size="small" color={COLORS.BORDER_SELECTED} />
+            ) : (
+              <MaterialCommunityIcons
+                name="chevron-down"
+                size={22}
+                color={COLORS.TEXT_LIGHT}
+              />
+            )}
           </Pressable>
           {subjectsError && (
             <Pressable onPress={loadSubjects} style={styles.subjectRetry}>
-              <Text style={styles.subjectRetryText}>Could not load subjects. Tap to retry.</Text>
+              <Text style={styles.subjectRetryText}>
+                Could not load subjects. Tap to retry.
+              </Text>
             </Pressable>
           )}
           {selectedSubjects.length > 0 && (
@@ -512,8 +541,14 @@ export default function AdminClassworkEdit() {
                   onPress={() => toggleSubject(subject.id)}
                   style={styles.selectedSubjectChip}
                 >
-                  <Text style={styles.selectedSubjectText}>{subject.label}</Text>
-                  <MaterialCommunityIcons name="close" size={15} color="#DCEBFF" />
+                  <Text style={styles.selectedSubjectText}>
+                    {subject.label}
+                  </Text>
+                  <MaterialCommunityIcons
+                    name="close"
+                    size={15}
+                    color={COLORS.NOTIFY_CHIP_ICON}
+                  />
                 </Pressable>
               ))}
             </View>
@@ -530,6 +565,37 @@ export default function AdminClassworkEdit() {
             textAlignVertical="top"
             style={[styles.input, styles.noteInput]}
           />
+        </View>
+
+        <View style={styles.divider} />
+
+        {/* Questions */}
+        <View style={styles.section}>
+          <View style={styles.questionsHeader}>
+            <View style={styles.questionsInfo}>
+              <Text style={styles.sectionTitle}>Questions</Text>
+
+              <Text style={styles.sectionSubtitle}>
+                Build this Classwork from the selected courses.
+              </Text>
+            </View>
+
+            <Pressable
+              onPress={() => setQuestionsModalVisible(true)}
+              style={({ pressed }) => [
+                styles.assignQuestionsButton,
+                pressed && styles.controlPressed,
+              ]}
+            >
+              <MaterialCommunityIcons
+                name="clipboard-text-outline"
+                size={17}
+                color={COLORS.TEXT}
+              />
+
+              <Text style={styles.assignQuestionsText}>Assign Questions</Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.divider} />
@@ -565,7 +631,7 @@ export default function AdminClassworkEdit() {
               ]}
             >
               {uploading ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.TEXT} />
               ) : (
                 <Text style={styles.uploadButtonText}>Upload</Text>
               )}
@@ -637,12 +703,12 @@ export default function AdminClassworkEdit() {
                     ]}
                   >
                     {deletingFileId === file.id ? (
-                      <ActivityIndicator size="small" color="#EF4444" />
+                      <ActivityIndicator size="small" color={COLORS.DANGER} />
                     ) : (
                       <MaterialCommunityIcons
                         name="trash-can-outline"
                         size={19}
-                        color="#EF4444"
+                        color={COLORS.DANGER}
                       />
                     )}
                   </Pressable>
@@ -685,7 +751,7 @@ export default function AdminClassworkEdit() {
               value={message}
               onChangeText={setMessage}
               placeholder="Write a message..."
-              placeholderTextColor="#74879E"
+              placeholderTextColor={COLORS.CLASSWORK_PLACEHOLDER}
               multiline
               style={styles.messageInput}
             />
@@ -705,7 +771,7 @@ export default function AdminClassworkEdit() {
               ]}
             >
               {sendingMessage ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.sendButtonText}>Send</Text>
               )}
@@ -722,18 +788,27 @@ export default function AdminClassworkEdit() {
           </Pressable>
 
           <Pressable
-            disabled={savingChanges || subjectsLoading || subjectsError || selectedSubjectIds.length === 0}
+            disabled={
+              savingChanges ||
+              subjectsLoading ||
+              subjectsError ||
+              selectedSubjectIds.length === 0
+            }
             onPress={handleSaveChanges}
             style={({ pressed }) => [
               styles.saveButton,
 
-              (savingChanges || subjectsLoading || subjectsError || selectedSubjectIds.length === 0) && styles.buttonDisabled,
+              (savingChanges ||
+                subjectsLoading ||
+                subjectsError ||
+                selectedSubjectIds.length === 0) &&
+                styles.buttonDisabled,
 
               pressed && !savingChanges && styles.controlPressed,
             ]}
           >
             {savingChanges ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save changes</Text>
             )}
@@ -752,23 +827,37 @@ export default function AdminClassworkEdit() {
             <View style={styles.subjectModalHeader}>
               <Text style={styles.subjectModalTitle}>Select Subjects</Text>
               <Pressable onPress={() => setSubjectModalVisible(false)}>
-                <MaterialCommunityIcons name="close" size={23} color="#F8FAFC" />
+                <MaterialCommunityIcons
+                  name="close"
+                  size={23}
+                  color={COLORS.PROFILE_TEXT}
+                />
               </Pressable>
             </View>
             <View style={styles.subjectModalToolbar}>
-              <Text style={styles.subjectCount}>{selectedSubjectIds.length} selected</Text>
-              <Pressable onPress={() => {
-                const ids = subjects.map(subject => subject.id);
-                setSelectedSubjectIds(previous => ids.every(subjectId => previous.includes(subjectId))
-                  ? previous.filter(value => !ids.includes(value))
-                  : [...new Set([...previous, ...ids])]);
-              }}>
-                <Text style={styles.subjectSelectAll}>Select / Deselect All</Text>
+              <Text style={styles.subjectCount}>
+                {selectedSubjectIds.length} selected
+              </Text>
+              <Pressable
+                onPress={() => {
+                  const ids = subjects.map(subject => subject.id);
+                  setSelectedSubjectIds(previous =>
+                    ids.every(subjectId => previous.includes(subjectId))
+                      ? previous.filter(value => !ids.includes(value))
+                      : [...new Set([...previous, ...ids])],
+                  );
+                }}
+              >
+                <Text style={styles.subjectSelectAll}>
+                  Select / Deselect All
+                </Text>
               </Pressable>
             </View>
             <ScrollView style={styles.subjectModalList}>
               {subjects.length === 0 && (
-                <Text style={styles.subjectEmptyText}>No subjects available for this class.</Text>
+                <Text style={styles.subjectEmptyText}>
+                  No subjects available for this class.
+                </Text>
               )}
               {subjects.map(subject => {
                 const selected = selectedSubjectIds.includes(subject.id);
@@ -778,22 +867,41 @@ export default function AdminClassworkEdit() {
                     onPress={() => toggleSubject(subject.id)}
                     style={styles.subjectOption}
                   >
-                    <Text style={styles.subjectOptionText}>{subject.label}</Text>
+                    <Text style={styles.subjectOptionText}>
+                      {subject.label}
+                    </Text>
                     <MaterialCommunityIcons
-                      name={selected ? 'checkbox-marked' : 'checkbox-blank-outline'}
+                      name={
+                        selected ? 'checkbox-marked' : 'checkbox-blank-outline'
+                      }
                       size={22}
-                      color={selected ? '#60A5FA' : '#8294AA'}
+                      color={selected ? COLORS.BORDER_SELECTED : COLORS.MUTED}
                     />
                   </Pressable>
                 );
               })}
             </ScrollView>
-            <Pressable style={styles.subjectDoneButton} onPress={() => setSubjectModalVisible(false)}>
+            <Pressable
+              style={styles.subjectDoneButton}
+              onPress={() => setSubjectModalVisible(false)}
+            >
               <Text style={styles.subjectDoneText}>Done</Text>
             </Pressable>
           </View>
         </View>
       </Modal>
+
+      <AssignQuestionsModal
+        visible={questionsModalVisible}
+        classworkId={id}
+        onClose={() => setQuestionsModalVisible(false)}
+        onSaved={questions => {
+          console.log('[CLASSWORK QUESTIONS SAVED]', {
+            classworkId: id,
+            count: questions.length,
+          });
+        }}
+      />
     </View>
   );
 }

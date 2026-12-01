@@ -18,7 +18,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
 
-import styles from './AdminPasswordRegistrations.styles';
+import styles, { COLORS } from './AdminPasswordRegistrations.styles';
 
 function normalizeRegistration(item) {
   return {
@@ -519,7 +519,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
               ]}
             >
               {matching ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.approveButtonText}>Match & approve</Text>
               )}
@@ -537,7 +537,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
               ]}
             >
               {rejecting ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.rejectButtonText}>Reject</Text>
               )}
@@ -551,7 +551,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
   if (loading && registrations.length === 0) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading registrations...</Text>
       </View>
@@ -604,7 +604,8 @@ export default function AdminPasswordRegistrations({ navigation }) {
                   refresh: true,
                 })
               }
-              tintColor="#67D1F0"
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
           contentContainerStyle={
@@ -635,7 +636,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
                 ]}
               >
                 {loadingMore ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.loadMoreButtonText}>Load More</Text>
                 )}
@@ -668,7 +669,10 @@ export default function AdminPasswordRegistrations({ navigation }) {
 
             {candidatesLoading ? (
               <View style={styles.candidateLoading}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.candidateLoadingText}>
                   Finding likely matches...
@@ -761,7 +765,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
                     onChangeText={setManualSearchText}
                     onSubmitEditing={searchManualUsers}
                     placeholder="Search by name, email, or roll number"
-                    placeholderTextColor="#8091AA"
+                    placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
                     autoCapitalize="none"
                     autoCorrect={false}
                     returnKeyType="search"
@@ -781,7 +785,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
                     ]}
                   >
                     {manualSearching ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
                     ) : (
                       <Text style={styles.manualSearchButtonText}>Search</Text>
                     )}
@@ -881,7 +885,7 @@ export default function AdminPasswordRegistrations({ navigation }) {
                 ]}
               >
                 {approvingRegistration ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.modalApproveButtonText}>
                     Approve selected user

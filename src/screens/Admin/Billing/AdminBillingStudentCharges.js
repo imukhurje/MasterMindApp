@@ -23,7 +23,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminBillingStudentCharges.styles';
+import styles, { COLORS } from './AdminBillingStudentCharges.styles';
 
 const PER_PAGE = 20;
 
@@ -914,13 +914,17 @@ export default function AdminBillingStudentCharges() {
 
           {modified ? (
             <View style={styles.modifiedIcon}>
-              <MaterialCommunityIcons name="check" size={14} color="#082032" />
+              <MaterialCommunityIcons
+                name="check"
+                size={14}
+                color={COLORS.BILLING_CHARGE_TAB_TEXT}
+              />
             </View>
           ) : (
             <MaterialCommunityIcons
               name="chevron-right"
               size={20}
-              color="#64748B"
+              color={COLORS.CHECKBOX_BORDER}
             />
           )}
         </Pressable>
@@ -932,7 +936,7 @@ export default function AdminBillingStudentCharges() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading students...</Text>
       </View>
@@ -971,7 +975,8 @@ export default function AdminBillingStudentCharges() {
                   refresh: true,
                 })
               }
-              tintColor="#67D1F0"
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
         >
@@ -985,7 +990,7 @@ export default function AdminBillingStudentCharges() {
             <MaterialCommunityIcons
               name="arrow-left"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
 
             <Text style={styles.backToStudentsText}>Back to Students</Text>
@@ -993,7 +998,10 @@ export default function AdminBillingStudentCharges() {
 
           {loadingDetails ? (
             <View style={styles.detailsLoader}>
-              <ActivityIndicator size="large" color="#67D1F0" />
+              <ActivityIndicator
+                size="large"
+                color={COLORS.REFRESH_INDICATOR}
+              />
 
               <Text style={styles.loadingText}>Loading student charges...</Text>
             </View>
@@ -1023,7 +1031,7 @@ export default function AdminBillingStudentCharges() {
                   <MaterialCommunityIcons
                     name="plus"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.addStudentChargeText}>
@@ -1066,13 +1074,17 @@ export default function AdminBillingStudentCharges() {
                         {updatingCommonChargeId === Number(item?.id) ? (
                           <ActivityIndicator
                             size="small"
-                            color={enabled ? '#082032' : '#67D1F0'}
+                            color={
+                              enabled
+                                ? COLORS.BILLING_CHARGE_TAB_TEXT
+                                : COLORS.REFRESH_INDICATOR
+                            }
                           />
                         ) : enabled ? (
                           <MaterialCommunityIcons
                             name="check"
                             size={13}
-                            color="#082032"
+                            color={COLORS.BILLING_CHARGE_TAB_TEXT}
                           />
                         ) : null}
                       </Pressable>
@@ -1157,7 +1169,7 @@ export default function AdminBillingStudentCharges() {
                         <MaterialCommunityIcons
                           name="pencil-outline"
                           size={17}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
 
                         <Text style={styles.additionalChargeEditText}>
@@ -1180,13 +1192,16 @@ export default function AdminBillingStudentCharges() {
                         ]}
                       >
                         {deletingStudentChargeId === Number(item?.id) ? (
-                          <ActivityIndicator size="small" color="#FFFFFF" />
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.BUTTON_TEXT}
+                          />
                         ) : (
                           <>
                             <MaterialCommunityIcons
                               name="delete-outline"
                               size={17}
-                              color="#FFFFFF"
+                              color={COLORS.BUTTON_TEXT}
                             />
 
                             <Text style={styles.additionalChargeDeleteText}>
@@ -1230,7 +1245,7 @@ export default function AdminBillingStudentCharges() {
                   <MaterialCommunityIcons
                     name="close"
                     size={23}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -1273,7 +1288,10 @@ export default function AdminBillingStudentCharges() {
                       </Text>
 
                       {studentChargeCatalogLoading ? (
-                        <ActivityIndicator size="small" color="#67D1F0" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.REFRESH_INDICATOR}
+                        />
                       ) : (
                         <MaterialCommunityIcons
                           name={
@@ -1282,7 +1300,7 @@ export default function AdminBillingStudentCharges() {
                               : 'chevron-down'
                           }
                           size={20}
-                          color="#AFC0D8"
+                          color={COLORS.TEXT_LIGHT}
                         />
                       )}
                     </Pressable>
@@ -1362,7 +1380,7 @@ export default function AdminBillingStudentCharges() {
                       onChangeText={setNewStudentChargeName}
                       editable={!savingStudentCharge}
                       placeholder="e.g., Monthly Tuition"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.studentChargeInput}
                     />
 
@@ -1378,7 +1396,7 @@ export default function AdminBillingStudentCharges() {
                       editable={!savingStudentCharge}
                       keyboardType="decimal-pad"
                       placeholder="0.00"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.studentChargeInput}
                     />
 
@@ -1390,8 +1408,8 @@ export default function AdminBillingStudentCharges() {
                       selectedTextStyle={styles.studentChargeDropdownSelected}
                       itemTextStyle={styles.studentChargeDropdownItem}
                       placeholderStyle={styles.studentChargeDropdownPlaceholder}
-                      activeColor="#173B60"
-                      iconColor="#DCE7F5"
+                      activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                      iconColor={COLORS.MGMT_TEXT_SECONDARY}
                       data={STUDENT_CHARGE_CYCLE_OPTIONS}
                       labelField="label"
                       valueField="value"
@@ -1417,8 +1435,8 @@ export default function AdminBillingStudentCharges() {
                       selectedTextStyle={styles.studentChargeDropdownSelected}
                       itemTextStyle={styles.studentChargeDropdownItem}
                       placeholderStyle={styles.studentChargeDropdownPlaceholder}
-                      activeColor="#173B60"
-                      iconColor="#DCE7F5"
+                      activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                      iconColor={COLORS.MGMT_TEXT_SECONDARY}
                       data={STUDENT_CHARGE_MONTH_OPTIONS}
                       labelField="label"
                       valueField="value"
@@ -1437,8 +1455,8 @@ export default function AdminBillingStudentCharges() {
                       selectedTextStyle={styles.studentChargeDropdownSelected}
                       itemTextStyle={styles.studentChargeDropdownItem}
                       placeholderStyle={styles.studentChargeDropdownPlaceholder}
-                      activeColor="#173B60"
-                      iconColor="#DCE7F5"
+                      activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                      iconColor={COLORS.MGMT_TEXT_SECONDARY}
                       data={STUDENT_CHARGE_ACTIVE_OPTIONS}
                       labelField="label"
                       valueField="value"
@@ -1481,7 +1499,10 @@ export default function AdminBillingStudentCharges() {
                     ]}
                   >
                     {savingStudentCharge ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.studentChargeSaveText}>Save</Text>
                     )}
@@ -1512,19 +1533,24 @@ export default function AdminBillingStudentCharges() {
               refresh: true,
             })
           }
-          tintColor="#67D1F0"
+          tintColor={COLORS.REFRESH_INDICATOR}
+          colors={[COLORS.REFRESH_INDICATOR]}
         />
       }
       ListHeaderComponent={
         <>
           <View style={styles.searchBox}>
-            <MaterialCommunityIcons name="magnify" size={19} color="#94A3B8" />
+            <MaterialCommunityIcons
+              name="magnify"
+              size={19}
+              color={COLORS.MUTED}
+            />
 
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder="Search name, class or roll number"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.searchInput}
             />
 
@@ -1533,7 +1559,7 @@ export default function AdminBillingStudentCharges() {
                 <MaterialCommunityIcons
                   name="close-circle"
                   size={19}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
               </Pressable>
             ) : null}
@@ -1551,7 +1577,7 @@ export default function AdminBillingStudentCharges() {
           <MaterialCommunityIcons
             name="account-search-outline"
             size={38}
-            color="#718096"
+            color={COLORS.MGMT_EMPTY_ICON}
           />
 
           <Text style={styles.emptyTitle}>No students found</Text>
@@ -1573,7 +1599,7 @@ export default function AdminBillingStudentCharges() {
             ]}
           >
             {loadingMore ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.loadMoreText}>Load More</Text>
             )}

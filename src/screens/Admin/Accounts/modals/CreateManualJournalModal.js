@@ -20,7 +20,7 @@ import {
   getTodayIso,
 } from '../utils/accountsHelpers';
 
-import styles from './CreateManualJournalModal.styles';
+import styles, { COLORS } from './CreateManualJournalModal.styles';
 
 function createEmptyLine(index = 0) {
   return {
@@ -359,7 +359,7 @@ export default function CreateManualJournalModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -383,7 +383,7 @@ export default function CreateManualJournalModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
 
@@ -393,7 +393,7 @@ export default function CreateManualJournalModal({
                 value={reference}
                 onChangeText={setReference}
                 placeholder="ADJ-JUNE-01"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -403,7 +403,7 @@ export default function CreateManualJournalModal({
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Month-end adjustment"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -451,7 +451,7 @@ export default function CreateManualJournalModal({
                               : 'content-save-outline'
                           }
                           size={19}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
                       </Pressable>
 
@@ -462,7 +462,7 @@ export default function CreateManualJournalModal({
                         <MaterialCommunityIcons
                           name="plus"
                           size={22}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
                       </Pressable>
 
@@ -474,7 +474,7 @@ export default function CreateManualJournalModal({
                           <MaterialCommunityIcons
                             name="minus"
                             size={22}
-                            color="#FFFFFF"
+                            color={COLORS.BUTTON_TEXT}
                           />
                         </Pressable>
                       )}
@@ -510,7 +510,7 @@ export default function CreateManualJournalModal({
                         }
                         keyboardType="decimal-pad"
                         placeholder="0.00"
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         style={styles.amountInput}
                       />
                     </View>
@@ -543,7 +543,7 @@ export default function CreateManualJournalModal({
                         }
                         keyboardType="decimal-pad"
                         placeholder="0.00"
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         style={styles.amountInput}
                       />
                     </View>
@@ -598,7 +598,7 @@ export default function CreateManualJournalModal({
                   <MaterialCommunityIcons
                     name="book-plus-outline"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.primaryButtonText}>
@@ -644,7 +644,7 @@ export default function CreateManualJournalModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -653,7 +653,7 @@ export default function CreateManualJournalModal({
               value={accountSearch}
               onChangeText={setAccountSearch}
               placeholder="Search account..."
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={[styles.input, styles.accountSearch]}
             />
 
@@ -682,7 +682,7 @@ export default function CreateManualJournalModal({
                     <MaterialCommunityIcons
                       name="chevron-right"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 ))

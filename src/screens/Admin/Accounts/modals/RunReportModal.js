@@ -5,6 +5,7 @@ import {
   Alert,
   Modal,
   Pressable,
+  ScrollView,
   Text,
   View,
 } from 'react-native';
@@ -19,7 +20,46 @@ import {
   getTodayIso,
 } from '../utils/accountsHelpers';
 
-import styles from './RunReportModal.styles';
+import styles, { COLORS } from './RunReportModal.styles';
+
+const REPORT_OPTIONS = [
+  {
+    label: 'Trial balance',
+    value: 'trial-balance',
+  },
+  {
+    label: 'Balance sheet',
+    value: 'balance-sheet',
+  },
+  {
+    label: 'General ledger',
+    value: 'general-ledger',
+  },
+  {
+    label: 'General journal',
+    value: 'general-journal',
+  },
+  {
+    label: 'Profit and Loss',
+    value: 'profit-and-loss',
+  },
+  {
+    label: 'Receivables aging',
+    value: 'receivables-aging',
+  },
+  {
+    label: 'Payables aging',
+    value: 'payables-aging',
+  },
+  {
+    label: 'Cash book',
+    value: 'cash-book',
+  },
+  {
+    label: 'Bank book',
+    value: 'bank-book',
+  },
+];
 
 export default function RunReportModal({
   visible,
@@ -29,6 +69,10 @@ export default function RunReportModal({
   onClose,
   onSubmit,
 }) {
+  const [selectedReport, setSelectedReport] = useState('trial-balance');
+
+  const [reportDropdownOpen, setReportDropdownOpen] = useState(false);
+
   const [dateFrom, setDateFrom] = useState(getSevenDaysAgoIso());
 
   const [dateTo, setDateTo] = useState(getTodayIso());
@@ -37,17 +81,33 @@ export default function RunReportModal({
 
   const [calendarTarget, setCalendarTarget] = useState(null);
 
+  const selectedReportLabel =
+    REPORT_OPTIONS.find(item => item.value === selectedReport)?.label ||
+    'Select report';
+
   useEffect(() => {
     if (!visible) {
+      setReportDropdownOpen(false);
       return;
     }
 
     setDateFrom(initialDateFrom || getSevenDaysAgoIso());
 
     setDateTo(initialDateTo || getTodayIso());
+
+    setSelectedReport('trial-balance');
+    setReportDropdownOpen(false);
   }, [visible, initialDateFrom, initialDateTo]);
 
+  function handleSelectReport(item) {
+    if (submitting) return;
+
+    setSelectedReport(item.value);
+    setReportDropdownOpen(false);
+  }
+
   function openCalendar(target) {
+    setReportDropdownOpen(false);
     setCalendarTarget(target);
     setCalendarVisible(true);
   }
@@ -60,9 +120,7 @@ export default function RunReportModal({
   function handleDayPress(day) {
     const value = day?.dateString;
 
-    if (!value) {
-      return;
-    }
+    if (!value) return;
 
     if (calendarTarget === 'from') {
       setDateFrom(value);
@@ -84,23 +142,35 @@ export default function RunReportModal({
   }
 
   function handleSubmit() {
+    if (!selectedReport) {
+      Alert.alert('Run Report', 'Please select a report.');
+      return;
+    }
+
     if (!dateFrom || !dateTo) {
       Alert.alert('Run Report', 'Please select both dates.');
-
       return;
     }
 
     if (dateFrom > dateTo) {
       Alert.alert('Run Report', 'Date from cannot be after Date to.');
-
       return;
     }
 
+    setReportDropdownOpen(false);
+
     onSubmit?.({
-      report: 'trial-balance',
+      report: selectedReport,
       dateFrom,
       dateTo,
     });
+  }
+
+  function handleClose() {
+    if (submitting) return;
+
+    setReportDropdownOpen(false);
+    onClose?.();
   }
 
   return (
@@ -110,14 +180,11 @@ export default function RunReportModal({
         transparent
         animationType="fade"
         statusBarTranslucent
-        onRequestClose={() => {
-          if (!submitting) {
-            onClose?.();
-          }
-        }}
+        onRequestClose={handleClose}
       >
         <View style={styles.backdrop}>
           <View style={styles.modal}>
+            {/* Header */}
             <View style={styles.header}>
               <View style={styles.headerText}>
                 <Text style={styles.title}>Run a report</Text>
@@ -130,29 +197,103 @@ export default function RunReportModal({
 
               <Pressable
                 disabled={submitting}
-                onPress={onClose}
+                onPress={handleClose}
                 style={styles.closeButton}
               >
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
 
-            <View style={styles.content}>
+            <ScrollView
+              style={styles.contentScroll}
+              contentContainerStyle={styles.content}
+              nestedScrollEnabled
+              keyboardShouldPersistTaps="handled"
+              showsVerticalScrollIndicator={false}
+            >
+              {/* REPORT DROPDOWN */}
               <Text style={styles.label}>Report</Text>
 
-              <View style={styles.readOnlyField}>
-                <Text style={styles.readOnlyText}>Trial balance</Text>
-              </View>
+              <Pressable
+                disabled={submitting}
+                accessibilityRole="button"
+                accessibilityLabel="Select report"
+                accessibilityState={{
+                  expanded: reportDropdownOpen,
+                }}
+                onPress={() => setReportDropdownOpen(prev => !prev)}
+                style={[
+                  styles.dropdownButton,
+                  reportDropdownOpen && styles.dropdownButtonActive,
+                ]}
+              >
+                <Text numberOfLines={1} style={styles.dropdownSelectedText}>
+                  {selectedReportLabel}
+                </Text>
 
+                <MaterialCommunityIcons
+                  name={reportDropdownOpen ? 'chevron-up' : 'chevron-down'}
+                  size={21}
+                  color={COLORS.MGMT_MUTED}
+                />
+              </Pressable>
+
+              {reportDropdownOpen && (
+                <View style={styles.dropdownContainer}>
+                  <ScrollView
+                    nestedScrollEnabled
+                    keyboardShouldPersistTaps="always"
+                    showsVerticalScrollIndicator
+                    style={styles.dropdownScroll}
+                  >
+                    {REPORT_OPTIONS.map((item, index) => {
+                      const isSelected = selectedReport === item.value;
+
+                      return (
+                        <Pressable
+                          key={item.value}
+                          onPress={() => handleSelectReport(item)}
+                          style={[
+                            styles.dropdownOption,
+                            isSelected && styles.dropdownOptionSelected,
+                            index === REPORT_OPTIONS.length - 1 &&
+                              styles.dropdownOptionLast,
+                          ]}
+                        >
+                          <Text
+                            style={[
+                              styles.dropdownOptionText,
+                              isSelected && styles.dropdownOptionTextSelected,
+                            ]}
+                          >
+                            {item.label}
+                          </Text>
+
+                          {isSelected && (
+                            <MaterialCommunityIcons
+                              name="check"
+                              size={17}
+                              color={COLORS.BORDER_SELECTED}
+                            />
+                          )}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                </View>
+              )}
+
+              {/* DATE FIELDS */}
               <View style={styles.row}>
                 <View style={styles.field}>
                   <Text style={styles.label}>Date from</Text>
 
                   <Pressable
+                    disabled={submitting}
                     onPress={() => openCalendar('from')}
                     style={styles.dateButton}
                   >
@@ -163,7 +304,7 @@ export default function RunReportModal({
                     <MaterialCommunityIcons
                       name="calendar-month-outline"
                       size={18}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -172,6 +313,7 @@ export default function RunReportModal({
                   <Text style={styles.label}>Date to</Text>
 
                   <Pressable
+                    disabled={submitting}
                     onPress={() => openCalendar('to')}
                     style={styles.dateButton}
                   >
@@ -182,16 +324,17 @@ export default function RunReportModal({
                     <MaterialCommunityIcons
                       name="calendar-month-outline"
                       size={18}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
               </View>
 
+              {/* ACTION BUTTONS */}
               <View style={styles.actions}>
                 <Pressable
                   disabled={submitting}
-                  onPress={onClose}
+                  onPress={handleClose}
                   style={styles.cancelButton}
                 >
                   <Text style={styles.cancelText}>Cancel</Text>
@@ -202,17 +345,19 @@ export default function RunReportModal({
                   onPress={handleSubmit}
                   style={[
                     styles.submitButton,
-
                     submitting && styles.disabledButton,
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="file-chart-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 
@@ -221,7 +366,7 @@ export default function RunReportModal({
                   </Text>
                 </Pressable>
               </View>
-            </View>
+            </ScrollView>
           </View>
         </View>
       </Modal>

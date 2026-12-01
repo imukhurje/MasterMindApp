@@ -2,18 +2,14 @@
 
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../theme/colors';
+
 export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#0B1220',
-  TEXT: '#E2E8F0',
-  MUTED: '#94A3B8',
-  BORDER: '#334155',
-  CTA: '#22C55E',
-  INFO: '#2563EB',
-  DANGER: '#EF4444',
-  DARK_BUTTON: '#1F2937',
-  REVIEW: '#F59E0B',
-  OPTION_BORDER: '#4B5563',
+  ...THEME_COLORS,
+  INFO: THEME_COLORS.INFO_BADGE_TEXT,
+  DARK_BUTTON: THEME_COLORS.STUDENT_HW_DARK_BUTTON,
+  REVIEW: THEME_COLORS.WARNING,
+  OPTION_BORDER: THEME_COLORS.STUDENT_HW_OPTION_BORDER,
 };
 
 export default StyleSheet.create({
@@ -86,7 +82,7 @@ export default StyleSheet.create({
   },
 
   submitButtonPressed: {
-    backgroundColor: '#B91C1C',
+    backgroundColor: COLORS.DANGER_PRESSED,
   },
 
   submitButtonDisabled: {
@@ -95,7 +91,7 @@ export default StyleSheet.create({
   },
 
   submitButtonText: {
-    color: COLORS.BG,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '700',
   },
 
@@ -181,9 +177,9 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(37,99,235,0.12)',
+    backgroundColor: COLORS.INFO_BADGE_BG,
     borderWidth: 1,
-    borderColor: '#2E4EA8',
+    borderColor: COLORS.INFO_BADGE_BORDER,
     marginLeft: 8,
   },
 
@@ -196,7 +192,7 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: 'rgba(148,163,184,0.10)',
+    backgroundColor: COLORS.STUDENT_HW_COUNTDOWN_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     marginLeft: 8,
@@ -238,11 +234,11 @@ export default StyleSheet.create({
   },
 
   downloadButtonPressed: {
-    backgroundColor: '#16A34A',
+    backgroundColor: COLORS.NOTIFICATIONS_CTA_PRESSED,
   },
 
   downloadButtonText: {
-    color: COLORS.BG,
+    color: COLORS.STUDENT_HW_ACTION_TEXT,
     fontWeight: '700',
   },
 
@@ -308,7 +304,7 @@ export default StyleSheet.create({
 
   questionDivider: {
     borderBottomWidth: 1,
-    borderBottomColor: '#223047',
+    borderBottomColor: COLORS.STUDENT_HW_DIVIDER,
   },
 
   questionHeader: {
@@ -339,13 +335,13 @@ export default StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 999,
-    backgroundColor: 'rgba(34,197,94,0.15)',
+    backgroundColor: COLORS.STUDENT_EXAM_LIVE_BG,
     borderWidth: 1,
-    borderColor: '#166534',
+    borderColor: COLORS.STUDENT_HW_GOOD_BORDER,
   },
 
   marksText: {
-    color: COLORS.CTA,
+    color: COLORS.SUCCESS_TEXT,
     fontWeight: '700',
     fontSize: 12,
   },
@@ -376,7 +372,7 @@ export default StyleSheet.create({
     height: 16,
     borderRadius: 3,
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.PLACEHOLDER,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 6,
@@ -492,9 +488,9 @@ export default StyleSheet.create({
     height: 24,
   },
   evaluatedCard: {
-    backgroundColor: '#102541',
+    backgroundColor: COLORS.PROFILE_CARD,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 14,
     padding: 14,
     marginBottom: 12,
@@ -521,24 +517,24 @@ export default StyleSheet.create({
 
   evaluatedBadge: {
     borderRadius: 999,
-    backgroundColor: 'rgba(34,197,94,0.15)',
+    backgroundColor: COLORS.STUDENT_EXAM_LIVE_BG,
     borderWidth: 1,
-    borderColor: '#166534',
+    borderColor: COLORS.STUDENT_HW_GOOD_BORDER,
     paddingHorizontal: 9,
     paddingVertical: 4,
     marginLeft: 10,
   },
 
   evaluatedBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 9,
     fontWeight: '900',
   },
 
   evaluatedQuestion: {
-    backgroundColor: '#132B4D',
+    backgroundColor: COLORS.STUDENT_HW_EVALUATED_QUESTION,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 11,
     padding: 12,
     marginTop: 10,
@@ -570,7 +566,7 @@ export default StyleSheet.create({
   },
 
   evaluatedMarks: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 12,
     fontWeight: '800',
     marginTop: 7,
@@ -578,33 +574,33 @@ export default StyleSheet.create({
 
   correctBadge: {
     borderRadius: 999,
-    backgroundColor: 'rgba(34,197,94,0.15)',
+    backgroundColor: COLORS.STUDENT_EXAM_LIVE_BG,
     paddingHorizontal: 7,
     paddingVertical: 3,
   },
 
   correctBadgeText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
     fontSize: 8,
     fontWeight: '900',
   },
 
   incorrectBadge: {
     borderRadius: 999,
-    backgroundColor: 'rgba(239,68,68,0.14)',
+    backgroundColor: COLORS.DANGER_BG,
     paddingHorizontal: 7,
     paddingVertical: 3,
   },
 
   incorrectBadgeText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 8,
     fontWeight: '900',
   },
 
   examinerNoteBox: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59,113,151,0.45)',
+    borderTopColor: COLORS.DOCUMENT_BORDER,
     marginTop: 10,
     paddingTop: 9,
   },

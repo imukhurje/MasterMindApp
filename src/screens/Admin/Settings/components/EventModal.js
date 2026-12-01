@@ -307,10 +307,10 @@ export default function EventModal({
                     calendarBackground: COLORS.CARD,
                     textSectionTitleColor: COLORS.MUTED,
                     selectedDayBackgroundColor: COLORS.BLUE,
-                    selectedDayTextColor: COLORS.TEXT,
+                    selectedDayTextColor: COLORS.BUTTON_TEXT,
                     todayTextColor: COLORS.BLUE,
                     dayTextColor: COLORS.TEXT,
-                    textDisabledColor: '#506077',
+                    textDisabledColor: COLORS.SETTINGS_CALENDAR_DISABLED,
                     monthTextColor: COLORS.TEXT,
                     arrowColor: COLORS.BLUE,
                   }}
@@ -356,7 +356,7 @@ export default function EventModal({
                 ]}
               >
                 {saving ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.saveButtonText}>
                     {isEdit ? 'Save Changes' : 'Save'}

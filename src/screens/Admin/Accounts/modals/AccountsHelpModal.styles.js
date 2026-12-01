@@ -1,19 +1,23 @@
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BACKDROP: 'rgba(0, 0, 0, 0.72)',
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
 
-  MODAL: '#102742',
-  CARD: '#0B1A2E',
+export const COLORS = {
+  ...THEME_COLORS,
 
-  TEXT: '#F1F5F9',
-  BODY: '#E0E7F1',
-  MUTED: '#B9C8DC',
+  BACKDROP: THEME_COLORS.REORDER_OVERLAY,
 
-  BORDER: '#4E92C7',
-  BORDER_SOFT: '#315D84',
+  MODAL: THEME_COLORS.MGMT_CARD,
+  CARD: THEME_COLORS.MGMT_CARD_DARK,
 
-  DANGER: '#EF4444',
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  BODY: THEME_COLORS.ACCOUNTS_HELP_BODY,
+  MUTED: THEME_COLORS.ACCOUNTS_EYEBROW,
+
+  BORDER: THEME_COLORS.ADMISSION_CONTROL_BORDER,
+  BORDER_SOFT: THEME_COLORS.ACCOUNTS_HELP_BORDER_SOFT,
+
+  DANGER: THEME_COLORS.DANGER,
 };
 
 export default StyleSheet.create({
@@ -56,7 +60,7 @@ export default StyleSheet.create({
     paddingVertical: 10,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   headerTextArea: {
@@ -150,7 +154,7 @@ export default StyleSheet.create({
   },
 
   bold: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
 
     fontWeight: '900',
   },

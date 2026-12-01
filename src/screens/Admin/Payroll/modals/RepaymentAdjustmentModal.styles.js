@@ -1,140 +1,107 @@
-// src/screens/Admin/Payroll/modals/RepaymentAdjustmentModal.styles.js
-
 import { StyleSheet } from 'react-native';
-
+import { COLORS } from '../../../../theme/colors';
+export { COLORS };
 export default StyleSheet.create({
   overlay: {
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 16,
     paddingVertical: 40,
-    backgroundColor: 'rgba(1, 8, 18, 0.84)',
+    backgroundColor: COLORS.PAYROLL_REPAYMENT_OVERLAY,
   },
-
   modalCard: {
     width: '100%',
     maxHeight: '82%',
-    backgroundColor: '#122D4D',
+    backgroundColor: COLORS.PAYROLL_REPAYMENT_CARD,
     borderWidth: 1,
-    borderColor: '#4A8ABC',
+    borderColor: COLORS.PAYROLL_REPAYMENT_BORDER,
     borderRadius: 18,
     overflow: 'hidden',
   },
-
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#285577',
+    borderBottomColor: COLORS.PAYROLL_REPAYMENT_HEADER_BORDER,
   },
-
-  headerText: {
-    flex: 1,
-    paddingRight: 12,
-  },
-
+  headerText: { flex: 1, paddingRight: 12 },
   title: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     lineHeight: 23,
     fontWeight: '800',
   },
-
   subtitle: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 3,
   },
-
   closeButton: {
     width: 40,
     height: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     borderRadius: 10,
   },
-
-  content: {
-    padding: 16,
-    paddingBottom: 20,
-  },
-
+  content: { padding: 16, paddingBottom: 20 },
   successCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     padding: 12,
     marginBottom: 14,
-    backgroundColor: '#102D36',
+    backgroundColor: COLORS.PAYROLL_REPAYMENT_SUCCESS_BG,
     borderWidth: 1,
-    borderColor: '#3B82A0',
+    borderColor: COLORS.PAYROLL_REPAYMENT_SUCCESS_BORDER,
     borderRadius: 10,
   },
-
   successText: {
     flex: 1,
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 13,
     lineHeight: 19,
   },
-
-  fieldRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-
-  fieldColumn: {
-    flex: 1,
-  },
-
+  fieldRow: { flexDirection: 'row', gap: 10 },
+  fieldColumn: { flex: 1 },
   fieldLabel: {
-    color: '#C9D7E9',
+    color: COLORS.PAYROLL_REPAYMENT_LABEL,
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 6,
   },
-
   selectButton: {
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 12,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
-  selectText: {
-    flex: 1,
-    color: '#F1F5F9',
-    fontSize: 13,
-  },
-
+  selectText: { flex: 1, color: COLORS.MGMT_TEXT, fontSize: 13 },
   input: {
     minHeight: 48,
     paddingHorizontal: 12,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
   periodDropdown: {
     marginTop: 6,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
     overflow: 'hidden',
   },
-
   periodOption: {
     minHeight: 44,
     flexDirection: 'row',
@@ -142,102 +109,61 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#294C69',
+    borderBottomColor: COLORS.PAYROLL_PERIOD_DIVIDER,
   },
-
-  periodOptionActive: {
-    backgroundColor: '#173C63',
-  },
-
+  periodOptionActive: { backgroundColor: COLORS.PAYROLL_PERIOD_ACTIVE },
   periodOptionText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 13,
     fontWeight: '700',
   },
-
-  periodOptionTextActive: {
-    color: '#FFFFFF',
-  },
-
-  periodAmount: {
-    color: '#AFC2DA',
-    fontSize: 12,
-  },
-
+  periodOptionTextActive: { color: COLORS.MGMT_TEXT },
+  periodAmount: { color: COLORS.PAYROLL_EYEBROW, fontSize: 12 },
   scheduledText: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 13,
     lineHeight: 19,
     marginTop: 13,
   },
-
   helpText: {
-    color: '#AFC2DA',
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 12,
     lineHeight: 19,
     marginTop: 14,
   },
-
   futureCard: {
     marginTop: 16,
     padding: 12,
-    backgroundColor: '#0B1C31',
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 11,
   },
-
   futureTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 14,
     fontWeight: '800',
     marginBottom: 10,
   },
-
   futureRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     gap: 12,
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: '#244A69',
+    borderBottomColor: COLORS.PAYROLL_FUTURE_DIVIDER,
   },
-
-  futureRowLast: {
-    borderBottomWidth: 0,
-  },
-
+  futureRowLast: { borderBottomWidth: 0 },
   futureLabel: {
-    color: '#8FA5BE',
+    color: COLORS.PAYROLL_SECONDARY_MUTED,
     fontSize: 10,
     marginBottom: 4,
   },
-
-  futureValue: {
-    color: '#F1F5F9',
-    fontSize: 13,
-    fontWeight: '700',
-  },
-
-  futureAmountBlock: {
-    alignItems: 'flex-end',
-  },
-
-  futureAmount: {
-    color: '#F8FAFC',
-    fontSize: 13,
-    fontWeight: '800',
-  },
-
-  futureEmpty: {
-    paddingVertical: 12,
-  },
-
-  futureEmptyText: {
-    color: '#8FA5BE',
-    fontSize: 12,
-  },
-
+  futureValue: { color: COLORS.MGMT_TEXT, fontSize: 13, fontWeight: '700' },
+  futureAmountBlock: { alignItems: 'flex-end' },
+  futureAmount: { color: COLORS.PROFILE_TEXT, fontSize: 13, fontWeight: '800' },
+  futureEmpty: { paddingVertical: 12 },
+  futureEmptyText: { color: COLORS.PAYROLL_SECONDARY_MUTED, fontSize: 12 },
   saveButton: {
     minHeight: 48,
     flexDirection: 'row',
@@ -246,41 +172,28 @@ export default StyleSheet.create({
     gap: 7,
     marginTop: 14,
     paddingHorizontal: 14,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     borderRadius: 9,
   },
-
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
-
-  emptyCard: {
-    alignItems: 'center',
-    paddingVertical: 24,
-  },
-
+  emptyCard: { alignItems: 'center', paddingVertical: 24 },
   emptyTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 14,
     fontWeight: '800',
     marginTop: 8,
   },
-
   emptyText: {
-    color: '#91A5BD',
+    color: COLORS.PAYROLL_RESULT_MUTED,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
     marginTop: 4,
   },
-
-  buttonDisabled: {
-    opacity: 0.55,
-  },
-
-  pressed: {
-    opacity: 0.82,
-  },
+  buttonDisabled: { opacity: 0.55 },
+  pressed: { opacity: 0.82 },
 });

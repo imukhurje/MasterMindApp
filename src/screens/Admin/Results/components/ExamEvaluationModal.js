@@ -918,7 +918,7 @@ export default function ExamEvaluationModal({ visible, exam, onClose }) {
                           {savingExtraMarks ? (
                             <ActivityIndicator
                               size="small"
-                              color={COLORS.TEXT}
+                              color={COLORS.BUTTON_TEXT}
                             />
                           ) : (
                             <Text style={styles.extraSaveButtonText}>
@@ -1154,7 +1154,10 @@ function OfflineEvaluation({
                   ]}
                 >
                   {saving ? (
-                    <ActivityIndicator size="small" color={COLORS.TEXT} />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.offlineCompactSaveText}>Save</Text>
                   )}
@@ -1277,7 +1280,10 @@ function OfflineEvaluation({
                       ]}
                     >
                       {saving ? (
-                        <ActivityIndicator size="small" color={COLORS.TEXT} />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.responsiveSaveButtonText}>
                           Save

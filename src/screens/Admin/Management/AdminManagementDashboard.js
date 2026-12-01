@@ -1,10 +1,13 @@
 // src/screens/Admin/Management/AdminManagementDashboard.js
 
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 
 import {
   ActivityIndicator,
   Alert,
+  Modal,
+  Platform,
+  Pressable,
   RefreshControl,
   ScrollView,
   Text,
@@ -24,10 +27,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import DateTimePicker from '@react-native-community/datetimepicker';
 
 import { api } from '../../../api/client';
 
-import styles from './AdminManagementDashboard.styles';
+import styles, { COLORS } from './AdminManagementDashboard.styles';
 
 function formatCurrency(value) {
   const amount = Number(value) || 0;
@@ -51,6 +55,114 @@ function formatCompactCurrency(value) {
   return `₹${amount}`;
 }
 
+const FEE_PERIOD_OPTIONS = [
+  { label: 'All time', value: 'all' },
+  { label: 'Last month', value: 'last_month' },
+  { label: 'Last quarter', value: 'last_quarter' },
+  { label: 'Custom date range', value: 'custom' },
+];
+
+function toLocalDateString(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function parseLocalDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) {
+    return new Date();
+  }
+  const [year, month, day] = value.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function displayDate(value) {
+  if (!value) return '-';
+  const [year, month, day] = value.split('-');
+  return `${day}-${month}-${year}`;
+}
+
+function feeQuery(filter) {
+  const period = filter?.period || 'all';
+  if (period === 'custom') {
+    return `/api/management-dashboard/analytics?fees_period=custom&fees_start=${encodeURIComponent(
+      filter.start,
+    )}&fees_end=${encodeURIComponent(filter.end)}`;
+  }
+  return `/api/management-dashboard/analytics?fees_period=${encodeURIComponent(
+    period,
+  )}`;
+}
+
+function FeeDonut({ fees }) {
+  const total = Math.max(Number(fees?.total) || 0, 0);
+  const collected = Math.max(0, Math.min(Number(fees?.collected) || 0, total));
+  const remaining = Math.max(0, total - collected);
+  const percent = total > 0 ? Math.round((collected / total) * 100) : 0;
+  const radius = 68;
+  const circumference = 2 * Math.PI * radius;
+  const collectedLength = total > 0 ? (collected / total) * circumference : 0;
+
+  return (
+    <View style={styles.feeDonutArea}>
+      <View style={styles.feeDonutGraphic}>
+        <Svg width={190} height={190} viewBox="0 0 190 190">
+          <Circle
+            cx="95"
+            cy="95"
+            r={radius}
+            stroke={COLORS.MGMT_REMAINING}
+            strokeWidth={27}
+            fill="none"
+          />
+          {total > 0 && collected > 0 && (
+            <Circle
+              cx="95"
+              cy="95"
+              r={radius}
+              stroke={COLORS.MGMT_COLLECTED}
+              strokeWidth={27}
+              fill="none"
+              rotation={-90}
+              origin="95, 95"
+              strokeDasharray={`${collectedLength} ${circumference}`}
+            />
+          )}
+        </Svg>
+        <View style={styles.feeDonutCenter} pointerEvents="none">
+          <Text style={styles.feeDonutPercent}>{percent}%</Text>
+          <Text style={styles.feeDonutCenterText}>collected</Text>
+        </View>
+      </View>
+      <Text style={styles.feeDonutCaption}>Collected and remaining fees</Text>
+      <View style={styles.feeDonutLegend}>
+        <View style={styles.feeDonutLegendItem}>
+          <View
+            style={[
+              styles.feeDonutLegendDot,
+              { backgroundColor: COLORS.MGMT_COLLECTED },
+            ]}
+          />
+          <Text style={styles.feeDonutLegendText}>Collected</Text>
+        </View>
+        <View style={styles.feeDonutLegendItem}>
+          <View
+            style={[
+              styles.feeDonutLegendDot,
+              { backgroundColor: COLORS.MGMT_REMAINING },
+            ]}
+          />
+          <Text style={styles.feeDonutLegendText}>Remaining</Text>
+        </View>
+      </View>
+      {total === 0 && (
+        <Text style={styles.feeDonutEmpty}>No fees in this period</Text>
+      )}
+    </View>
+  );
+}
+
 function normalizeAnalytics(response) {
   return {
     classes: Array.isArray(response?.classes) ? response.classes : [],
@@ -63,24 +175,19 @@ function normalizeAnalytics(response) {
       remaining: Number(response?.fees?.remaining) || 0,
     },
 
+    feeFilter: {
+      period: response?.fee_filter?.period || 'all',
+      start: response?.fee_filter?.start || null,
+      end: response?.fee_filter?.end || null,
+      basis: response?.fee_filter?.basis || 'bill_month',
+    },
     financialSummary: Array.isArray(response?.financial_summary)
       ? response.financial_summary
       : [],
   };
 }
 
-const PIE_COLORS = [
-  '#60A5FA',
-  '#34D399',
-  '#FBBF24',
-  '#F472B6',
-  '#A78BFA',
-  '#22D3EE',
-  '#FB923C',
-  '#4ADE80',
-  '#E879F9',
-  '#F87171',
-];
+const PIE_COLORS = COLORS.MGMT_PIE_COLORS;
 
 function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
   const angleInRadians = ((angleInDegrees - 90) * Math.PI) / 180;
@@ -163,7 +270,11 @@ function PieChartCard({ title, items, emptyText }) {
 
       {slices.length === 0 ? (
         <View style={styles.emptyState}>
-          <MaterialCommunityIcons name="chart-pie" size={34} color="#718096" />
+          <MaterialCommunityIcons
+            name="chart-pie"
+            size={34}
+            color={COLORS.MGMT_EMPTY_ICON}
+          />
 
           <Text style={styles.emptyText}>{emptyText}</Text>
         </View>
@@ -270,7 +381,11 @@ function FinancialSummary({ items }) {
         <Text style={styles.cardTitle}>Monthly Income & Expenses</Text>
 
         <View style={styles.emptyState}>
-          <MaterialCommunityIcons name="chart-bar" size={30} color="#718096" />
+          <MaterialCommunityIcons
+            name="chart-bar"
+            size={30}
+            color={COLORS.MGMT_EMPTY_ICON}
+          />
 
           <Text style={styles.emptyText}>No financial data available.</Text>
         </View>
@@ -338,7 +453,7 @@ function FinancialSummary({ items }) {
                   y1={y}
                   x2={svgWidth - marginRight}
                   y2={y}
-                  stroke="#294B69"
+                  stroke={COLORS.MGMT_BORDER_SOFT}
                   strokeWidth="1"
                   strokeDasharray={tick === 0 ? undefined : '4 4'}
                 />
@@ -346,7 +461,7 @@ function FinancialSummary({ items }) {
                 <SvgText
                   x={marginLeft - 7}
                   y={y + 4}
-                  fill="#A8B6C9"
+                  fill={COLORS.MGMT_MUTED}
                   fontSize="9"
                   textAnchor="end"
                 >
@@ -386,7 +501,7 @@ function FinancialSummary({ items }) {
                   width={barWidth}
                   height={incomeHeight}
                   rx="3"
-                  fill="#34D399"
+                  fill={COLORS.MGMT_INCOME}
                 />
 
                 {/* Expense */}
@@ -396,14 +511,14 @@ function FinancialSummary({ items }) {
                   width={barWidth}
                   height={expenseHeight}
                   rx="3"
-                  fill="#F472B6"
+                  fill={COLORS.MGMT_EXPENSE}
                 />
 
                 {/* Month */}
                 <SvgText
                   x={groupCenter}
                   y={baseY + 20}
-                  fill="#DCE7F5"
+                  fill={COLORS.MGMT_TEXT_SECONDARY}
                   fontSize="10"
                   fontWeight="700"
                   textAnchor="middle"
@@ -463,9 +578,65 @@ export default function AdminManagementDashboard({ navigation }) {
   const [onboarding, setOnboarding] = useState(null);
 
   const [analytics, setAnalytics] = useState(() => normalizeAnalytics({}));
+  const initialToday = useMemo(() => new Date(), []);
+  const [draftPeriod, setDraftPeriod] = useState('all');
+  const [draftStart, setDraftStart] = useState(() =>
+    toLocalDateString(
+      new Date(initialToday.getFullYear(), initialToday.getMonth(), 1),
+    ),
+  );
+  const [draftEnd, setDraftEnd] = useState(() =>
+    toLocalDateString(initialToday),
+  );
+  const [appliedFilter, setAppliedFilter] = useState({ period: 'all' });
+  const [periodMenuVisible, setPeriodMenuVisible] = useState(false);
+  const [dateField, setDateField] = useState(null);
+  const [feeUpdating, setFeeUpdating] = useState(false);
+  const latestRequest = useRef(0);
+  const appliedFilterRef = useRef({ period: 'all' });
+
+  const selectDate = (event, selectedDate) => {
+    if (Platform.OS === 'android') setDateField(null);
+    if (event?.type === 'dismissed' || !selectedDate) return;
+    const value = toLocalDateString(selectedDate);
+    if (dateField === 'start') setDraftStart(value);
+    else setDraftEnd(value);
+  };
+
+  const applyFeeFilter = async () => {
+    if (feeUpdating) return;
+    if (draftPeriod === 'custom' && draftStart > draftEnd) {
+      Alert.alert(
+        'Invalid date range',
+        'Fee start date must be on or before fee end date.',
+      );
+      return;
+    }
+    const nextFilter =
+      draftPeriod === 'custom'
+        ? { period: 'custom', start: draftStart, end: draftEnd }
+        : { period: draftPeriod };
+    const request = ++latestRequest.current;
+    setFeeUpdating(true);
+    try {
+      const response = await api(feeQuery(nextFilter));
+      if (request !== latestRequest.current) return;
+      appliedFilterRef.current = nextFilter;
+      setAppliedFilter(nextFilter);
+      setAnalytics(normalizeAnalytics(response));
+    } catch (error) {
+      Alert.alert(
+        'Fee Overview',
+        error?.message || 'Unable to apply fee filter.',
+      );
+    } finally {
+      if (request === latestRequest.current) setFeeUpdating(false);
+    }
+  };
 
   const loadDashboard = useCallback(
     async ({ refresh = false } = {}) => {
+      const request = ++latestRequest.current;
       try {
         if (refresh) {
           setRefreshing(true);
@@ -479,7 +650,7 @@ export default function AdminManagementDashboard({ navigation }) {
 
             api('/api/settings/v1/onboarding'),
 
-            api('/api/management-dashboard/analytics'),
+            api(feeQuery(appliedFilterRef.current)),
           ]);
 
         const role = String(
@@ -517,7 +688,8 @@ export default function AdminManagementDashboard({ navigation }) {
 
         setOnboarding(onboardingResponse || null);
 
-        setAnalytics(normalizeAnalytics(analyticsResponse));
+        if (request === latestRequest.current)
+          setAnalytics(normalizeAnalytics(analyticsResponse));
       } catch (error) {
         console.log('Management dashboard load error:', error);
 
@@ -567,7 +739,7 @@ export default function AdminManagementDashboard({ navigation }) {
   if (loading) {
     return (
       <View style={styles.loadingScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.MGMT_HIGHLIGHT} />
 
         <Text style={styles.loadingText}>Loading management dashboard...</Text>
       </View>
@@ -594,7 +766,8 @@ export default function AdminManagementDashboard({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.MGMT_HIGHLIGHT}
+            colors={[COLORS.MGMT_HIGHLIGHT]}
           />
         }
       >
@@ -612,7 +785,7 @@ export default function AdminManagementDashboard({ navigation }) {
               <MaterialCommunityIcons
                 name="view-dashboard-outline"
                 size={24}
-                color="#7DD3FC"
+                color={COLORS.MGMT_ACCENT}
               />
             </View>
           </View>
@@ -621,7 +794,7 @@ export default function AdminManagementDashboard({ navigation }) {
             <MaterialCommunityIcons
               name="school-outline"
               size={15}
-              color="#A8B6C9"
+              color={COLORS.MGMT_MUTED}
             />
 
             <Text numberOfLines={1} style={styles.schoolName}>
@@ -630,31 +803,190 @@ export default function AdminManagementDashboard({ navigation }) {
           </View>
         </View>
 
-        <Text style={styles.sectionTitle}>Fee Overview</Text>
-
-        <View style={[styles.feeGrid, !isWideScreen && styles.feeGridMobile]}>
-          {feeItems.map(item => (
-            <View
-              key={item.key}
-              style={[
-                styles.feeCard,
-                isWideScreen ? styles.feeCardWide : styles.feeCardMobile,
-              ]}
+        <View style={styles.feeOverviewPanel}>
+          <Text style={styles.sectionTitle}>Fee Overview</Text>
+          <Text style={styles.feeFilterLabel}>Fee period</Text>
+          <View style={styles.feeFilterControls}>
+            <Pressable
+              onPress={() => setPeriodMenuVisible(true)}
+              style={styles.feePeriodButton}
+              accessibilityRole="button"
+              accessibilityLabel="Choose fee period"
             >
-              <View style={styles.feeCardIcon}>
-                <MaterialCommunityIcons
-                  name={item.icon}
-                  size={20}
-                  color="#7DD3FC"
-                />
+              <Text style={styles.feePeriodButtonText}>
+                {
+                  FEE_PERIOD_OPTIONS.find(
+                    option => option.value === draftPeriod,
+                  )?.label
+                }
+              </Text>
+              <MaterialCommunityIcons
+                name="chevron-down"
+                color={COLORS.MGMT_FORM_TEXT}
+                size={20}
+              />
+            </Pressable>
+            {draftPeriod === 'custom' && (
+              <View style={styles.feeDateRow}>
+                {[
+                  { key: 'start', title: 'Fee start date', value: draftStart },
+                  { key: 'end', title: 'Fee end date', value: draftEnd },
+                ].map(field => (
+                  <View style={styles.feeDateField} key={field.key}>
+                    <Text style={styles.feeFilterLabel}>{field.title}</Text>
+                    <Pressable
+                      style={styles.feeDateButton}
+                      onPress={() => setDateField(field.key)}
+                      accessibilityRole="button"
+                    >
+                      <Text style={styles.feeDateButtonText}>
+                        {displayDate(field.value)}
+                      </Text>
+                      <MaterialCommunityIcons
+                        name="calendar-month-outline"
+                        color={COLORS.MGMT_FORM_TEXT}
+                        size={18}
+                      />
+                    </Pressable>
+                  </View>
+                ))}
               </View>
+            )}
+            <Pressable
+              style={[
+                styles.feeApplyButton,
+                feeUpdating && styles.feeApplyDisabled,
+              ]}
+              onPress={applyFeeFilter}
+              disabled={feeUpdating}
+              accessibilityRole="button"
+            >
+              {feeUpdating ? (
+                <ActivityIndicator size="small" color={COLORS.MGMT_FORM_TEXT} />
+              ) : (
+                <Text style={styles.feeApplyText}>Apply fee filter</Text>
+              )}
+            </Pressable>
+          </View>
 
-              <Text style={styles.feeLabel}>{item.title}</Text>
+          <Text style={styles.feeDescription}>
+            Based on billing month. Collected reflects the current paid status
+            of those bills, regardless of payment date. Last month and last
+            quarter use completed calendar periods.
+          </Text>
+          <Text style={styles.feeRangeText}>
+            {analytics.feeFilter.start && analytics.feeFilter.end
+              ? `${analytics.feeFilter.start} – ${analytics.feeFilter.end} (billing month)`
+              : appliedFilter.period === 'all'
+              ? 'All time'
+              : FEE_PERIOD_OPTIONS.find(
+                  option => option.value === appliedFilter.period,
+                )?.label || 'Fee overview'}
+          </Text>
 
-              <Text style={styles.feeValue}>{formatCurrency(item.value)}</Text>
+          <View style={styles.feeOverviewContent}>
+            <View style={styles.feeSummaryList}>
+              {feeItems.map(item => (
+                <View
+                  key={item.key}
+                  style={[
+                    styles.feeSummaryCard,
+                    item.key === 'total'
+                      ? styles.feeSummaryTotal
+                      : item.key === 'collected'
+                      ? styles.feeSummaryCollected
+                      : styles.feeSummaryRemaining,
+                  ]}
+                >
+                  <Text style={styles.feeSummaryLabel}>{item.title}</Text>
+                  <Text style={styles.feeSummaryValue}>
+                    {formatCurrency(item.value)}
+                  </Text>
+                </View>
+              ))}
             </View>
-          ))}
+            <FeeDonut fees={analytics.fees} />
+          </View>
         </View>
+
+        <Modal
+          transparent
+          visible={periodMenuVisible}
+          animationType="fade"
+          onRequestClose={() => setPeriodMenuVisible(false)}
+        >
+          <Pressable
+            style={styles.feeModalBackdrop}
+            onPress={() => setPeriodMenuVisible(false)}
+          >
+            <View style={styles.feePeriodModal}>
+              <Text style={styles.feeModalTitle}>Select fee period</Text>
+              {FEE_PERIOD_OPTIONS.map(option => (
+                <Pressable
+                  key={option.value}
+                  style={[
+                    styles.feePeriodOption,
+                    draftPeriod === option.value && styles.feePeriodSelected,
+                  ]}
+                  onPress={() => {
+                    setDraftPeriod(option.value);
+                    setPeriodMenuVisible(false);
+                  }}
+                >
+                  <Text style={styles.feePeriodOptionText}>{option.label}</Text>
+                  {draftPeriod === option.value && (
+                    <MaterialCommunityIcons
+                      name="check"
+                      size={20}
+                      color={COLORS.MGMT_ACCENT}
+                    />
+                  )}
+                </Pressable>
+              ))}
+            </View>
+          </Pressable>
+        </Modal>
+
+        {dateField &&
+          (Platform.OS === 'android' ? (
+            <DateTimePicker
+              mode="date"
+              display="default"
+              value={parseLocalDate(
+                dateField === 'start' ? draftStart : draftEnd,
+              )}
+              onChange={selectDate}
+            />
+          ) : (
+            <Modal
+              transparent
+              visible
+              onRequestClose={() => setDateField(null)}
+              animationType="slide"
+            >
+              <View style={styles.feeModalBackdrop}>
+                <View style={styles.feeDateModal}>
+                  <Text style={styles.feeModalTitle}>
+                    Select {dateField === 'start' ? 'start' : 'end'} date
+                  </Text>
+                  <DateTimePicker
+                    mode="date"
+                    display="spinner"
+                    value={parseLocalDate(
+                      dateField === 'start' ? draftStart : draftEnd,
+                    )}
+                    onChange={selectDate}
+                  />
+                  <Pressable
+                    style={styles.feeApplyButton}
+                    onPress={() => setDateField(null)}
+                  >
+                    <Text style={styles.feeApplyText}>Done</Text>
+                  </Pressable>
+                </View>
+              </View>
+            </Modal>
+          ))}
 
         <View
           style={[

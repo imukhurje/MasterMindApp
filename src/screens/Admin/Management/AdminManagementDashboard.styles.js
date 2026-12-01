@@ -2,30 +2,14 @@
 
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BG: '#081321',
+import { COLORS } from '../../../theme/colors';
 
-  CARD: '#102742',
-  CARD_DARK: '#0B1A2E',
-  CARD_LIGHT: '#142B49',
-
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-
-  BORDER: '#376D99',
-  BORDER_SOFT: '#294B69',
-
-  PRIMARY: '#2563EB',
-  CYAN: '#7DD3FC',
-
-  INCOME: '#34D399',
-  EXPENSE: '#F472B6',
-};
+export { COLORS };
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: COLORS.BG,
+    backgroundColor: COLORS.MGMT_BG,
   },
 
   content: {
@@ -36,22 +20,22 @@ export default StyleSheet.create({
 
   loadingScreen: {
     flex: 1,
-    backgroundColor: COLORS.BG,
+    backgroundColor: COLORS.MGMT_BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   loadingText: {
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
     fontSize: 12,
     marginTop: 10,
   },
 
   heroCard: {
-    backgroundColor: COLORS.CARD,
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 16,
 
@@ -71,13 +55,13 @@ export default StyleSheet.create({
   },
 
   heroTitle: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
     fontSize: 18,
     fontWeight: '900',
   },
 
   heroSubtitle: {
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 4,
@@ -90,10 +74,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 13,
   },
@@ -108,20 +92,20 @@ export default StyleSheet.create({
     paddingTop: 11,
 
     borderTopWidth: 1,
-    borderTopColor: 'rgba(55,109,153,0.35)',
+    borderTopColor: COLORS.MGMT_DIVIDER,
   },
 
   schoolName: {
     flex: 1,
 
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 11,
     fontWeight: '700',
   },
 
   sectionTitle: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 15,
     fontWeight: '900',
@@ -142,10 +126,10 @@ export default StyleSheet.create({
   },
 
   feeCard: {
-    backgroundColor: COLORS.CARD,
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 14,
 
@@ -168,7 +152,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderRadius: 10,
 
@@ -176,14 +160,14 @@ export default StyleSheet.create({
   },
 
   feeLabel: {
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 11,
     fontWeight: '700',
   },
 
   feeValue: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 22,
     fontWeight: '900',
@@ -209,10 +193,10 @@ export default StyleSheet.create({
   },
 
   analyticsCard: {
-    backgroundColor: COLORS.CARD,
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 16,
 
@@ -230,7 +214,7 @@ export default StyleSheet.create({
   },
 
   cardTitle: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
@@ -245,13 +229,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.MGMT_ICON_BG,
 
     borderRadius: 999,
   },
 
   cardCountText: {
-    color: COLORS.CYAN,
+    color: COLORS.MGMT_ACCENT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -276,7 +260,7 @@ export default StyleSheet.create({
   distributionLabel: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -285,7 +269,7 @@ export default StyleSheet.create({
   },
 
   distributionValue: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -295,7 +279,7 @@ export default StyleSheet.create({
     width: '100%',
     height: 8,
 
-    backgroundColor: COLORS.CARD_DARK,
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderRadius: 999,
 
@@ -305,7 +289,7 @@ export default StyleSheet.create({
   progressFill: {
     height: '100%',
 
-    backgroundColor: '#60A5FA',
+    backgroundColor: COLORS.MGMT_PROGRESS,
 
     borderRadius: 999,
   },
@@ -318,7 +302,7 @@ export default StyleSheet.create({
   },
 
   emptyText: {
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 11,
     textAlign: 'center',
@@ -351,15 +335,15 @@ export default StyleSheet.create({
   },
 
   incomeDot: {
-    backgroundColor: COLORS.INCOME,
+    backgroundColor: COLORS.MGMT_INCOME,
   },
 
   expenseDot: {
-    backgroundColor: COLORS.EXPENSE,
+    backgroundColor: COLORS.MGMT_EXPENSE,
   },
 
   legendText: {
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 10,
     fontWeight: '700',
@@ -371,13 +355,13 @@ export default StyleSheet.create({
 
   financialMonth: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(55,109,153,0.28)',
+    borderTopColor: COLORS.MGMT_DIVIDER_SOFT,
 
     paddingTop: 11,
   },
 
   monthLabel: {
-    color: COLORS.TEXT,
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -399,7 +383,7 @@ export default StyleSheet.create({
   amountTypeLabel: {
     width: 52,
 
-    color: COLORS.MUTED,
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
     fontWeight: '700',
@@ -409,7 +393,7 @@ export default StyleSheet.create({
     flex: 1,
     height: 9,
 
-    backgroundColor: COLORS.CARD_DARK,
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderRadius: 999,
 
@@ -419,7 +403,7 @@ export default StyleSheet.create({
   incomeBar: {
     height: '100%',
 
-    backgroundColor: COLORS.INCOME,
+    backgroundColor: COLORS.MGMT_INCOME,
 
     borderRadius: 999,
   },
@@ -427,7 +411,7 @@ export default StyleSheet.create({
   expenseBar: {
     height: '100%',
 
-    backgroundColor: COLORS.EXPENSE,
+    backgroundColor: COLORS.MGMT_EXPENSE,
 
     borderRadius: 999,
   },
@@ -435,7 +419,7 @@ export default StyleSheet.create({
   amountValue: {
     width: 76,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     textAlign: 'right',
 
@@ -467,18 +451,18 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
   },
 
   pieTotalValue: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 18,
     fontWeight: '900',
   },
 
   pieTotalLabel: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
     fontWeight: '700',
@@ -511,7 +495,7 @@ export default StyleSheet.create({
   pieLegendLabel: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -522,7 +506,7 @@ export default StyleSheet.create({
   pieLegendValue: {
     minWidth: 25,
 
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -533,7 +517,7 @@ export default StyleSheet.create({
   pieLegendPercentage: {
     width: 48,
 
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 9,
     fontWeight: '700',
@@ -546,10 +530,10 @@ export default StyleSheet.create({
   barChartWrapper: {
     width: '100%',
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 12,
 
@@ -569,10 +553,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 9,
 
@@ -585,7 +569,7 @@ export default StyleSheet.create({
   financialSummaryMonth: {
     width: 35,
 
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -594,7 +578,7 @@ export default StyleSheet.create({
   financialIncomeText: {
     flex: 1,
 
-    color: '#34D399',
+    color: COLORS.MGMT_INCOME,
 
     fontSize: 9,
     fontWeight: '800',
@@ -603,11 +587,174 @@ export default StyleSheet.create({
   financialExpenseText: {
     flex: 1,
 
-    color: '#F472B6',
+    color: COLORS.MGMT_EXPENSE,
 
     fontSize: 9,
     fontWeight: '800',
 
     textAlign: 'right',
+  },
+  feeOverviewPanel: {
+    backgroundColor: COLORS.MGMT_CARD,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER,
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 18,
+  },
+  feeFilterLabel: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    fontWeight: '600',
+    marginBottom: 7,
+  },
+  feeFilterControls: { gap: 10, marginBottom: 14 },
+  feePeriodButton: {
+    minHeight: 43,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER_SOFT,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+  },
+  feePeriodButtonText: {
+    color: COLORS.MGMT_TEXT,
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  feeDateRow: { flexDirection: 'row', gap: 10 },
+  feeDateField: { flex: 1, minWidth: 0 },
+  feeDateButton: {
+    minHeight: 44,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER,
+    borderRadius: 10,
+    paddingHorizontal: 9,
+    gap: 5,
+  },
+  feeDateButtonText: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    flexShrink: 1,
+  },
+  feeApplyButton: {
+    minHeight: 43,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER,
+    backgroundColor: COLORS.MGMT_FILTER_BG,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 14,
+  },
+  feeApplyDisabled: { opacity: 0.6 },
+  feeApplyText: { color: COLORS.MGMT_TEXT, fontSize: 13, fontWeight: '800' },
+  feeDescription: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 11,
+    lineHeight: 18,
+    marginBottom: 10,
+  },
+  feeRangeText: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    fontWeight: '700',
+    marginBottom: 14,
+  },
+  feeOverviewContent: { gap: 18 },
+  feeSummaryList: { gap: 10 },
+  feeSummaryCard: {
+    minHeight: 78,
+    justifyContent: 'center',
+    backgroundColor: COLORS.MGMT_SUMMARY_BG,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER_SOFT,
+    borderLeftWidth: 4,
+    borderRadius: 10,
+    paddingHorizontal: 13,
+    paddingVertical: 11,
+  },
+  feeSummaryTotal: { borderLeftColor: COLORS.MGMT_HIGHLIGHT },
+  feeSummaryCollected: { borderLeftColor: COLORS.MGMT_COLLECTED },
+  feeSummaryRemaining: { borderLeftColor: COLORS.MGMT_REMAINING },
+  feeSummaryLabel: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    marginBottom: 5,
+  },
+  feeSummaryValue: { color: COLORS.MGMT_TEXT, fontSize: 21, fontWeight: '900' },
+  feeDonutArea: { alignItems: 'center', paddingBottom: 4 },
+  feeDonutGraphic: {
+    width: 190,
+    height: 190,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  feeDonutCenter: {
+    position: 'absolute',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 115,
+    height: 115,
+    borderRadius: 58,
+    backgroundColor: COLORS.MGMT_CARD,
+  },
+  feeDonutPercent: { color: COLORS.MGMT_TEXT, fontSize: 27, fontWeight: '900' },
+  feeDonutCenterText: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    marginTop: 3,
+  },
+  feeDonutCaption: {
+    color: COLORS.MGMT_FORM_TEXT,
+    fontSize: 12,
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  feeDonutLegend: { flexDirection: 'row', gap: 17, marginTop: 12 },
+  feeDonutLegendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  feeDonutLegendDot: { width: 9, height: 9, borderRadius: 5 },
+  feeDonutLegendText: { color: COLORS.MGMT_MUTED, fontSize: 11 },
+  feeDonutEmpty: { color: COLORS.MGMT_MUTED, fontSize: 11, marginTop: 8 },
+  feeModalBackdrop: {
+    flex: 1,
+    backgroundColor: COLORS.MGMT_BACKDROP,
+    justifyContent: 'center',
+    padding: 22,
+  },
+  feePeriodModal: {
+    backgroundColor: COLORS.MGMT_CARD,
+    borderWidth: 1,
+    borderColor: COLORS.MGMT_BORDER,
+    borderRadius: 14,
+    padding: 14,
+  },
+  feeModalTitle: {
+    color: COLORS.MGMT_TEXT,
+    fontSize: 16,
+    fontWeight: '800',
+    marginBottom: 12,
+  },
+  feePeriodOption: {
+    minHeight: 46,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: 8,
+    paddingHorizontal: 12,
+  },
+  feePeriodSelected: { backgroundColor: COLORS.MGMT_ICON_BG },
+  feePeriodOptionText: { color: COLORS.MGMT_FORM_TEXT, fontSize: 14 },
+  feeDateModal: {
+    backgroundColor: COLORS.MGMT_CARD,
+    borderRadius: 14,
+    padding: 16,
   },
 });

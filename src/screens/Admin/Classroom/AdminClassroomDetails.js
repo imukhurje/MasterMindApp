@@ -3,7 +3,7 @@ import { ActivityIndicator, ScrollView, Text, View } from 'react-native';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { getClassroom } from './classroomApi';
-import styles from './AdminClassRoom.styles';
+import styles, { COLORS } from './AdminClassRoom.styles';
 
 function InfoRow({ label, value }) {
   if (value === null || value === undefined || value === '') return null;
@@ -14,14 +14,12 @@ function InfoRow({ label, value }) {
     </View>
   );
 }
-
 export default function AdminClassroomDetails() {
   const { params } = useRoute();
   const id = params?.classroomId;
   const [item, setItem] = useState(params?.classroom || null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-
   useFocusEffect(
     useCallback(() => {
       let active = true;
@@ -45,11 +43,10 @@ export default function AdminClassroomDetails() {
       };
     }, [id, params?.classroom]),
   );
-
   if (!item && loading)
     return (
       <View style={styles.center}>
-        <ActivityIndicator color="#60A5FA" />
+        <ActivityIndicator color={COLORS.BORDER_SELECTED} />
       </View>
     );
   return (
@@ -64,7 +61,11 @@ export default function AdminClassroomDetails() {
         <>
           <View style={styles.detailHero}>
             <View style={styles.classroomIcon}>
-              <Ionicons name="school-outline" size={25} color="#93C5FD" />
+              <Ionicons
+                name="school-outline"
+                size={25}
+                color={COLORS.TEXT_ACCENT}
+              />
             </View>
             <Text style={styles.detailTitle}>{item.title}</Text>
             {!!item.description && (

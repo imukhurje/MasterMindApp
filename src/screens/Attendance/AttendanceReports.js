@@ -11,14 +11,15 @@ import {
   Platform,
 } from 'react-native';
 import { api, absoluteUrl, getToken } from '../../api/client';
+import { COLORS } from '../../theme/colors';
 import RNBlobUtil from 'react-native-blob-util';
 
-const BG = '#0E172A';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const CARD = '#1E293B';
-const BORDER = '#334155';
-const BLUE = '#3B82F6';
+const BG = COLORS.BG;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const CARD = COLORS.CARD_LIGHT;
+const BORDER = COLORS.BORDER;
+const BLUE = COLORS.ACTION;
 
 const RANGE_OPTIONS = [
   { key: 'this_week', label: 'This Week' },
@@ -394,7 +395,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#0B1220',
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 12,
@@ -415,7 +416,7 @@ const styles = StyleSheet.create({
   },
 
   downloadBtnMobile: {
-    backgroundColor: '#2B364A',
+    backgroundColor: COLORS.CARD_PRESSED,
     borderRadius: 10,
     paddingVertical: 10,
     paddingHorizontal: 12,
@@ -431,7 +432,7 @@ const styles = StyleSheet.create({
   studentCard: {
     marginHorizontal: 5,
     marginBottom: 12,
-    backgroundColor: '#0B1220',
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
@@ -464,7 +465,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: '#1F2A3A',
+    borderTopColor: COLORS.BORDER_SOFT,
   },
 
   kLabel: {
@@ -486,7 +487,7 @@ const styles = StyleSheet.create({
 
   pickerOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    backgroundColor: COLORS.MODAL_BACKDROP,
     justifyContent: 'center',
     padding: 24,
   },
@@ -505,5 +506,5 @@ const styles = StyleSheet.create({
   },
   pickerItemSelected: { backgroundColor: BLUE },
   pickerText: { color: TEXT, fontSize: 14 },
-  pickerTextSelected: { color: '#fff', fontWeight: '900' },
+  pickerTextSelected: { color: COLORS.BUTTON_TEXT, fontWeight: '900' },
 });

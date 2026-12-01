@@ -1,230 +1,145 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../../theme/colors';
+export { COLORS };
 
 export default StyleSheet.create({
-  container: {
-    gap: 12,
-  },
-
+  container: { gap: 12 },
   sectionTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     lineHeight: 22,
     fontWeight: '900',
   },
-
   sectionDescription: {
-    color: '#B8C7DB',
+    color: COLORS.PAYROLL_DESCRIPTION,
     fontSize: 12,
     lineHeight: 18,
     marginTop: -4,
   },
-
   card: {
     padding: 14,
-
-    backgroundColor: '#0B1C31',
-
+    backgroundColor: COLORS.PAYROLL_STAT_CARD,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
-
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 13,
   },
-
   cardTitle: {
-    color: '#F8FAFC',
-
+    color: COLORS.PROFILE_TEXT,
     fontSize: 15,
     lineHeight: 20,
-
     fontWeight: '900',
   },
-
   cardDescription: {
-    color: '#AFC2DA',
-
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 12,
     lineHeight: 18,
-
     marginTop: 7,
     marginBottom: 4,
   },
-
   label: {
-    color: '#E2E8F0',
-
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '800',
-
     marginTop: 13,
     marginBottom: 6,
   },
-
   selectButton: {
     minHeight: 46,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     gap: 8,
-
     paddingHorizontal: 12,
-
-    backgroundColor: '#10233B',
-
+    backgroundColor: COLORS.PAYROLL_FIELD_BG,
     borderWidth: 1,
-    borderColor: '#3F7BA7',
-
+    borderColor: COLORS.PAYROLL_CARD_BORDER,
     borderRadius: 9,
   },
-
   selectButtonText: {
     flex: 1,
-
-    color: '#F8FAFC',
-
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     lineHeight: 18,
-
     fontWeight: '600',
   },
-
   helperText: {
-    color: '#AFC2DA',
-
+    color: COLORS.PAYROLL_EYEBROW,
     fontSize: 11,
     lineHeight: 16,
-
     marginTop: 8,
   },
-
   saveButton: {
     minHeight: 44,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 7,
-
     marginTop: 13,
-
     paddingHorizontal: 14,
-
-    backgroundColor: '#163653',
-
+    backgroundColor: COLORS.PAYROLL_CONTROL_BG,
     borderWidth: 1,
-    borderColor: '#4B89B6',
-
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 9,
   },
-
   saveButtonText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     lineHeight: 17,
-
     fontWeight: '900',
   },
-
-  disabledButton: {
-    opacity: 0.5,
-  },
-
+  disabledButton: { opacity: 0.5 },
   modalBackdrop: {
     flex: 1,
-
     justifyContent: 'center',
-
     paddingHorizontal: 18,
-
-    backgroundColor: 'rgba(0, 0, 0, 0.78)',
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
   },
-
   selectionModal: {
     maxHeight: '70%',
-
     padding: 14,
-
-    backgroundColor: '#102B48',
-
+    backgroundColor: COLORS.PAYROLL_CARD,
     borderWidth: 1,
-    borderColor: '#4B89B6',
-
+    borderColor: COLORS.PAYROLL_CONTROL_BORDER,
     borderRadius: 14,
   },
-
   modalHeader: {
     flexDirection: 'row',
-
     alignItems: 'center',
-
     gap: 10,
-
     marginBottom: 10,
   },
-
   modalTitle: {
     flex: 1,
-
-    color: '#F8FAFC',
-
+    color: COLORS.PROFILE_TEXT,
     fontSize: 16,
     fontWeight: '900',
   },
-
   closeButton: {
     width: 40,
     height: 40,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#EF4444',
-
+    backgroundColor: COLORS.DANGER,
     borderRadius: 9,
   },
-
-  optionScroll: {
-    flexGrow: 0,
-  },
-
+  optionScroll: { flexGrow: 0 },
   optionRow: {
     minHeight: 50,
-
     flexDirection: 'row',
-
     alignItems: 'center',
     justifyContent: 'space-between',
-
     gap: 8,
-
     paddingHorizontal: 11,
-
     borderBottomWidth: 1,
-    borderBottomColor: '#294D6C',
+    borderBottomColor: COLORS.PAYROLL_OPTION_DIVIDER,
   },
-
-  optionRowSelected: {
-    backgroundColor: '#15334F',
-  },
-
+  optionRowSelected: { backgroundColor: COLORS.PAYROLL_OPTION_SELECTED },
   optionText: {
     flex: 1,
-
-    color: '#CBD5E1',
-
+    color: COLORS.FIELD_LABEL,
     fontSize: 13,
     lineHeight: 18,
-
     fontWeight: '600',
   },
-
-  optionTextSelected: {
-    color: '#FFFFFF',
-
-    fontWeight: '900',
-  },
+  optionTextSelected: { color: COLORS.TEXT, fontWeight: '900' },
 });

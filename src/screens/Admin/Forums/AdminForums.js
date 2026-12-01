@@ -16,7 +16,8 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminForums.styles';
+
+import styles, { COLORS } from './AdminForums.styles';
 
 const CATEGORY_ORDER = ['Classes', 'Class & subject', 'Teachers'];
 
@@ -48,6 +49,7 @@ function normalizeForum(item) {
 function getAvatarText(item) {
   const title = String(item?.title || item?.name || '')
     .replace(/[·\-]+/g, ' ')
+
     .trim();
 
   if (!title) {
@@ -87,7 +89,9 @@ function normalizePrivateMessageDate(value) {
   const text = String(value).trim();
 
   // Convert "2026-09-08 18:13:17"
+
   // into an ISO-compatible local datetime.
+
   if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(text)) {
     return text.replace(' ', 'T');
   }
@@ -116,12 +120,14 @@ function formatLastMessageDate(value) {
   if (sameDay) {
     return date.toLocaleTimeString('en-US', {
       hour: 'numeric',
+
       minute: '2-digit',
     });
   }
 
   return date.toLocaleDateString('en-US', {
     month: 'short',
+
     day: 'numeric',
   });
 }
@@ -147,6 +153,7 @@ export default function AdminForums({ navigation }) {
 
   const [privateMeta, setPrivateMeta] = useState({
     maxRecipients: 0,
+
     channelUserId: null,
   });
 
@@ -158,12 +165,18 @@ export default function AdminForums({ navigation }) {
 
   const roleCandidates = [
     me?.primary_role,
+
     me?.role,
+
     me?.actual_primary_role,
+
     me?.actual_role,
+
     ...(Array.isArray(me?.roles) ? me.roles : []),
   ]
+
     .filter(Boolean)
+
     .map(role => String(role).trim().toLowerCase());
 
   const isAdmin = me?.is_admin === true || roleCandidates.includes('admin');
@@ -184,8 +197,11 @@ export default function AdminForums({ navigation }) {
 
         const [
           meResponse,
+
           forumsResponse,
+
           privateMessagesResponse,
+
           recipientsResponse,
         ] = await Promise.all([
           api('/api/me'),
@@ -207,7 +223,9 @@ export default function AdminForums({ navigation }) {
 
         setForums(
           forumRows
+
             .map(normalizeForum)
+
             .filter(item => Number.isFinite(item.id)),
         );
 
@@ -243,9 +261,11 @@ export default function AdminForums({ navigation }) {
         Alert.alert('Forums', error?.message || 'Could not load forums.');
       } finally {
         setLoading(false);
+
         setRefreshing(false);
       }
     },
+
     [navigation],
   );
 
@@ -262,14 +282,22 @@ export default function AdminForums({ navigation }) {
       ? forums.filter(item => {
           const searchable = [
             item.title,
+
             item.name,
+
             item.subtitle,
+
             item.category,
+
             item?.lastMessage?.body,
+
             item?.lastMessage?.sender,
           ]
+
             .filter(Boolean)
+
             .join(' ')
+
             .toLowerCase();
 
           return searchable.includes(query);
@@ -296,6 +324,7 @@ export default function AdminForums({ navigation }) {
 
     if (!Number.isFinite(forumId)) {
       Alert.alert('Forum', 'Forum ID is missing.');
+
       return;
     }
 
@@ -386,7 +415,9 @@ export default function AdminForums({ navigation }) {
         onPress={openPrivateMessages}
         style={({ pressed }) => [
           styles.forumRow,
+
           styles.privateMessageRow,
+
           pressed && styles.rowPressed,
         ]}
       >
@@ -416,7 +447,7 @@ export default function AdminForums({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading chats...</Text>
       </View>
@@ -427,6 +458,7 @@ export default function AdminForums({ navigation }) {
     <View
       style={[
         styles.screen,
+
         {
           paddingBottom: Math.max(insets.bottom, 0),
         },
@@ -445,6 +477,7 @@ export default function AdminForums({ navigation }) {
               onPress={openBlockUnblock}
               style={({ pressed }) => [
                 styles.blockButton,
+
                 pressed && styles.controlPressed,
               ]}
             >
@@ -462,7 +495,7 @@ export default function AdminForums({ navigation }) {
             value={searchText}
             onChangeText={setSearchText}
             placeholder="Search or start a chat"
-            placeholderTextColor="#8091AA"
+            placeholderTextColor={COLORS.EXAM_WIZARD_PLACEHOLDER}
             autoCapitalize="none"
             autoCorrect={false}
             clearButtonMode="while-editing"
@@ -497,7 +530,8 @@ export default function AdminForums({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         contentContainerStyle={styles.listContent}

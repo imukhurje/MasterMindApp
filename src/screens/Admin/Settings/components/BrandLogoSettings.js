@@ -519,7 +519,7 @@ export default function BrandLogoSettings() {
           ]}
         >
           {uploadingLogo ? (
-            <ActivityIndicator size="small" color={COLORS.TEXT} />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
             <Text style={styles.primaryButtonText}>Upload Logo</Text>
           )}

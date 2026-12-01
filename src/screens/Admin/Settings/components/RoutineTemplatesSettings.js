@@ -402,7 +402,7 @@ export default function RoutineTemplatesSettings() {
   if (loading) {
     return (
       <View style={styles.stateContainer}>
-        <ActivityIndicator size="large" color={COLORS.BLUE} />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.stateText}>Loading routine templates...</Text>
       </View>
@@ -595,7 +595,7 @@ function RoutineTemplateCard({
           ]}
         >
           {deleting ? (
-            <ActivityIndicator size="small" color={COLORS.TEXT} />
+            <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
           ) : (
             <Text style={styles.deleteButtonText}>Delete</Text>
           )}

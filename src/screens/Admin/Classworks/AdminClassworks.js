@@ -23,7 +23,7 @@ import {
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 
 import { api } from '../../../api/client';
-import styles from './AdminClassworks.styles';
+import styles, { COLORS } from './AdminClassworks.styles';
 
 function getRole(me) {
   return String(me?.primary_role || me?.role || '').toLowerCase();
@@ -412,7 +412,7 @@ export default function AdminClassworks() {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading classworks...</Text>
       </View>
@@ -446,7 +446,7 @@ export default function AdminClassworks() {
               value={search}
               onChangeText={setSearch}
               placeholder="Search classworks..."
-              placeholderTextColor="#7F91AA"
+              placeholderTextColor={COLORS.CLASSWORK_PLACEHOLDER}
               style={styles.searchInput}
             />
           </View>
@@ -473,7 +473,8 @@ export default function AdminClassworks() {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         showsVerticalScrollIndicator={false}

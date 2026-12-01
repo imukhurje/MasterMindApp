@@ -2,13 +2,17 @@
 
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
+import { COLORS } from '../../../theme/colors';
+
+export { COLORS };
+
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
 
 export default StyleSheet.create({
   screen: {
@@ -117,12 +121,12 @@ export default StyleSheet.create({
   },
 
   checkboxSelected: {
-    borderColor: '#5BB8DD',
-    backgroundColor: '#5BB8DD',
+    borderColor: COLORS.EXAM_SELECTION_ACCENT,
+    backgroundColor: COLORS.EXAM_SELECTION_ACCENT,
   },
 
   checkmark: {
-    color: '#0B1C32',
+    color: COLORS.EXAM_SELECTION_CHECK,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -183,7 +187,7 @@ export default StyleSheet.create({
   },
 
   addItemButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -222,9 +226,9 @@ export default StyleSheet.create({
     alignItems: 'center',
     gap: 7,
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.45)',
+    borderColor: COLORS.EXAM_COUNT_DIVIDER,
     borderRadius: 10,
-    backgroundColor: 'rgba(20, 43, 73, 0.35)',
+    backgroundColor: COLORS.EXAM_REQUIREMENT_BG,
     padding: 8,
   },
 
@@ -263,7 +267,7 @@ export default StyleSheet.create({
   },
 
   removeItemButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '900',
   },
@@ -305,7 +309,7 @@ export default StyleSheet.create({
   },
 
   createButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -323,7 +327,7 @@ export default StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(2, 6, 23, 0.80)',
+    backgroundColor: COLORS.EXAM_PICKER_OVERLAY,
   },
 
   selectModal: {
@@ -354,7 +358,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.55)',
+    borderColor: COLORS.DOCUMENT_BORDER,
     borderRadius: 9,
     backgroundColor: CARD,
     paddingHorizontal: 11,
@@ -362,8 +366,8 @@ export default StyleSheet.create({
   },
 
   selectOptionSelected: {
-    borderColor: '#7DD3FC',
-    backgroundColor: 'rgba(37, 99, 235, 0.22)',
+    borderColor: COLORS.MGMT_ACCENT,
+    backgroundColor: COLORS.EXAM_OPTION_SELECTED_BG,
   },
 
   selectOptionText: {
@@ -378,7 +382,7 @@ export default StyleSheet.create({
   },
 
   selectOptionCheck: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 15,
     fontWeight: '900',
     marginLeft: 8,
@@ -500,21 +504,21 @@ export default StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 2,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 8,
   },
 
   radioOuterSelected: {
-    borderColor: '#7DD3FC',
+    borderColor: COLORS.MGMT_ACCENT,
   },
 
   radioInner: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#7DD3FC',
+    backgroundColor: COLORS.MGMT_ACCENT,
   },
 
   templateRadioText: {
@@ -545,35 +549,35 @@ export default StyleSheet.create({
     gap: 5,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 22,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
   },
 
   sectionChipSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#2563EB',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   sectionChipText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     fontWeight: '700',
   },
 
   sectionChipTextSelected: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '900',
   },
 
   sectionCheckIcon: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   sectionHelper: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     marginTop: 8,
   },

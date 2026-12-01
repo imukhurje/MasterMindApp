@@ -1,12 +1,16 @@
 // src/screens/Admin/Staff/AdminStaffs.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
 
-const BG = '#081524';
-const CARD = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+export const COLORS = THEME_COLORS;
+const {
+  ADMISSION_BG: BG,
+  CARD_DARK: CARD,
+  PROFILE_TEXT: TEXT,
+  TEXT_LIGHT: MUTED,
+  BORDER_ACCENT: BORDER,
+} = COLORS;
 
 export default StyleSheet.create({
   screen: {
@@ -34,7 +38,7 @@ export default StyleSheet.create({
   },
 
   topButtons: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
     borderColor: BORDER,
@@ -64,10 +68,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -75,7 +79,7 @@ export default StyleSheet.create({
   },
 
   secondaryTopButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -94,7 +98,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -102,7 +106,7 @@ export default StyleSheet.create({
   },
 
   primaryTopButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -111,7 +115,7 @@ export default StyleSheet.create({
   },
 
   searchPanel: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
     borderColor: BORDER,
@@ -132,7 +136,7 @@ export default StyleSheet.create({
     backgroundColor: CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -163,10 +167,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -174,7 +178,7 @@ export default StyleSheet.create({
   },
 
   searchButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -186,10 +190,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -199,7 +203,7 @@ export default StyleSheet.create({
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -249,10 +253,10 @@ export default StyleSheet.create({
 
     overflow: 'hidden',
 
-    backgroundColor: '#3D4C64',
+    backgroundColor: COLORS.STAFF_AVATAR_BG,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 12,
   },
@@ -263,7 +267,7 @@ export default StyleSheet.create({
   },
 
   initials: {
-    color: '#FFFFFF',
+    color: COLORS.AVATAR_TEXT,
 
     fontSize: 21,
     fontWeight: '900',
@@ -304,7 +308,7 @@ export default StyleSheet.create({
     marginTop: 12,
 
     borderTopWidth: 1,
-    borderTopColor: '#234565',
+    borderTopColor: COLORS.STAFF_DETAIL_DIVIDER,
 
     paddingTop: 9,
   },
@@ -328,7 +332,7 @@ export default StyleSheet.create({
   detailValue: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     lineHeight: 17,
@@ -364,30 +368,30 @@ export default StyleSheet.create({
   },
 
   activeBadge: {
-    backgroundColor: '#063F3A',
-    borderColor: '#10B981',
+    backgroundColor: COLORS.STAFF_ACTIVE_BG,
+    borderColor: COLORS.STAFF_ACTIVE_BORDER,
   },
 
   activeBadgeText: {
-    color: '#D1FAE5',
+    color: COLORS.STAFF_ACTIVE_TEXT,
   },
 
   inactiveBadge: {
-    backgroundColor: '#3D2027',
-    borderColor: '#EF4444',
+    backgroundColor: COLORS.STAFF_INACTIVE_BG,
+    borderColor: COLORS.DANGER,
   },
 
   inactiveBadgeText: {
-    color: '#FECACA',
+    color: COLORS.STAFF_INACTIVE_TEXT,
   },
 
   draftBadge: {
-    backgroundColor: '#3A301D',
-    borderColor: '#D7A43A',
+    backgroundColor: COLORS.STAFF_DRAFT_BG,
+    borderColor: COLORS.STAFF_DRAFT_BORDER,
   },
 
   draftBadgeText: {
-    color: '#FDE7A9',
+    color: COLORS.STAFF_DRAFT_TEXT,
   },
 
   staffActions: {
@@ -406,10 +410,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -417,7 +421,7 @@ export default StyleSheet.create({
   },
 
   editButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -429,7 +433,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 9,
 
@@ -439,7 +443,7 @@ export default StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -458,10 +462,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -469,7 +473,7 @@ export default StyleSheet.create({
   },
 
   credentialsButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -488,10 +492,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -541,10 +545,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -552,7 +556,7 @@ export default StyleSheet.create({
   },
 
   loadMoreText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -573,7 +577,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 10,
     paddingVertical: 16,
@@ -583,10 +587,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '94%',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 15,
 
@@ -606,7 +610,7 @@ export default StyleSheet.create({
   },
 
   createStaffTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
@@ -619,13 +623,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
 
   createStaffLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     fontWeight: '700',
@@ -637,14 +641,14 @@ export default StyleSheet.create({
   createStaffInput: {
     minHeight: 47,
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 11,
@@ -656,10 +660,10 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -667,7 +671,7 @@ export default StyleSheet.create({
   },
 
   createStaffReadOnlyText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 13,
   },
@@ -684,7 +688,7 @@ export default StyleSheet.create({
   },
 
   documentsTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
@@ -693,7 +697,7 @@ export default StyleSheet.create({
   },
 
   documentsHelp: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 10,
     lineHeight: 15,
@@ -710,7 +714,7 @@ export default StyleSheet.create({
   },
 
   documentsLoaderText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
 
@@ -722,7 +726,7 @@ export default StyleSheet.create({
   },
 
   documentLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -736,10 +740,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#315F87',
+    borderColor: COLORS.ADMISSION_BORDER,
 
     borderRadius: 8,
 
@@ -749,7 +753,7 @@ export default StyleSheet.create({
   documentPickerText: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
 
@@ -770,7 +774,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -778,7 +782,7 @@ export default StyleSheet.create({
   },
 
   createStaffCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -790,10 +794,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -803,7 +807,7 @@ export default StyleSheet.create({
   },
 
   saveDraftText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -816,7 +820,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -826,7 +830,7 @@ export default StyleSheet.create({
   },
 
   createStaffButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -843,7 +847,7 @@ export default StyleSheet.create({
   currentDocumentText: {
     flex: 1,
 
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
 
     fontSize: 10,
     lineHeight: 14,
@@ -855,7 +859,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
+    backgroundColor: COLORS.OVERLAY,
 
     paddingHorizontal: 12,
     paddingVertical: 18,
@@ -865,10 +869,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '90%',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 14,
 
@@ -883,14 +887,14 @@ export default StyleSheet.create({
   },
 
   staffCredentialsTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 16,
     fontWeight: '900',
   },
 
   staffCredentialsSubtitle: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
     lineHeight: 16,
@@ -906,7 +910,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -919,7 +923,7 @@ export default StyleSheet.create({
   },
 
   staffCredentialsLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 12,
 
@@ -931,10 +935,10 @@ export default StyleSheet.create({
   },
 
   staffCredentialCard: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 11,
 
@@ -948,14 +952,14 @@ export default StyleSheet.create({
   },
 
   staffCredentialName: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
   },
 
   staffCredentialEmail: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
 
@@ -963,7 +967,7 @@ export default StyleSheet.create({
   },
 
   staffCredentialExisting: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
 
     fontSize: 10,
 
@@ -971,7 +975,7 @@ export default StyleSheet.create({
   },
 
   staffCredentialLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -983,14 +987,14 @@ export default StyleSheet.create({
   staffCredentialInput: {
     minHeight: 43,
 
-    backgroundColor: '#081B31',
+    backgroundColor: COLORS.STAFF_CREDENTIAL_INPUT,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 8,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 10,
@@ -1011,7 +1015,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1019,7 +1023,7 @@ export default StyleSheet.create({
   },
 
   staffCredentialsCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -1031,7 +1035,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -1041,7 +1045,7 @@ export default StyleSheet.create({
   },
 
   staffCredentialsSaveText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -1049,9 +1053,9 @@ export default StyleSheet.create({
   credentialsMessageModal: {
     width: '100%',
     maxHeight: '85%',
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#315F87',
+    borderColor: COLORS.ADMISSION_BORDER,
     borderRadius: 14,
     padding: 14,
   },
@@ -1065,7 +1069,7 @@ export default StyleSheet.create({
 
   credentialsMessageTitle: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 15,
     fontWeight: '900',
     marginRight: 10,
@@ -1076,7 +1080,7 @@ export default StyleSheet.create({
     height: 38,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     borderRadius: 10,
   },
 
@@ -1088,12 +1092,12 @@ export default StyleSheet.create({
 
   credentialsMessageBody: {
     maxHeight: 330,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     padding: 12,
   },
 
   credentialsMessageText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 13,
     lineHeight: 21,
   },
@@ -1110,14 +1114,14 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
     paddingHorizontal: 14,
     marginLeft: 8,
   },
 
   credentialsMessageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
     marginLeft: 6,
@@ -1126,9 +1130,9 @@ export default StyleSheet.create({
   identityModal: {
     width: '100%',
     maxHeight: '90%',
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#315F87',
+    borderColor: COLORS.ADMISSION_BORDER,
     borderRadius: 14,
     padding: 14,
   },
@@ -1141,7 +1145,7 @@ export default StyleSheet.create({
   },
 
   identityTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
@@ -1157,16 +1161,16 @@ export default StyleSheet.create({
     minHeight: 44,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     borderWidth: 1,
-    borderColor: '#315F87',
+    borderColor: COLORS.ADMISSION_BORDER,
     borderRadius: 9,
     paddingHorizontal: 10,
   },
 
   identitySearchInput: {
     flex: 1,
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     marginLeft: 7,
   },
@@ -1176,14 +1180,14 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
     paddingHorizontal: 13,
     marginLeft: 8,
   },
 
   identityClearText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -1195,13 +1199,13 @@ export default StyleSheet.create({
   },
 
   identitySelectAllText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
     fontSize: 12,
     marginLeft: 7,
   },
 
   identitySelectedCount: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     marginBottom: 10,
   },
@@ -1209,7 +1213,7 @@ export default StyleSheet.create({
   identityList: {
     maxHeight: 370,
     borderWidth: 1,
-    borderColor: '#315F87',
+    borderColor: COLORS.ADMISSION_BORDER,
     borderRadius: 10,
   },
 
@@ -1218,20 +1222,20 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#315F87',
+    borderBottomColor: COLORS.ADMISSION_BORDER,
     paddingHorizontal: 10,
   },
 
   identityRole: {
     width: 105,
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 12,
     marginLeft: 10,
   },
 
   identityName: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     fontWeight: '700',
   },
@@ -1244,7 +1248,7 @@ export default StyleSheet.create({
   },
 
   identityPageText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
   },
 
@@ -1257,14 +1261,14 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 8,
     paddingHorizontal: 12,
     marginLeft: 7,
   },
 
   identityPageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -1275,16 +1279,16 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     alignSelf: 'flex-end',
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
     paddingHorizontal: 14,
     marginTop: 12,
   },
 
   identityDownloadText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
     marginLeft: 6,

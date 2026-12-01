@@ -1,17 +1,27 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing modal colors
 export const COLORS = {
-  OVERLAY: 'rgba(2, 8, 23, 0.84)',
-  CARD: '#10203B',
-  HEADER: '#09172D',
-  FIELD: '#0E203A',
-  TEXT: '#FFFFFF',
-  MUTED: '#A8B8D0',
-  PLACEHOLDER: '#77869F',
-  BORDER: '#356A94',
-  BLUE: '#347AF2',
-  ERROR_BG: '#3A1721',
-  ERROR_BORDER: '#EF4444',
+  ...THEME_COLORS,
+
+  OVERLAY: THEME_COLORS.COURSE_MODAL_OVERLAY,
+
+  CARD: THEME_COLORS.COURSE_MODAL_CARD,
+  HEADER: THEME_COLORS.QUIZ_MODAL_HEADER,
+  FIELD: THEME_COLORS.COURSE_MODAL_FIELD,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.COURSE_MODAL_MUTED,
+  PLACEHOLDER: THEME_COLORS.COURSE_MODAL_PLACEHOLDER,
+
+  BORDER: THEME_COLORS.QUIZ_MODAL_BORDER,
+
+  BLUE: THEME_COLORS.COURSE_MODAL_ACTION,
+
+  ERROR_BG: THEME_COLORS.COURSE_MODAL_ERROR_BG,
+  ERROR_BORDER: THEME_COLORS.DANGER,
 };
 
 export const styles = StyleSheet.create({
@@ -37,7 +47,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden',
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 8,
@@ -53,7 +63,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#203B5E',
+    borderBottomColor: COLORS.COURSE_MODAL_DIVIDER,
   },
 
   modalTitle: {
@@ -145,7 +155,7 @@ export const styles = StyleSheet.create({
   },
 
   addQuestionButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -192,7 +202,7 @@ export const styles = StyleSheet.create({
   },
 
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 12,
     lineHeight: 17,
   },
@@ -205,7 +215,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 13,
     borderTopWidth: 1,
-    borderTopColor: '#203B5E',
+    borderTopColor: COLORS.COURSE_MODAL_DIVIDER,
     backgroundColor: COLORS.HEADER,
   },
 
@@ -237,7 +247,7 @@ export const styles = StyleSheet.create({
   },
 
   submitButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -270,13 +280,5 @@ export const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: '600',
     marginTop: 12,
-  },
-
-  quizInfoRowCompact: {
-    flexDirection: 'column',
-  },
-
-  durationContainerCompact: {
-    width: '100%',
   },
 });

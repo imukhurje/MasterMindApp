@@ -10,7 +10,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './PayrollTabs.styles';
+import styles, { COLORS } from './PayrollTabs.styles';
 
 function money(value, symbol = '₹') {
   return `${symbol}${(Number(value) || 0).toLocaleString('en-IN', {
@@ -230,7 +230,11 @@ export default function SalaryCalculationTab({
               styles.advanceEmployeeCardPressed,
           ]}
         >
-          <MaterialCommunityIcons name="check-all" size={18} color="#F1F5F9" />
+          <MaterialCommunityIcons
+            name="check-all"
+            size={18}
+            color={COLORS.MGMT_TEXT}
+          />
 
           <Text style={styles.completePayrollButtonText}>
             Complete Payroll Run
@@ -243,7 +247,7 @@ export default function SalaryCalculationTab({
           <MaterialCommunityIcons
             name="check-decagram-outline"
             size={20}
-            color="#34D399"
+            color={COLORS.MGMT_INCOME}
           />
 
           <Text style={styles.salaryCompletedNoticeText}>
@@ -254,7 +258,7 @@ export default function SalaryCalculationTab({
 
       {loading ? (
         <View style={styles.loadingSection}>
-          <ActivityIndicator size="small" color="#60A5FA" />
+          <ActivityIndicator size="small" color={COLORS.BORDER_SELECTED} />
 
           <Text style={styles.loadingText}>Loading salary calculations...</Text>
         </View>
@@ -267,14 +271,14 @@ export default function SalaryCalculationTab({
               <MaterialCommunityIcons
                 name="magnify"
                 size={19}
-                color="#8FA5BE"
+                color={COLORS.PAYROLL_SECONDARY_MUTED}
               />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Name, designation, or role"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.salarySearchInput}
               />
             </View>
@@ -284,7 +288,7 @@ export default function SalaryCalculationTab({
                 <MaterialCommunityIcons
                   name="account-search-outline"
                   size={30}
-                  color="#718096"
+                  color={COLORS.MGMT_EMPTY_ICON}
                 />
 
                 <Text style={styles.advanceEmptyTitle}>No employees</Text>
@@ -318,7 +322,7 @@ export default function SalaryCalculationTab({
                         <MaterialCommunityIcons
                           name="account"
                           size={20}
-                          color={active ? '#FFFFFF' : '#7DD3FC'}
+                          color={COLORS.BUTTON_TEXT}
                         />
                       </View>
 
@@ -338,7 +342,9 @@ export default function SalaryCalculationTab({
                                 : 'alert-circle-outline'
                             }
                             size={19}
-                            color={paid ? '#34D399' : '#FBBF24'}
+                            color={
+                              paid ? COLORS.MGMT_INCOME : COLORS.WARNING_TEXT
+                            }
                           />
                         </View>
 
@@ -384,7 +390,7 @@ export default function SalaryCalculationTab({
                 <MaterialCommunityIcons
                   name="refresh"
                   size={19}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
             </View>
@@ -461,7 +467,7 @@ export default function SalaryCalculationTab({
                           <MaterialCommunityIcons
                             name="pencil-outline"
                             size={19}
-                            color="#FFFFFF"
+                            color={COLORS.TEXT}
                           />
                         </Pressable>
                       </View>
@@ -530,14 +536,14 @@ export default function SalaryCalculationTab({
                                 Number(item.payslip.id) ? (
                                   <ActivityIndicator
                                     size="small"
-                                    color="#FFFFFF"
+                                    color={COLORS.TEXT}
                                   />
                                 ) : (
                                   <>
                                     <MaterialCommunityIcons
                                       name="file-download-outline"
                                       size={18}
-                                      color="#FFFFFF"
+                                      color={COLORS.TEXT}
                                     />
 
                                     <Text style={styles.payslipButtonText}>
@@ -565,7 +571,7 @@ export default function SalaryCalculationTab({
                               <MaterialCommunityIcons
                                 name="pencil-outline"
                                 size={19}
-                                color="#FFFFFF"
+                                color={COLORS.TEXT}
                               />
                             </Pressable>
                           )}
@@ -632,7 +638,7 @@ export default function SalaryCalculationTab({
                             <MaterialCommunityIcons
                               name="information-outline"
                               size={17}
-                              color="#7DD3FC"
+                              color={COLORS.MGMT_ACCENT}
                             />
 
                             <Text style={styles.salaryReasonText}>
@@ -650,7 +656,7 @@ export default function SalaryCalculationTab({
                         <MaterialCommunityIcons
                           name="calculator-variant-outline"
                           size={30}
-                          color="#718096"
+                          color={COLORS.MGMT_EMPTY_ICON}
                         />
 
                         <Text style={styles.advanceEmptyTitle}>
@@ -722,14 +728,14 @@ export default function SalaryCalculationTab({
                               Number(item.payslip.id) ? (
                                 <ActivityIndicator
                                   size="small"
-                                  color="#FFFFFF"
+                                  color={COLORS.TEXT}
                                 />
                               ) : (
                                 <>
                                   <MaterialCommunityIcons
                                     name="file-download-outline"
                                     size={18}
-                                    color="#FFFFFF"
+                                    color={COLORS.TEXT}
                                   />
 
                                   <Text style={styles.payslipButtonText}>
@@ -757,7 +763,7 @@ export default function SalaryCalculationTab({
                             <MaterialCommunityIcons
                               name="pencil-outline"
                               size={19}
-                              color="#FFFFFF"
+                              color={COLORS.TEXT}
                             />
                           </Pressable>
                         )}
@@ -822,7 +828,7 @@ export default function SalaryCalculationTab({
                           <MaterialCommunityIcons
                             name="information-outline"
                             size={17}
-                            color="#7DD3FC"
+                            color={COLORS.MGMT_ACCENT}
                           />
 
                           <Text style={styles.salaryReasonText}>

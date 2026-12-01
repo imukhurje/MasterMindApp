@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
+
 export default StyleSheet.create({
   calendarBackdrop: {
     flex: 1,
@@ -7,7 +11,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.72)',
+    backgroundColor: COLORS.REORDER_OVERLAY,
 
     paddingHorizontal: 16,
   },
@@ -16,10 +20,10 @@ export default StyleSheet.create({
     width: '100%',
     maxWidth: 430,
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
@@ -37,7 +41,7 @@ export default StyleSheet.create({
     paddingVertical: 11,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   headerText: {
@@ -46,14 +50,14 @@ export default StyleSheet.create({
   },
 
   calendarTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 16,
     fontWeight: '900',
   },
 
   calendarSubtitle: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 10,
 
@@ -67,7 +71,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },

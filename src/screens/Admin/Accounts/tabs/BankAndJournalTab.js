@@ -15,7 +15,7 @@ import { api } from '../../../../api/client';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './BankAndJournalTab.styles';
+import styles, { COLORS } from './BankAndJournalTab.styles';
 
 import DatePickerModal from '../modals/DatePickerModal';
 import JournalEntryDetailsModal from '../modals/JournalEntryDetailsModal';
@@ -605,7 +605,7 @@ export default function BankAndJournalTab({
             <MaterialCommunityIcons
               name="book-plus-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.BUTTON_TEXT}
             />
 
             <Text style={styles.primaryButtonText}>
@@ -629,7 +629,7 @@ export default function BankAndJournalTab({
             <MaterialCommunityIcons
               name="calendar-range"
               size={17}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
 
             <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -655,7 +655,7 @@ export default function BankAndJournalTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -678,7 +678,7 @@ export default function BankAndJournalTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -691,7 +691,7 @@ export default function BankAndJournalTab({
                 value={journalSearch}
                 onChangeText={setJournalSearch}
                 placeholder="Entry number, description..."
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
             </View>
@@ -705,7 +705,7 @@ export default function BankAndJournalTab({
                   onChangeText={setJournalMinAmount}
                   keyboardType="decimal-pad"
                   placeholder="0.00"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -718,7 +718,7 @@ export default function BankAndJournalTab({
                   onChangeText={setJournalMaxAmount}
                   keyboardType="decimal-pad"
                   placeholder="0.00"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -736,7 +736,7 @@ export default function BankAndJournalTab({
             <MaterialCommunityIcons
               name="filter-outline"
               size={18}
-              color="#F1F5F9"
+              color={COLORS.MGMT_TEXT}
             />
 
             <Text style={styles.filterButtonText}>Apply filters</Text>
@@ -749,7 +749,7 @@ export default function BankAndJournalTab({
               <MaterialCommunityIcons
                 name="book-open-page-variant-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No journal entries</Text>
@@ -851,7 +851,7 @@ export default function BankAndJournalTab({
                         <MaterialCommunityIcons
                           name="eye-outline"
                           size={20}
-                          color="#FFFFFF"
+                          color={COLORS.BUTTON_TEXT}
                         />
                       </Pressable>
 
@@ -869,7 +869,7 @@ export default function BankAndJournalTab({
                           <MaterialCommunityIcons
                             name="pencil-outline"
                             size={19}
-                            color="#FFFFFF"
+                            color={COLORS.BUTTON_TEXT}
                           />
                         </Pressable>
                       )}
@@ -916,9 +916,13 @@ export default function BankAndJournalTab({
             ]}
           >
             {reloadingBankBook ? (
-              <ActivityIndicator size="small" color="#F1F5F9" />
+              <ActivityIndicator size="small" color={COLORS.MGMT_TEXT} />
             ) : (
-              <MaterialCommunityIcons name="reload" size={17} color="#F1F5F9" />
+              <MaterialCommunityIcons
+                name="reload"
+                size={17}
+                color={COLORS.MGMT_TEXT}
+              />
             )}
 
             <Text style={styles.reloadButtonText}>
@@ -943,7 +947,7 @@ export default function BankAndJournalTab({
             <MaterialCommunityIcons
               name="calendar-range"
               size={17}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
 
             <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -969,7 +973,7 @@ export default function BankAndJournalTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -992,7 +996,7 @@ export default function BankAndJournalTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1005,7 +1009,7 @@ export default function BankAndJournalTab({
                 value={bankSearch}
                 onChangeText={setBankSearch}
                 placeholder="Entry number, reference..."
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
             </View>
@@ -1019,7 +1023,7 @@ export default function BankAndJournalTab({
                   onChangeText={setBankMinAmount}
                   keyboardType="decimal-pad"
                   placeholder="0.00"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -1032,7 +1036,7 @@ export default function BankAndJournalTab({
                   onChangeText={setBankMaxAmount}
                   keyboardType="decimal-pad"
                   placeholder="0.00"
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -1050,7 +1054,7 @@ export default function BankAndJournalTab({
             <MaterialCommunityIcons
               name="filter-outline"
               size={18}
-              color="#F1F5F9"
+              color={COLORS.MGMT_TEXT}
             />
 
             <Text style={styles.filterButtonText}>Apply filters</Text>
@@ -1063,7 +1067,7 @@ export default function BankAndJournalTab({
               <MaterialCommunityIcons
                 name="bank-off-outline"
                 size={30}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No bank-book items</Text>
@@ -1185,7 +1189,11 @@ export default function BankAndJournalTab({
             pressed && styles.pressed,
           ]}
         >
-          <MaterialCommunityIcons name="bank-check" size={18} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="bank-check"
+            size={18}
+            color={COLORS.BUTTON_TEXT}
+          />
 
           <Text style={styles.primaryButtonText}>
             Reconcile bank-cleared entry

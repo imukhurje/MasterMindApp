@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
+
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
@@ -7,7 +11,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
 
     paddingHorizontal: 14,
     paddingVertical: 24,
@@ -17,10 +21,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '88%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
@@ -37,7 +41,7 @@ export default StyleSheet.create({
     padding: 14,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   headerText: {
@@ -45,14 +49,14 @@ export default StyleSheet.create({
   },
 
   title: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
   },
 
   subtitle: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 10,
     lineHeight: 16,
@@ -67,7 +71,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -90,7 +94,7 @@ export default StyleSheet.create({
   },
 
   label: {
-    color: '#B9C8DC',
+    color: COLORS.ACCOUNTS_EYEBROW,
 
     fontSize: 10,
     fontWeight: '700',
@@ -104,12 +108,12 @@ export default StyleSheet.create({
 
     paddingHorizontal: 11,
 
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
 
@@ -134,23 +138,23 @@ export default StyleSheet.create({
 
     paddingHorizontal: 11,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
   },
 
   dateText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     fontWeight: '700',
   },
 
   placeholder: {
-    color: '#718096',
+    color: COLORS.MGMT_EMPTY_ICON,
   },
 
   clearDateButton: {
@@ -160,10 +164,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
   },
@@ -175,23 +179,23 @@ export default StyleSheet.create({
 
     paddingHorizontal: 11,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 9,
   },
 
   readOnlyText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '700',
   },
 
   helpText: {
-    color: '#B9C8DC',
+    color: COLORS.ACCOUNTS_EYEBROW,
 
     fontSize: 9,
     lineHeight: 15,
@@ -221,13 +225,13 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
   },
 
   secondaryButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -245,13 +249,13 @@ export default StyleSheet.create({
 
     paddingHorizontal: 13,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.MGMT_PRIMARY,
 
     borderRadius: 9,
   },
 
   submitButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
     fontWeight: '900',

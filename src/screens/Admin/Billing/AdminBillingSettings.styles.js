@@ -2,13 +2,20 @@
 
 import { StyleSheet } from 'react-native';
 
-const COLORS = {
-  BG: '#081321',
-  CARD: '#102742',
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-  BORDER: '#376D99',
-  PRIMARY: '#2563EB',
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  CARD_DARK: THEME_COLORS.MGMT_CARD_DARK,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  PRIMARY: THEME_COLORS.ACTION,
+  CYAN: THEME_COLORS.MGMT_ACCENT,
+  RED: THEME_COLORS.DANGER,
+  GREEN: THEME_COLORS.CTA,
 };
 
 export default StyleSheet.create({
@@ -73,7 +80,7 @@ export default StyleSheet.create({
   },
 
   cardDescription: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 11,
     lineHeight: 17,
@@ -98,7 +105,7 @@ export default StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -117,10 +124,10 @@ export default StyleSheet.create({
   },
 
   listCard: {
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 9,
 
@@ -153,7 +160,7 @@ export default StyleSheet.create({
   },
 
   bodyText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
   },
@@ -162,12 +169,12 @@ export default StyleSheet.create({
     width: 72,
     minHeight: 40,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -192,7 +199,7 @@ export default StyleSheet.create({
     borderRadius: 7,
 
     borderWidth: 1,
-    borderColor: '#93C5FD',
+    borderColor: COLORS.TEXT_ACCENT,
 
     alignItems: 'center',
     justifyContent: 'center',
@@ -207,7 +214,7 @@ export default StyleSheet.create({
 
     borderRadius: 4,
 
-    backgroundColor: '#67D1F0',
+    backgroundColor: COLORS.REFRESH_INDICATOR,
   },
 
   radioContent: {
@@ -215,7 +222,7 @@ export default StyleSheet.create({
   },
 
   radioTitle: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -248,14 +255,14 @@ export default StyleSheet.create({
   },
 
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
   },
 
   gatewayText: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 11,
 
@@ -264,7 +271,7 @@ export default StyleSheet.create({
   },
 
   fieldLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -276,12 +283,12 @@ export default StyleSheet.create({
   input: {
     minHeight: 46,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -313,7 +320,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -323,7 +330,7 @@ export default StyleSheet.create({
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -350,7 +357,7 @@ export default StyleSheet.create({
   },
 
   couponSummary: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -371,7 +378,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 8,
   },
@@ -383,7 +390,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 8,
   },
@@ -393,7 +400,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.76)',
+    backgroundColor: COLORS.BILLING_MODAL_OVERLAY,
 
     paddingHorizontal: 8,
     paddingVertical: 25,
@@ -403,10 +410,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '90%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 14,
 
@@ -423,11 +430,11 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   couponModalTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 16,
     fontWeight: '900',
@@ -440,7 +447,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 9,
   },
@@ -451,7 +458,7 @@ export default StyleSheet.create({
   },
 
   couponHelpText: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 11,
     lineHeight: 16,
@@ -464,7 +471,7 @@ export default StyleSheet.create({
   },
 
   couponTypeCard: {
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 10,
 
@@ -472,14 +479,14 @@ export default StyleSheet.create({
   },
 
   couponTypeTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 14,
     fontWeight: '900',
   },
 
   couponTypeDescription: {
-    color: '#DBEAFE',
+    color: COLORS.ADMISSION_LIST_SCHEDULED_TEXT,
 
     fontSize: 10,
     lineHeight: 15,
@@ -488,7 +495,7 @@ export default StyleSheet.create({
   },
 
   couponFieldLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '700',
@@ -500,12 +507,12 @@ export default StyleSheet.create({
   couponInput: {
     minHeight: 46,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -517,10 +524,10 @@ export default StyleSheet.create({
   couponDropdown: {
     minHeight: 46,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -528,21 +535,21 @@ export default StyleSheet.create({
   },
 
   couponDropdownContainer: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
   },
 
   couponDropdownSelected: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
   },
 
   couponDropdownItem: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
   },
 
@@ -553,10 +560,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -564,13 +571,13 @@ export default StyleSheet.create({
   },
 
   couponDateValue: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
   },
 
   couponDatePlaceholder: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
 
     fontSize: 12,
   },
@@ -589,7 +596,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -599,7 +606,7 @@ export default StyleSheet.create({
   },
 
   couponSecondaryText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -611,7 +618,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -619,7 +626,7 @@ export default StyleSheet.create({
   },
 
   couponSaveText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -634,7 +641,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -644,7 +651,7 @@ export default StyleSheet.create({
   },
 
   couponCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -655,16 +662,16 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.76)',
+    backgroundColor: COLORS.BILLING_MODAL_OVERLAY,
 
     padding: 16,
   },
 
   calendarModal: {
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 14,
 
@@ -681,11 +688,11 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   calendarTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 14,
     fontWeight: '900',
@@ -706,14 +713,14 @@ export default StyleSheet.create({
   },
 
   ladderTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 14,
     fontWeight: '900',
   },
 
   ladderDescription: {
-    color: '#B8C5D8',
+    color: COLORS.BILLING_DESCRIPTION,
 
     fontSize: 10,
     lineHeight: 15,
@@ -731,7 +738,7 @@ export default StyleSheet.create({
     gap: 5,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -739,7 +746,7 @@ export default StyleSheet.create({
   },
 
   addTierButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -750,10 +757,10 @@ export default StyleSheet.create({
   },
 
   ladderTierCard: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 10,
 
@@ -784,7 +791,7 @@ export default StyleSheet.create({
   },
 
   ladderFieldLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 9,
     fontWeight: '600',
@@ -801,12 +808,12 @@ export default StyleSheet.create({
   ladderInput: {
     height: 42,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 8,
 
@@ -818,10 +825,10 @@ export default StyleSheet.create({
   ladderDropdown: {
     height: 42,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 8,
 
@@ -835,23 +842,23 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#60A5FA',
+    backgroundColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 8,
   },
 
   couponDropdownPlaceholder: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontSize: 11,
   },
 
   lateFeeModal: {
     width: '100%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 14,
 
@@ -870,7 +877,7 @@ export default StyleSheet.create({
   lateFeeSummaryText: {
     flex: 1,
 
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
     fontWeight: '800',

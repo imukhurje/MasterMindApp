@@ -325,7 +325,7 @@ export default function GeneralSettings() {
   if (loading) {
     return (
       <View style={styles.stateContainer}>
-        <ActivityIndicator size="large" color={COLORS.BLUE} />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.stateText}>Loading general settings...</Text>
       </View>
@@ -453,7 +453,7 @@ export default function GeneralSettings() {
             ]}
           >
             {savingWeekendDays ? (
-              <ActivityIndicator size="small" color={COLORS.TEXT} />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.primaryButtonText}>Save Weekend Days</Text>
             )}

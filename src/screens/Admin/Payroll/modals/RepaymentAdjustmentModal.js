@@ -15,7 +15,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './RepaymentAdjustmentModal.styles';
+import styles, { COLORS } from './RepaymentAdjustmentModal.styles';
 
 function money(value, symbol = '₹') {
   return `${symbol}${(Number(value) || 0).toLocaleString('en-IN', {
@@ -182,7 +182,11 @@ export default function RepaymentAdjustmentModal({
                 pressed && !submitting && styles.pressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -196,7 +200,7 @@ export default function RepaymentAdjustmentModal({
                 <MaterialCommunityIcons
                   name="check-circle-outline"
                   size={18}
-                  color="#86EFAC"
+                  color={COLORS.SUCCESS_TEXT}
                 />
 
                 <Text style={styles.successText}>{savedMessage}</Text>
@@ -208,7 +212,7 @@ export default function RepaymentAdjustmentModal({
                 <MaterialCommunityIcons
                   name="calendar-remove-outline"
                   size={28}
-                  color="#8296AF"
+                  color={COLORS.PAYROLL_REPAYMENT_EMPTY}
                 />
 
                 <Text style={styles.emptyTitle}>No repayment schedule</Text>
@@ -235,7 +239,7 @@ export default function RepaymentAdjustmentModal({
                       <MaterialCommunityIcons
                         name={periodListVisible ? 'chevron-up' : 'chevron-down'}
                         size={22}
-                        color="#DCE7F5"
+                        color={COLORS.MGMT_TEXT_SECONDARY}
                       />
                     </Pressable>
 
@@ -286,7 +290,9 @@ export default function RepaymentAdjustmentModal({
                       }}
                       keyboardType="decimal-pad"
                       placeholder="0.00"
-                      placeholderTextColor="#70839C"
+                      placeholderTextColor={
+                        COLORS.PAYROLL_REPAYMENT_PLACEHOLDER
+                      }
                       style={styles.input}
                     />
                   </View>
@@ -361,12 +367,15 @@ export default function RepaymentAdjustmentModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="content-save-outline"
                       size={19}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 

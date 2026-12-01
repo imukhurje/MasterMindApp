@@ -2,16 +2,9 @@
 
 import { StyleSheet } from 'react-native';
 
-export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#132A4D',
-  TEXT: '#E2E8F0',
-  MUTED: '#94A3B8',
-  BORDER: '#3B82F6',
-  ACTION: '#3B82F6',
-  PLACEHOLDER: '#64748B',
-  WHITE: '#FFFFFF',
-};
+import { COLORS } from '../../theme/colors';
+
+export { COLORS };
 
 const styles = StyleSheet.create({
   container: {
@@ -42,7 +35,7 @@ const styles = StyleSheet.create({
   input: {
     height: 52,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     backgroundColor: COLORS.BG,
     color: COLORS.TEXT,
@@ -73,7 +66,7 @@ const styles = StyleSheet.create({
   },
 
   backText: {
-    color: '#60A5FA',
+    color: COLORS.LINK,
     fontSize: 14,
   },
 
@@ -88,7 +81,7 @@ const styles = StyleSheet.create({
   optionSelector: {
     minHeight: 50,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     backgroundColor: COLORS.BG,
     paddingHorizontal: 14,
@@ -137,15 +130,15 @@ const styles = StyleSheet.create({
 
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: COLORS.MODAL_BACKDROP,
     paddingHorizontal: 24,
     justifyContent: 'center',
   },
 
   optionModal: {
-    backgroundColor: '#111C30',
+    backgroundColor: COLORS.MODAL_BG,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 12,
     overflow: 'hidden',
   },
@@ -157,7 +150,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.BORDER,
+    borderBottomColor: COLORS.INPUT_BORDER,
   },
 
   optionItem: {
@@ -168,7 +161,7 @@ const styles = StyleSheet.create({
   },
 
   optionItemSelected: {
-    backgroundColor: '#172554',
+    backgroundColor: COLORS.OPTION_SELECTED,
   },
 
   optionItemLabel: {
@@ -218,7 +211,7 @@ const styles = StyleSheet.create({
   passwordInputWrapper: {
     minHeight: 52,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     backgroundColor: COLORS.BG,
     flexDirection: 'row',

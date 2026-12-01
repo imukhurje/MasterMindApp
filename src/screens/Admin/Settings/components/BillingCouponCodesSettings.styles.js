@@ -1,31 +1,21 @@
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
 
 export const COLORS = {
-  CARD: '#111E34',
-
-  INNER: '#08172B',
-
-  FIELD: '#0B1C32',
-
-  TEXT: '#FFFFFF',
-
-  MUTED: '#AAB7CB',
-
-  SECONDARY_TEXT: '#C7D3E6',
-
-  BLUE: '#3478F6',
-
-  BORDER: '#29435F',
-
-  FIELD_BORDER: '#3B7197',
-
-  ERROR: '#FFB4BA',
-
-  DELETE: '#963846',
-
-  DELETE_BORDER: '#B94B59',
-
-  OVERLAY: 'rgba(1, 7, 18, 0.92)',
+  ...THEME_COLORS,
+  CARD: THEME_COLORS.SETTINGS_SECTION,
+  INNER: THEME_COLORS.ACCESS_INNER,
+  FIELD: THEME_COLORS.CARD_DARK,
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.SETTINGS_MUTED,
+  SECONDARY_TEXT: THEME_COLORS.SETTINGS_SECONDARY_TEXT,
+  BLUE: THEME_COLORS.SETTINGS_BLUE,
+  BORDER: THEME_COLORS.SETTINGS_BORDER,
+  FIELD_BORDER: THEME_COLORS.BORDER_ACCENT,
+  ERROR: THEME_COLORS.SETTINGS_ERROR,
+  DELETE: THEME_COLORS.SETTINGS_COUPON_DELETE,
+  DELETE_BORDER: THEME_COLORS.SETTINGS_COUPON_DELETE_BORDER,
+  OVERLAY: THEME_COLORS.SETTINGS_COUPON_OVERLAY,
 };
 
 export const styles = StyleSheet.create({
@@ -102,7 +92,7 @@ export const styles = StyleSheet.create({
   },
 
   primaryButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
 
@@ -202,7 +192,7 @@ export const styles = StyleSheet.create({
   discountBadge: {
     minHeight: 26,
 
-    backgroundColor: '#16345B',
+    backgroundColor: COLORS.SETTINGS_COUPON_BADGE,
 
     borderRadius: 13,
 
@@ -214,7 +204,7 @@ export const styles = StyleSheet.create({
   },
 
   discountBadgeText: {
-    color: '#CFE0FA',
+    color: COLORS.SETTINGS_COUPON_BADGE_TEXT,
 
     fontSize: 9,
 
@@ -254,7 +244,7 @@ export const styles = StyleSheet.create({
 
     borderColor: COLORS.FIELD_BORDER,
 
-    backgroundColor: '#10223D',
+    backgroundColor: COLORS.SETTINGS_COUPON_EDIT,
 
     borderRadius: 9,
 
@@ -292,7 +282,7 @@ export const styles = StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
 
@@ -456,7 +446,7 @@ export const styles = StyleSheet.create({
   },
 
   closeButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 23,
 
@@ -592,7 +582,7 @@ export const styles = StyleSheet.create({
    * not absolute positioned.
    */
   dropdownOptions: {
-    backgroundColor: '#0D2039',
+    backgroundColor: COLORS.SETTINGS_COUPON_DROPDOWN,
 
     borderWidth: 1,
 
@@ -624,7 +614,7 @@ export const styles = StyleSheet.create({
   },
 
   dropdownOptionSelected: {
-    backgroundColor: '#173B5D',
+    backgroundColor: COLORS.SETTINGS_COUPON_SELECTED,
   },
 
   dropdownOptionText: {
@@ -638,7 +628,7 @@ export const styles = StyleSheet.create({
   },
 
   dropdownCheck: {
-    color: '#72A7FF',
+    color: COLORS.SETTINGS_COUPON_CHECK,
 
     fontSize: 13,
 
@@ -768,7 +758,7 @@ export const styles = StyleSheet.create({
 
     padding: 14,
 
-    backgroundColor: '#0D1B31',
+    backgroundColor: COLORS.SETTINGS_COUPON_CALENDAR,
 
     borderTopWidth: StyleSheet.hairlineWidth,
 

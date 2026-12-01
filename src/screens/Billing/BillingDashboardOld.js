@@ -512,7 +512,7 @@ const BillingDashboardOld = () => {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#2563eb" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading bills...</Text>
       </View>
     );
@@ -603,7 +603,7 @@ const BillingDashboardOld = () => {
                 value={couponCode}
                 onChangeText={setCouponCode}
                 placeholder="Enter coupon code"
-                placeholderTextColor="#8293AA"
+                placeholderTextColor={COLORS.MY_BILLS_PLACEHOLDER}
                 autoCapitalize="characters"
                 autoCorrect={false}
                 style={styles.couponInput}
@@ -618,7 +618,7 @@ const BillingDashboardOld = () => {
                 activeOpacity={0.85}
               >
                 {paymentLoading ? (
-                  <ActivityIndicator color="#FFFFFF" size="small" />
+                  <ActivityIndicator color={COLORS.BUTTON_TEXT} size="small" />
                 ) : (
                   <Text style={styles.payText}>Pay by UPI QR</Text>
                 )}
@@ -646,9 +646,9 @@ const BillingDashboardOld = () => {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            colors={['#ffffff']}
-            tintColor="#2563EB"
-            progressBackgroundColor="#142B49"
+            colors={[COLORS.REFRESH_INDICATOR]}
+            tintColor={COLORS.REFRESH_INDICATOR}
+            progressBackgroundColor={COLORS.CARD_LIGHT}
           />
         }
         ListEmptyComponent={
@@ -659,7 +659,7 @@ const BillingDashboardOld = () => {
 
             <Text
               style={{
-                color: '#94A3B8',
+                color: COLORS.MUTED,
                 fontSize: 12,
                 marginTop: 8,
                 textAlign: 'center',
@@ -792,8 +792,8 @@ const BillingDashboardOld = () => {
                     <QRCode
                       value={paymentQr.upi_uri}
                       size={185}
-                      backgroundColor="#FFFFFF"
-                      color="#000000"
+                      backgroundColor={COLORS.WHITE}
+                      color={COLORS.SHADOW}
                     />
                   )}
                 </View>
@@ -850,7 +850,7 @@ const BillingDashboardOld = () => {
                     }
                   }}
                   placeholder="Enter UTR if available"
-                  placeholderTextColor="#8495AC"
+                  placeholderTextColor={COLORS.MY_BILLS_REFERENCE_PLACEHOLDER}
                   autoCapitalize="characters"
                   style={[
                     styles.paymentInput,
@@ -884,7 +884,10 @@ const BillingDashboardOld = () => {
                     disabled={paymentSubmitting}
                   >
                     {paymentSubmitting ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.paymentSubmitText}>
                         Submit Payment

@@ -31,7 +31,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api, absoluteUrl, getToken } from '../../../api/client';
 
-import styles from './AdminStaffs.styles';
+import styles, { COLORS } from './AdminStaffs.styles';
 
 const PER_PAGE = 20;
 
@@ -452,6 +452,143 @@ export default function AdminStaffs({ navigation }) {
             console.log('Temporary download cleanup error:', error);
           }
         }
+      }
+    },
+    [],
+  );
+
+  const resetCreateStaffForm = useCallback(() => {
+    setNewStaffName('');
+    setNewStaffEmail('');
+
+    setNewStaffAddressLine1('');
+    setNewStaffAddressLine2('');
+
+    setNewStaffCity('');
+    setNewStaffState('');
+    setNewStaffPostalCode('');
+
+    setNewStaffPhone('');
+    setNewStaffDesignation('');
+
+    setPersonnelDocumentRequirements([]);
+    setSelectedPersonnelDocuments({});
+  }, []);
+
+  const resetEditStaffForm = useCallback(() => {
+    setEditingStaff(null);
+
+    setEditStaffName('');
+    setEditStaffEmail('');
+
+    setEditStaffAddressLine1('');
+    setEditStaffAddressLine2('');
+
+    setEditStaffCity('');
+    setEditStaffState('');
+    setEditStaffPostalCode('');
+
+    setEditStaffPhone('');
+    setEditStaffDesignation('');
+
+    setEditDocumentRequirements([]);
+    setSelectedEditDocuments({});
+  }, []);
+
+  const openStaffCredentialsModal = useCallback(async userIds => {
+    const ids = Array.isArray(userIds)
+      ? userIds.map(Number).filter(Number.isFinite)
+      : [];
+
+    if (ids.length === 0) {
+      Alert.alert('Staff Credentials', 'No valid staff members were selected.');
+
+      return;
+    }
+
+    try {
+      setStaffCredentialsModalVisible(true);
+      setStaffCredentialsLoading(true);
+      setStaffCredentialRows([]);
+
+      const response = await api('/api/personnel/credentials/preview', {
+        method: 'POST',
+
+        body: JSON.stringify({
+          role: 'staff',
+          user_ids: ids,
+        }),
+      });
+
+      const rows = Array.isArray(response?.rows) ? response.rows : [];
+
+      if (rows.length === 0) {
+        throw new Error('Credential preview was not returned.');
+      }
+
+      setStaffCredentialRows(
+        rows.map(row => ({
+          ...row,
+
+          username: String(row?.username || ''),
+
+          password: String(row?.password || ''),
+        })),
+      );
+    } catch (error) {
+      console.log('Staff credential preview error:', error);
+
+      setStaffCredentialsModalVisible(false);
+      setStaffCredentialRows([]);
+
+      Alert.alert(
+        'Staff Credentials',
+        error?.message || 'Could not generate staff credentials.',
+      );
+    } finally {
+      setStaffCredentialsLoading(false);
+    }
+  }, []);
+
+  const loadIdentityCandidates = useCallback(
+    async ({ requestedPage = 1, initializeSelection = false } = {}) => {
+      try {
+        setIdentityLoading(true);
+
+        const response = await api(
+          `/api/students/id-card-candidates?card_type=staff&page=${encodeURIComponent(
+            requestedPage,
+          )}&per_page=20`,
+        );
+
+        const rows = Array.isArray(response?.rows) ? response.rows : [];
+
+        setIdentityRows(rows);
+
+        const meta = response?.meta || {};
+
+        setIdentityPage(Number(meta?.current_page) || requestedPage);
+
+        setIdentityLastPage(Number(meta?.last_page) || 1);
+
+        setIdentityTotal(Number(meta?.total) || rows.length);
+
+        if (initializeSelection) {
+          const ids = Array.isArray(response?.ids)
+            ? response.ids.map(Number).filter(Number.isFinite)
+            : rows.map(item => Number(item?.id)).filter(Number.isFinite);
+
+          setIdentitySelectedIds(new Set(ids));
+        }
+      } catch (error) {
+        console.log('Identity card candidates error:', error);
+
+        Alert.alert(
+          'Identity Cards',
+          error?.message || 'Could not load identity card candidates.',
+        );
+      } finally {
+        setIdentityLoading(false);
       }
     },
     [],
@@ -1683,143 +1820,6 @@ export default function AdminStaffs({ navigation }) {
     }
   }, [staffCredentialRows, staffCredentialsSaving, loadStaffs]);
 
-  const resetCreateStaffForm = useCallback(() => {
-    setNewStaffName('');
-    setNewStaffEmail('');
-
-    setNewStaffAddressLine1('');
-    setNewStaffAddressLine2('');
-
-    setNewStaffCity('');
-    setNewStaffState('');
-    setNewStaffPostalCode('');
-
-    setNewStaffPhone('');
-    setNewStaffDesignation('');
-
-    setPersonnelDocumentRequirements([]);
-    setSelectedPersonnelDocuments({});
-  }, []);
-
-  const resetEditStaffForm = useCallback(() => {
-    setEditingStaff(null);
-
-    setEditStaffName('');
-    setEditStaffEmail('');
-
-    setEditStaffAddressLine1('');
-    setEditStaffAddressLine2('');
-
-    setEditStaffCity('');
-    setEditStaffState('');
-    setEditStaffPostalCode('');
-
-    setEditStaffPhone('');
-    setEditStaffDesignation('');
-
-    setEditDocumentRequirements([]);
-    setSelectedEditDocuments({});
-  }, []);
-
-  const openStaffCredentialsModal = useCallback(async userIds => {
-    const ids = Array.isArray(userIds)
-      ? userIds.map(Number).filter(Number.isFinite)
-      : [];
-
-    if (ids.length === 0) {
-      Alert.alert('Staff Credentials', 'No valid staff members were selected.');
-
-      return;
-    }
-
-    try {
-      setStaffCredentialsModalVisible(true);
-      setStaffCredentialsLoading(true);
-      setStaffCredentialRows([]);
-
-      const response = await api('/api/personnel/credentials/preview', {
-        method: 'POST',
-
-        body: JSON.stringify({
-          role: 'staff',
-          user_ids: ids,
-        }),
-      });
-
-      const rows = Array.isArray(response?.rows) ? response.rows : [];
-
-      if (rows.length === 0) {
-        throw new Error('Credential preview was not returned.');
-      }
-
-      setStaffCredentialRows(
-        rows.map(row => ({
-          ...row,
-
-          username: String(row?.username || ''),
-
-          password: String(row?.password || ''),
-        })),
-      );
-    } catch (error) {
-      console.log('Staff credential preview error:', error);
-
-      setStaffCredentialsModalVisible(false);
-      setStaffCredentialRows([]);
-
-      Alert.alert(
-        'Staff Credentials',
-        error?.message || 'Could not generate staff credentials.',
-      );
-    } finally {
-      setStaffCredentialsLoading(false);
-    }
-  }, []);
-
-  const loadIdentityCandidates = useCallback(
-    async ({ requestedPage = 1, initializeSelection = false } = {}) => {
-      try {
-        setIdentityLoading(true);
-
-        const response = await api(
-          `/api/students/id-card-candidates?card_type=staff&page=${encodeURIComponent(
-            requestedPage,
-          )}&per_page=20`,
-        );
-
-        const rows = Array.isArray(response?.rows) ? response.rows : [];
-
-        setIdentityRows(rows);
-
-        const meta = response?.meta || {};
-
-        setIdentityPage(Number(meta?.current_page) || requestedPage);
-
-        setIdentityLastPage(Number(meta?.last_page) || 1);
-
-        setIdentityTotal(Number(meta?.total) || rows.length);
-
-        if (initializeSelection) {
-          const ids = Array.isArray(response?.ids)
-            ? response.ids.map(Number).filter(Number.isFinite)
-            : rows.map(item => Number(item?.id)).filter(Number.isFinite);
-
-          setIdentitySelectedIds(new Set(ids));
-        }
-      } catch (error) {
-        console.log('Identity card candidates error:', error);
-
-        Alert.alert(
-          'Identity Cards',
-          error?.message || 'Could not load identity card candidates.',
-        );
-      } finally {
-        setIdentityLoading(false);
-      }
-    },
-    [],
-  );
-
   const renderStaff = useCallback(
     ({ item }) => {
       const photoUrl = String(item?.photo_url || '').trim();
@@ -1856,7 +1856,7 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="email-outline"
                   size={14}
-                  color="#AFC0D8"
+                  color={COLORS.TEXT_LIGHT}
                 />
 
                 <Text style={styles.contactText} numberOfLines={1}>
@@ -1868,7 +1868,7 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="phone-outline"
                   size={14}
-                  color="#AFC0D8"
+                  color={COLORS.TEXT_LIGHT}
                 />
 
                 <Text style={styles.contactText}>
@@ -1964,7 +1964,7 @@ export default function AdminStaffs({ navigation }) {
                 ]}
               >
                 {deletingStaffId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -2000,7 +2000,7 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="shield-outline"
                   size={18}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
             </View>
@@ -2019,7 +2019,7 @@ export default function AdminStaffs({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading staff...</Text>
       </View>
@@ -2051,7 +2051,8 @@ export default function AdminStaffs({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -2069,7 +2070,7 @@ export default function AdminStaffs({ navigation }) {
                   <MaterialCommunityIcons
                     name="card-account-details-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
 
                   <Text style={styles.secondaryTopButtonText}>
@@ -2089,13 +2090,13 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {downloadingData ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <>
                       <MaterialCommunityIcons
                         name="download-outline"
                         size={17}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
 
                       <Text style={styles.secondaryTopButtonText}>
@@ -2118,7 +2119,7 @@ export default function AdminStaffs({ navigation }) {
                   <MaterialCommunityIcons
                     name="shield-key-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
 
                   <Text style={styles.secondaryTopButtonText}>
@@ -2137,7 +2138,7 @@ export default function AdminStaffs({ navigation }) {
                   <MaterialCommunityIcons
                     name="plus"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.primaryTopButtonText}>Add Staff</Text>
@@ -2150,7 +2151,7 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={19}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
@@ -2159,7 +2160,7 @@ export default function AdminStaffs({ navigation }) {
                   onSubmitEditing={handleSearch}
                   returnKeyType="search"
                   placeholder="Search by name or email..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   autoCapitalize="none"
                   autoCorrect={false}
                   style={styles.searchInput}
@@ -2179,7 +2180,7 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {searching ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.searchButtonText}>Search</Text>
                   )}
@@ -2214,7 +2215,7 @@ export default function AdminStaffs({ navigation }) {
             <MaterialCommunityIcons
               name="account-group-outline"
               size={40}
-              color="#718096"
+              color={COLORS.PLACEHOLDER}
             />
 
             <Text style={styles.emptyTitle}>No staff found</Text>
@@ -2236,7 +2237,7 @@ export default function AdminStaffs({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.TEXT} />
               ) : (
                 <Text style={styles.loadMoreText}>Load More</Text>
               )}
@@ -2275,7 +2276,7 @@ export default function AdminStaffs({ navigation }) {
                   <MaterialCommunityIcons
                     name="close"
                     size={22}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -2287,7 +2288,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffName}
                 editable={!creatingStaff}
                 placeholder="Full name"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2298,7 +2299,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffEmail}
                 editable={!creatingStaff}
                 placeholder="staff@example.com"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -2312,7 +2313,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffAddressLine1}
                 editable={!creatingStaff}
                 placeholder="Address line 1"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2325,7 +2326,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffAddressLine2}
                 editable={!creatingStaff}
                 placeholder="Address line 2"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2338,7 +2339,7 @@ export default function AdminStaffs({ navigation }) {
                     onChangeText={setNewStaffCity}
                     editable={!creatingStaff}
                     placeholder="City"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.createStaffInput}
                   />
                 </View>
@@ -2351,7 +2352,7 @@ export default function AdminStaffs({ navigation }) {
                     onChangeText={setNewStaffState}
                     editable={!creatingStaff}
                     placeholder="State"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.createStaffInput}
                   />
                 </View>
@@ -2364,7 +2365,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffPostalCode}
                 editable={!creatingStaff}
                 placeholder="Postal code"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="number-pad"
                 style={styles.createStaffInput}
               />
@@ -2376,7 +2377,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffPhone}
                 editable={!creatingStaff}
                 placeholder="+91 90000 00000"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="phone-pad"
                 style={styles.createStaffInput}
               />
@@ -2396,7 +2397,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setNewStaffDesignation}
                 editable={!creatingStaff}
                 placeholder="Office Manager"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2409,7 +2410,10 @@ export default function AdminStaffs({ navigation }) {
 
               {personnelDocumentsLoading ? (
                 <View style={styles.documentsLoader}>
-                  <ActivityIndicator size="small" color="#67D1F0" />
+                  <ActivityIndicator
+                    size="small"
+                    color={COLORS.REFRESH_INDICATOR}
+                  />
 
                   <Text style={styles.documentsLoaderText}>
                     Loading document requirements...
@@ -2438,7 +2442,7 @@ export default function AdminStaffs({ navigation }) {
                         <MaterialCommunityIcons
                           name="paperclip"
                           size={17}
-                          color="#DCE7F5"
+                          color={COLORS.MGMT_TEXT_SECONDARY}
                         />
 
                         <Text
@@ -2478,7 +2482,7 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {creatingStaff ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.saveDraftText}>Save Draft</Text>
                   )}
@@ -2497,7 +2501,10 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {creatingStaff ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.createStaffButtonText}>Create</Text>
                   )}
@@ -2536,7 +2543,7 @@ export default function AdminStaffs({ navigation }) {
                   <MaterialCommunityIcons
                     name="close"
                     size={22}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -2548,7 +2555,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffName}
                 editable={!savingStaff}
                 placeholder="Full name"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2559,7 +2566,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffEmail}
                 editable={!savingStaff}
                 placeholder="staff@example.com"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -2573,7 +2580,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffAddressLine1}
                 editable={!savingStaff}
                 placeholder="Address line 1"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2586,7 +2593,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffAddressLine2}
                 editable={!savingStaff}
                 placeholder="Address line 2"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2599,7 +2606,7 @@ export default function AdminStaffs({ navigation }) {
                     onChangeText={setEditStaffCity}
                     editable={!savingStaff}
                     placeholder="City"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.createStaffInput}
                   />
                 </View>
@@ -2612,7 +2619,7 @@ export default function AdminStaffs({ navigation }) {
                     onChangeText={setEditStaffState}
                     editable={!savingStaff}
                     placeholder="State"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.PLACEHOLDER}
                     style={styles.createStaffInput}
                   />
                 </View>
@@ -2625,7 +2632,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffPostalCode}
                 editable={!savingStaff}
                 placeholder="Postal code"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="number-pad"
                 style={styles.createStaffInput}
               />
@@ -2637,7 +2644,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffPhone}
                 editable={!savingStaff}
                 placeholder="+91 90000 00000"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 keyboardType="phone-pad"
                 style={styles.createStaffInput}
               />
@@ -2657,7 +2664,7 @@ export default function AdminStaffs({ navigation }) {
                 onChangeText={setEditStaffDesignation}
                 editable={!savingStaff}
                 placeholder="Office Manager"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 style={styles.createStaffInput}
               />
 
@@ -2670,7 +2677,10 @@ export default function AdminStaffs({ navigation }) {
 
               {editDocumentsLoading ? (
                 <View style={styles.documentsLoader}>
-                  <ActivityIndicator size="small" color="#67D1F0" />
+                  <ActivityIndicator
+                    size="small"
+                    color={COLORS.REFRESH_INDICATOR}
+                  />
 
                   <Text style={styles.documentsLoaderText}>
                     Loading documents...
@@ -2703,7 +2713,7 @@ export default function AdminStaffs({ navigation }) {
                           <MaterialCommunityIcons
                             name="paperclip"
                             size={17}
-                            color="#DCE7F5"
+                            color={COLORS.MGMT_TEXT_SECONDARY}
                           />
 
                           <Text
@@ -2758,7 +2768,10 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {savingStaff ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.createStaffButtonText}>Save</Text>
                   )}
@@ -2801,14 +2814,17 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
 
             {staffCredentialsLoading ? (
               <View style={styles.staffCredentialsLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.staffCredentialsLoadingText}>
                   Generating credentials...
@@ -2906,7 +2922,10 @@ export default function AdminStaffs({ navigation }) {
                     ]}
                   >
                     {staffCredentialsSaving ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.staffCredentialsSaveText}>
                         Save Credentials
@@ -2948,14 +2967,17 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
 
             {credentialsMessageLoading ? (
               <View style={styles.credentialsMessageLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.staffCredentialsLoadingText}>
                   Loading credentials message...
@@ -2984,7 +3006,7 @@ export default function AdminStaffs({ navigation }) {
                     <MaterialCommunityIcons
                       name="content-copy"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.credentialsMessageButtonText}>
@@ -3010,13 +3032,13 @@ export default function AdminStaffs({ navigation }) {
                     ]}
                   >
                     {sendingCredentialsEmail ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
                     ) : (
                       <>
                         <MaterialCommunityIcons
                           name="email-outline"
                           size={17}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
 
                         <Text style={styles.credentialsMessageButtonText}>
@@ -3054,7 +3076,7 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -3064,14 +3086,14 @@ export default function AdminStaffs({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={18}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
                   value={identitySearch}
                   onChangeText={setIdentitySearch}
                   placeholder="Search by name..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   style={styles.identitySearchInput}
                 />
               </View>
@@ -3086,7 +3108,10 @@ export default function AdminStaffs({ navigation }) {
 
             {identityLoading ? (
               <View style={styles.credentialsMessageLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
               </View>
             ) : (
               <>
@@ -3101,7 +3126,7 @@ export default function AdminStaffs({ navigation }) {
                         : 'checkbox-blank-outline'
                     }
                     size={20}
-                    color="#93C5FD"
+                    color={COLORS.TEXT_ACCENT}
                   />
 
                   <Text style={styles.identitySelectAllText}>
@@ -3133,7 +3158,7 @@ export default function AdminStaffs({ navigation }) {
                               : 'checkbox-blank-outline'
                           }
                           size={20}
-                          color={selected ? '#93C5FD' : '#94A3B8'}
+                          color={selected ? COLORS.TEXT_ACCENT : COLORS.MUTED}
                         />
 
                         <Text style={styles.identityRole}>
@@ -3205,13 +3230,13 @@ export default function AdminStaffs({ navigation }) {
                   ]}
                 >
                   {downloadingIdentityCards ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <>
                       <MaterialCommunityIcons
                         name="download-outline"
                         size={18}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
 
                       <Text style={styles.identityDownloadText}>

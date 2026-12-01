@@ -1,18 +1,28 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing modal colors
 export const COLORS = {
-  OVERLAY: 'rgba(2, 8, 23, 0.84)',
-  CARD: '#10203B',
-  HEADER: '#0A1830',
-  FIELD: '#0E203A',
-  TEXT: '#FFFFFF',
-  MUTED: '#A8B8D0',
-  PLACEHOLDER: '#77869F',
-  BORDER: '#3B7197',
-  BLUE: '#347AF2',
-  RED: '#E84F56',
-  ERROR_BG: '#3A1721',
-  ERROR_BORDER: '#EF4444',
+  ...THEME_COLORS,
+
+  OVERLAY: THEME_COLORS.COURSE_MODAL_OVERLAY,
+
+  CARD: THEME_COLORS.COURSE_MODAL_CARD,
+  HEADER: THEME_COLORS.COURSE_MODAL_HEADER,
+  FIELD: THEME_COLORS.COURSE_MODAL_FIELD,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.COURSE_MODAL_MUTED,
+  PLACEHOLDER: THEME_COLORS.COURSE_MODAL_PLACEHOLDER,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.COURSE_MODAL_ACTION,
+  RED: THEME_COLORS.COURSE_MODAL_CLOSE,
+
+  ERROR_BG: THEME_COLORS.COURSE_MODAL_ERROR_BG,
+  ERROR_BORDER: THEME_COLORS.DANGER,
 };
 
 export const styles = StyleSheet.create({
@@ -38,7 +48,7 @@ export const styles = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 8,
@@ -56,7 +66,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#203B5E',
+    borderBottomColor: COLORS.COURSE_MODAL_DIVIDER,
   },
 
   headerTextContainer: {
@@ -97,7 +107,7 @@ export const styles = StyleSheet.create({
   },
 
   closeButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 27,
     fontWeight: '400',
     lineHeight: 29,
@@ -159,7 +169,7 @@ export const styles = StyleSheet.create({
   },
 
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 12,
     lineHeight: 17,
   },
@@ -173,7 +183,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 13,
     borderTopWidth: 1,
-    borderTopColor: '#203B5E',
+    borderTopColor: COLORS.COURSE_MODAL_DIVIDER,
   },
 
   cancelButton: {
@@ -204,7 +214,7 @@ export const styles = StyleSheet.create({
   },
 
   submitButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },

@@ -1,21 +1,29 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 export const COLORS = {
-  CARD: '#08172D',
-  FIELD: '#0E203A',
-  TEXT: '#FFFFFF',
-  MUTED: '#A9B8CF',
-  PLACEHOLDER: '#75849E',
-  BORDER: '#356A94',
-  BORDER_BRIGHT: '#79D4F5',
-  BLUE: '#347AF2',
+  ...THEME_COLORS,
+
+  CARD: THEME_COLORS.QUIZ_QUESTION_CARD,
+  FIELD: THEME_COLORS.COURSE_MODAL_FIELD,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.QUIZ_QUESTION_MUTED,
+  PLACEHOLDER: THEME_COLORS.HTML_MODAL_PLACEHOLDER,
+
+  BORDER: THEME_COLORS.QUIZ_MODAL_BORDER,
+  BORDER_BRIGHT: THEME_COLORS.QUIZ_QUESTION_BORDER_BRIGHT,
+
+  BLUE: THEME_COLORS.COURSE_MODAL_ACTION,
 };
 
 export const styles = StyleSheet.create({
   questionCard: {
     backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: '#204469',
+    borderColor: COLORS.QUIZ_QUESTION_BORDER,
     borderRadius: 14,
     padding: 12,
     marginBottom: 12,
@@ -112,7 +120,7 @@ export const styles = StyleSheet.create({
   },
 
   addOptionButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -151,7 +159,7 @@ export const styles = StyleSheet.create({
   },
 
   checkboxTick: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '900',
   },

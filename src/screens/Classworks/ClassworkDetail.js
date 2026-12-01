@@ -186,7 +186,10 @@ export default function ClassworkDetail() {
         key={file.id || name}
         onPress={() => handleOpenAttachment(file)}
         style={styles.attachmentCard}
-        android_ripple={{ color: 'rgba(255,255,255,0.08)', borderless: false }}
+        android_ripple={{
+          color: COLORS.STUDENT_CW_ATTACHMENT_RIPPLE,
+          borderless: false,
+        }}
       >
         <View style={styles.attachmentThumb}>
           {isImage && !!imageUrl ? (
@@ -218,8 +221,8 @@ export default function ClassworkDetail() {
           { alignSelf: mine ? 'flex-end' : 'flex-start' },
         ]}
       >
-        <Text style={styles.msgBody}>{m.body}</Text>
-        <Text style={styles.msgMeta}>
+        <Text style={[styles.msgBody, mine && styles.msgBodyMe]}>{m.body}</Text>
+        <Text style={[styles.msgMeta, mine && styles.msgMetaMe]}>
           {(m.user?.name || m.user?.email || 'User') +
             ' • ' +
             (m.created_at || '')}
@@ -253,7 +256,7 @@ export default function ClassworkDetail() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -383,7 +386,7 @@ export default function ClassworkDetail() {
 
           {loadingMsgs && !messages.length ? (
             <View style={styles.center}>
-              <ActivityIndicator />
+              <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
             </View>
           ) : messages.length ? (
             <View style={styles.msgList}>{messages.map(renderMessage)}</View>

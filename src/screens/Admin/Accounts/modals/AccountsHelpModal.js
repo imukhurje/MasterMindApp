@@ -11,7 +11,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './AccountsHelpModal.styles';
+import styles, { COLORS } from './AccountsHelpModal.styles';
 
 function HelpCard({ title, children }) {
   return (
@@ -89,7 +89,11 @@ function AccountsHelpModal({ visible, onClose }) {
                 pressed && styles.pressed,
               ]}
             >
-              <MaterialCommunityIcons name="close" size={23} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={23}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 

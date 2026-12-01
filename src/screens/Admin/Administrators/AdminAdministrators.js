@@ -31,7 +31,7 @@ import { api, absoluteUrl, getToken } from '../../../api/client';
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
-import styles from './AdminAdministrators.styles';
+import styles, { COLORS } from './AdminAdministrators.styles';
 
 import Clipboard from '@react-native-clipboard/clipboard';
 
@@ -387,6 +387,31 @@ export default function AdminAdministrators({ navigation }) {
     }
   }, [loadingMore, page, lastPage, loadAdministrators]);
 
+  const loadIdentityCardCandidates = useCallback(
+    async ({ requestedPage = 1, resetSelection = false } = {}) => {
+      const response = await api(
+        `/api/students/id-card-candidates?card_type=admin&page=${encodeURIComponent(
+          requestedPage,
+        )}&per_page=20`,
+      );
+
+      const rows = Array.isArray(response?.rows) ? response.rows : [];
+
+      const ids = Array.isArray(response?.ids)
+        ? response.ids.map(Number).filter(Number.isFinite)
+        : [];
+
+      setIdentityCardRows(rows);
+      setIdentityCardIds(ids);
+      setIdentityCardMeta(response?.meta || null);
+
+      if (resetSelection) {
+        setSelectedIdentityCardIds(new Set(ids));
+      }
+    },
+    [],
+  );
+
   const handleIdentityCards = useCallback(async () => {
     try {
       setIdentityCardsModalVisible(true);
@@ -566,31 +591,6 @@ export default function AdminAdministrators({ navigation }) {
       setDownloadingData(false);
     }
   }, [downloadingData]);
-
-  const loadIdentityCardCandidates = useCallback(
-    async ({ requestedPage = 1, resetSelection = false } = {}) => {
-      const response = await api(
-        `/api/students/id-card-candidates?card_type=admin&page=${encodeURIComponent(
-          requestedPage,
-        )}&per_page=20`,
-      );
-
-      const rows = Array.isArray(response?.rows) ? response.rows : [];
-
-      const ids = Array.isArray(response?.ids)
-        ? response.ids.map(Number).filter(Number.isFinite)
-        : [];
-
-      setIdentityCardRows(rows);
-      setIdentityCardIds(ids);
-      setIdentityCardMeta(response?.meta || null);
-
-      if (resetSelection) {
-        setSelectedIdentityCardIds(new Set(ids));
-      }
-    },
-    [],
-  );
 
   const handleGenerateCredentials = useCallback(async () => {
     const userIds = admins
@@ -1828,7 +1828,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="email-outline"
                   size={14}
-                  color="#AFC0D8"
+                  color={COLORS.TEXT_LIGHT}
                 />
 
                 <Text style={styles.infoText} numberOfLines={1}>
@@ -1840,7 +1840,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="phone-outline"
                   size={14}
-                  color="#AFC0D8"
+                  color={COLORS.TEXT_LIGHT}
                 />
 
                 <Text style={styles.infoText}>{item?.phone || 'No phone'}</Text>
@@ -1901,7 +1901,7 @@ export default function AdminAdministrators({ navigation }) {
                 ]}
               >
                 {deletingAdminId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -1937,7 +1937,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="shield-outline"
                   size={18}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
             </View>
@@ -1958,7 +1958,7 @@ export default function AdminAdministrators({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading administrators...</Text>
       </View>
@@ -1990,7 +1990,8 @@ export default function AdminAdministrators({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -2008,7 +2009,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="card-account-details-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
 
                   <Text style={styles.secondaryTopButtonText}>
@@ -2029,7 +2030,7 @@ export default function AdminAdministrators({ navigation }) {
                 >
                   {downloadingData ? (
                     <>
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
 
                       <Text style={styles.secondaryTopButtonText}>
                         Downloading...
@@ -2040,7 +2041,7 @@ export default function AdminAdministrators({ navigation }) {
                       <MaterialCommunityIcons
                         name="download-outline"
                         size={17}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
 
                       <Text style={styles.secondaryTopButtonText}>
@@ -2063,7 +2064,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="shield-key-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.TEXT}
                   />
 
                   <Text style={styles.secondaryTopButtonText}>
@@ -2082,7 +2083,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="plus"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.primaryTopButtonText}>Add Admin</Text>
@@ -2095,7 +2096,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={19}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
@@ -2104,7 +2105,7 @@ export default function AdminAdministrators({ navigation }) {
                   onSubmitEditing={handleSearch}
                   returnKeyType="search"
                   placeholder="Search by name or email..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   autoCapitalize="none"
                   autoCorrect={false}
                   style={styles.searchInput}
@@ -2124,7 +2125,7 @@ export default function AdminAdministrators({ navigation }) {
                   ]}
                 >
                   {searching ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.searchButtonText}>Search</Text>
                   )}
@@ -2159,7 +2160,7 @@ export default function AdminAdministrators({ navigation }) {
             <MaterialCommunityIcons
               name="account-tie-outline"
               size={40}
-              color="#718096"
+              color={COLORS.MGMT_EMPTY_ICON}
             />
 
             <Text style={styles.emptyTitle}>No administrators found</Text>
@@ -2181,7 +2182,7 @@ export default function AdminAdministrators({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.TEXT} />
               ) : (
                 <Text style={styles.loadMoreText}>Load More</Text>
               )}
@@ -2219,7 +2220,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="close"
                     size={22}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -2231,7 +2232,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setNewAdminName}
                 editable={!creatingAdmin}
                 placeholder="Jane Doe"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.createAdminInput}
               />
 
@@ -2242,7 +2243,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setNewAdminEmail}
                 editable={!creatingAdmin}
                 placeholder="jane@example.com"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -2258,7 +2259,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setNewAdminDesignation}
                 editable={!creatingAdmin}
                 placeholder="Principal"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.createAdminInput}
               />
 
@@ -2296,7 +2297,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="paperclip"
                     size={17}
-                    color="#DCE7F5"
+                    color={COLORS.MGMT_TEXT_SECONDARY}
                   />
 
                   <Text style={styles.photoFileText} numberOfLines={1}>
@@ -2312,7 +2313,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setNewAdminPhone}
                 editable={!creatingAdmin}
                 placeholder="+91 90000 00000"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 keyboardType="phone-pad"
                 style={styles.createAdminInput}
               />
@@ -2325,8 +2326,8 @@ export default function AdminAdministrators({ navigation }) {
                 selectedTextStyle={styles.createAdminDropdownText}
                 itemTextStyle={styles.createAdminDropdownItemText}
                 placeholderStyle={styles.createAdminDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={adminRoleOptions}
                 labelField="label"
                 valueField="value"
@@ -2344,14 +2345,14 @@ export default function AdminAdministrators({ navigation }) {
                       <MaterialCommunityIcons
                         name="magnify"
                         size={18}
-                        color="#94A3B8"
+                        color={COLORS.MUTED}
                       />
 
                       <TextInput
                         value={locationSearch}
                         onChangeText={setLocationSearch}
                         placeholder="Filter locations..."
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         autoCapitalize="none"
                         autoCorrect={false}
                         style={styles.locationSearchInput}
@@ -2380,7 +2381,7 @@ export default function AdminAdministrators({ navigation }) {
                                 : 'checkbox-blank-outline'
                             }
                             size={20}
-                            color={selected ? '#93C5FD' : '#94A3B8'}
+                            color={selected ? COLORS.TEXT_ACCENT : COLORS.MUTED}
                           />
 
                           <Text style={styles.locationOptionText}>
@@ -2434,7 +2435,10 @@ export default function AdminAdministrators({ navigation }) {
                   ]}
                 >
                   {creatingAdmin ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.createAdminCreateText}>Create</Text>
                   )}
@@ -2473,7 +2477,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="close"
                     size={22}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -2485,7 +2489,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setEditAdminName}
                 editable={!savingAdmin}
                 placeholder="Jane Doe"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.createAdminInput}
               />
 
@@ -2496,7 +2500,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setEditAdminEmail}
                 editable={!savingAdmin}
                 placeholder="jane@example.com"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -2512,7 +2516,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setEditAdminDesignation}
                 editable={!savingAdmin}
                 placeholder="Principal"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.createAdminInput}
               />
 
@@ -2559,7 +2563,7 @@ export default function AdminAdministrators({ navigation }) {
                   <MaterialCommunityIcons
                     name="paperclip"
                     size={17}
-                    color="#DCE7F5"
+                    color={COLORS.MGMT_TEXT_SECONDARY}
                   />
 
                   <Text style={styles.photoFileText} numberOfLines={1}>
@@ -2575,7 +2579,7 @@ export default function AdminAdministrators({ navigation }) {
                 onChangeText={setEditAdminPhone}
                 editable={!savingAdmin}
                 placeholder="+91 90000 00000"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 keyboardType="phone-pad"
                 style={styles.createAdminInput}
               />
@@ -2588,8 +2592,8 @@ export default function AdminAdministrators({ navigation }) {
                 selectedTextStyle={styles.createAdminDropdownText}
                 itemTextStyle={styles.createAdminDropdownItemText}
                 placeholderStyle={styles.createAdminDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={adminRoleOptions}
                 labelField="label"
                 valueField="value"
@@ -2607,14 +2611,14 @@ export default function AdminAdministrators({ navigation }) {
                       <MaterialCommunityIcons
                         name="magnify"
                         size={18}
-                        color="#94A3B8"
+                        color={COLORS.MUTED}
                       />
 
                       <TextInput
                         value={editLocationSearch}
                         onChangeText={setEditLocationSearch}
                         placeholder="Filter locations..."
-                        placeholderTextColor="#718096"
+                        placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                         autoCapitalize="none"
                         autoCorrect={false}
                         style={styles.locationSearchInput}
@@ -2645,7 +2649,7 @@ export default function AdminAdministrators({ navigation }) {
                                 : 'checkbox-blank-outline'
                             }
                             size={20}
-                            color={selected ? '#93C5FD' : '#94A3B8'}
+                            color={selected ? COLORS.TEXT_ACCENT : COLORS.MUTED}
                           />
 
                           <Text style={styles.locationOptionText}>
@@ -2699,7 +2703,10 @@ export default function AdminAdministrators({ navigation }) {
                   ]}
                 >
                   {savingAdmin ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.createAdminCreateText}>Save</Text>
                   )}
@@ -2742,14 +2749,17 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
 
             {adminCredentialsLoading ? (
               <View style={styles.adminCredentialsLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.adminCredentialsLoadingText}>
                   Generating credentials...
@@ -2844,7 +2854,10 @@ export default function AdminAdministrators({ navigation }) {
                   ]}
                 >
                   {adminCredentialsSaving ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.adminCredentialsSaveText}>
                       Save Credentials
@@ -2885,14 +2898,17 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
 
             {credentialsMessageLoading ? (
               <View style={styles.credentialsMessageLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.credentialsMessageLoadingText}>
                   Loading credentials message...
@@ -2922,7 +2938,7 @@ export default function AdminAdministrators({ navigation }) {
                     <MaterialCommunityIcons
                       name="content-copy"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.credentialsMessageButtonText}>
@@ -2949,13 +2965,13 @@ export default function AdminAdministrators({ navigation }) {
                     ]}
                   >
                     {sendingCredentialsEmail ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
                     ) : (
                       <>
                         <MaterialCommunityIcons
                           name="email-outline"
                           size={18}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
 
                         <Text style={styles.credentialsMessageButtonText}>
@@ -2993,7 +3009,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -3003,7 +3019,7 @@ export default function AdminAdministrators({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={18}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
@@ -3011,7 +3027,7 @@ export default function AdminAdministrators({ navigation }) {
                   onChangeText={setIdentityCardSearch}
                   onSubmitEditing={handleIdentityCardSearch}
                   placeholder="Search by name..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   autoCapitalize="none"
                   autoCorrect={false}
                   returnKeyType="search"
@@ -3042,7 +3058,10 @@ export default function AdminAdministrators({ navigation }) {
 
             {identityCardsLoading ? (
               <View style={styles.identityCardsLoader}>
-                <ActivityIndicator size="large" color="#67D1F0" />
+                <ActivityIndicator
+                  size="large"
+                  color={COLORS.REFRESH_INDICATOR}
+                />
 
                 <Text style={styles.identityCardsLoadingText}>
                   Loading identity cards...
@@ -3061,7 +3080,11 @@ export default function AdminAdministrators({ navigation }) {
                         : 'checkbox-blank-outline'
                     }
                     size={20}
-                    color={allIdentityCardsSelected ? '#93C5FD' : '#94A3B8'}
+                    color={
+                      allIdentityCardsSelected
+                        ? COLORS.TEXT_ACCENT
+                        : COLORS.MUTED
+                    }
                   />
 
                   <Text style={styles.identityCardsSelectAllText}>
@@ -3125,7 +3148,9 @@ export default function AdminAdministrators({ navigation }) {
                                   : 'checkbox-blank-outline'
                               }
                               size={19}
-                              color={selected ? '#93C5FD' : '#94A3B8'}
+                              color={
+                                selected ? COLORS.TEXT_ACCENT : COLORS.MUTED
+                              }
                             />
                           </View>
 
@@ -3233,12 +3258,12 @@ export default function AdminAdministrators({ navigation }) {
                     ]}
                   >
                     {identityCardsDownloading ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color={COLORS.TEXT} />
                     ) : (
                       <MaterialCommunityIcons
                         name="file-pdf-box"
                         size={19}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
                     )}
 

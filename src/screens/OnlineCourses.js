@@ -1,4 +1,5 @@
 // src/screens/OnlineCourses.js
+
 import React, { useEffect, useState, useCallback } from 'react';
 import {
   View,
@@ -13,6 +14,9 @@ import {
 import CourseCard from '../components/CourseCard';
 import { api } from '../api/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
+// Common theme colors
+import { COLORS } from '../theme/colors';
 
 const OnlineCourses = ({ navigation }) => {
   const [catalog, setCatalog] = useState([]);
@@ -100,7 +104,9 @@ const OnlineCourses = ({ navigation }) => {
   };
 
   const renderCategory = category => {
-    if (!category.courses || category.courses.length === 0) return null;
+    if (!category.courses || category.courses.length === 0) {
+      return null;
+    }
 
     return (
       <View key={category.id} style={styles.categoryBlock}>
@@ -109,7 +115,10 @@ const OnlineCourses = ({ navigation }) => {
         <FlatList
           data={category.courses}
           renderItem={({ item }) =>
-            renderCourseItem({ item, categoryId: category.id })
+            renderCourseItem({
+              item,
+              categoryId: category.id,
+            })
           }
           keyExtractor={course => `${category.id}-${course.id}`}
           horizontal
@@ -122,7 +131,11 @@ const OnlineCourses = ({ navigation }) => {
   if (loading && !refreshing) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#22C55E" />
+        <ActivityIndicator
+          size="large"
+          color={COLORS.COURSE_LOADING_INDICATOR}
+        />
+
         <Text style={styles.loadingText}>Loading courses...</Text>
       </View>
     );
@@ -133,7 +146,12 @@ const OnlineCourses = ({ navigation }) => {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
       refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          tintColor={COLORS.REFRESH_INDICATOR}
+          colors={[COLORS.REFRESH_INDICATOR]}
+        />
       }
     >
       <Text style={styles.screenTitle}>Online Courses</Text>
@@ -152,45 +170,52 @@ const OnlineCourses = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: COLORS.COURSE_BG,
   },
+
   contentContainer: {
     paddingVertical: 16,
     paddingHorizontal: 16,
     paddingBottom: 32,
   },
+
   screenTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#F9FAFB',
+    color: COLORS.COURSE_TITLE,
     marginBottom: 12,
   },
+
   categoryLabel: {
     fontSize: 22,
     fontWeight: '900',
-    color: '#E5E7EB',
+    color: COLORS.COURSE_CATEGORY_TEXT,
     marginBottom: 12,
   },
 
   categoryBlock: {
     marginBottom: 26,
   },
+
   center: {
     flex: 1,
-    backgroundColor: '#020617',
+    backgroundColor: COLORS.COURSE_LOADING_BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   loadingText: {
-    color: '#9CA3AF',
+    color: COLORS.COURSE_MUTED,
     marginTop: 8,
   },
+
   errorText: {
-    color: '#F97373',
+    color: COLORS.COURSE_ERROR,
     marginBottom: 12,
   },
+
   emptyText: {
-    color: '#9CA3AF',
+    color: COLORS.COURSE_MUTED,
     fontSize: 14,
     marginTop: 8,
   },

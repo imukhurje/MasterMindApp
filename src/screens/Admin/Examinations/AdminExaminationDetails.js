@@ -14,7 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminExaminationDetails.styles';
+import styles, { COLORS } from './AdminExaminationDetails.styles';
 
 const EXAMINATION_STATUS_OPTIONS = [
   {
@@ -557,7 +557,7 @@ export default function AdminExaminationDetails({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading examination details...</Text>
       </View>
@@ -700,8 +700,8 @@ export default function AdminExaminationDetails({ route, navigation }) {
                 <RefreshControl
                   refreshing={refreshing}
                   onRefresh={refreshDetails}
-                  tintColor="#FFFFFF"
-                  colors={['#FFFFFF']}
+                  tintColor={COLORS.NOTIFY_REFRESH}
+                  colors={[COLORS.NOTIFY_REFRESH]}
                 />
               }
               ListEmptyComponent={
@@ -812,7 +812,7 @@ export default function AdminExaminationDetails({ route, navigation }) {
               ]}
             >
               {deactivating ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.actionsDropdownDeactivateText}>
                   Deactivate
@@ -937,7 +937,7 @@ export default function AdminExaminationDetails({ route, navigation }) {
                 ]}
               >
                 {updatingStatus ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.statusSaveButtonText}>Save</Text>
                 )}

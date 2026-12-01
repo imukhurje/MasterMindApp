@@ -1,4 +1,5 @@
 // src/components/CourseCard.js
+
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -8,6 +9,9 @@ import {
   TouchableOpacity,
   ImageBackground,
 } from 'react-native';
+
+// Common theme colors
+import { COLORS } from '../theme/colors';
 
 const CourseCard = ({
   title,
@@ -91,15 +95,17 @@ const styles = StyleSheet.create({
   card: {
     width: 170,
     height: 260,
-    backgroundColor: '#0B1730',
+
+    backgroundColor: COLORS.COURSE_CARD_BG,
+
     borderRadius: 14,
     overflow: 'hidden',
     marginRight: 12,
 
     borderWidth: 1,
-    borderColor: '#1F5C96',
+    borderColor: COLORS.COURSE_CARD_BORDER,
 
-    shadowColor: '#000',
+    shadowColor: COLORS.SHADOW,
     shadowOpacity: 0.35,
     shadowOffset: {
       width: 0,
@@ -112,7 +118,7 @@ const styles = StyleSheet.create({
   imageWrap: {
     width: '100%',
     height: 138,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: COLORS.COURSE_IMAGE_BG,
     position: 'relative',
   },
 
@@ -123,13 +129,13 @@ const styles = StyleSheet.create({
 
   fallbackThumb: {
     flex: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: COLORS.COURSE_FALLBACK_BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   fallbackLetter: {
-    color: '#FFFFFF',
+    color: COLORS.COURSE_FALLBACK_TEXT,
     fontSize: 42,
     fontWeight: '900',
   },
@@ -138,7 +144,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 7,
     right: 7,
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.COURSE_RATING_BG,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 7,
@@ -148,7 +154,7 @@ const styles = StyleSheet.create({
   },
 
   ratingText: {
-    color: '#FFFFFF',
+    color: COLORS.COURSE_RATING_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -161,7 +167,7 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    color: '#F8FAFC',
+    color: COLORS.COURSE_CARD_TITLE,
     fontSize: 14,
     lineHeight: 18,
     fontWeight: '900',
@@ -169,24 +175,24 @@ const styles = StyleSheet.create({
   },
 
   description: {
-    color: '#CBD5E1',
+    color: COLORS.COURSE_CARD_DESCRIPTION,
     fontSize: 11,
     marginBottom: 8,
   },
 
   author: {
-    color: '#CBD5E1',
+    color: COLORS.COURSE_CARD_AUTHOR,
     fontSize: 11,
   },
 
   price: {
-    color: '#F8FAFC',
+    color: COLORS.COURSE_CARD_PRICE,
     fontSize: 14,
     fontWeight: '900',
   },
 
   authorName: {
-    color: '#F8FAFC',
+    color: COLORS.COURSE_CARD_AUTHOR_NAME,
     fontWeight: '700',
   },
 

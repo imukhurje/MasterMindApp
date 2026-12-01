@@ -1,37 +1,28 @@
 import { StyleSheet } from 'react-native';
-
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
-const SUCCESS = '#22C55E';
-
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
+const {
+  BG,
+  CARD_LIGHT: CARD,
+  CARD_DARK,
+  TEXT,
+  TEXT_LIGHT: MUTED,
+  BORDER_ACCENT: BORDER,
+  PROFILE_ACTION: PRIMARY,
+  CTA: SUCCESS,
+} = COLORS;
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
+  controlPressed: { opacity: 0.72 },
 
+  screen: { flex: 1, backgroundColor: BG },
   centeredScreen: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: BG,
   },
-
-  loadingText: {
-    color: MUTED,
-    marginTop: 12,
-  },
-
-  listContent: {
-    padding: 14,
-    paddingBottom: 28,
-  },
-
+  loadingText: { color: MUTED, marginTop: 12 },
+  listContent: { padding: 14, paddingBottom: 28 },
   headerCard: {
     borderWidth: 1,
     borderColor: BORDER,
@@ -39,48 +30,19 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     padding: 14,
   },
-
-  paperName: {
-    color: TEXT,
-    fontSize: 16,
-    lineHeight: 22,
-    fontWeight: '900',
-  },
-
-  paperMetadata: {
-    color: MUTED,
-    fontSize: 11,
-    lineHeight: 17,
-    marginTop: 5,
-  },
-
-  paperStatusRow: {
-    flexDirection: 'row',
-    marginTop: 11,
-  },
-
+  paperName: { color: TEXT, fontSize: 16, lineHeight: 22, fontWeight: '900' },
+  paperMetadata: { color: MUTED, fontSize: 11, lineHeight: 17, marginTop: 5 },
+  paperStatusRow: { flexDirection: 'row', marginTop: 11 },
   paperStatusBadge: {
     borderWidth: 1,
-    borderColor: 'rgba(148, 163, 184, 0.45)',
+    borderColor: COLORS.EXAM_OVERVIEW_STATUS_BORDER,
     borderRadius: 12,
-    backgroundColor: 'rgba(100, 116, 139, 0.15)',
+    backgroundColor: COLORS.EXAM_OVERVIEW_STATUS_BG,
     paddingHorizontal: 9,
     paddingVertical: 4,
   },
-
-  paperStatusText: {
-    color: MUTED,
-    fontSize: 9,
-    fontWeight: '900',
-  },
-
-  metricsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginTop: 10,
-  },
-
+  paperStatusText: { color: MUTED, fontSize: 9, fontWeight: '900' },
+  metricsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
   metricCard: {
     width: '48%',
     minHeight: 62,
@@ -91,24 +53,12 @@ export default StyleSheet.create({
     backgroundColor: CARD_DARK,
     paddingHorizontal: 11,
   },
-
   metricCardPrimary: {
-    borderColor: 'rgba(96, 165, 250, 0.75)',
-    backgroundColor: 'rgba(37, 99, 235, 0.16)',
+    borderColor: COLORS.EXAM_OVERVIEW_METRIC_BORDER,
+    backgroundColor: COLORS.EXAM_OVERVIEW_METRIC_BG,
   },
-
-  metricLabel: {
-    color: MUTED,
-    fontSize: 9,
-  },
-
-  metricValue: {
-    color: TEXT,
-    fontSize: 17,
-    fontWeight: '900',
-    marginTop: 4,
-  },
-
+  metricLabel: { color: MUTED, fontSize: 9 },
+  metricValue: { color: TEXT, fontSize: 17, fontWeight: '900', marginTop: 4 },
   listHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -116,32 +66,17 @@ export default StyleSheet.create({
     marginTop: 17,
     marginBottom: 8,
   },
-
-  listTitle: {
-    color: TEXT,
-    fontSize: 15,
-    fontWeight: '900',
-  },
-
-  listCount: {
-    color: MUTED,
-    fontSize: 10,
-  },
-
+  listTitle: { color: TEXT, fontSize: 15, fontWeight: '900' },
+  listCount: { color: MUTED, fontSize: 10 },
   studentCard: {
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.72)',
+    borderColor: COLORS.EXAM_OVERVIEW_STUDENT_BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.55)',
+    backgroundColor: COLORS.EXAM_OVERVIEW_STUDENT_BG,
     padding: 11,
     marginBottom: 9,
   },
-
-  studentTopRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-
+  studentTopRow: { flexDirection: 'row', alignItems: 'flex-start' },
   studentNumberBox: {
     width: 32,
     height: 32,
@@ -153,61 +88,21 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     marginRight: 9,
   },
-
-  studentNumberText: {
-    color: TEXT,
-    fontSize: 11,
-    fontWeight: '900',
-  },
-
-  studentMain: {
-    flex: 1,
-  },
-
-  studentName: {
-    color: TEXT,
-    fontSize: 13,
-    lineHeight: 18,
-    fontWeight: '900',
-  },
-
-  rollText: {
-    color: MUTED,
-    fontSize: 9,
-    marginTop: 3,
-  },
-
+  studentNumberText: { color: TEXT, fontSize: 11, fontWeight: '900' },
+  studentMain: { flex: 1 },
+  studentName: { color: TEXT, fontSize: 13, lineHeight: 18, fontWeight: '900' },
+  rollText: { color: MUTED, fontSize: 9, marginTop: 3 },
   studentInfoBox: {
     borderRadius: 9,
-    backgroundColor: 'rgba(11, 28, 50, 0.45)',
+    backgroundColor: COLORS.EXAM_CALENDAR_OUTSIDE_BG,
     paddingHorizontal: 9,
     paddingVertical: 7,
     marginTop: 10,
   },
-
-  infoLabel: {
-    color: MUTED,
-    fontSize: 8,
-    fontWeight: '700',
-  },
-
-  infoValue: {
-    color: TEXT,
-    fontSize: 10,
-    lineHeight: 15,
-    marginTop: 3,
-  },
-
-  studentStatusRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginTop: 9,
-  },
-
-  studentStatusColumn: {
-    flex: 1,
-  },
-
+  infoLabel: { color: MUTED, fontSize: 8, fontWeight: '700' },
+  infoValue: { color: TEXT, fontSize: 10, lineHeight: 15, marginTop: 3 },
+  studentStatusRow: { flexDirection: 'row', gap: 8, marginTop: 9 },
+  studentStatusColumn: { flex: 1 },
   statusBadge: {
     minHeight: 30,
     justifyContent: 'center',
@@ -217,30 +112,17 @@ export default StyleSheet.create({
     paddingHorizontal: 8,
     marginTop: 4,
   },
-
   statusBadgeNeutral: {
-    borderColor: 'rgba(148, 163, 184, 0.30)',
-    backgroundColor: 'rgba(100, 116, 139, 0.10)',
+    borderColor: COLORS.EXAM_OVERVIEW_NEUTRAL_BORDER,
+    backgroundColor: COLORS.EXAM_OVERVIEW_NEUTRAL_BG,
   },
-
   statusBadgeSuccess: {
-    borderColor: 'rgba(34, 197, 94, 0.55)',
-    backgroundColor: 'rgba(34, 197, 94, 0.10)',
+    borderColor: COLORS.EXAM_EVALUATION_SUCCESS_BORDER,
+    backgroundColor: COLORS.EXAM_PAPER_RUNNING_BG,
   },
-
-  statusBadgeText: {
-    fontSize: 9,
-    fontWeight: '800',
-  },
-
-  statusTextNeutral: {
-    color: MUTED,
-  },
-
-  statusTextSuccess: {
-    color: SUCCESS,
-  },
-
+  statusBadgeText: { fontSize: 9, fontWeight: '800' },
+  statusTextNeutral: { color: MUTED },
+  statusTextSuccess: { color: COLORS.SUCCESS },
   emptyState: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -249,31 +131,16 @@ export default StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(11, 28, 50, 0.40)',
+    backgroundColor: COLORS.EXAM_EMPTY_BG,
     padding: 24,
   },
-
-  emptyStateTitle: {
-    color: TEXT,
-    fontSize: 14,
-    fontWeight: '900',
-  },
-
-  emptyStateText: {
-    color: MUTED,
-    textAlign: 'center',
-    marginTop: 6,
-  },
+  emptyStateTitle: { color: TEXT, fontSize: 14, fontWeight: '900' },
+  emptyStateText: { color: MUTED, textAlign: 'center', marginTop: 6 },
   metricCardSelected: {
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderWidth: 2,
-    backgroundColor: '#2563EB',
+    backgroundColor: PRIMARY,
   },
-  metricLabelSelected: {
-    color: '#DBEAFE',
-  },
-
-  metricValueSelected: {
-    color: '#FFFFFF',
-  },
+  metricLabelSelected: { color: COLORS.EXAM_METRIC_SELECTED_LABEL },
+  metricValueSelected: { color: COLORS.BUTTON_TEXT },
 });

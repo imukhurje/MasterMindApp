@@ -1,17 +1,19 @@
 // src/screens/Admin/Attendance/AdminAttendance.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#081524';
-const CARD = '#102844';
-const CARD_DARK = '#09192D';
+const BG = COLORS.ADMISSION_BG;
+const CARD = COLORS.ADMISSION_SURFACE;
+const CARD_DARK = COLORS.ATTENDANCE_CARD_DARK;
 
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
+const TEXT = COLORS.PROFILE_TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
 
-const BORDER = '#3E79A8';
+const BORDER = COLORS.CLASSWORK_BORDER;
 
-const PRIMARY = '#3B82F6';
+const PRIMARY = COLORS.ACTION;
 
 export default StyleSheet.create({
   screen: {
@@ -84,11 +86,11 @@ export default StyleSheet.create({
 
   roleBadge: {
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 999,
 
-    backgroundColor: 'rgba(59,130,246,0.15)',
+    backgroundColor: COLORS.ATTENDANCE_SELECTED_BG,
 
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -97,7 +99,7 @@ export default StyleSheet.create({
   },
 
   roleBadgeText: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
 
     fontSize: 9,
     fontWeight: '900',
@@ -199,7 +201,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 14,
 
@@ -208,7 +210,7 @@ export default StyleSheet.create({
   },
 
   modeBadgeText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '700',
   },
@@ -224,11 +226,11 @@ export default StyleSheet.create({
     maxWidth: '100%',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
-    backgroundColor: 'rgba(20,43,73,0.90)',
+    backgroundColor: COLORS.ATTENDANCE_SLOT_BG,
 
     paddingHorizontal: 12,
     paddingVertical: 10,
@@ -349,7 +351,7 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
 
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 10,
 
@@ -358,7 +360,7 @@ export default StyleSheet.create({
   },
 
   markButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     lineHeight: 16,
     fontWeight: '900',
@@ -409,7 +411,7 @@ export default StyleSheet.create({
   },
 
   loadMoreButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '900',
@@ -440,10 +442,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#3B82F6',
+    backgroundColor: COLORS.ACTION,
 
     borderWidth: 1,
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
 
     borderRadius: 10,
 
@@ -453,7 +455,7 @@ export default StyleSheet.create({
   },
 
   newAttendanceButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '900',
@@ -466,10 +468,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
 
     borderRadius: 10,
 
@@ -477,7 +479,7 @@ export default StyleSheet.create({
   },
 
   reportsButtonText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 12,
     lineHeight: 17,
     fontWeight: '900',
@@ -487,7 +489,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(2,8,23,0.78)',
+    backgroundColor: COLORS.CLASSWORK_MODAL_OVERLAY,
 
     paddingHorizontal: 12,
   },
@@ -496,11 +498,11 @@ export default StyleSheet.create({
     width: '100%',
 
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: COLORS.NOTIFY_INPUT_BORDER,
 
     borderRadius: 16,
 
-    backgroundColor: '#08172D',
+    backgroundColor: COLORS.ACCESS_INNER,
 
     padding: 15,
   },
@@ -514,7 +516,7 @@ export default StyleSheet.create({
   },
 
   newSheetTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 18,
     lineHeight: 23,
     fontWeight: '900',
@@ -529,7 +531,7 @@ export default StyleSheet.create({
 
     borderRadius: 10,
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
   },
 
   twoColumnRow: {
@@ -549,7 +551,7 @@ export default StyleSheet.create({
   },
 
   modalLabel: {
-    color: '#D7E2EF',
+    color: COLORS.ATTENDANCE_MODAL_LABEL,
     fontSize: 13,
     lineHeight: 17,
     fontWeight: '700',
@@ -564,24 +566,24 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
     borderRadius: 10,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     paddingHorizontal: 13,
   },
 
   modalSelectText: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     lineHeight: 19,
     paddingRight: 8,
   },
 
   modalPlaceholder: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
   },
 
   dateField: {
@@ -591,11 +593,11 @@ export default StyleSheet.create({
     alignItems: 'center',
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
 
     borderRadius: 10,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     paddingHorizontal: 13,
   },
@@ -605,7 +607,7 @@ export default StyleSheet.create({
 
     minHeight: 44,
 
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
 
@@ -613,7 +615,7 @@ export default StyleSheet.create({
   },
 
   timeslotHelp: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     lineHeight: 16,
     marginTop: 7,
@@ -633,7 +635,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
 
     borderRadius: 10,
 
@@ -643,7 +645,7 @@ export default StyleSheet.create({
   },
 
   modalCancelText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -656,13 +658,13 @@ export default StyleSheet.create({
 
     borderRadius: 10,
 
-    backgroundColor: '#3B82F6',
+    backgroundColor: COLORS.ACTION,
 
     paddingHorizontal: 20,
   },
 
   modalCreateText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -672,7 +674,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(2,8,23,0.82)',
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
 
     paddingHorizontal: 20,
   },
@@ -681,10 +683,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '70%',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
 
     borderRadius: 15,
 
@@ -700,11 +702,11 @@ export default StyleSheet.create({
     paddingVertical: 12,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(62,121,168,0.35)',
+    borderBottomColor: COLORS.CLASSWORK_DIVIDER,
   },
 
   selectionTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 16,
     lineHeight: 21,
     fontWeight: '900',
@@ -719,7 +721,7 @@ export default StyleSheet.create({
 
     borderRadius: 8,
 
-    backgroundColor: '#183A5C',
+    backgroundColor: COLORS.NOTIFY_SELECTED_BG,
   },
 
   selectionList: {
@@ -737,22 +739,22 @@ export default StyleSheet.create({
     paddingVertical: 10,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(62,121,168,0.22)',
+    borderBottomColor: COLORS.ATTENDANCE_OPTION_DIVIDER,
   },
 
   selectionOptionSelected: {
-    backgroundColor: 'rgba(59,130,246,0.15)',
+    backgroundColor: COLORS.ATTENDANCE_SELECTED_BG,
   },
 
   selectionOptionText: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
     lineHeight: 18,
   },
 
   selectionOptionTextSelected: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
 
     fontWeight: '900',
   },
@@ -763,13 +765,13 @@ export default StyleSheet.create({
   },
 
   selectionEmptyText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
   },
 
   dateValue: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 14,
     lineHeight: 19,
   },
@@ -779,7 +781,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(2,8,23,0.82)',
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
 
     paddingHorizontal: 18,
   },
@@ -787,10 +789,10 @@ export default StyleSheet.create({
   calendarCard: {
     width: '100%',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#3E79A8',
+    borderColor: COLORS.CLASSWORK_BORDER,
 
     borderRadius: 16,
 
@@ -806,11 +808,11 @@ export default StyleSheet.create({
     paddingVertical: 12,
 
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(62,121,168,0.35)',
+    borderBottomColor: COLORS.CLASSWORK_DIVIDER,
   },
 
   calendarTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
@@ -825,6 +827,6 @@ export default StyleSheet.create({
 
     borderRadius: 8,
 
-    backgroundColor: '#183A5C',
+    backgroundColor: COLORS.NOTIFY_SELECTED_BG,
   },
 });

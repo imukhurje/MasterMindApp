@@ -2,16 +2,20 @@
 
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
-const SUCCESS = '#22C55E';
-const WARNING = '#F59E0B';
-const DANGER = '#EF4444';
+import { COLORS } from '../../../theme/colors';
+
+export { COLORS };
+
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
+const SUCCESS = COLORS.CTA;
+const WARNING = COLORS.WARNING;
+const DANGER = COLORS.DANGER;
 
 export default StyleSheet.create({
   screen: {
@@ -183,12 +187,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9,
-    backgroundColor: '#5BB8DD',
+    backgroundColor: COLORS.EXAM_SELECTION_ACCENT,
     paddingHorizontal: 9,
   },
 
   currentPageText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '900',
   },
 
@@ -271,7 +275,7 @@ export default StyleSheet.create({
   },
 
   marksBadgeText: {
-    color: '#FFD166',
+    color: COLORS.EXAM_MARKS_TEXT,
     fontSize: 10,
     fontWeight: '900',
   },
@@ -307,7 +311,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: COLORS.EXAM_CHECKBOX_BG,
     marginRight: 8,
     marginTop: 1,
   },
@@ -318,7 +322,7 @@ export default StyleSheet.create({
   },
 
   checkmark: {
-    color: '#082F1A',
+    color: COLORS.EXAM_GREEN_CHECK,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -368,7 +372,7 @@ export default StyleSheet.create({
   },
 
   transferPrimaryText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '900',
   },
 
@@ -401,7 +405,7 @@ export default StyleSheet.create({
 
   assignedQuestionCardSelected: {
     borderWidth: 1,
-    borderColor: '#5BB8DD',
+    borderColor: COLORS.EXAM_SELECTION_ACCENT,
   },
 
   assignedQuestionBody: {
@@ -494,7 +498,7 @@ export default StyleSheet.create({
   },
 
   saveButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -512,7 +516,7 @@ export default StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(2,6,23,0.78)',
+    backgroundColor: COLORS.NOTIFY_OVERLAY,
   },
 
   selectModal: {
@@ -543,7 +547,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(59,113,151,0.55)',
+    borderColor: COLORS.DOCUMENT_BORDER,
     borderRadius: 9,
     backgroundColor: CARD,
     paddingHorizontal: 11,
@@ -551,8 +555,8 @@ export default StyleSheet.create({
   },
 
   selectOptionSelected: {
-    borderColor: '#7DD3FC',
-    backgroundColor: 'rgba(37,99,235,0.20)',
+    borderColor: COLORS.MGMT_ACCENT,
+    backgroundColor: COLORS.NOTIFY_AUTO_EVENT_SELECTED,
   },
 
   selectOptionText: {
@@ -567,7 +571,7 @@ export default StyleSheet.create({
   },
 
   selectOptionCheck: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontWeight: '900',
   },
 
@@ -643,7 +647,7 @@ export default StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
   },
   marksBadgeSuccess: {
     borderColor: SUCCESS,
@@ -672,14 +676,14 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: 'rgba(11, 28, 50, 0.65)',
+    backgroundColor: COLORS.EXAM_QUESTION_PANEL_BG,
     paddingHorizontal: 12,
   },
 
   addQuestionButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },

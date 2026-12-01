@@ -29,7 +29,7 @@ import {
 } from 'react-native-permissions';
 
 import { api } from '../../../api/client';
-import styles from './AdminMarkAttendance.styles';
+import styles, { COLORS } from './AdminMarkAttendance.styles';
 
 function formatSessionDateTime(value) {
   if (!value) {
@@ -729,7 +729,7 @@ export default function AdminMarkAttendance({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading attendance...</Text>
       </View>
@@ -775,7 +775,7 @@ export default function AdminMarkAttendance({ navigation }) {
             <MaterialCommunityIcons
               name="qrcode-scan"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
 
             <Text style={styles.tabButtonText}>QR Capture</Text>
@@ -796,7 +796,7 @@ export default function AdminMarkAttendance({ navigation }) {
             <MaterialCommunityIcons
               name="account-check-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
 
             <Text style={styles.tabButtonText}>Manual Entry</Text>
@@ -818,8 +818,8 @@ export default function AdminMarkAttendance({ navigation }) {
                   cameraType={CameraType.Back}
                   scanBarcode={true}
                   showFrame={true}
-                  laserColor="#67D1F0"
-                  frameColor="#67D1F0"
+                  laserColor={COLORS.ATTENDANCE_SCAN_FRAME}
+                  frameColor={COLORS.ATTENDANCE_SCAN_FRAME}
                   barcodeFrameSize={{
                     width: 260,
                     height: 180,
@@ -843,7 +843,10 @@ export default function AdminMarkAttendance({ navigation }) {
 
                 {markingScan ? (
                   <View style={styles.scanningOverlay}>
-                    <ActivityIndicator size="large" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="large"
+                      color={COLORS.BUTTON_TEXT}
+                    />
 
                     <Text style={styles.scanningText}>
                       Marking attendance...
@@ -856,7 +859,7 @@ export default function AdminMarkAttendance({ navigation }) {
                 <MaterialCommunityIcons
                   name="camera-outline"
                   size={38}
-                  color="#67D1F0"
+                  color={COLORS.REFRESH_INDICATOR}
                 />
 
                 <Text style={styles.cameraPlaceholderTitle}>
@@ -880,7 +883,7 @@ export default function AdminMarkAttendance({ navigation }) {
                 <MaterialCommunityIcons
                   name="camera-outline"
                   size={18}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
 
                 <Text style={styles.cameraActionButtonText}>Start Camera</Text>
@@ -897,7 +900,7 @@ export default function AdminMarkAttendance({ navigation }) {
                   <MaterialCommunityIcons
                     name="camera-off-outline"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.cameraActionButtonText}>Stop Camera</Text>
@@ -913,7 +916,7 @@ export default function AdminMarkAttendance({ navigation }) {
                   <MaterialCommunityIcons
                     name="restart"
                     size={19}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.cameraActionButtonText}>
@@ -961,7 +964,7 @@ export default function AdminMarkAttendance({ navigation }) {
                   <MaterialCommunityIcons
                     name="check-circle"
                     size={23}
-                    color="#22C55E"
+                    color={COLORS.CTA}
                   />
                 </View>
               ))
@@ -976,7 +979,7 @@ export default function AdminMarkAttendance({ navigation }) {
               value={search}
               onChangeText={setSearch}
               placeholder="Search by name, class, or roll number"
-              placeholderTextColor="#73849E"
+              placeholderTextColor={COLORS.ATTENDANCE_PLACEHOLDER}
               style={styles.searchInput}
             />
 
@@ -1033,7 +1036,7 @@ export default function AdminMarkAttendance({ navigation }) {
             value={search}
             onChangeText={setSearch}
             placeholder="Search student by name or roll number"
-            placeholderTextColor="#73849E"
+            placeholderTextColor={COLORS.ATTENDANCE_PLACEHOLDER}
             style={styles.searchInput}
           />
 
@@ -1059,7 +1062,11 @@ export default function AdminMarkAttendance({ navigation }) {
                       checked ? 'checkbox-marked' : 'checkbox-blank-outline'
                     }
                     size={26}
-                    color={checked ? '#60A5FA' : '#71839B'}
+                    color={
+                      checked
+                        ? COLORS.BORDER_SELECTED
+                        : COLORS.ATTENDANCE_UNCHECKED
+                    }
                   />
 
                   <View style={styles.manualStudentInfo}>
@@ -1098,7 +1105,7 @@ export default function AdminMarkAttendance({ navigation }) {
                 style={[styles.saveButton, saving && styles.controlDisabled]}
               >
                 {saving ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.saveButtonText}>Save Attendance</Text>
                 )}

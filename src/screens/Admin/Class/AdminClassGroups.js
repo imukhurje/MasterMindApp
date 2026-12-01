@@ -25,7 +25,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api, absoluteUrl, getToken } from '../../../api/client';
 
-import styles from './AdminClassGroups.styles';
+import styles, { COLORS } from './AdminClassGroups.styles';
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
@@ -370,6 +370,23 @@ export default function AdminClassGroups({ navigation }) {
     setEditAcademicYearId(null);
   }, [savingClassGroup]);
 
+  const refreshClassGroupData = useCallback(async () => {
+    const [metaResponse, classGroupsResponse] = await Promise.all([
+      api('/api/class-groups/meta'),
+      api('/api/class-groups'),
+    ]);
+
+    setMeta(metaResponse || null);
+
+    const rows = Array.isArray(classGroupsResponse?.classes)
+      ? classGroupsResponse.classes
+      : [];
+
+    setClassGroups(rows);
+
+    setTotalCount(Number(classGroupsResponse?.count) || rows.length);
+  }, []);
+
   const handleSaveClassGroup = useCallback(async () => {
     const classGroupId = Number(editingClassGroup?.id);
 
@@ -447,23 +464,6 @@ export default function AdminClassGroups({ navigation }) {
     savingClassGroup,
     refreshClassGroupData,
   ]);
-
-  const refreshClassGroupData = useCallback(async () => {
-    const [metaResponse, classGroupsResponse] = await Promise.all([
-      api('/api/class-groups/meta'),
-      api('/api/class-groups'),
-    ]);
-
-    setMeta(metaResponse || null);
-
-    const rows = Array.isArray(classGroupsResponse?.classes)
-      ? classGroupsResponse.classes
-      : [];
-
-    setClassGroups(rows);
-
-    setTotalCount(Number(classGroupsResponse?.count) || rows.length);
-  }, []);
 
   const handleCreateClassGroup = useCallback(async () => {
     const name = String(newClassName || '').trim();
@@ -703,7 +703,7 @@ export default function AdminClassGroups({ navigation }) {
                 ]}
               >
                 {deletingClassGroupId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -727,7 +727,7 @@ export default function AdminClassGroups({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading class groups...</Text>
       </View>
@@ -758,7 +758,8 @@ export default function AdminClassGroups({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -777,7 +778,7 @@ export default function AdminClassGroups({ navigation }) {
               >
                 {downloadingData ? (
                   <>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
 
                     <Text style={styles.downloadButtonText}>
                       Downloading...
@@ -788,7 +789,7 @@ export default function AdminClassGroups({ navigation }) {
                     <MaterialCommunityIcons
                       name="download-outline"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.downloadButtonText}>Download Data</Text>
@@ -804,7 +805,11 @@ export default function AdminClassGroups({ navigation }) {
                   pressed && styles.controlPressed,
                 ]}
               >
-                <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+                <MaterialCommunityIcons
+                  name="plus"
+                  size={18}
+                  color={COLORS.BUTTON_TEXT}
+                />
 
                 <Text style={styles.addButtonText}>Add Class Group</Text>
               </Pressable>
@@ -819,8 +824,8 @@ export default function AdminClassGroups({ navigation }) {
                 selectedTextStyle={styles.dropdownSelectedText}
                 itemTextStyle={styles.dropdownItemText}
                 placeholderStyle={styles.dropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={academicYearOptions}
                 labelField="label"
                 valueField="value"
@@ -849,7 +854,7 @@ export default function AdminClassGroups({ navigation }) {
             <MaterialCommunityIcons
               name="google-classroom"
               size={40}
-              color="#718096"
+              color={COLORS.MGMT_EMPTY_ICON}
             />
 
             <Text style={styles.emptyTitle}>No class groups found</Text>
@@ -885,7 +890,7 @@ export default function AdminClassGroups({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -897,7 +902,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setNewClassName}
               editable={!creatingClassGroup}
               placeholder="Search or add a class"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               autoCapitalize="words"
               style={styles.createInput}
             />
@@ -909,7 +914,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setNewSection}
               editable={!creatingClassGroup}
               placeholder="A"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               autoCapitalize="characters"
               style={styles.createInput}
             />
@@ -925,8 +930,8 @@ export default function AdminClassGroups({ navigation }) {
               selectedTextStyle={styles.dropdownSelectedText}
               itemTextStyle={styles.dropdownItemText}
               placeholderStyle={styles.dropdownPlaceholder}
-              activeColor="#173B60"
-              iconColor="#DCE7F5"
+              activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+              iconColor={COLORS.MGMT_TEXT_SECONDARY}
               data={createAcademicYearOptions}
               labelField="label"
               valueField="value"
@@ -942,7 +947,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setNewDescription}
               editable={!creatingClassGroup}
               placeholder="Optional notes"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               multiline
               textAlignVertical="top"
               style={[styles.createInput, styles.descriptionInput]}
@@ -973,7 +978,7 @@ export default function AdminClassGroups({ navigation }) {
                 ]}
               >
                 {creatingClassGroup ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.createButtonText}>Create</Text>
                 )}
@@ -1006,7 +1011,7 @@ export default function AdminClassGroups({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1018,7 +1023,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setEditClassName}
               editable={!savingClassGroup}
               placeholder="Class name"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.createInput}
             />
 
@@ -1029,7 +1034,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setEditSection}
               editable={!savingClassGroup}
               placeholder="A"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               autoCapitalize="characters"
               style={styles.createInput}
             />
@@ -1051,7 +1056,7 @@ export default function AdminClassGroups({ navigation }) {
               value={editAcademicYearId}
               placeholder="Select academic year"
               disable
-              iconColor="#AFC0D8"
+              iconColor={COLORS.TEXT_LIGHT}
             />
 
             {existingSectionsForEdit.length > 0 ? (
@@ -1077,7 +1082,7 @@ export default function AdminClassGroups({ navigation }) {
               onChangeText={setEditDescription}
               editable={!savingClassGroup}
               placeholder="Optional notes"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               multiline
               textAlignVertical="top"
               style={[styles.createInput, styles.descriptionInput]}
@@ -1108,7 +1113,7 @@ export default function AdminClassGroups({ navigation }) {
                 ]}
               >
                 {savingClassGroup ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.createButtonText}>Save</Text>
                 )}

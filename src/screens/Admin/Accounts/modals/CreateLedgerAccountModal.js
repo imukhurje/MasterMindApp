@@ -17,7 +17,7 @@ import DatePickerModal from './DatePickerModal';
 
 import { formatDisplayDate, getTodayIso } from '../utils/accountsHelpers';
 
-import styles from './CreateLedgerAccountModal.styles';
+import styles, { COLORS } from './CreateLedgerAccountModal.styles';
 
 function SelectionModal({
   visible,
@@ -41,7 +41,11 @@ function SelectionModal({
             <Text style={styles.selectionTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.selectionClose}>
-              <MaterialCommunityIcons name="close" size={20} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={20}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -81,7 +85,7 @@ function SelectionModal({
                     <MaterialCommunityIcons
                       name="check"
                       size={20}
-                      color="#7DD3FC"
+                      color={COLORS.MGMT_ACCENT}
                     />
                   )}
                 </Pressable>
@@ -334,7 +338,7 @@ export default function CreateLedgerAccountModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -366,7 +370,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -385,7 +389,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -400,7 +404,7 @@ export default function CreateLedgerAccountModal({
                     onChangeText={setCode}
                     autoCapitalize="characters"
                     placeholder="1300"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -412,7 +416,7 @@ export default function CreateLedgerAccountModal({
                     value={name}
                     onChangeText={setName}
                     placeholder="Library Income"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -424,7 +428,7 @@ export default function CreateLedgerAccountModal({
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Optional note"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -437,7 +441,7 @@ export default function CreateLedgerAccountModal({
                     onChangeText={setOpeningBalance}
                     keyboardType="decimal-pad"
                     placeholder="0.00"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -456,7 +460,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -477,7 +481,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="calendar-month-outline"
                       size={19}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -505,7 +509,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -524,7 +528,7 @@ export default function CreateLedgerAccountModal({
                     <MaterialCommunityIcons
                       name="chevron-down"
                       size={20}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -557,12 +561,15 @@ export default function CreateLedgerAccountModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="book-plus-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 

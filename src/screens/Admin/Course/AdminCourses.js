@@ -32,7 +32,7 @@ import { api, absoluteUrl, getToken } from '../../../api/client';
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
-import styles from './AdminCourses.styles';
+import styles, { COLORS } from './AdminCourses.styles';
 
 const PER_PAGE = 20;
 
@@ -849,7 +849,7 @@ export default function AdminCourses({ navigation }) {
                 ]}
               >
                 {loadingEditCourseId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.TEXT} />
                 ) : (
                   <Text style={styles.editButtonText}>Edit</Text>
                 )}
@@ -870,7 +870,7 @@ export default function AdminCourses({ navigation }) {
                 ]}
               >
                 {deletingCourseId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.deleteButtonText}>Delete</Text>
                 )}
@@ -899,7 +899,7 @@ export default function AdminCourses({ navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading subjects...</Text>
       </View>
@@ -931,7 +931,8 @@ export default function AdminCourses({ navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
         ListHeaderComponent={
@@ -950,7 +951,7 @@ export default function AdminCourses({ navigation }) {
               >
                 {downloadingData ? (
                   <>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
 
                     <Text style={styles.downloadButtonText}>
                       Downloading...
@@ -961,7 +962,7 @@ export default function AdminCourses({ navigation }) {
                     <MaterialCommunityIcons
                       name="download-outline"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.downloadButtonText}>Download Data</Text>
@@ -977,7 +978,11 @@ export default function AdminCourses({ navigation }) {
                   pressed && styles.controlPressed,
                 ]}
               >
-                <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+                <MaterialCommunityIcons
+                  name="plus"
+                  size={18}
+                  color={COLORS.BUTTON_TEXT}
+                />
 
                 <Text style={styles.addButtonText}>Add Subject</Text>
               </Pressable>
@@ -988,7 +993,7 @@ export default function AdminCourses({ navigation }) {
                 <MaterialCommunityIcons
                   name="magnify"
                   size={19}
-                  color="#94A3B8"
+                  color={COLORS.MUTED}
                 />
 
                 <TextInput
@@ -997,7 +1002,7 @@ export default function AdminCourses({ navigation }) {
                   onSubmitEditing={handleSearch}
                   returnKeyType="search"
                   placeholder="Search by title or description..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.searchInput}
                 />
               </View>
@@ -1015,7 +1020,7 @@ export default function AdminCourses({ navigation }) {
                   ]}
                 >
                   {searching ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.searchButtonText}>Search</Text>
                   )}
@@ -1049,7 +1054,7 @@ export default function AdminCourses({ navigation }) {
             <MaterialCommunityIcons
               name="book-open-page-variant-outline"
               size={40}
-              color="#718096"
+              color={COLORS.MGMT_EMPTY_ICON}
             />
 
             <Text style={styles.emptyTitle}>No subjects found</Text>
@@ -1071,7 +1076,7 @@ export default function AdminCourses({ navigation }) {
               ]}
             >
               {loadingMore ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.TEXT} />
               ) : (
                 <Text style={styles.loadMoreText}>Load More</Text>
               )}
@@ -1105,7 +1110,7 @@ export default function AdminCourses({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1117,7 +1122,7 @@ export default function AdminCourses({ navigation }) {
               onChangeText={setNewSubjectTitle}
               editable={!creatingSubject}
               placeholder="Algebra I"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.createInput}
             />
 
@@ -1128,7 +1133,7 @@ export default function AdminCourses({ navigation }) {
               onChangeText={setNewSubjectDescription}
               editable={!creatingSubject}
               placeholder="Optional description"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.createInput}
             />
 
@@ -1157,7 +1162,7 @@ export default function AdminCourses({ navigation }) {
                         <MaterialCommunityIcons
                           name="close"
                           size={15}
-                          color="#DCE7F5"
+                          color={COLORS.MGMT_TEXT_SECONDARY}
                         />
                       </Pressable>
                     </View>
@@ -1174,7 +1179,7 @@ export default function AdminCourses({ navigation }) {
               <MaterialCommunityIcons
                 name={classPickerOpen ? 'chevron-up' : 'chevron-down'}
                 size={20}
-                color="#AFC0D8"
+                color={COLORS.TEXT_LIGHT}
               />
             </Pressable>
 
@@ -1184,14 +1189,14 @@ export default function AdminCourses({ navigation }) {
                   <MaterialCommunityIcons
                     name="magnify"
                     size={18}
-                    color="#94A3B8"
+                    color={COLORS.MUTED}
                   />
 
                   <TextInput
                     value={classSearch}
                     onChangeText={setClassSearch}
                     placeholder="Type to search classes..."
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     autoCapitalize="none"
                     autoCorrect={false}
                     style={styles.classSearchInput}
@@ -1200,7 +1205,10 @@ export default function AdminCourses({ navigation }) {
 
                 {classOptionsLoading ? (
                   <View style={styles.classOptionsLoader}>
-                    <ActivityIndicator size="small" color="#67D1F0" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.REFRESH_INDICATOR}
+                    />
 
                     <Text style={styles.classOptionsLoadingText}>
                       Loading classes...
@@ -1237,7 +1245,7 @@ export default function AdminCourses({ navigation }) {
                             <MaterialCommunityIcons
                               name="check"
                               size={18}
-                              color="#93C5FD"
+                              color={COLORS.TEXT_ACCENT}
                             />
                           ) : null}
                         </Pressable>
@@ -1279,7 +1287,7 @@ export default function AdminCourses({ navigation }) {
                 ]}
               >
                 {creatingSubject ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.createButtonText}>Create</Text>
                 )}
@@ -1312,7 +1320,7 @@ export default function AdminCourses({ navigation }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1324,7 +1332,7 @@ export default function AdminCourses({ navigation }) {
               onChangeText={setEditSubjectTitle}
               editable={!savingSubject}
               placeholder="Subject title"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.createInput}
             />
 
@@ -1335,7 +1343,7 @@ export default function AdminCourses({ navigation }) {
               onChangeText={setEditSubjectDescription}
               editable={!savingSubject}
               placeholder="Optional description"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.createInput}
             />
 
@@ -1364,7 +1372,7 @@ export default function AdminCourses({ navigation }) {
                         <MaterialCommunityIcons
                           name="close"
                           size={15}
-                          color="#DCE7F5"
+                          color={COLORS.MGMT_TEXT_SECONDARY}
                         />
                       </Pressable>
                     </View>
@@ -1383,7 +1391,7 @@ export default function AdminCourses({ navigation }) {
               <MaterialCommunityIcons
                 name={classPickerOpen ? 'chevron-up' : 'chevron-down'}
                 size={20}
-                color="#AFC0D8"
+                color={COLORS.TEXT_LIGHT}
               />
             </Pressable>
 
@@ -1393,14 +1401,14 @@ export default function AdminCourses({ navigation }) {
                   <MaterialCommunityIcons
                     name="magnify"
                     size={18}
-                    color="#94A3B8"
+                    color={COLORS.MUTED}
                   />
 
                   <TextInput
                     value={classSearch}
                     onChangeText={setClassSearch}
                     placeholder="Type to search classes..."
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     autoCapitalize="none"
                     autoCorrect={false}
                     style={styles.classSearchInput}
@@ -1409,7 +1417,10 @@ export default function AdminCourses({ navigation }) {
 
                 {classOptionsLoading ? (
                   <View style={styles.classOptionsLoader}>
-                    <ActivityIndicator size="small" color="#67D1F0" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.REFRESH_INDICATOR}
+                    />
 
                     <Text style={styles.classOptionsLoadingText}>
                       Loading classes...
@@ -1446,7 +1457,7 @@ export default function AdminCourses({ navigation }) {
                             <MaterialCommunityIcons
                               name="check"
                               size={18}
-                              color="#93C5FD"
+                              color={COLORS.TEXT_ACCENT}
                             />
                           ) : null}
                         </Pressable>
@@ -1488,7 +1499,7 @@ export default function AdminCourses({ navigation }) {
                 ]}
               >
                 {savingSubject ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.createButtonText}>Save</Text>
                 )}

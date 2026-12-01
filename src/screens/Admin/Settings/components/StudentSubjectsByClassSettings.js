@@ -214,7 +214,10 @@ function AllocationColumn({
                 top: 12,
               }}
             >
-              <ActivityIndicator size="small" color={COLORS.BLUE} />
+              <ActivityIndicator
+                size="small"
+                color={COLORS.REFRESH_INDICATOR}
+              />
             </View>
           ) : null}
 
@@ -867,7 +870,7 @@ export default function StudentSubjectsByClassSettings() {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={COLORS.BLUE} />
+          <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>Loading subject allocation...</Text>
         </View>
@@ -964,7 +967,7 @@ export default function StudentSubjectsByClassSettings() {
         ]}
       >
         {saving ? (
-          <ActivityIndicator size="small" color={COLORS.TEXT} />
+          <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
         ) : (
           <Text style={styles.saveButtonText}>Save Subject Allocation</Text>
         )}

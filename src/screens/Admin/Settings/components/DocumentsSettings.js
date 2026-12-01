@@ -268,7 +268,7 @@ function DocumentRow({
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color={COLORS.TEXT} />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save</Text>
             )}
@@ -288,7 +288,7 @@ function DocumentRow({
             ]}
           >
             {deleting ? (
-              <ActivityIndicator size="small" color={COLORS.TEXT} />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.deleteButtonText}>Delete</Text>
             )}
@@ -412,7 +412,7 @@ function DocumentSection({
               ]}
             >
               {isCreating ? (
-                <ActivityIndicator size="small" color={COLORS.TEXT} />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.addButtonText}>+ Add Document</Text>
               )}

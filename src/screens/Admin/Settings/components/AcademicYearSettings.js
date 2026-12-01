@@ -519,7 +519,7 @@ export default function AcademicYearSettings() {
                 ]}
               >
                 {savingCurrent ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.primaryButtonText}>Save</Text>
                 )}
@@ -668,13 +668,13 @@ export default function AcademicYearSettings() {
 
                     selectedDayBackgroundColor: COLORS.BLUE,
 
-                    selectedDayTextColor: COLORS.TEXT,
+                    selectedDayTextColor: COLORS.BUTTON_TEXT,
 
                     todayTextColor: COLORS.BLUE,
 
                     dayTextColor: COLORS.TEXT,
 
-                    textDisabledColor: '#516077',
+                    textDisabledColor: COLORS.SETTINGS_CALENDAR_DISABLED,
 
                     monthTextColor: COLORS.TEXT,
 
@@ -713,7 +713,7 @@ export default function AcademicYearSettings() {
                 ]}
               >
                 {creatingFuture ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.primaryButtonText}>
                     Add Academic Year
@@ -807,13 +807,13 @@ export default function AcademicYearSettings() {
 
                         selectedDayBackgroundColor: COLORS.BLUE,
 
-                        selectedDayTextColor: COLORS.TEXT,
+                        selectedDayTextColor: COLORS.BUTTON_TEXT,
 
                         todayTextColor: COLORS.BLUE,
 
                         dayTextColor: COLORS.TEXT,
 
-                        textDisabledColor: '#516077',
+                        textDisabledColor: COLORS.SETTINGS_CALENDAR_DISABLED,
 
                         monthTextColor: COLORS.TEXT,
 
@@ -848,7 +848,7 @@ export default function AcademicYearSettings() {
                 ]}
               >
                 {savingEdit ? (
-                  <ActivityIndicator size="small" color={COLORS.TEXT} />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.primaryButtonText}>Save Changes</Text>
                 )}
@@ -900,13 +900,13 @@ export default function AcademicYearSettings() {
 
                 selectedDayBackgroundColor: COLORS.BLUE,
 
-                selectedDayTextColor: COLORS.TEXT,
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
                 todayTextColor: COLORS.BLUE,
 
                 dayTextColor: COLORS.TEXT,
 
-                textDisabledColor: '#516077',
+                textDisabledColor: COLORS.SETTINGS_CALENDAR_DISABLED,
 
                 monthTextColor: COLORS.TEXT,
 

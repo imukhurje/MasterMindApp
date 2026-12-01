@@ -2,23 +2,14 @@
 
 import { StyleSheet } from 'react-native';
 
-export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#0B1220',
-  TEXT: '#E2E8F0',
-  MUTED: '#94A3B8',
-  BORDER: '#334155',
-  INPUT_BORDER: '#3B82F6',
-  ACTION: '#3B82F6',
-  LINK: '#60A5FA',
-  PLACEHOLDER: '#64748B',
-  BUTTON_TEXT: '#FFFFFF',
-};
+import { COLORS } from '../../theme/colors';
+
+// Keep existing Login.js import compatible
+export { COLORS };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: COLORS.BG,
     paddingHorizontal: 24,
     justifyContent: 'center',
   },
@@ -58,7 +49,7 @@ const styles = StyleSheet.create({
   loginCard: {
     backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 16,
     padding: 16,
   },
@@ -73,7 +64,7 @@ const styles = StyleSheet.create({
 
   input: {
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     minHeight: 52,
     paddingHorizontal: 14,
@@ -96,7 +87,7 @@ const styles = StyleSheet.create({
   loginMethodButton: {
     height: 52,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     backgroundColor: COLORS.BG,
     paddingHorizontal: 14,
@@ -125,15 +116,13 @@ const styles = StyleSheet.create({
   loginMethodPopup: {
     position: 'absolute',
 
-    // This is the key part.
-    // The popup floats instead of taking layout space.
     top: 58,
     left: 0,
     right: 0,
 
-    backgroundColor: '#111C30',
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 12,
 
     overflow: 'hidden',
@@ -144,7 +133,7 @@ const styles = StyleSheet.create({
     elevation: 12,
 
     // iOS shadow
-    shadowColor: '#000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 5,
@@ -161,7 +150,7 @@ const styles = StyleSheet.create({
   },
 
   loginMethodOptionSelected: {
-    backgroundColor: '#172554',
+    backgroundColor: COLORS.CARD_DARK,
   },
 
   loginMethodOptionPressed: {
@@ -281,7 +270,7 @@ const styles = StyleSheet.create({
   },
 
   registerText: {
-    color: '#60A5FA',
+    color: COLORS.LINK,
     fontSize: 15,
     fontWeight: '600',
     textAlign: 'center',
@@ -290,10 +279,11 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.78,
   },
+
   passwordInputWrapper: {
     minHeight: 52,
     borderWidth: 1,
-    borderColor: COLORS.BORDER,
+    borderColor: COLORS.INPUT_BORDER,
     borderRadius: 10,
     backgroundColor: COLORS.BG,
     flexDirection: 'row',
@@ -323,12 +313,12 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#38BDF8',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 10,
   },
 
   forgotPasswordText: {
-    color: COLORS.TEXT,
+    color: COLORS.LINK,
     fontSize: 14,
     fontWeight: '600',
   },

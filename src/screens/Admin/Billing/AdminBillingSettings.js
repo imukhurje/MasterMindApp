@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminBillingSettings.styles';
+import styles, { COLORS } from './AdminBillingSettings.styles';
 
 const COUPON_DISCOUNT_TYPES = [
   {
@@ -984,7 +984,7 @@ export default function AdminBillingSettings() {
   if (loading) {
     return (
       <View style={styles.loadingScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading billing settings...</Text>
       </View>
@@ -1008,7 +1008,8 @@ export default function AdminBillingSettings() {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
       >
@@ -1032,7 +1033,11 @@ export default function AdminBillingSettings() {
                 pressed && styles.controlPressed,
               ]}
             >
-              <MaterialCommunityIcons name="plus" size={17} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="plus"
+                size={17}
+                color={COLORS.BUTTON_TEXT}
+              />
 
               <Text style={styles.primaryButtonText}>Add Coupon</Text>
             </Pressable>
@@ -1067,7 +1072,7 @@ export default function AdminBillingSettings() {
                       <MaterialCommunityIcons
                         name="pencil-outline"
                         size={17}
-                        color="#FFFFFF"
+                        color={COLORS.BUTTON_TEXT}
                       />
                     </Pressable>
 
@@ -1086,12 +1091,15 @@ export default function AdminBillingSettings() {
                       ]}
                     >
                       {deletingCouponId === Number(item?.id) ? (
-                        <ActivityIndicator size="small" color="#FFFFFF" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <MaterialCommunityIcons
                           name="delete-outline"
                           size={17}
-                          color="#FFFFFF"
+                          color={COLORS.BUTTON_TEXT}
                         />
                       )}
                     </Pressable>
@@ -1122,7 +1130,11 @@ export default function AdminBillingSettings() {
                 pressed && styles.controlPressed,
               ]}
             >
-              <MaterialCommunityIcons name="plus" size={17} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="plus"
+                size={17}
+                color={COLORS.BUTTON_TEXT}
+              />
 
               <Text style={styles.primaryButtonText}>Add Late Fee</Text>
             </Pressable>
@@ -1154,7 +1166,7 @@ export default function AdminBillingSettings() {
                   <MaterialCommunityIcons
                     name="pencil-outline"
                     size={17}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
 
@@ -1170,12 +1182,15 @@ export default function AdminBillingSettings() {
                   ]}
                 >
                   {deletingLateFee ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="delete-outline"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
                 </Pressable>
@@ -1259,7 +1274,7 @@ export default function AdminBillingSettings() {
             ]}
           >
             {savingBillingDelivery ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save Billing Delivery</Text>
             )}
@@ -1282,7 +1297,7 @@ export default function AdminBillingSettings() {
             autoCapitalize="none"
             autoCorrect={false}
             placeholder="example@upi"
-            placeholderTextColor="#718096"
+            placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
             style={styles.input}
           />
 
@@ -1292,7 +1307,7 @@ export default function AdminBillingSettings() {
             value={merchantName}
             onChangeText={setMerchantName}
             placeholder="Merchant name"
-            placeholderTextColor="#718096"
+            placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
             style={styles.input}
           />
 
@@ -1314,7 +1329,7 @@ export default function AdminBillingSettings() {
               ]}
             >
               {savingUpiDetails ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.saveButtonText}>Save UPI Details</Text>
               )}
@@ -1359,7 +1374,7 @@ export default function AdminBillingSettings() {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1441,7 +1456,7 @@ export default function AdminBillingSettings() {
                     onChangeText={setCouponCode}
                     autoCapitalize="characters"
                     placeholder="e.g. EARLYBIRD"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.couponInput}
                   />
 
@@ -1452,8 +1467,8 @@ export default function AdminBillingSettings() {
                     containerStyle={styles.couponDropdownContainer}
                     selectedTextStyle={styles.couponDropdownSelected}
                     itemTextStyle={styles.couponDropdownItem}
-                    activeColor="#173B60"
-                    iconColor="#DCE7F5"
+                    activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                    iconColor={COLORS.MGMT_TEXT_SECONDARY}
                     data={COUPON_DISCOUNT_TYPES}
                     labelField="label"
                     valueField="value"
@@ -1470,7 +1485,7 @@ export default function AdminBillingSettings() {
                     }
                     keyboardType="decimal-pad"
                     placeholder="e.g. 10"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.couponInput}
                   />
 
@@ -1493,7 +1508,7 @@ export default function AdminBillingSettings() {
                     <MaterialCommunityIcons
                       name="calendar-outline"
                       size={18}
-                      color="#DCE7F5"
+                      color={COLORS.MGMT_TEXT_SECONDARY}
                     />
                   </Pressable>
 
@@ -1516,7 +1531,7 @@ export default function AdminBillingSettings() {
                     <MaterialCommunityIcons
                       name="calendar-outline"
                       size={18}
-                      color="#DCE7F5"
+                      color={COLORS.MGMT_TEXT_SECONDARY}
                     />
                   </Pressable>
 
@@ -1549,7 +1564,10 @@ export default function AdminBillingSettings() {
                       ]}
                     >
                       {savingCoupon ? (
-                        <ActivityIndicator size="small" color="#FFFFFF" />
+                        <ActivityIndicator
+                          size="small"
+                          color={COLORS.BUTTON_TEXT}
+                        />
                       ) : (
                         <Text style={styles.couponSaveText}>
                           {editingCoupon ? 'Save Changes' : 'Add Coupon'}
@@ -1568,7 +1586,7 @@ export default function AdminBillingSettings() {
                       onChangeText={setCouponCode}
                       autoCapitalize="characters"
                       placeholder="e.g. EARLYBIRD"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       editable={!savingCoupon}
                       style={styles.couponInput}
                     />
@@ -1593,7 +1611,7 @@ export default function AdminBillingSettings() {
                       <MaterialCommunityIcons
                         name="calendar-outline"
                         size={18}
-                        color="#DCE7F5"
+                        color={COLORS.MGMT_TEXT_SECONDARY}
                       />
                     </Pressable>
 
@@ -1617,7 +1635,7 @@ export default function AdminBillingSettings() {
                       <MaterialCommunityIcons
                         name="calendar-outline"
                         size={18}
-                        color="#DCE7F5"
+                        color={COLORS.MGMT_TEXT_SECONDARY}
                       />
                     </Pressable>
 
@@ -1643,7 +1661,7 @@ export default function AdminBillingSettings() {
                         <MaterialCommunityIcons
                           name="plus"
                           size={17}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
 
                         <Text style={styles.addTierButtonText}>Add tier</Text>
@@ -1674,7 +1692,7 @@ export default function AdminBillingSettings() {
                                 editable={!savingCoupon}
                                 keyboardType="decimal-pad"
                                 placeholder="0"
-                                placeholderTextColor="#718096"
+                                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                                 style={styles.ladderInput}
                               />
                             </View>
@@ -1694,8 +1712,8 @@ export default function AdminBillingSettings() {
                                 placeholderStyle={
                                   styles.couponDropdownPlaceholder
                                 }
-                                activeColor="#173B60"
-                                iconColor="#DCE7F5"
+                                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                                 data={COUPON_DISCOUNT_TYPES}
                                 labelField="label"
                                 valueField="value"
@@ -1725,7 +1743,7 @@ export default function AdminBillingSettings() {
                                 editable={!savingCoupon}
                                 keyboardType="decimal-pad"
                                 placeholder="0"
-                                placeholderTextColor="#718096"
+                                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                                 style={styles.ladderInput}
                               />
                             </View>
@@ -1750,7 +1768,7 @@ export default function AdminBillingSettings() {
                                 <MaterialCommunityIcons
                                   name="delete-outline"
                                   size={17}
-                                  color="#081321"
+                                  color={COLORS.MGMT_BG}
                                 />
                               </Pressable>
                             </View>
@@ -1788,7 +1806,10 @@ export default function AdminBillingSettings() {
                         ]}
                       >
                         {savingCoupon ? (
-                          <ActivityIndicator size="small" color="#FFFFFF" />
+                          <ActivityIndicator
+                            size="small"
+                            color={COLORS.BUTTON_TEXT}
+                          />
                         ) : (
                           <Text style={styles.couponSaveText}>
                             {editingCoupon ? 'Save Changes' : 'Add Coupon'}
@@ -1823,7 +1844,7 @@ export default function AdminBillingSettings() {
                 <MaterialCommunityIcons
                   name="close"
                   size={24}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1871,21 +1892,21 @@ export default function AdminBillingSettings() {
                 setCouponCalendarField(null);
               }}
               theme={{
-                calendarBackground: '#102742',
+                calendarBackground: COLORS.MGMT_CARD,
 
-                dayTextColor: '#F8FAFC',
+                dayTextColor: COLORS.PROFILE_TEXT,
 
-                monthTextColor: '#FFFFFF',
+                monthTextColor: COLORS.TEXT,
 
-                textDisabledColor: '#53657C',
+                textDisabledColor: COLORS.BILLING_CALENDAR_DISABLED,
 
-                arrowColor: '#67D1F0',
+                arrowColor: COLORS.REFRESH_INDICATOR,
 
-                selectedDayBackgroundColor: '#2563EB',
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
 
-                selectedDayTextColor: '#FFFFFF',
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-                todayTextColor: '#67D1F0',
+                todayTextColor: COLORS.REFRESH_INDICATOR,
               }}
             />
           </View>
@@ -1919,7 +1940,7 @@ export default function AdminBillingSettings() {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -1936,8 +1957,8 @@ export default function AdminBillingSettings() {
                 containerStyle={styles.couponDropdownContainer}
                 selectedTextStyle={styles.couponDropdownSelected}
                 itemTextStyle={styles.couponDropdownItem}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={LATE_FEE_TRIGGER_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -1955,7 +1976,7 @@ export default function AdminBillingSettings() {
                 editable={!savingLateFee}
                 keyboardType="number-pad"
                 placeholder="e.g. 5"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.couponInput}
               />
 
@@ -1966,8 +1987,8 @@ export default function AdminBillingSettings() {
                 containerStyle={styles.couponDropdownContainer}
                 selectedTextStyle={styles.couponDropdownSelected}
                 itemTextStyle={styles.couponDropdownItem}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={LATE_FEE_TYPE_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -1985,7 +2006,7 @@ export default function AdminBillingSettings() {
                 editable={!savingLateFee}
                 keyboardType="decimal-pad"
                 placeholder="e.g. 20"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.couponInput}
               />
 
@@ -2010,7 +2031,10 @@ export default function AdminBillingSettings() {
                   ]}
                 >
                   {savingLateFee ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.couponSaveText}>
                       {editingLateFee ? 'Save Changes' : 'Save Late Fee'}

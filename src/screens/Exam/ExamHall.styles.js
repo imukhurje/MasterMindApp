@@ -1,26 +1,20 @@
-// src/screens/ExamHall.styles.js
-
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../theme/colors';
 
 export const COLORS = {
-  BG: '#081321',
-  CARD: '#102742',
-  INNER: '#0B1A2E',
-
-  TEXT: '#F1F5F9',
-  MUTED: '#A8B6C9',
-
-  BORDER: '#376D99',
-
-  PRIMARY: '#3B82F6',
-  PRIMARY_PRESSED: '#2563EB',
-
-  SUCCESS: '#22C55E',
-
-  DANGER: '#DC3545',
-  DANGER_PRESSED: '#B91C1C',
-
-  WARNING: '#F59E0B',
+  ...THEME_COLORS,
+  BG: THEME_COLORS.MGMT_BG,
+  CARD: THEME_COLORS.MGMT_CARD,
+  INNER: THEME_COLORS.MGMT_CARD_DARK,
+  TEXT: THEME_COLORS.MGMT_TEXT,
+  MUTED: THEME_COLORS.MGMT_MUTED,
+  BORDER: THEME_COLORS.MGMT_BORDER,
+  PRIMARY: THEME_COLORS.ACTION,
+  PRIMARY_PRESSED: THEME_COLORS.PROFILE_ACTION,
+  SUCCESS: THEME_COLORS.SUCCESS,
+  DANGER: THEME_COLORS.EXAM_HALL_DANGER,
+  DANGER_PRESSED: THEME_COLORS.DANGER_PRESSED,
+  WARNING: THEME_COLORS.WARNING,
 };
 
 export default StyleSheet.create({
@@ -32,7 +26,7 @@ export default StyleSheet.create({
   header: {
     paddingHorizontal: 18,
     paddingVertical: 14,
-    borderBottomColor: '#182B40',
+    borderBottomColor: COLORS.BORDER_SOFT,
     borderBottomWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
@@ -52,7 +46,7 @@ export default StyleSheet.create({
   },
 
   err: {
-    color: '#F87171',
+    color: COLORS.DANGER_TEXT,
   },
 
   toast: {
@@ -63,13 +57,13 @@ export default StyleSheet.create({
   },
 
   toastOk: {
-    backgroundColor: '#102A43',
+    backgroundColor: COLORS.EXAM_HALL_TOAST_OK,
     borderColor: COLORS.PRIMARY,
     borderWidth: 1,
   },
 
   toastErr: {
-    backgroundColor: '#321B24',
+    backgroundColor: COLORS.EXAM_HALL_TOAST_ERR,
     borderColor: COLORS.DANGER,
     borderWidth: 1,
   },
@@ -88,12 +82,12 @@ export default StyleSheet.create({
   },
 
   pillDanger: {
-    borderColor: '#7F1D1D',
-    backgroundColor: '#2B1114',
+    borderColor: COLORS.EXAM_HALL_PILL_DANGER_BORDER,
+    backgroundColor: COLORS.EXAM_HALL_PILL_DANGER_BG,
   },
 
   pillText: {
-    color: '#D2DCE9',
+    color: COLORS.TEXT_SECONDARY,
     fontSize: 12,
   },
 
@@ -165,22 +159,22 @@ export default StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 11,
     borderRadius: 10,
-    borderColor: '#29415E',
+    borderColor: COLORS.EXAM_HALL_OPTION_BORDER,
     borderWidth: 1,
-    backgroundColor: '#0A1729',
+    backgroundColor: COLORS.EXAM_HALL_OPTION_BG,
     marginTop: 7,
   },
 
   optOn: {
     borderColor: COLORS.SUCCESS,
-    backgroundColor: '#102F2A',
+    backgroundColor: COLORS.EXAM_HALL_OPTION_SELECTED,
   },
 
   check: {
     width: 18,
     height: 18,
     borderRadius: 4,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
@@ -188,7 +182,7 @@ export default StyleSheet.create({
 
   checkOn: {
     borderColor: COLORS.SUCCESS,
-    backgroundColor: '#123524',
+    backgroundColor: COLORS.EXAM_HALL_CHECK_SELECTED,
   },
 
   checkText: {
@@ -201,7 +195,7 @@ export default StyleSheet.create({
   },
 
   textarea: {
-    backgroundColor: '#091628',
+    backgroundColor: COLORS.EXAM_HALL_INPUT,
     borderColor: COLORS.BORDER,
     borderWidth: 1,
     borderRadius: 11,
@@ -228,7 +222,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 11,
-    backgroundColor: '#0C1E34',
+    backgroundColor: COLORS.EXAM_HALL_FILES_BG,
   },
 
   answerFilesTitle: {
@@ -244,14 +238,9 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
 
     borderTopWidth: 1,
-    borderTopColor: '#203D58',
+    borderTopColor: COLORS.EXAM_HALL_FILES_DIVIDER,
 
     paddingVertical: 8,
-  },
-
-  answerFileName: {
-    color: COLORS.MUTED,
-    fontSize: 12,
   },
 
   navigationRow: {
@@ -289,12 +278,12 @@ export default StyleSheet.create({
 
   submitButton: {
     backgroundColor: COLORS.DANGER,
-    borderColor: '#F87171',
+    borderColor: COLORS.DANGER_TEXT,
     borderWidth: 1,
   },
 
   submitButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
     fontSize: 12,
   },
@@ -304,7 +293,7 @@ export default StyleSheet.create({
   },
 
   btnText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
     fontSize: 12,
   },
@@ -345,7 +334,7 @@ export default StyleSheet.create({
   },
 
   lockWarning: {
-    color: '#F87171',
+    color: COLORS.DANGER_TEXT,
     fontSize: 15,
     fontWeight: '700',
     marginBottom: 12,
@@ -359,11 +348,6 @@ export default StyleSheet.create({
     textAlign: 'center',
     maxWidth: 520,
     marginBottom: 16,
-  },
-  answerFileMeta: {
-    color: COLORS.MUTED,
-    fontSize: 10,
-    marginTop: 3,
   },
   answerFileInfo: {
     flex: 1,
@@ -392,14 +376,14 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: 'rgba(239,68,68,0.35)',
-    backgroundColor: 'rgba(239,68,68,0.06)',
+    borderColor: COLORS.EXAM_HALL_DELETE_BORDER,
+    backgroundColor: COLORS.EXAM_HALL_DELETE_BG,
 
     marginLeft: 8,
   },
 
   answerFileDeleteButtonPressed: {
-    backgroundColor: 'rgba(239,68,68,0.16)',
+    backgroundColor: COLORS.EXAM_HALL_DELETE_PRESSED,
   },
 
   answerFileDeleteButtonDisabled: {
@@ -476,29 +460,29 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 13,
 
-    backgroundColor: 'rgba(220, 53, 69, 0.17)',
+    backgroundColor: COLORS.EXAM_HALL_WARNING_BG,
 
     borderWidth: 1.5,
-    borderColor: '#EF4444',
+    borderColor: COLORS.DANGER,
     borderRadius: 12,
   },
 
   examWarningText: {
     flex: 1,
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
     fontSize: 12,
     lineHeight: 19,
     fontWeight: '500',
   },
 
   examWarningBold: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontWeight: '900',
   },
 
   reviewModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.78)',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_OVERLAY,
     justifyContent: 'center',
     padding: 12,
   },
@@ -507,9 +491,9 @@ export default StyleSheet.create({
     width: '100%',
     height: '70%',
     maxHeight: '75%',
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_CARD,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 15,
     overflow: 'hidden',
   },
@@ -517,17 +501,17 @@ export default StyleSheet.create({
   reviewModalHeader: {
     padding: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#294C6A',
+    borderBottomColor: COLORS.EXAM_HALL_REVIEW_BORDER,
   },
 
   reviewModalTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
 
   reviewModalSubtitle: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     lineHeight: 19,
     marginTop: 8,
@@ -545,20 +529,20 @@ export default StyleSheet.create({
   },
 
   reviewQuestionCard: {
-    backgroundColor: '#081629',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_QUESTION,
     borderWidth: 1,
-    borderColor: '#294C6A',
+    borderColor: COLORS.EXAM_HALL_REVIEW_BORDER,
     borderRadius: 12,
     overflow: 'hidden',
   },
 
   reviewQuestionHeader: {
-    backgroundColor: '#19334B',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_HEADER,
     padding: 12,
   },
 
   reviewQuestionTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '900',
     lineHeight: 20,
@@ -570,17 +554,17 @@ export default StyleSheet.create({
   },
 
   reviewAnswerBox: {
-    backgroundColor: '#0B172D',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_ANSWER,
     borderWidth: 1,
-    borderColor: '#25466F',
+    borderColor: COLORS.EXAM_HALL_REVIEW_ANSWER_BORDER,
     borderRadius: 10,
     padding: 11,
   },
 
   reviewCorrectBox: {
-    backgroundColor: '#0D302E',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_CORRECT,
     borderWidth: 1,
-    borderColor: '#168269',
+    borderColor: COLORS.EXAM_HALL_REVIEW_CORRECT_BORDER,
     borderRadius: 10,
     padding: 11,
   },
@@ -594,13 +578,13 @@ export default StyleSheet.create({
   },
 
   reviewAnswerLabel: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
 
   reviewAnswerText: {
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
     fontSize: 12,
     lineHeight: 19,
     marginTop: 7,
@@ -608,20 +592,20 @@ export default StyleSheet.create({
 
   reviewScoreBadge: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 16,
     paddingHorizontal: 8,
     paddingVertical: 5,
   },
 
   reviewScoreText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 10,
     fontWeight: '800',
   },
 
   reviewEmptyText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     textAlign: 'center',
     fontSize: 12,
     paddingVertical: 25,
@@ -634,9 +618,9 @@ export default StyleSheet.create({
     alignItems: 'center',
 
     borderTopWidth: 1,
-    borderTopColor: '#294C6A',
+    borderTopColor: COLORS.EXAM_HALL_REVIEW_BORDER,
 
-    backgroundColor: '#101D34',
+    backgroundColor: COLORS.EXAM_HALL_REVIEW_CARD,
 
     paddingHorizontal: 14,
     paddingVertical: 12,
@@ -651,14 +635,14 @@ export default StyleSheet.create({
   },
 
   submittedTitle: {
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
     fontSize: 13,
     fontWeight: '700',
     textAlign: 'center',
   },
 
   submittedDescription: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
     fontSize: 12,
     lineHeight: 19,
     textAlign: 'center',

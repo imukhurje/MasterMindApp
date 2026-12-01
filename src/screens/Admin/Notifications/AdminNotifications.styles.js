@@ -2,14 +2,22 @@
 
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
-const CHECKED = '#7DD3FC';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  SEARCH_MUTED: THEME_COLORS.MUTED,
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  PRIMARY: THEME_COLORS.PROFILE_ACTION,
+  CHECKED: THEME_COLORS.NOTIFY_CHECKED,
+};
+
+const { BG, CARD, CARD_DARK, TEXT, MUTED, BORDER, PRIMARY, CHECKED } = COLORS;
 
 export default StyleSheet.create({
   screen: {
@@ -110,7 +118,7 @@ export default StyleSheet.create({
     borderColor: BORDER,
     borderRadius: 14,
     padding: 10,
-    backgroundColor: 'rgba(20, 43, 73, 0.42)',
+    backgroundColor: THEME_COLORS.NOTIFY_FILTER_BG,
     gap: 9,
   },
 
@@ -173,7 +181,7 @@ export default StyleSheet.create({
   },
 
   searchButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
     fontSize: 13,
   },
@@ -209,7 +217,7 @@ export default StyleSheet.create({
     borderColor: BORDER,
     borderRadius: 14,
     overflow: 'hidden',
-    backgroundColor: 'rgba(20, 43, 73, 0.32)',
+    backgroundColor: THEME_COLORS.NOTIFY_TABLE_BG,
     marginBottom: 10,
   },
 
@@ -253,11 +261,11 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59, 113, 151, 0.38)',
+    borderBottomColor: THEME_COLORS.NOTIFY_ROW_DIVIDER,
   },
 
   userRowSelected: {
-    backgroundColor: 'rgba(37, 99, 235, 0.14)',
+    backgroundColor: THEME_COLORS.NOTIFY_ROW_SELECTED,
   },
 
   userName: {
@@ -294,7 +302,7 @@ export default StyleSheet.create({
   },
 
   checkboxTick: {
-    color: '#082F49',
+    color: THEME_COLORS.NOTIFY_CHECKED_TEXT,
     fontSize: 15,
     lineHeight: 17,
     fontWeight: '900',
@@ -335,7 +343,7 @@ export default StyleSheet.create({
     paddingTop: 10,
     borderTopWidth: 1,
     borderTopColor: BORDER,
-    backgroundColor: '#10213C',
+    backgroundColor: THEME_COLORS.NOTIFY_FOOTER_BG,
   },
 
   selectedCount: {
@@ -360,7 +368,7 @@ export default StyleSheet.create({
   },
 
   sendButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -375,7 +383,7 @@ export default StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.78)',
+    backgroundColor: THEME_COLORS.NOTIFY_OVERLAY,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 22,
@@ -414,7 +422,7 @@ export default StyleSheet.create({
   },
 
   modalOptionSelected: {
-    backgroundColor: 'rgba(37, 99, 235, 0.24)',
+    backgroundColor: THEME_COLORS.NOTIFY_MODAL_SELECTED,
     borderWidth: 1,
     borderColor: BORDER,
   },
@@ -455,7 +463,7 @@ export default StyleSheet.create({
 
   notificationTabsContainer: {
     // borderBottomWidth: 1,
-    // borderBottomColor: 'rgba(59,113,151,0.35)',
+    // borderBottomColor: THEME_COLORS.DOCUMENT_DIVIDER,
     paddingBottom: 12,
     marginBottom: 14,
   },
@@ -472,8 +480,8 @@ export default StyleSheet.create({
     minHeight: 38,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#142B49',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
+    backgroundColor: THEME_COLORS.CARD_LIGHT,
     paddingHorizontal: 12,
     paddingVertical: 8,
     alignItems: 'center',
@@ -481,19 +489,19 @@ export default StyleSheet.create({
   },
 
   notificationTabActive: {
-    backgroundColor: '#7DD3FC',
-    borderColor: '#38BDF8',
+    backgroundColor: THEME_COLORS.NOTIFY_CHECKED,
+    borderColor: THEME_COLORS.EDITOR_BLUE,
   },
 
   notificationTabText: {
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '800',
     textAlign: 'center',
   },
 
   notificationTabTextActive: {
-    color: '#082F49',
+    color: THEME_COLORS.NOTIFY_CHECKED_TEXT,
   },
 
   useTemplateRow: {
@@ -506,7 +514,7 @@ export default StyleSheet.create({
   },
 
   useTemplateText: {
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -514,9 +522,9 @@ export default StyleSheet.create({
   tabPlaceholder: {
     marginTop: 12,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 14,
-    backgroundColor: '#142B49',
+    backgroundColor: THEME_COLORS.CARD_LIGHT,
     padding: 20,
     minHeight: 140,
     alignItems: 'center',
@@ -524,14 +532,14 @@ export default StyleSheet.create({
   },
 
   tabPlaceholderTitle: {
-    color: '#F8FAFC',
+    color: THEME_COLORS.PROFILE_TEXT,
     fontSize: 16,
     fontWeight: '900',
     textAlign: 'center',
   },
 
   tabPlaceholderText: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 12,
     marginTop: 8,
     textAlign: 'center',
@@ -539,9 +547,9 @@ export default StyleSheet.create({
 
   deliveryChannelsContainer: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 13,
-    backgroundColor: '#142B49',
+    backgroundColor: THEME_COLORS.CARD_LIGHT,
     paddingHorizontal: 13,
     paddingTop: 15,
     paddingBottom: 12,
@@ -550,7 +558,7 @@ export default StyleSheet.create({
   },
 
   deliveryChannelsTitle: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 10,
@@ -564,7 +572,7 @@ export default StyleSheet.create({
   },
 
   sendEmailText: {
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -583,9 +591,9 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 14,
     paddingBottom: 2,
-    backgroundColor: '#0F172A',
+    backgroundColor: THEME_COLORS.BG,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59,113,151,0.35)',
+    borderBottomColor: THEME_COLORS.DOCUMENT_DIVIDER,
   },
 
   campusFilterContainer: {
@@ -595,9 +603,9 @@ export default StyleSheet.create({
 
   campusFilterBox: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 11,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
     paddingHorizontal: 11,
     paddingVertical: 10,
     minHeight: 46,
@@ -611,7 +619,7 @@ export default StyleSheet.create({
 
   campusFilterPlaceholder: {
     flex: 1,
-    color: '#94A3B8',
+    color: THEME_COLORS.MUTED,
     fontSize: 12,
   },
 
@@ -626,16 +634,16 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: '#214764',
+    backgroundColor: THEME_COLORS.NOTIFY_CHIP_BG,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 20,
     paddingHorizontal: 9,
     paddingVertical: 6,
   },
 
   campusChipText: {
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '600',
     maxWidth: 210,
@@ -644,19 +652,19 @@ export default StyleSheet.create({
   campusDropdown: {
     marginTop: 5,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 11,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
     padding: 9,
   },
 
   campusSearchInput: {
     height: 42,
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: THEME_COLORS.NOTIFY_INPUT_BORDER,
     borderRadius: 9,
-    color: '#FFFFFF',
-    backgroundColor: '#081524',
+    color: THEME_COLORS.TEXT,
+    backgroundColor: THEME_COLORS.ADMISSION_BG,
     paddingHorizontal: 11,
     fontSize: 12,
     marginBottom: 7,
@@ -669,17 +677,17 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 10,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59,113,151,0.25)',
+    borderBottomColor: THEME_COLORS.NOTIFY_CAMPUS_DIVIDER,
   },
 
   campusOptionText: {
     flex: 1,
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 12,
   },
 
   campusEmptyText: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     padding: 12,
     fontSize: 12,
   },
@@ -697,20 +705,20 @@ export default StyleSheet.create({
   },
 
   campusActionText: {
-    color: '#93C5FD',
+    color: THEME_COLORS.TEXT_ACCENT,
     fontSize: 12,
     fontWeight: '700',
   },
 
   campusDoneButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: THEME_COLORS.PROFILE_ACTION,
     borderRadius: 8,
     paddingHorizontal: 15,
     paddingVertical: 9,
   },
 
   campusDoneText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -726,7 +734,7 @@ export default StyleSheet.create({
   },
 
   userPaginationInfo: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 11,
   },
 
@@ -739,14 +747,14 @@ export default StyleSheet.create({
   userPageButton: {
     minHeight: 36,
     paddingHorizontal: 12,
-    backgroundColor: '#2563EB',
+    backgroundColor: THEME_COLORS.PROFILE_ACTION,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   userPageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
     fontSize: 11,
   },
@@ -756,13 +764,13 @@ export default StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 10,
     borderRadius: 8,
-    backgroundColor: '#142B49',
+    backgroundColor: THEME_COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
   },
 
   currentPageText: {
-    color: '#FFFFFF',
+    color: THEME_COLORS.TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -775,9 +783,9 @@ export default StyleSheet.create({
   classSearchInputRow: {
     minHeight: 46,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 11,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
     flexDirection: 'row',
     alignItems: 'center',
     paddingLeft: 11,
@@ -787,7 +795,7 @@ export default StyleSheet.create({
     flex: 1,
     minWidth: 0,
     height: 45,
-    color: '#F8FAFC',
+    color: THEME_COLORS.PROFILE_TEXT,
     fontSize: 12,
     paddingVertical: 0,
   },
@@ -802,9 +810,9 @@ export default StyleSheet.create({
   classDropdown: {
     marginTop: 5,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: '#0B162B',
+    backgroundColor: THEME_COLORS.NOTIFY_DROPDOWN_BG,
     overflow: 'hidden',
   },
 
@@ -817,7 +825,7 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 11,
     borderBottomWidth: 1,
-    borderBottomColor: '#263B55',
+    borderBottomColor: THEME_COLORS.NOTIFY_DIVIDER,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -825,17 +833,17 @@ export default StyleSheet.create({
   },
 
   classDropdownItemSelected: {
-    backgroundColor: '#183A5C',
+    backgroundColor: THEME_COLORS.NOTIFY_SELECTED_BG,
   },
 
   classDropdownText: {
     flex: 1,
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 12,
   },
 
   classEmptyText: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 12,
     padding: 13,
   },
@@ -848,9 +856,9 @@ export default StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 6,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 11,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
   },
   classSelectedChip: {
     flexDirection: 'row',
@@ -859,15 +867,15 @@ export default StyleSheet.create({
     maxWidth: '90%',
     paddingHorizontal: 9,
     paddingVertical: 7,
-    backgroundColor: '#214764',
+    backgroundColor: THEME_COLORS.NOTIFY_CHIP_BG,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 18,
   },
 
   classSelectedChipText: {
     flexShrink: 1,
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '600',
   },
@@ -878,7 +886,7 @@ export default StyleSheet.create({
     minWidth: 110,
     height: 34,
     paddingVertical: 0,
-    color: '#F8FAFC',
+    color: THEME_COLORS.PROFILE_TEXT,
     fontSize: 12,
   },
 
@@ -889,7 +897,7 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 8,
     borderTopWidth: 1,
-    borderTopColor: '#263B55',
+    borderTopColor: THEME_COLORS.NOTIFY_DIVIDER,
     gap: 10,
   },
 
@@ -899,20 +907,20 @@ export default StyleSheet.create({
   },
 
   classClearText: {
-    color: '#93C5FD',
+    color: THEME_COLORS.TEXT_ACCENT,
     fontSize: 12,
     fontWeight: '700',
   },
 
   classDoneButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: THEME_COLORS.PROFILE_ACTION,
     borderRadius: 8,
     paddingHorizontal: 15,
     paddingVertical: 9,
   },
 
   classDoneText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -933,9 +941,9 @@ export default StyleSheet.create({
 
   templateSelector: {
     minHeight: 46,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 11,
     paddingHorizontal: 12,
     flexDirection: 'row',
@@ -946,16 +954,16 @@ export default StyleSheet.create({
 
   templateSelectorText: {
     flex: 1,
-    color: '#F8FAFC',
+    color: THEME_COLORS.PROFILE_TEXT,
     fontSize: 13,
     fontWeight: '600',
   },
 
   templateDropdown: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: THEME_COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
+    backgroundColor: THEME_COLORS.CARD_DARK,
     overflow: 'hidden',
   },
 
@@ -967,42 +975,42 @@ export default StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: '#263B55',
+    borderBottomColor: THEME_COLORS.NOTIFY_DIVIDER,
   },
 
   templateDropdownOptionSelected: {
-    backgroundColor: '#183A5C',
+    backgroundColor: THEME_COLORS.NOTIFY_SELECTED_BG,
   },
 
   templateDropdownText: {
-    color: '#E2E8F0',
+    color: THEME_COLORS.REORDER_TEXT,
     fontSize: 12,
     flex: 1,
   },
 
   templateEmptyText: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 12,
     padding: 12,
   },
 
   templatePreview: {
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: THEME_COLORS.BORDER,
     borderRadius: 9,
     padding: 12,
-    backgroundColor: '#142B49',
+    backgroundColor: THEME_COLORS.CARD_LIGHT,
     gap: 7,
   },
 
   templatePreviewLabel: {
-    color: '#AFC0D8',
+    color: THEME_COLORS.TEXT_LIGHT,
     fontSize: 11,
     fontWeight: '700',
   },
 
   templatePreviewText: {
-    color: '#F8FAFC',
+    color: THEME_COLORS.PROFILE_TEXT,
     fontSize: 13,
     lineHeight: 20,
   },

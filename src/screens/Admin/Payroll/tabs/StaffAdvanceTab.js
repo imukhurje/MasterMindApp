@@ -12,7 +12,7 @@ import {
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './PayrollTabs.styles';
+import styles, { COLORS } from './PayrollTabs.styles';
 
 function money(value, symbol = '₹') {
   return `${symbol}${(Number(value) || 0).toLocaleString('en-IN', {
@@ -138,14 +138,14 @@ export default function StaffAdvanceTab({
             <MaterialCommunityIcons
               name="account-search-outline"
               size={19}
-              color="#8FA5BE"
+              color={COLORS.PAYROLL_SECONDARY_MUTED}
             />
 
             <TextInput
               value={search}
               onChangeText={setSearch}
               placeholder="Name, designation, or role"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
               style={styles.advanceSearchInput}
             />
 
@@ -154,7 +154,7 @@ export default function StaffAdvanceTab({
                 <MaterialCommunityIcons
                   name="close-circle"
                   size={19}
-                  color="#8FA5BE"
+                  color={COLORS.PAYROLL_SECONDARY_MUTED}
                 />
               </Pressable>
             )}
@@ -186,7 +186,7 @@ export default function StaffAdvanceTab({
                   <MaterialCommunityIcons
                     name="account"
                     size={22}
-                    color={active ? '#FFFFFF' : '#7DD3FC'}
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </View>
 
@@ -218,7 +218,7 @@ export default function StaffAdvanceTab({
                   <MaterialCommunityIcons
                     name="check-circle"
                     size={20}
-                    color="#34D399"
+                    color={COLORS.MGMT_INCOME}
                   />
                 )}
               </Pressable>
@@ -277,7 +277,11 @@ export default function StaffAdvanceTab({
                 styles.advanceEmployeeCardPressed,
             ]}
           >
-            <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="plus"
+              size={18}
+              color={COLORS.BUTTON_TEXT}
+            />
 
             <Text style={styles.newAdvanceButtonText}>New Advance</Text>
           </Pressable>
@@ -285,7 +289,7 @@ export default function StaffAdvanceTab({
 
         {loadingSelected ? (
           <View style={styles.loadingSection}>
-            <ActivityIndicator size="small" color="#60A5FA" />
+            <ActivityIndicator size="small" color={COLORS.BORDER_SELECTED} />
 
             <Text style={styles.loadingText}>Loading staff advances...</Text>
           </View>
@@ -340,7 +344,7 @@ export default function StaffAdvanceTab({
                 <MaterialCommunityIcons
                   name="cash-remove"
                   size={31}
-                  color="#718096"
+                  color={COLORS.MGMT_EMPTY_ICON}
                 />
 
                 <Text style={styles.advanceEmptyTitle}>No advances</Text>
@@ -396,7 +400,7 @@ export default function StaffAdvanceTab({
                             <MaterialCommunityIcons
                               name="pencil-outline"
                               size={18}
-                              color="#FFFFFF"
+                              color={COLORS.TEXT}
                             />
                           </Pressable>
                         )}
@@ -487,7 +491,7 @@ export default function StaffAdvanceTab({
                       <MaterialCommunityIcons
                         name="book-open-page-variant-outline"
                         size={16}
-                        color="#7DD3FC"
+                        color={COLORS.MGMT_ACCENT}
                       />
 
                       <Text style={styles.advanceJournalText}>

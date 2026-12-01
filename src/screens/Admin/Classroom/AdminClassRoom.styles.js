@@ -1,11 +1,10 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-
+const { PROFILE_TEXT: TEXT, TEXT_LIGHT: MUTED, BORDER_ACCENT: BORDER } = COLORS;
 export default StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#0F172A' },
+  screen: { flex: 1, backgroundColor: COLORS.BG },
   toolbar: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -17,7 +16,7 @@ export default StyleSheet.create({
   title: { color: TEXT, fontSize: 19, fontWeight: '900' },
   subtitle: { color: MUTED, fontSize: 12, marginTop: 4 },
   primaryButton: {
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     minHeight: 41,
     flexDirection: 'row',
     alignItems: 'center',
@@ -26,7 +25,11 @@ export default StyleSheet.create({
     borderRadius: 9,
     gap: 4,
   },
-  primaryButtonText: { color: '#FFFFFF', fontSize: 12, fontWeight: '800' },
+  primaryButtonText: {
+    color: COLORS.BUTTON_TEXT,
+    fontSize: 12,
+    fontWeight: '800',
+  },
   pressed: { opacity: 0.72 },
   searchBox: {
     flexDirection: 'row',
@@ -37,7 +40,7 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     marginHorizontal: 14,
     marginBottom: 12,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
   },
   searchInput: {
     flex: 1,
@@ -48,7 +51,7 @@ export default StyleSheet.create({
   },
   listContent: { paddingHorizontal: 14, paddingBottom: 24, flexGrow: 1 },
   card: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderColor: BORDER,
     borderWidth: 1,
     borderRadius: 13,
@@ -60,7 +63,7 @@ export default StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 10,
-    backgroundColor: '#18375C',
+    backgroundColor: COLORS.CLASSROOM_ICON_BG,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -70,10 +73,10 @@ export default StyleSheet.create({
   description: { color: MUTED, fontSize: 12, lineHeight: 19, marginTop: 12 },
   metaWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 12 },
   chip: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 11,
     borderRadius: 7,
-    borderColor: '#345D89',
+    borderColor: COLORS.CLASSROOM_CHIP_BORDER,
     borderWidth: 1,
     paddingHorizontal: 8,
     paddingVertical: 5,
@@ -97,12 +100,12 @@ export default StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
-  retryText: { color: TEXT, fontWeight: '700' },
+  retryText: { color: COLORS.BUTTON_TEXT, fontWeight: '700' },
   detailsContent: { padding: 14, paddingBottom: 30 },
   detailHero: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 16,
     borderWidth: 1,
     borderColor: BORDER,
@@ -114,7 +117,7 @@ export default StyleSheet.create({
   detailsCard: {
     marginTop: 14,
     borderRadius: 13,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
     borderColor: BORDER,
     padding: 14,
@@ -131,8 +134,8 @@ export default StyleSheet.create({
   },
   detailLabel: { color: MUTED, fontSize: 12, width: '42%' },
   detailValue: { color: TEXT, fontSize: 12, flex: 1, textAlign: 'right' },
-  note: { color: '#94A3B8', fontSize: 11, lineHeight: 17, marginTop: 12 },
-  errorText: { color: '#FCA5A5', fontSize: 12, marginBottom: 10 },
+  note: { color: COLORS.MUTED, fontSize: 11, lineHeight: 17, marginTop: 12 },
+  errorText: { color: COLORS.DANGER_LIGHT, fontSize: 12, marginBottom: 10 },
   inputLabel: { color: TEXT, fontSize: 12, fontWeight: '700' },
   formInput: {
     color: TEXT,
@@ -141,7 +144,7 @@ export default StyleSheet.create({
     borderColor: BORDER,
     borderRadius: 9,
     paddingHorizontal: 12,
-    backgroundColor: '#0F172A',
+    backgroundColor: COLORS.BG,
     fontSize: 13,
   },
   textArea: { minHeight: 110, textAlignVertical: 'top', paddingTop: 12 },

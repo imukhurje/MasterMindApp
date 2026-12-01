@@ -12,16 +12,12 @@ import {
 } from 'react-native';
 import { api } from '../../api/client';
 import { useNavigation } from '@react-navigation/native';
+import { COLORS } from '../../theme/colors';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-
-const CLASSWORK_CARD = '#142B49';
-const CLASSWORK_BORDER = '#3B7197';
-
-const TEXT = '#E2E8F0';
-const MUTED = '#AFC0D8';
-const BORDER = '#334155';
+const { BG, CARD, TEXT, BORDER } = COLORS;
+const MUTED = COLORS.TEXT_LIGHT;
+const CLASSWORK_CARD = COLORS.CARD_LIGHT;
+const CLASSWORK_BORDER = COLORS.BORDER_ACCENT;
 
 const EmojiText = ({ children, size = 22, style }) => (
   <Text
@@ -29,7 +25,7 @@ const EmojiText = ({ children, size = 22, style }) => (
       {
         fontSize: size,
         includeFontPadding: false,
-        textShadowColor: 'rgba(255,255,255,0.35)',
+        textShadowColor: COLORS.NOTIFICATIONS_EMOJI_SHADOW,
         textShadowOffset: { width: 0, height: 0 },
         textShadowRadius: 6,
       },
@@ -57,17 +53,15 @@ const fmtAbsTZ = ts => {
   }
 };
 
-// Single row card – styled like Homework Row
 const Row = memo(({ item, onOpen }) => {
   const title = item?.title || 'Classwork';
   const note = item?.body || '';
-  const klass = item?.class_name || ''; // optional, if your API has it
+  const klass = item?.class_name || '';
   const created = item?.created_at;
-
   return (
     <Pressable
       onPress={() => onOpen(item)}
-      android_ripple={{ color: 'rgba(255,255,255,0.06)' }}
+      android_ripple={{ color: COLORS.NOTIFICATIONS_RIPPLE }}
       style={({ pressed }) => ({
         backgroundColor: CLASSWORK_CARD,
         borderColor: CLASSWORK_BORDER,
@@ -78,12 +72,11 @@ const Row = memo(({ item, onOpen }) => {
         opacity: pressed ? 0.88 : 1,
       })}
     >
-      {/* Header row */}
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ flex: 1, paddingRight: 12 }}>
           <Text
             style={{
-              color: '#F8FAFC',
+              color: COLORS.PROFILE_TEXT,
               fontWeight: '800',
               fontSize: 15,
             }}
@@ -92,52 +85,27 @@ const Row = memo(({ item, onOpen }) => {
             {title}
           </Text>
         </View>
-
         {!!klass && (
           <Text
-            style={{
-              color: '#AFC0D8',
-              fontWeight: '700',
-              fontSize: 12,
-            }}
+            style={{ color: MUTED, fontWeight: '700', fontSize: 12 }}
             numberOfLines={1}
           >
             {klass}
           </Text>
         )}
       </View>
-
-      {/* Optional note preview */}
       {!!note && (
         <Text
-          style={{
-            color: '#CBD5E1',
-            marginTop: 7,
-            lineHeight: 19,
-          }}
+          style={{ color: COLORS.FIELD_LABEL, marginTop: 7, lineHeight: 19 }}
           numberOfLines={2}
         >
           {note}
         </Text>
       )}
-
-      {/* Created line */}
-      <Text
-        style={{
-          color: '#CBD5E1',
-          marginTop: 12,
-          fontSize: 12,
-        }}
-      >
-        <Text
-          style={{
-            color: '#F8FAFC',
-            fontWeight: '800',
-          }}
-        >
+      <Text style={{ color: COLORS.FIELD_LABEL, marginTop: 12, fontSize: 12 }}>
+        <Text style={{ color: COLORS.PROFILE_TEXT, fontWeight: '800' }}>
           Created:{' '}
         </Text>
-
         {fmtAbsTZ(created)}
       </Text>
     </Pressable>
@@ -146,24 +114,17 @@ const Row = memo(({ item, onOpen }) => {
 
 export default function Classworks() {
   const mounted = useRef(true);
-
   const [busy, setBusy] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [items, setItems] = useState([]);
   const [q, setQ] = useState('');
   const [count, setCount] = useState(0);
   const navigation = useNavigation();
-
   const buildUrl = useCallback(() => '/api/classworks', []);
-
   const parseResponse = res => {
     const list = Array.isArray(res?.items) ? res.items : [];
-    return {
-      list,
-      count: Number(res?.count || list.length || 0),
-    };
+    return { list, count: Number(res?.count || list.length || 0) };
   };
-
   const load = useCallback(async () => {
     try {
       setBusy(true);
@@ -180,7 +141,6 @@ export default function Classworks() {
       if (mounted.current) setBusy(false);
     }
   }, [buildUrl]);
-
   const onRefresh = useCallback(async () => {
     try {
       setRefreshing(true);
@@ -195,7 +155,6 @@ export default function Classworks() {
       if (mounted.current) setRefreshing(false);
     }
   }, [buildUrl]);
-
   useEffect(() => {
     mounted.current = true;
     load();
@@ -203,7 +162,6 @@ export default function Classworks() {
       mounted.current = false;
     };
   }, [load]);
-
   const filtered = items
     .filter(x => {
       if (!q) return true;
@@ -212,11 +170,9 @@ export default function Classworks() {
       }`.toLowerCase();
       return hay.includes(q.toLowerCase());
     })
-    // latest first (like your screenshot)
     .sort(
       (a, b) => new Date(b?.created_at || 0) - new Date(a?.created_at || 0),
     );
-
   if (busy) {
     return (
       <View
@@ -227,29 +183,23 @@ export default function Classworks() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
-
   return (
     <View style={{ flex: 1, backgroundColor: BG }}>
-      {/* Top controls – copied style from Homework.js */}
       <View style={{ paddingHorizontal: 16, paddingTop: 12, marginBottom: 10 }}>
         <View style={{ marginBottom: 6 }}>
-          {/* <Text style={{ color: TEXT, fontWeight: '800', fontSize: 18 }}>
-            Classworks
-          </Text> */}
           <Text style={{ color: MUTED, marginTop: 2 }}>
             {count} item{count === 1 ? '' : 's'}
           </Text>
         </View>
-
         <TextInput
           value={q}
           onChangeText={setQ}
           placeholder="Search by title, note or class"
-          placeholderTextColor="#64748B"
+          placeholderTextColor={COLORS.PLACEHOLDER}
           style={{
             backgroundColor: CARD,
             color: TEXT,
@@ -262,8 +212,6 @@ export default function Classworks() {
           }}
         />
       </View>
-
-      {/* List – same pattern as Homework.js */}
       <FlatList
         data={filtered}
         keyExtractor={(it, idx) => String(it?.id ?? idx)}
@@ -273,16 +221,14 @@ export default function Classworks() {
           <Row
             item={item}
             onOpen={cw =>
-              navigation.navigate('ClassworkDetail', {
-                id: cw?.id,
-                cw,
-              })
+              navigation.navigate('ClassworkDetail', { id: cw?.id, cw })
             }
           />
         )}
         refreshControl={
           <RefreshControl
-            tintColor="#fff"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
             refreshing={refreshing}
             onRefresh={onRefresh}
           />
@@ -292,7 +238,7 @@ export default function Classworks() {
             <View
               style={{
                 backgroundColor: CARD,
-                borderColor: '#3b4457',
+                borderColor: COLORS.STUDENT_HW_EMPTY_BORDER,
                 borderWidth: 1,
                 borderStyle: 'dashed',
                 borderRadius: 14,
@@ -304,22 +250,10 @@ export default function Classworks() {
               <EmojiText size={26} style={{ marginBottom: 8 }}>
                 📚
               </EmojiText>
-              <Text
-                style={{
-                  color: TEXT,
-                  fontWeight: '700',
-                  marginBottom: 4,
-                }}
-              >
+              <Text style={{ color: TEXT, fontWeight: '700', marginBottom: 4 }}>
                 No classworks found.
               </Text>
-              <Text
-                style={{
-                  color: MUTED,
-                  fontSize: 12,
-                  textAlign: 'center',
-                }}
-              >
+              <Text style={{ color: MUTED, fontSize: 12, textAlign: 'center' }}>
                 Pull down to refresh or try again later.
               </Text>
             </View>

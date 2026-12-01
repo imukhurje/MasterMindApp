@@ -1,15 +1,25 @@
+// src/screens/Admin/CourseEditor/AdminOnlineCoursesEditor.styles.js
+
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to existing screen colors
 export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#142B49',
-  CARD_DARK: '#0B1C32',
-  TEXT: '#FFFFFF',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  GREEN: '#22C55E',
-  RED: '#EF4444',
-  BLUE: '#38BDF8',
+  ...THEME_COLORS,
+
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  GREEN: THEME_COLORS.CTA,
+  RED: THEME_COLORS.DANGER,
+  BLUE: THEME_COLORS.EDITOR_BLUE,
 };
 
 export const styles = StyleSheet.create({
@@ -54,6 +64,7 @@ export const styles = StyleSheet.create({
 
   headerActions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     flexShrink: 0,
     gap: 9,
@@ -70,7 +81,7 @@ export const styles = StyleSheet.create({
   },
 
   createCourseButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.EDITOR_CREATE_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -154,7 +165,7 @@ export const styles = StyleSheet.create({
   inlineError: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#3F1D2A',
+    backgroundColor: COLORS.EDITOR_ERROR_BG,
     borderWidth: 1,
     borderColor: COLORS.RED,
     borderRadius: 10,
@@ -164,7 +175,7 @@ export const styles = StyleSheet.create({
 
   inlineErrorText: {
     flex: 1,
-    color: '#FCA5A5',
+    color: COLORS.EDITOR_ERROR_TEXT,
     fontSize: 13,
   },
 
@@ -239,7 +250,7 @@ export const styles = StyleSheet.create({
   },
 
   statusText: {
-    color: COLORS.TEXT,
+    color: COLORS.EDITOR_STATUS_TEXT,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -264,7 +275,7 @@ export const styles = StyleSheet.create({
   },
 
   slug: {
-    color: '#7DD3FC',
+    color: COLORS.EDITOR_SLUG,
     fontSize: 11,
     marginTop: 8,
   },
@@ -276,7 +287,7 @@ export const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: '#294466',
+    borderTopColor: COLORS.EDITOR_DIVIDER,
   },
 
   courseId: {
@@ -352,7 +363,7 @@ export const styles = StyleSheet.create({
   },
 
   retryButtonText: {
-    color: COLORS.BG,
+    color: COLORS.EDITOR_RETRY_TEXT,
     fontSize: 14,
     fontWeight: '800',
   },
@@ -389,31 +400,26 @@ export const styles = StyleSheet.create({
     paddingRight: 10,
   },
 
-  screenTitle: {
-    color: COLORS.TEXT,
-    fontSize: 22,
-    fontWeight: '800',
-  },
-
   screenSubtitle: {
     color: COLORS.MUTED,
     fontSize: 12,
     marginTop: 4,
   },
+
   reorderButton: {
     minHeight: 42,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
   },
 
   reorderButtonText: {
-    color: '#E2E8F0',
+    color: COLORS.EDITOR_REORDER_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },

@@ -1,12 +1,14 @@
 // src/screens/Admin/Administrators/AdminAdministrators.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#081524';
-const CARD = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+const BG = COLORS.ADMISSION_BG;
+const CARD = COLORS.CARD_DARK;
+const TEXT = COLORS.PROFILE_TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
 
 export default StyleSheet.create({
   screen: {
@@ -35,7 +37,7 @@ export default StyleSheet.create({
   },
 
   topButtons: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
     borderColor: BORDER,
@@ -66,10 +68,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -77,7 +79,7 @@ export default StyleSheet.create({
   },
 
   secondaryTopButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -96,7 +98,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -104,7 +106,7 @@ export default StyleSheet.create({
   },
 
   primaryTopButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -113,7 +115,7 @@ export default StyleSheet.create({
   },
 
   searchPanel: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
     borderColor: BORDER,
@@ -134,7 +136,7 @@ export default StyleSheet.create({
     backgroundColor: CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -165,10 +167,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -176,7 +178,7 @@ export default StyleSheet.create({
   },
 
   searchButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -188,10 +190,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -201,7 +203,7 @@ export default StyleSheet.create({
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -251,10 +253,10 @@ export default StyleSheet.create({
 
     overflow: 'hidden',
 
-    backgroundColor: '#3D4C64',
+    backgroundColor: COLORS.STUDENT_AVATAR_BG,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 12,
   },
@@ -265,7 +267,7 @@ export default StyleSheet.create({
   },
 
   initials: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 21,
     fontWeight: '900',
@@ -306,7 +308,7 @@ export default StyleSheet.create({
     marginTop: 12,
 
     borderTopWidth: 1,
-    borderTopColor: '#234565',
+    borderTopColor: COLORS.STUDENT_DETAIL_DIVIDER,
 
     paddingTop: 9,
   },
@@ -330,7 +332,7 @@ export default StyleSheet.create({
   detailValue: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     lineHeight: 17,
@@ -354,10 +356,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -365,7 +367,7 @@ export default StyleSheet.create({
   },
 
   editButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -377,7 +379,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 9,
 
@@ -387,7 +389,7 @@ export default StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -406,10 +408,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -417,7 +419,7 @@ export default StyleSheet.create({
   },
 
   credentialsButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -436,10 +438,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -489,10 +491,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -500,7 +502,7 @@ export default StyleSheet.create({
   },
 
   loadMoreText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -521,7 +523,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 12,
     paddingVertical: 18,
@@ -531,10 +533,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '92%',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
@@ -554,7 +556,7 @@ export default StyleSheet.create({
   },
 
   createAdminTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
@@ -567,13 +569,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
 
   createAdminLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     fontWeight: '700',
@@ -585,14 +587,14 @@ export default StyleSheet.create({
   createAdminInput: {
     minHeight: 49,
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 14,
 
     paddingHorizontal: 12,
@@ -613,10 +615,10 @@ export default StyleSheet.create({
 
     overflow: 'hidden',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 26,
   },
@@ -627,7 +629,7 @@ export default StyleSheet.create({
   },
 
   photoInitial: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 17,
     fontWeight: '900',
@@ -640,10 +642,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#254C72',
+    borderColor: COLORS.STUDENT_DOCUMENT_BORDER,
 
     borderRadius: 8,
 
@@ -655,7 +657,7 @@ export default StyleSheet.create({
   photoFileText: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
 
@@ -665,10 +667,10 @@ export default StyleSheet.create({
   createAdminDropdown: {
     minHeight: 49,
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -676,10 +678,10 @@ export default StyleSheet.create({
   },
 
   createAdminDropdownContainer: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -687,27 +689,27 @@ export default StyleSheet.create({
   },
 
   createAdminDropdownText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '600',
   },
 
   createAdminDropdownItemText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
   },
 
   createAdminDropdownPlaceholder: {
-    color: '#718096',
+    color: COLORS.MGMT_EMPTY_ICON,
     fontSize: 14,
   },
 
   locationBox: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -721,7 +723,7 @@ export default StyleSheet.create({
     alignItems: 'center',
 
     borderBottomWidth: 1,
-    borderBottomColor: '#315F87',
+    borderBottomColor: COLORS.ADMISSION_BORDER,
 
     paddingHorizontal: 10,
   },
@@ -729,7 +731,7 @@ export default StyleSheet.create({
   locationSearchInput: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 8,
@@ -745,11 +747,11 @@ export default StyleSheet.create({
   },
 
   locationOptionSelected: {
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
   },
 
   locationOptionText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
 
@@ -757,7 +759,7 @@ export default StyleSheet.create({
   },
 
   locationStatusText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
 
@@ -765,7 +767,7 @@ export default StyleSheet.create({
   },
 
   locationHelpText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
     lineHeight: 16,
@@ -774,7 +776,7 @@ export default StyleSheet.create({
   },
 
   superAdminHelp: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
     lineHeight: 16,
@@ -796,7 +798,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -806,7 +808,7 @@ export default StyleSheet.create({
   },
 
   createAdminCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -819,7 +821,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -827,7 +829,7 @@ export default StyleSheet.create({
   },
 
   createAdminCreateText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -839,7 +841,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 13,
     paddingVertical: 20,
@@ -849,10 +851,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '88%',
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 15,
 
@@ -874,14 +876,14 @@ export default StyleSheet.create({
   },
 
   adminCredentialsTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 16,
     fontWeight: '900',
   },
 
   adminCredentialsSubtitle: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
     lineHeight: 16,
@@ -896,7 +898,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -909,7 +911,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialsLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 12,
 
@@ -921,10 +923,10 @@ export default StyleSheet.create({
   },
 
   adminCredentialCard: {
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 12,
 
@@ -938,14 +940,14 @@ export default StyleSheet.create({
   },
 
   adminCredentialName: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 14,
     fontWeight: '900',
   },
 
   adminCredentialEmail: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
 
@@ -953,7 +955,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialExistingText: {
-    color: '#FDE68A',
+    color: COLORS.PAYROLL_CALC_ERROR_TEXT,
 
     fontSize: 10,
 
@@ -961,7 +963,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialNewText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
 
     fontSize: 10,
 
@@ -969,7 +971,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     fontWeight: '800',
@@ -981,14 +983,14 @@ export default StyleSheet.create({
   adminCredentialInput: {
     minHeight: 46,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 11,
@@ -1009,7 +1011,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1019,7 +1021,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialsCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -1031,7 +1033,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -1039,7 +1041,7 @@ export default StyleSheet.create({
   },
 
   adminCredentialsSaveText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -1050,7 +1052,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 13,
     paddingVertical: 20,
@@ -1060,10 +1062,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '82%',
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 15,
 
@@ -1080,7 +1082,7 @@ export default StyleSheet.create({
   credentialsMessageTitle: {
     flex: 1,
 
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 16,
     lineHeight: 21,
@@ -1097,7 +1099,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -1110,7 +1112,7 @@ export default StyleSheet.create({
   },
 
   credentialsMessageLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 12,
 
@@ -1120,7 +1122,7 @@ export default StyleSheet.create({
   credentialsMessageBody: {
     maxHeight: 340,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
   },
 
   credentialsMessageBodyContent: {
@@ -1128,7 +1130,7 @@ export default StyleSheet.create({
   },
 
   credentialsMessageText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 13,
     lineHeight: 22,
@@ -1148,10 +1150,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1161,7 +1163,7 @@ export default StyleSheet.create({
   },
 
   credentialsMessageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -1174,7 +1176,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 12,
     paddingVertical: 18,
@@ -1184,10 +1186,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '90%',
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 15,
 
@@ -1203,7 +1205,7 @@ export default StyleSheet.create({
   },
 
   identityCardsTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
@@ -1216,7 +1218,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -1235,10 +1237,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1248,7 +1250,7 @@ export default StyleSheet.create({
   identityCardsSearchInput: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
 
     paddingHorizontal: 7,
@@ -1261,10 +1263,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1272,7 +1274,7 @@ export default StyleSheet.create({
   },
 
   identityCardsSearchButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -1284,10 +1286,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1295,7 +1297,7 @@ export default StyleSheet.create({
   },
 
   identityCardsClearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -1308,7 +1310,7 @@ export default StyleSheet.create({
   },
 
   identityCardsLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     marginTop: 9,
   },
@@ -1321,7 +1323,7 @@ export default StyleSheet.create({
   },
 
   identityCardsSelectAllText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
 
@@ -1329,7 +1331,7 @@ export default StyleSheet.create({
   },
 
   identityCardsSelectedText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
 
@@ -1338,7 +1340,7 @@ export default StyleSheet.create({
 
   identityCardsTable: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 11,
 
@@ -1351,7 +1353,7 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#20456E',
+    backgroundColor: COLORS.ADMIN_TABLE_BG,
 
     paddingHorizontal: 9,
   },
@@ -1367,7 +1369,7 @@ export default StyleSheet.create({
     alignItems: 'center',
 
     borderTopWidth: 1,
-    borderTopColor: '#315F87',
+    borderTopColor: COLORS.ADMISSION_BORDER,
 
     paddingHorizontal: 9,
   },
@@ -1387,20 +1389,20 @@ export default StyleSheet.create({
   },
 
   identityTableHeaderText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
   },
 
   identityCardCell: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
 
     fontSize: 12,
   },
 
   identityCardsEmptyText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 12,
 
@@ -1414,7 +1416,7 @@ export default StyleSheet.create({
   },
 
   identityPaginationText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 11,
   },
@@ -1432,10 +1434,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1445,7 +1447,7 @@ export default StyleSheet.create({
   },
 
   identityPageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',
@@ -1465,10 +1467,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -1476,7 +1478,7 @@ export default StyleSheet.create({
   },
 
   identityDownloadButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '900',

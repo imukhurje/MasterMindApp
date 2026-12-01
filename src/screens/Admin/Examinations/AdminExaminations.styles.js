@@ -2,14 +2,18 @@
 
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
-const CHECKED = '#7DD3FC';
+import { COLORS } from '../../../theme/colors';
+
+export { COLORS };
+
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
+const CHECKED = COLORS.MGMT_ACCENT;
 
 export default StyleSheet.create({
   screen: {
@@ -66,7 +70,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.42)',
+    backgroundColor: COLORS.NOTIFY_FILTER_BG,
     padding: 10,
     marginBottom: 12,
     gap: 9,
@@ -121,7 +125,7 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
   },
   createButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -131,7 +135,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.30)',
+    backgroundColor: COLORS.EXAM_LIST_BG,
     overflow: 'hidden',
   },
   searchRow: {
@@ -165,7 +169,7 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
   },
   searchButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -205,7 +209,7 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59, 113, 151, 0.45)',
+    borderBottomColor: COLORS.EXAM_COUNT_DIVIDER,
   },
   countText: {
     color: MUTED,
@@ -225,7 +229,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 13,
-    backgroundColor: 'rgba(11, 28, 50, 0.76)',
+    backgroundColor: COLORS.EXAM_CARD_BG,
     marginBottom: 10,
     overflow: 'hidden',
   },
@@ -256,16 +260,16 @@ export default StyleSheet.create({
     borderWidth: 1,
   },
   statusDraft: {
-    backgroundColor: 'rgba(100, 116, 139, 0.18)',
-    borderColor: 'rgba(148, 163, 184, 0.46)',
+    backgroundColor: COLORS.EXAM_DRAFT_BG,
+    borderColor: COLORS.EXAM_DRAFT_BORDER,
   },
   statusPublished: {
-    backgroundColor: 'rgba(34, 197, 94, 0.14)',
-    borderColor: 'rgba(74, 222, 128, 0.46)',
+    backgroundColor: COLORS.EXAM_PUBLISHED_BG,
+    borderColor: COLORS.EXAM_PUBLISHED_BORDER,
   },
   statusResultPublished: {
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
-    borderColor: 'rgba(96, 165, 250, 0.52)',
+    backgroundColor: COLORS.EXAM_RESULT_BG,
+    borderColor: COLORS.EXAM_RESULT_BORDER,
   },
   statusText: {
     color: TEXT,
@@ -279,7 +283,7 @@ export default StyleSheet.create({
     borderRadius: 7,
     paddingHorizontal: 8,
     paddingVertical: 5,
-    backgroundColor: 'rgba(20, 43, 73, 0.74)',
+    backgroundColor: COLORS.EXAM_PAPER_BG,
     borderWidth: 1,
     borderColor: BORDER,
   },
@@ -336,7 +340,7 @@ export default StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.78)',
+    backgroundColor: COLORS.NOTIFY_OVERLAY,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 22,
@@ -366,7 +370,7 @@ export default StyleSheet.create({
     marginBottom: 6,
   },
   modalOptionSelected: {
-    backgroundColor: 'rgba(37, 99, 235, 0.24)',
+    backgroundColor: COLORS.NOTIFY_MODAL_SELECTED,
     borderWidth: 1,
     borderColor: BORDER,
   },
@@ -415,21 +419,21 @@ export default StyleSheet.create({
     width: 20,
     height: 20,
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderRadius: 3,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: COLORS.EXAM_CHECKBOX_BG,
     marginRight: 9,
   },
 
   inactiveCheckboxSelected: {
-    borderColor: '#2563EB',
-    backgroundColor: '#2563EB',
+    borderColor: COLORS.PROFILE_ACTION,
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   inactiveCheckmark: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     lineHeight: 15,
     fontWeight: '900',
@@ -446,7 +450,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
     borderLeftWidth: 1,
     borderLeftColor: BORDER,
-    backgroundColor: 'rgba(20, 43, 73, 0.48)',
+    backgroundColor: COLORS.EXAM_ACTION_CELL_BG,
     paddingHorizontal: 7,
   },
 
@@ -464,12 +468,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     paddingHorizontal: 10,
   },
 
   activateButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -486,14 +490,14 @@ export default StyleSheet.create({
     flex: 1,
     minHeight: 46,
     borderRadius: 10,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
 
   topCreateButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -502,32 +506,32 @@ export default StyleSheet.create({
     flex: 1,
     minHeight: 46,
     borderRadius: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
 
   tutorialButtonText: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 13,
     fontWeight: '800',
   },
 
   createModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2,6,23,0.82)',
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
     justifyContent: 'center',
     paddingHorizontal: 16,
   },
 
   createModalCard: {
     width: '100%',
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 15,
     padding: 16,
     gap: 10,
@@ -541,7 +545,7 @@ export default StyleSheet.create({
   },
 
   createModalTitle: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 16,
     fontWeight: '800',
   },
@@ -550,21 +554,21 @@ export default StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   createModalCloseText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 22,
     fontWeight: '700',
   },
 
   createModalLabel: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     fontSize: 12,
     fontWeight: '600',
     marginTop: 5,
@@ -580,25 +584,25 @@ export default StyleSheet.create({
     minHeight: 44,
     borderRadius: 9,
     borderWidth: 1,
-    borderColor: '#3B7197',
-    backgroundColor: '#142B49',
+    borderColor: COLORS.BORDER_ACCENT,
+    backgroundColor: COLORS.CARD_LIGHT,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   createStatusSelected: {
-    backgroundColor: '#2563EB',
-    borderColor: '#60A5FA',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    borderColor: COLORS.BORDER_SELECTED,
   },
 
   createStatusText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     fontWeight: '700',
   },
 
   createStatusTextSelected: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   createModalFooter: {
@@ -611,16 +615,16 @@ export default StyleSheet.create({
   createCancelButton: {
     minHeight: 44,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 9,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     paddingHorizontal: 15,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   createCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -629,11 +633,11 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
-    backgroundColor: '#302E2A',
+    backgroundColor: COLORS.EXAM_WARNING_BG,
     borderWidth: 1,
-    borderColor: '#A16207',
+    borderColor: COLORS.EXAM_WARNING_BORDER,
     borderLeftWidth: 4,
-    borderLeftColor: '#F59E0B',
+    borderLeftColor: COLORS.WARNING,
     borderRadius: 11,
     paddingHorizontal: 12,
     paddingVertical: 13,
@@ -642,13 +646,13 @@ export default StyleSheet.create({
 
   draftWarningText: {
     flex: 1,
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '600',
     lineHeight: 19,
   },
   statusDraftText: {
-    color: '#F59E0B',
+    color: COLORS.WARNING,
     fontSize: 10,
     fontWeight: '800',
   },

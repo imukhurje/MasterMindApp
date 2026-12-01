@@ -24,7 +24,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api, absoluteUrl, getToken } from '../../../api/client';
 
-import styles from './AdminAdmissionDetails.styles';
+import styles, { COLORS } from './AdminAdmissionDetails.styles';
 
 import ReactNativeBlobUtil from 'react-native-blob-util';
 
@@ -572,7 +572,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading admission...</Text>
       </View>
@@ -598,7 +598,8 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#67D1F0"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
           />
         }
       >
@@ -621,7 +622,23 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                 status === 'submitted' && styles.submittedBadge,
               ]}
             >
-              <Text style={styles.statusBadgeText}>{statusLabel}</Text>
+              <Text
+                style={[
+                  styles.statusBadgeText,
+
+                  status === 'admission_scheduled' && styles.scheduledBadgeText,
+
+                  status === 'passed' && styles.passedBadgeText,
+
+                  status === 'admitted' && styles.admittedBadgeText,
+
+                  status === 'rejected' && styles.rejectedBadgeText,
+
+                  status === 'submitted' && styles.submittedBadgeText,
+                ]}
+              >
+                {statusLabel}
+              </Text>
             </View>
           </View>
 
@@ -637,13 +654,13 @@ export default function AdminAdmissionDetails({ route, navigation }) {
             ]}
           >
             {downloadingPdf ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <>
                 <MaterialCommunityIcons
                   name="printer-outline"
                   size={17}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
 
                 <Text style={styles.printButtonText}>Print / PDF</Text>
@@ -775,7 +792,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                     <MaterialCommunityIcons
                       name="download-outline"
                       size={16}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
 
                     <Text style={styles.documentButtonText}>Open</Text>
@@ -825,13 +842,13 @@ export default function AdminAdmissionDetails({ route, navigation }) {
             ]}
           >
             {rescheduleLoading ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.TEXT} />
             ) : (
               <>
                 <MaterialCommunityIcons
                   name="calendar-refresh-outline"
                   size={18}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
 
                 <Text style={styles.rescheduleButtonText}>
@@ -852,7 +869,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
             <MaterialCommunityIcons
               name="close-circle-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.BUTTON_TEXT}
             />
 
             <Text style={styles.declineButtonText}>Decline</Text>
@@ -884,7 +901,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
               onChangeText={setDeclineReason}
               editable={!decliningAdmission}
               placeholder="Enter decline reason"
-              placeholderTextColor="#718096"
+              placeholderTextColor={COLORS.PLACEHOLDER}
               multiline
               textAlignVertical="top"
               style={styles.declineReasonInput}
@@ -919,7 +936,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                 ]}
               >
                 {decliningAdmission ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.declineConfirmText}>OK</Text>
                 )}
@@ -992,7 +1009,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                 onChangeText={setRescheduleRollNo}
                 editable={!reschedulingAdmission}
                 placeholder="Enter roll number"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.PLACEHOLDER}
                 autoCapitalize="none"
                 autoCorrect={false}
                 style={styles.rescheduleRollInput}
@@ -1024,7 +1041,7 @@ export default function AdminAdmissionDetails({ route, navigation }) {
                 ]}
               >
                 {reschedulingAdmission ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.rescheduleConfirmText}>OK</Text>
                 )}

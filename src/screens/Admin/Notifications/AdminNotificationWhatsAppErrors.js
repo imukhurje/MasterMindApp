@@ -12,7 +12,8 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../api/client';
-import styles from './AdminNotificationWhatsAppErrors.styles';
+
+import styles, { COLORS } from './AdminNotificationWhatsAppErrors.styles';
 
 const PER_PAGE = 100;
 
@@ -54,14 +55,18 @@ const formatDate = value => {
 // confirms the exact fields returned by the backend.
 const getErrorDetails = item => ({
   date: formatDate(item.created_at ?? item.sent_at ?? item.date),
+
   event: asText(item.event_label ?? item.event_type ?? item.event),
+
   recipient: asText(
     item.recipient?.name ??
       item.recipient_name ??
       item.recipient ??
       item.recipient_id,
   ),
+
   rule: asText(item.rule?.name ?? item.rule_name ?? item.rule ?? item.rule_id),
+
   reason: asText(
     item.reason ?? item.error_message ?? item.error ?? item.message,
   ),
@@ -71,7 +76,9 @@ export default function AdminNotificationWhatsAppErrors() {
   const requestIdRef = useRef(0);
 
   const [errors, setErrors] = useState([]);
+
   const [loading, setLoading] = useState(true);
+
   const [refreshing, setRefreshing] = useState(false);
 
   const [pagination, setPagination] = useState({
@@ -112,12 +119,17 @@ export default function AdminNotificationWhatsAppErrors() {
 
       setPagination({
         page: Number(pageInfo.page ?? page),
+
         per_page: Number(pageInfo.per_page ?? PER_PAGE),
+
         total: Number(pageInfo.total ?? rows.length),
+
         last_page: Math.max(1, Number(pageInfo.last_page ?? 1)),
       });
     } catch (error) {
-      if (requestId !== requestIdRef.current) return;
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
 
       console.log('[WHATSAPP SEND ERRORS API ERROR]', {
         status: error?.status,
@@ -224,6 +236,7 @@ export default function AdminNotificationWhatsAppErrors() {
   return (
     <View style={styles.container}>
       {/* Header and Refresh */}
+
       <View style={styles.topBar}>
         <View style={styles.topBarText}>
           <Text style={styles.title}>WhatsApp Send Errors</Text>
@@ -240,19 +253,23 @@ export default function AdminNotificationWhatsAppErrors() {
           accessibilityRole="button"
         >
           {refreshing ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
-            <MaterialCommunityIcons name="refresh" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="refresh"
+              size={18}
+              color={COLORS.TEXT}
+            />
           )}
         </Pressable>
       </View>
 
-      {/* Errors */}
-
       {/* WhatsApp Send Errors - Mobile Only */}
+
       {loading ? (
         <View style={styles.loadingArea}>
-          <ActivityIndicator size="large" color="#7DD3FC" />
+          <ActivityIndicator size="large" color={COLORS.ACCENT} />
+
           <Text style={styles.emptyText}>Loading WhatsApp send errors...</Text>
         </View>
       ) : errors.length === 0 ? (
@@ -264,6 +281,7 @@ export default function AdminNotificationWhatsAppErrors() {
       )}
 
       {/* Pagination */}
+
       {!loading && pagination.total > 0 && (
         <View style={styles.paginationRow}>
           <Text style={styles.paginationInfo}>
@@ -276,6 +294,7 @@ export default function AdminNotificationWhatsAppErrors() {
               disabled={loading || refreshing || pagination.page <= 1}
               style={[
                 styles.pageButton,
+
                 pagination.page <= 1 && styles.disabledButton,
               ]}
             >
@@ -295,6 +314,7 @@ export default function AdminNotificationWhatsAppErrors() {
               }
               style={[
                 styles.pageButton,
+
                 pagination.page >= pagination.last_page &&
                   styles.disabledButton,
               ]}

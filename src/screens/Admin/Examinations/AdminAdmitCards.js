@@ -14,7 +14,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ReactNativeBlobUtil from 'react-native-blob-util';
 import { api, getToken, absoluteUrl } from '../../../api/client';
-import styles from './AdminAdmitCards.styles';
+import styles, { COLORS } from './AdminAdmitCards.styles';
 
 function normalizeCandidate(item) {
   return {
@@ -311,7 +311,7 @@ export default function AdminAdmitCards({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading admit card candidates...</Text>
       </View>
@@ -351,7 +351,7 @@ export default function AdminAdmitCards({ route, navigation }) {
           ]}
         >
           {downloading ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
             <Text style={styles.downloadButtonText}>Download Admit Cards</Text>
           )}
@@ -394,8 +394,8 @@ export default function AdminAdmitCards({ route, navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#FFFFFF"
-            colors={['#FFFFFF']}
+            tintColor={COLORS.NOTIFY_REFRESH}
+            colors={[COLORS.NOTIFY_REFRESH]}
           />
         }
         contentContainerStyle={[

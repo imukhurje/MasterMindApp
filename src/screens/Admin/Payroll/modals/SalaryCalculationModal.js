@@ -15,7 +15,7 @@ import { Calendar } from 'react-native-calendars';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './SalaryCalculationModal.styles';
+import styles, { COLORS } from './SalaryCalculationModal.styles';
 
 function getTodayIso() {
   const now = new Date();
@@ -563,7 +563,7 @@ export default function SalaryCalculationModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -583,7 +583,7 @@ export default function SalaryCalculationModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#F1F5F9"
+                  color={COLORS.MGMT_TEXT}
                 />
               </View>
 
@@ -594,7 +594,7 @@ export default function SalaryCalculationModal({
                 onChangeText={setPayableDaysOverride}
                 keyboardType="decimal-pad"
                 placeholder="Use attendance/scheduled days"
-                placeholderTextColor="#75869E"
+                placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                 style={styles.input}
               />
 
@@ -605,13 +605,13 @@ export default function SalaryCalculationModal({
                 onChangeText={setOverrideReason}
                 multiline
                 placeholder="Required only when payable days are overridden"
-                placeholderTextColor="#75869E"
+                placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                 style={[styles.input, styles.reasonInput]}
               />
 
               {previewing ? (
                 <View style={styles.previewLoading}>
-                  <ActivityIndicator color="#60A5FA" />
+                  <ActivityIndicator color={COLORS.BORDER_SELECTED} />
 
                   <Text style={styles.previewLoadingText}>
                     Calculating salary preview...
@@ -622,7 +622,7 @@ export default function SalaryCalculationModal({
                   <MaterialCommunityIcons
                     name="alert-circle-outline"
                     size={20}
-                    color="#FBBF24"
+                    color={COLORS.WARNING_TEXT}
                   />
 
                   <Text style={styles.errorText}>{previewError}</Text>
@@ -713,7 +713,7 @@ export default function SalaryCalculationModal({
                   <MaterialCommunityIcons
                     name="information-outline"
                     size={20}
-                    color="#7DD3FC"
+                    color={COLORS.MGMT_ACCENT}
                   />
 
                   <Text style={styles.infoText}>
@@ -778,7 +778,7 @@ export default function SalaryCalculationModal({
                       updateAdjustment(index, 'label', value)
                     }
                     placeholder="Adjustment label"
-                    placeholderTextColor="#75869E"
+                    placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                     style={styles.input}
                   />
 
@@ -789,7 +789,7 @@ export default function SalaryCalculationModal({
                     }
                     keyboardType="decimal-pad"
                     placeholder="Amount"
-                    placeholderTextColor="#75869E"
+                    placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                     style={styles.input}
                   />
 
@@ -799,7 +799,7 @@ export default function SalaryCalculationModal({
                       updateAdjustment(index, 'reason', value)
                     }
                     placeholder="Reason"
-                    placeholderTextColor="#75869E"
+                    placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                     style={styles.input}
                   />
 
@@ -810,7 +810,7 @@ export default function SalaryCalculationModal({
                     <MaterialCommunityIcons
                       name="trash-can-outline"
                       size={17}
-                      color="#FCA5A5"
+                      color={COLORS.DANGER_LIGHT}
                     />
 
                     <Text style={styles.removeButtonText}>Remove</Text>
@@ -825,7 +825,11 @@ export default function SalaryCalculationModal({
                   pressed && styles.pressed,
                 ]}
               >
-                <MaterialCommunityIcons name="plus" size={18} color="#F1F5F9" />
+                <MaterialCommunityIcons
+                  name="plus"
+                  size={18}
+                  color={COLORS.MGMT_TEXT}
+                />
 
                 <Text style={styles.outlineButtonText}>Add adjustment</Text>
               </Pressable>
@@ -889,7 +893,7 @@ export default function SalaryCalculationModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#F1F5F9"
+                  color={COLORS.MGMT_TEXT}
                 />
               </Pressable>
 
@@ -899,7 +903,7 @@ export default function SalaryCalculationModal({
                 value={paymentReference}
                 onChangeText={setPaymentReference}
                 placeholder="Payment reference"
-                placeholderTextColor="#75869E"
+                placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                 style={styles.input}
               />
 
@@ -910,7 +914,7 @@ export default function SalaryCalculationModal({
                 onChangeText={setPaymentDetails}
                 multiline
                 placeholder="Optional payment details"
-                placeholderTextColor="#75869E"
+                placeholderTextColor={COLORS.PAYROLL_CALC_PLACEHOLDER}
                 style={[styles.input, styles.paymentDetailsInput]}
               />
 
@@ -925,7 +929,7 @@ export default function SalaryCalculationModal({
                   ]}
                 >
                   {savingDraft ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color={COLORS.TEXT} />
                   ) : (
                     <Text style={styles.saveDraftButtonText}>Save Draft</Text>
                   )}
@@ -941,7 +945,10 @@ export default function SalaryCalculationModal({
                   ]}
                 >
                   {settling ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.settleButtonText}>Post Settlement</Text>
                   )}
@@ -978,14 +985,14 @@ export default function SalaryCalculationModal({
                 setPaymentCalendarVisible(false);
               }}
               theme={{
-                calendarBackground: '#102B48',
-                dayTextColor: '#F1F5F9',
-                monthTextColor: '#FFFFFF',
-                textDisabledColor: '#53657A',
-                arrowColor: '#60A5FA',
-                selectedDayBackgroundColor: '#2563EB',
-                selectedDayTextColor: '#FFFFFF',
-                todayTextColor: '#7DD3FC',
+                calendarBackground: COLORS.PAYROLL_CARD,
+                dayTextColor: COLORS.MGMT_TEXT,
+                monthTextColor: COLORS.TEXT,
+                textDisabledColor: COLORS.PAYROLL_CALC_CALENDAR_DISABLED,
+                arrowColor: COLORS.BORDER_SELECTED,
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
+                todayTextColor: COLORS.MGMT_ACCENT,
               }}
             />
           </Pressable>

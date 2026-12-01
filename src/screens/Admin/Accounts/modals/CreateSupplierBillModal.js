@@ -14,7 +14,7 @@ import { Calendar } from 'react-native-calendars';
 
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
-import styles from './CreateSupplierBillModal.styles';
+import styles, { COLORS } from './CreateSupplierBillModal.styles';
 
 function getTodayIso() {
   const date = new Date();
@@ -224,7 +224,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -249,7 +249,7 @@ export default function CreateSupplierBillModal({
                     <MaterialCommunityIcons
                       name="information-outline"
                       size={19}
-                      color="#7DD3FC"
+                      color={COLORS.MGMT_ACCENT}
                     />
 
                     <Text style={styles.infoText}>
@@ -278,7 +278,7 @@ export default function CreateSupplierBillModal({
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={21}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               )}
@@ -289,7 +289,7 @@ export default function CreateSupplierBillModal({
                 value={billNumber}
                 onChangeText={setBillNumber}
                 placeholder="SUP-1001"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -300,7 +300,7 @@ export default function CreateSupplierBillModal({
                 onChangeText={setAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -317,7 +317,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -336,7 +336,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -362,7 +362,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="chevron-down"
                   size={21}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
 
@@ -372,7 +372,7 @@ export default function CreateSupplierBillModal({
                 value={description}
                 onChangeText={setDescription}
                 placeholder="Stationery purchase"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 multiline
                 style={[styles.input, styles.descriptionInput]}
               />
@@ -395,12 +395,15 @@ export default function CreateSupplierBillModal({
                   ]}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <MaterialCommunityIcons
                       name="file-document-plus-outline"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
 
@@ -433,7 +436,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -456,7 +459,7 @@ export default function CreateSupplierBillModal({
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={20}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               ))}
@@ -484,7 +487,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -544,7 +547,7 @@ export default function CreateSupplierBillModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -556,28 +559,28 @@ export default function CreateSupplierBillModal({
               markedDates={{
                 [calendarDate]: {
                   selected: true,
-                  selectedColor: '#2563EB',
+                  selectedColor: COLORS.MGMT_PRIMARY,
                 },
               }}
               enableSwipeMonths
               theme={{
-                calendarBackground: '#0B1A2E',
+                calendarBackground: COLORS.MGMT_CARD_DARK,
 
-                textSectionTitleColor: '#A8B6C9',
+                textSectionTitleColor: COLORS.MGMT_MUTED,
 
-                selectedDayBackgroundColor: '#2563EB',
+                selectedDayBackgroundColor: COLORS.MGMT_PRIMARY,
 
-                selectedDayTextColor: '#FFFFFF',
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
 
-                todayTextColor: '#7DD3FC',
+                todayTextColor: COLORS.MGMT_ACCENT,
 
-                dayTextColor: '#F1F5F9',
+                dayTextColor: COLORS.MGMT_TEXT,
 
-                textDisabledColor: '#52647A',
+                textDisabledColor: COLORS.ACCOUNTS_CALENDAR_DISABLED,
 
-                monthTextColor: '#F1F5F9',
+                monthTextColor: COLORS.MGMT_TEXT,
 
-                arrowColor: '#7DD3FC',
+                arrowColor: COLORS.MGMT_ACCENT,
               }}
             />
           </View>

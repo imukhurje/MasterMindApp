@@ -1,302 +1,178 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
 
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: 'rgba(0,0,0,0.78)',
-
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
     paddingHorizontal: 14,
     paddingVertical: 32,
   },
-
   modal: {
     width: '100%',
     maxHeight: '90%',
-
-    backgroundColor: '#102742',
-
+    backgroundColor: COLORS.MGMT_CARD,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 16,
-
     overflow: 'hidden',
   },
-
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     justifyContent: 'space-between',
-
     padding: 14,
-
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
-
-  headerText: {
-    flex: 1,
-    paddingRight: 12,
-  },
-
-  title: {
-    color: '#F1F5F9',
-
-    fontSize: 17,
-    fontWeight: '900',
-  },
-
+  headerText: { flex: 1, paddingRight: 12 },
+  title: { color: COLORS.MGMT_TEXT, fontSize: 17, fontWeight: '900' },
   subtitle: {
-    color: '#DCE7F5',
-
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 11,
     lineHeight: 17,
-
     marginTop: 4,
   },
-
   closeButton: {
     width: 40,
     height: 40,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#EF4444',
-
+    backgroundColor: COLORS.DANGER,
     borderRadius: 10,
   },
-
-  scroll: {
-    flexGrow: 0,
-  },
-
-  content: {
-    padding: 14,
-    paddingBottom: 20,
-  },
-
+  scroll: { flexGrow: 0 },
+  content: { padding: 14, paddingBottom: 20 },
   label: {
-    color: '#B9C8DC',
-
+    color: COLORS.ACCOUNTS_EYEBROW,
     fontSize: 11,
     fontWeight: '700',
-
     marginTop: 10,
     marginBottom: 5,
   },
-
   input: {
     minHeight: 44,
-
-    color: '#F1F5F9',
-
-    backgroundColor: '#0B1A2E',
-
+    color: COLORS.MGMT_TEXT,
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#376D99',
-
+    borderColor: COLORS.MGMT_BORDER,
     borderRadius: 9,
-
     paddingHorizontal: 11,
-
     fontSize: 12,
   },
-
   readOnlyField: {
     minHeight: 44,
-
     justifyContent: 'center',
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#294B69',
-
+    borderColor: COLORS.MGMT_BORDER_SOFT,
     borderRadius: 9,
-
     paddingHorizontal: 11,
   },
-
-  readOnlyText: {
-    color: '#E0E7F1',
-
-    fontSize: 12,
-  },
-
-  disabledField: {
-    opacity: 0.5,
-  },
-
+  readOnlyText: { color: COLORS.ACCOUNTS_HELP_BODY, fontSize: 12 },
+  disabledField: { opacity: 0.5 },
   dateButton: {
     minHeight: 44,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#376D99',
-
+    borderColor: COLORS.MGMT_BORDER,
     borderRadius: 9,
-
     paddingHorizontal: 11,
   },
-
-  dateText: {
-    color: '#F1F5F9',
-
-    fontSize: 12,
-  },
-
+  dateText: { color: COLORS.MGMT_TEXT, fontSize: 12 },
   checkCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-
     gap: 9,
-
-    backgroundColor: '#0B1A2E',
-
+    backgroundColor: COLORS.MGMT_CARD_DARK,
     borderWidth: 1,
-    borderColor: '#294B69',
-
+    borderColor: COLORS.MGMT_BORDER_SOFT,
     borderRadius: 11,
-
     padding: 12,
   },
-
   checkText: {
     flex: 1,
-
-    color: '#E0E7F1',
-
+    color: COLORS.ACCOUNTS_HELP_BODY,
     fontSize: 11,
     lineHeight: 17,
   },
-
   notice: {
-    color: '#DCE7F5',
-
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 11,
     lineHeight: 17,
-
     marginTop: 14,
   },
-
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-
     gap: 8,
-
     marginTop: 16,
   },
-
   cancelButton: {
     minHeight: 42,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 9,
-
     paddingHorizontal: 13,
   },
-
-  cancelText: {
-    color: '#FFFFFF',
-
-    fontSize: 11,
-    fontWeight: '900',
-  },
-
+  cancelText: { color: COLORS.TEXT, fontSize: 11, fontWeight: '900' },
   submitButton: {
     flex: 1,
     minHeight: 42,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-
     gap: 6,
-
-    backgroundColor: '#2563EB',
-
+    backgroundColor: COLORS.MGMT_PRIMARY,
     borderRadius: 9,
-
     paddingHorizontal: 10,
   },
-
   submitText: {
-    color: '#FFFFFF',
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 10,
     fontWeight: '900',
-
     textAlign: 'center',
   },
-
   calendarBackdrop: {
     flex: 1,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: 'rgba(0,0,0,0.78)',
-
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
     padding: 16,
   },
-
   calendarModal: {
     width: '100%',
     maxWidth: 430,
-
-    backgroundColor: '#0D2038',
-
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 16,
-
     overflow: 'hidden',
   },
-
   calendarHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     padding: 11,
-
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
-
-  calendarTitle: {
-    color: '#F1F5F9',
-
-    fontSize: 15,
-    fontWeight: '900',
-  },
-
+  calendarTitle: { color: COLORS.MGMT_TEXT, fontSize: 15, fontWeight: '900' },
   calendarClose: {
     width: 36,
     height: 36,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#EF4444',
-
+    backgroundColor: COLORS.DANGER,
     borderRadius: 9,
   },
 });

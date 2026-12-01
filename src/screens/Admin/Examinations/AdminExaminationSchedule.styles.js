@@ -1,12 +1,14 @@
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
 
 export default StyleSheet.create({
   screen: {
@@ -72,13 +74,13 @@ export default StyleSheet.create({
   },
 
   legendBusy: {
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
-    borderColor: 'rgba(96, 165, 250, 0.65)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BUSY_BG,
+    borderColor: COLORS.EXAM_CALENDAR_BUSY_BORDER,
   },
 
   legendHoliday: {
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
-    borderColor: 'rgba(248, 113, 113, 0.75)',
+    backgroundColor: COLORS.EXAM_CALENDAR_HOLIDAY_BG,
+    borderColor: COLORS.EXAM_CALENDAR_HOLIDAY_BORDER,
   },
 
   legendText: {
@@ -90,7 +92,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 14,
-    backgroundColor: 'rgba(20, 43, 73, 0.40)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BG,
     padding: 9,
   },
 
@@ -120,13 +122,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(96, 165, 250, 0.65)',
+    borderColor: COLORS.EXAM_CALENDAR_BUSY_BORDER,
     borderRadius: 12,
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BUSY_BG,
   },
 
   monthButtonText: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 19,
     fontWeight: '900',
     marginBottom: 10,
@@ -135,7 +137,7 @@ export default StyleSheet.create({
   weekHeader: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59, 113, 151, 0.30)',
+    borderBottomColor: COLORS.NOTIFY_AUTO_DIVIDER,
     paddingBottom: 6,
     marginBottom: 7,
   },
@@ -163,8 +165,8 @@ export default StyleSheet.create({
     width: '14.2857%',
     minHeight: 74,
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.55)',
-    backgroundColor: 'rgba(11, 28, 50, 0.88)',
+    borderColor: COLORS.DOCUMENT_BORDER,
+    backgroundColor: COLORS.EXAM_CALENDAR_DAY_BG,
     paddingHorizontal: 5,
     paddingVertical: 7,
   },
@@ -174,23 +176,23 @@ export default StyleSheet.create({
   },
 
   dayCellOutside: {
-    backgroundColor: 'rgba(11, 28, 50, 0.45)',
+    backgroundColor: COLORS.EXAM_CALENDAR_OUTSIDE_BG,
   },
 
   dayCellHoliday: {
-    borderColor: 'rgba(239, 68, 68, 0.60)',
-    backgroundColor: 'rgba(239, 68, 68, 0.10)',
+    borderColor: COLORS.EXAM_CALENDAR_HOLIDAY_DAY_BORDER,
+    backgroundColor: COLORS.EXAM_CALENDAR_HOLIDAY_DAY_BG,
   },
 
   dayCellToday: {
-    borderColor: '#38BDF8',
+    borderColor: COLORS.EDITOR_BLUE,
     borderWidth: 2,
   },
 
   dayCellSelected: {
-    borderColor: '#60A5FA',
+    borderColor: COLORS.BORDER_SELECTED,
     borderWidth: 2,
-    backgroundColor: 'rgba(37, 99, 235, 0.24)',
+    backgroundColor: COLORS.NOTIFY_MODAL_SELECTED,
   },
 
   dayCellPressed: {
@@ -212,55 +214,55 @@ export default StyleSheet.create({
   },
 
   dayNumberCircleToday: {
-    backgroundColor: 'rgba(56, 189, 248, 0.20)',
+    backgroundColor: COLORS.EXAM_CALENDAR_TODAY_BG,
   },
 
   dayNumberCircleSelected: {
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   dayNumber: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
 
   dayNumberOutside: {
-    color: '#64748B',
+    color: COLORS.CHECKBOX_BORDER,
   },
 
   dayNumberHoliday: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
   },
   holidayBadge: {
     marginTop: 8,
   },
 
   holidayName: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 7,
     lineHeight: 10,
     fontWeight: '700',
   },
 
   weekendText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 7,
     marginTop: 10,
   },
 
   availableText: {
-    color: '#64748B',
+    color: COLORS.CHECKBOX_BORDER,
     fontSize: 7,
     marginTop: 10,
   },
 
   dayNumberActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   selectedIndicator: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 10,
     fontWeight: '900',
   },
@@ -287,18 +289,18 @@ export default StyleSheet.create({
   },
 
   clearSelectedText: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 9,
     fontWeight: '800',
   },
   dayCellBusy: {
-    borderColor: '#3B82F6',
+    borderColor: COLORS.ACTION,
     borderWidth: 2,
-    backgroundColor: 'rgba(37, 99, 235, 0.18)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BUSY_BG,
   },
 
   busyText: {
-    color: '#60A5FA',
+    color: COLORS.BORDER_SELECTED,
     fontSize: 7,
     fontWeight: '900',
     marginTop: 8,
@@ -306,7 +308,7 @@ export default StyleSheet.create({
   slotsSection: {
     marginTop: 16,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
     paddingTop: 14,
   },
 
@@ -342,7 +344,7 @@ export default StyleSheet.create({
   },
 
   addSlotButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -352,7 +354,7 @@ export default StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: BORDER,
     borderRadius: 10,
-    backgroundColor: 'rgba(11, 28, 50, 0.40)',
+    backgroundColor: COLORS.EXAM_EMPTY_BG,
     padding: 14,
   },
 
@@ -366,7 +368,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 12,
-    backgroundColor: 'rgba(11, 28, 50, 0.70)',
+    backgroundColor: COLORS.EXAM_CALENDAR_SLOT_BG,
     padding: 10,
     marginBottom: 9,
   },
@@ -391,7 +393,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 9,
-    backgroundColor: 'rgba(20, 43, 73, 0.70)',
+    backgroundColor: COLORS.EXAM_CALENDAR_ADD_BG,
     paddingHorizontal: 10,
   },
 
@@ -411,9 +413,9 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.50)',
+    borderColor: COLORS.EXAM_CALENDAR_ROW_BORDER,
     borderRadius: 8,
-    backgroundColor: 'rgba(20, 43, 73, 0.35)',
+    backgroundColor: COLORS.EXAM_REQUIREMENT_BG,
     paddingHorizontal: 9,
     paddingVertical: 8,
   },
@@ -437,7 +439,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 16,
-    backgroundColor: 'rgba(0, 0, 0, 0.64)',
+    backgroundColor: COLORS.EXAM_CALENDAR_OVERLAY,
   },
 
   modalBackdrop: {
@@ -451,7 +453,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 15,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 14,
   },
 
@@ -462,7 +464,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 15,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 14,
   },
 
@@ -507,17 +509,17 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.45)',
+    borderColor: COLORS.EXAM_COUNT_DIVIDER,
     borderRadius: 9,
-    backgroundColor: 'rgba(20, 43, 73, 0.40)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BG,
     paddingHorizontal: 10,
     paddingVertical: 7,
     marginBottom: 6,
   },
 
   templateRowSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: 'rgba(37, 99, 235, 0.22)',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.EXAM_OPTION_SELECTED_BG,
   },
 
   templateTime: {
@@ -533,7 +535,7 @@ export default StyleSheet.create({
   },
 
   templateCheck: {
-    color: '#60A5FA',
+    color: COLORS.BORDER_SELECTED,
     fontSize: 16,
     fontWeight: '900',
   },
@@ -596,7 +598,7 @@ export default StyleSheet.create({
   },
 
   modalSaveText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -615,16 +617,16 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.45)',
+    borderColor: COLORS.EXAM_COUNT_DIVIDER,
     borderRadius: 10,
-    backgroundColor: 'rgba(20, 43, 73, 0.40)',
+    backgroundColor: COLORS.EXAM_CALENDAR_BG,
     padding: 10,
     marginBottom: 7,
   },
 
   paperPickerRowSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: 'rgba(37, 99, 235, 0.20)',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.NOTIFY_AUTO_EVENT_SELECTED,
   },
 
   paperPickerRowDisabled: {
@@ -643,12 +645,12 @@ export default StyleSheet.create({
   },
 
   paperCheckboxSelected: {
-    borderColor: '#22C55E',
-    backgroundColor: '#22C55E',
+    borderColor: COLORS.CTA,
+    backgroundColor: COLORS.CTA,
   },
 
   paperCheckboxCheck: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -708,25 +710,25 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 9,
-    backgroundColor: 'rgba(11, 28, 50, 0.50)',
+    backgroundColor: COLORS.EXAM_METADATA_BG,
     paddingHorizontal: 11,
   },
 
   clearSelectedText: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 10,
     fontWeight: '800',
   },
   slotPaperRowSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: 'rgba(37, 99, 235, 0.14)',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.NOTIFY_ROW_SELECTED,
   },
 
   scheduledCheckbox: {
     width: 21,
     height: 21,
     borderWidth: 1,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -734,12 +736,12 @@ export default StyleSheet.create({
   },
 
   scheduledCheckboxSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#2563EB',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
 
   scheduledCheckboxCheck: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -753,7 +755,7 @@ export default StyleSheet.create({
 
   selectedPaperActions: {
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59, 113, 151, 0.40)',
+    borderTopColor: COLORS.EXAM_CALENDAR_ACTION_DIVIDER,
     marginTop: 10,
     paddingTop: 10,
   },
@@ -769,12 +771,12 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 9,
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
     paddingHorizontal: 13,
   },
 
   unscheduleButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -799,7 +801,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 9,
-    backgroundColor: 'rgba(11, 28, 50, 0.65)',
+    backgroundColor: COLORS.EXAM_QUESTION_PANEL_BG,
     paddingHorizontal: 9,
   },
 
@@ -827,7 +829,7 @@ export default StyleSheet.create({
   },
 
   moveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -839,7 +841,7 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 15,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
     padding: 14,
   },
 
@@ -850,7 +852,7 @@ export default StyleSheet.create({
   embeddedScreen: {
     flex: 1,
     minHeight: 0,
-    backgroundColor: '#0F172A',
+    backgroundColor: COLORS.BG,
   },
 
   embeddedContent: {

@@ -1,20 +1,28 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
+
+// Map common theme colors to existing component colors
 const COLORS = {
-  CARD_DARK: '#08152A',
-  PANEL: '#101D34',
-  TEXT: '#FFFFFF',
-  MUTED: '#A5B4CC',
-  BORDER: '#3B7197',
-  BLUE: '#3177ED',
-  RED: '#EF4D5E',
+  ...THEME_COLORS,
+
+  CARD_DARK: THEME_COLORS.MATERIAL_CARD_DARK,
+  PANEL: THEME_COLORS.SELECT_SUGGESTION_BG,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MATERIAL_ITEM_MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  BLUE: THEME_COLORS.MATERIAL_ACTION,
+  RED: THEME_COLORS.MATERIAL_ITEM_DELETE_BG,
 };
 
 export const styles = StyleSheet.create({
   card: {
     backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#213D61',
+    borderColor: COLORS.MATERIAL_ITEM_BORDER,
     borderRadius: 14,
     overflow: 'hidden',
   },
@@ -26,7 +34,7 @@ export const styles = StyleSheet.create({
 
     elevation: 8,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
     shadowOffset: {
       width: 0,
       height: 5,
@@ -59,11 +67,11 @@ export const styles = StyleSheet.create({
   },
 
   dragTouchAreaPressed: {
-    backgroundColor: '#102440',
+    backgroundColor: COLORS.MATERIAL_ITEM_PRESSED,
   },
 
   dragTouchAreaActive: {
-    backgroundColor: '#173C65',
+    backgroundColor: COLORS.SELECT_SUGGESTION_PRESSED,
   },
 
   dragTouchAreaDisabled: {
@@ -110,7 +118,7 @@ export const styles = StyleSheet.create({
   },
 
   materialType: {
-    color: '#BCD4F6',
+    color: COLORS.MATERIAL_ITEM_TYPE,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -122,14 +130,14 @@ export const styles = StyleSheet.create({
   },
 
   previewLabel: {
-    color: '#4ADE80',
+    color: COLORS.MATERIAL_ITEM_PREVIEW,
     fontSize: 10,
     fontWeight: '800',
     marginLeft: 8,
   },
 
   externalUrl: {
-    color: '#7DD3FC',
+    color: COLORS.EDITOR_SLUG,
     fontSize: 10,
     marginTop: 5,
   },
@@ -162,7 +170,7 @@ export const styles = StyleSheet.create({
 
   mobileActions: {
     borderTopWidth: 1,
-    borderTopColor: '#213D61',
+    borderTopColor: COLORS.MATERIAL_ITEM_BORDER,
     padding: 10,
     alignItems: 'flex-end',
   },
@@ -170,7 +178,7 @@ export const styles = StyleSheet.create({
   editButton: {
     minWidth: 67,
     height: 40,
-    backgroundColor: '#173552',
+    backgroundColor: COLORS.MATERIAL_ITEM_EDIT_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 10,
@@ -193,6 +201,10 @@ export const styles = StyleSheet.create({
     color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
+  },
+
+  deleteButtonText: {
+    color: COLORS.BUTTON_TEXT,
   },
 
   actionButtonDisabled: {

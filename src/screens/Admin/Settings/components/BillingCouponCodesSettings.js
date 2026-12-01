@@ -22,15 +22,19 @@ import { api } from '../../../../api/client';
 import { COLORS, styles } from './BillingCouponCodesSettings.styles';
 
 const TYPE_PERCENTAGE = 'percentage';
+
 const TYPE_AMOUNT = 'amount';
 
 const DISCOUNT_OPTIONS = [
   {
     value: TYPE_PERCENTAGE,
+
     label: 'Percentage',
   },
+
   {
     value: TYPE_AMOUNT,
+
     label: 'Fixed Amount (Site Currency)',
   },
 ];
@@ -106,9 +110,13 @@ function normalizeCoupon(item) {
 }
 
 /*
+
  * --------------------------------
+
  * Add / Edit Coupon Modal
+
  * --------------------------------
+
  */
 
 function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
@@ -129,8 +137,11 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
   const [validUntil, setValidUntil] = useState('');
 
   /*
+
    * from | until | null
+
    */
+
   const [calendarTarget, setCalendarTarget] = useState(null);
 
   useEffect(() => {
@@ -204,6 +215,7 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
     if (!Number.isFinite(numericValue) || numericValue <= 0) {
       Alert.alert(
         'Billing Coupon',
+
         'Please enter a valid discount value greater than 0.',
       );
 
@@ -213,6 +225,7 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
     if (discountType === TYPE_PERCENTAGE && numericValue > 100) {
       Alert.alert(
         'Billing Coupon',
+
         'Percentage discount cannot be greater than 100%.',
       );
 
@@ -234,6 +247,7 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
     if (validUntil < validFrom) {
       Alert.alert(
         'Billing Coupon',
+
         'Valid-through date cannot be earlier than the valid-from date.',
       );
 
@@ -512,9 +526,13 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
                             setValidFrom(date);
 
                             /*
+
                              * Clear end date when
+
                              * it becomes invalid.
+
                              */
+
                             if (validUntil && validUntil < date) {
                               setValidUntil('');
                             }
@@ -530,13 +548,14 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
 
                             selectedDayBackgroundColor: COLORS.BLUE,
 
-                            selectedDayTextColor: COLORS.TEXT,
+                            selectedDayTextColor: COLORS.BUTTON_TEXT,
 
                             todayTextColor: COLORS.BLUE,
 
                             dayTextColor: COLORS.TEXT,
 
-                            textDisabledColor: '#516077',
+                            textDisabledColor:
+                              COLORS.SETTINGS_CALENDAR_DISABLED,
 
                             monthTextColor: COLORS.TEXT,
 
@@ -629,6 +648,7 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
                             if (validFrom && date < validFrom) {
                               Alert.alert(
                                 'Billing Coupon',
+
                                 'Valid-through date cannot be earlier than the valid-from date.',
                               );
 
@@ -648,13 +668,14 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
 
                             selectedDayBackgroundColor: COLORS.BLUE,
 
-                            selectedDayTextColor: COLORS.TEXT,
+                            selectedDayTextColor: COLORS.BUTTON_TEXT,
 
                             todayTextColor: COLORS.BLUE,
 
                             dayTextColor: COLORS.TEXT,
 
-                            textDisabledColor: '#516077',
+                            textDisabledColor:
+                              COLORS.SETTINGS_CALENDAR_DISABLED,
 
                             monthTextColor: COLORS.TEXT,
 
@@ -704,7 +725,10 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
                   ]}
                 >
                   {saving ? (
-                    <ActivityIndicator size="small" color={COLORS.TEXT} />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.primaryButtonText}>
                       {mode === 'edit' ? 'Save Changes' : 'Add Coupon'}
@@ -721,9 +745,13 @@ function CouponFormModal({ visible, mode, coupon, saving, onClose, onSave }) {
 }
 
 /*
+
  * --------------------------------
+
  * Main
+
  * --------------------------------
+
  */
 
 export default function BillingCouponCodesSettings() {
@@ -806,6 +834,7 @@ export default function BillingCouponCodesSettings() {
       if (formMode === 'edit' && editingCoupon?.id) {
         response = await api(
           `/api/settings/v1/billing-coupons/${editingCoupon.id}`,
+
           {
             method: 'PUT',
 
@@ -842,6 +871,7 @@ export default function BillingCouponCodesSettings() {
 
       Alert.alert(
         'Could not save coupon',
+
         getErrorMessage(error, 'The billing coupon could not be saved.'),
       );
     } finally {
@@ -852,15 +882,19 @@ export default function BillingCouponCodesSettings() {
   function confirmDelete(coupon) {
     Alert.alert(
       'Delete Coupon',
+
       `Are you sure you want to delete "${coupon?.code || 'this coupon'}"?`,
+
       [
         {
           text: 'Cancel',
+
           style: 'cancel',
         },
 
         {
           text: 'Delete',
+
           style: 'destructive',
 
           onPress: () => deleteCoupon(coupon),
@@ -879,6 +913,7 @@ export default function BillingCouponCodesSettings() {
 
       const response = await api(
         `/api/settings/v1/billing-coupons/${coupon.id}`,
+
         {
           method: 'DELETE',
         },
@@ -892,6 +927,7 @@ export default function BillingCouponCodesSettings() {
 
       Alert.alert(
         'Coupon Deleted',
+
         'The billing coupon has been deleted successfully.',
       );
     } catch (error) {
@@ -899,6 +935,7 @@ export default function BillingCouponCodesSettings() {
 
       Alert.alert(
         'Could not delete coupon',
+
         getErrorMessage(error, 'The billing coupon could not be deleted.'),
       );
     } finally {
@@ -1030,7 +1067,10 @@ export default function BillingCouponCodesSettings() {
                     ]}
                   >
                     {deletingId === coupon.id ? (
-                      <ActivityIndicator size="small" color={COLORS.TEXT} />
+                      <ActivityIndicator
+                        size="small"
+                        color={COLORS.BUTTON_TEXT}
+                      />
                     ) : (
                       <Text style={styles.deleteButtonText}>Delete</Text>
                     )}

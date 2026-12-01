@@ -13,7 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminManageExamPapers.styles';
+import styles, { COLORS } from './AdminManageExamPapers.styles';
 import { useFocusEffect } from '@react-navigation/native';
 
 function normalizeStatus(value) {
@@ -572,7 +572,7 @@ export default function AdminManageExamPapers({
               ]}
             >
               {deletingId === item.id ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text
                   style={[
@@ -638,7 +638,7 @@ export default function AdminManageExamPapers({
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading exam papers...</Text>
       </View>
     );
@@ -718,8 +718,8 @@ export default function AdminManageExamPapers({
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => loadPage({ refresh: true })}
-              tintColor="#FFFFFF"
-              colors={['#FFFFFF']}
+              tintColor={COLORS.NOTIFY_REFRESH}
+              colors={[COLORS.NOTIFY_REFRESH]}
             />
           }
           ListEmptyComponent={

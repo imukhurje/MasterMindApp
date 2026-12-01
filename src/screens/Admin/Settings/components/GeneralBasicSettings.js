@@ -318,7 +318,7 @@ export default function GeneralBasicSettings() {
     return (
       <View style={styles.section}>
         <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={COLORS.BLUE} />
+          <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
           <Text style={styles.stateText}>Loading general settings...</Text>
         </View>
@@ -480,7 +480,7 @@ function SaveIconButton({ loading = false, disabled = false, onPress }) {
       ]}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={COLORS.TEXT} />
+        <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
       ) : (
         <Text style={styles.saveIconText}>💾</Text>
       )}

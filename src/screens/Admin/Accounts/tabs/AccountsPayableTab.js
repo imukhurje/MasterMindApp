@@ -15,7 +15,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../../api/client';
 
-import styles from './AccountsPayableTab.styles';
+import styles, { COLORS } from './AccountsPayableTab.styles';
 
 import SubmitPaymentModal from '../modals/SubmitPaymentModal';
 import CreateSupplierBillModal from '../modals/CreateSupplierBillModal';
@@ -33,7 +33,11 @@ const BASE = '/api/plugins/financial-accounting';
 function EmptyCard({ icon = 'inbox-outline', title, description }) {
   return (
     <View style={styles.emptyCard}>
-      <MaterialCommunityIcons name={icon} size={30} color="#718096" />
+      <MaterialCommunityIcons
+        name={icon}
+        size={30}
+        color={COLORS.MGMT_EMPTY_ICON}
+      />
 
       <Text style={styles.emptyTitle}>{title}</Text>
 
@@ -722,7 +726,11 @@ export default function AccountsPayableTab({
                 pressed && styles.pressed,
               ]}
             >
-              <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="plus"
+                size={18}
+                color={COLORS.BUTTON_TEXT}
+              />
 
               <Text style={styles.primaryButtonText}>Create supplier bill</Text>
             </Pressable>
@@ -748,7 +756,7 @@ export default function AccountsPayableTab({
               <MaterialCommunityIcons
                 name="calendar-range"
                 size={17}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
 
               <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -774,7 +782,7 @@ export default function AccountsPayableTab({
                     <MaterialCommunityIcons
                       name="calendar-month-outline"
                       size={19}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -797,7 +805,7 @@ export default function AccountsPayableTab({
                     <MaterialCommunityIcons
                       name="calendar-month-outline"
                       size={19}
-                      color="#A8B6C9"
+                      color={COLORS.MGMT_MUTED}
                     />
                   </Pressable>
                 </View>
@@ -810,7 +818,7 @@ export default function AccountsPayableTab({
                   value={supplierSearch}
                   onChangeText={setSupplierSearch}
                   placeholder="Vendor, bill number, description..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -824,7 +832,7 @@ export default function AccountsPayableTab({
                     onChangeText={setSupplierMinAmount}
                     keyboardType="decimal-pad"
                     placeholder="0.00"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -837,7 +845,7 @@ export default function AccountsPayableTab({
                     onChangeText={setSupplierMaxAmount}
                     keyboardType="decimal-pad"
                     placeholder="0.00"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -855,7 +863,7 @@ export default function AccountsPayableTab({
               <MaterialCommunityIcons
                 name="filter-outline"
                 size={18}
-                color="#F1F5F9"
+                color={COLORS.MGMT_TEXT}
               />
 
               <Text style={styles.receiptFilterButtonText}>Apply filters</Text>
@@ -1017,7 +1025,7 @@ export default function AccountsPayableTab({
               <MaterialCommunityIcons
                 name="cash-fast"
                 size={18}
-                color="#FFFFFF"
+                color={COLORS.BUTTON_TEXT}
               />
 
               <Text style={styles.primaryButtonText}>Submit payment</Text>
@@ -1040,7 +1048,7 @@ export default function AccountsPayableTab({
               <MaterialCommunityIcons
                 name="calendar-range"
                 size={16}
-                color="#DCE7F5"
+                color={COLORS.MGMT_TEXT_SECONDARY}
               />
 
               <Text style={styles.lastSevenText}>Last 7 days</Text>
@@ -1065,7 +1073,7 @@ export default function AccountsPayableTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1088,7 +1096,7 @@ export default function AccountsPayableTab({
                   <MaterialCommunityIcons
                     name="calendar-month-outline"
                     size={19}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               </View>
@@ -1100,7 +1108,7 @@ export default function AccountsPayableTab({
                   value={paymentSearch}
                   onChangeText={setPaymentSearch}
                   placeholder="Voucher, creditor..."
-                  placeholderTextColor="#718096"
+                  placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                   style={styles.input}
                 />
               </View>
@@ -1114,7 +1122,7 @@ export default function AccountsPayableTab({
                     onChangeText={setMinAmount}
                     keyboardType="decimal-pad"
                     placeholder="0.00"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -1127,7 +1135,7 @@ export default function AccountsPayableTab({
                     onChangeText={setMaxAmount}
                     keyboardType="decimal-pad"
                     placeholder="0.00"
-                    placeholderTextColor="#718096"
+                    placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                     style={styles.input}
                   />
                 </View>
@@ -1141,7 +1149,7 @@ export default function AccountsPayableTab({
               <MaterialCommunityIcons
                 name="filter-outline"
                 size={17}
-                color="#F1F5F9"
+                color={COLORS.MGMT_TEXT}
               />
 
               <Text style={styles.outlineButtonText}>Apply filters</Text>

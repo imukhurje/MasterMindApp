@@ -1,12 +1,21 @@
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const INPUT = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+export const COLORS = {
+  ...THEME_COLORS,
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  INPUT: THEME_COLORS.CARD_DARK,
+  TEXT: THEME_COLORS.PROFILE_TEXT,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  PRIMARY: THEME_COLORS.PROFILE_ACTION,
+  SECONDARY_TEXT: THEME_COLORS.TEXT,
+  SEARCH_MUTED: THEME_COLORS.MUTED,
+};
+
+const { BG, CARD, INPUT, TEXT, MUTED, BORDER, PRIMARY } = COLORS;
 
 export default StyleSheet.create({
   container: {
@@ -82,11 +91,11 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59,113,151,0.3)',
+    borderBottomColor: COLORS.NOTIFY_AUTO_DIVIDER,
   },
 
   dropdownOptionSelected: {
-    backgroundColor: 'rgba(37,99,235,0.18)',
+    backgroundColor: COLORS.NOTIFY_AUTO_FILTER_SELECTED,
   },
 
   dropdownOptionText: {
@@ -140,9 +149,13 @@ export default StyleSheet.create({
   },
 
   actionText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontWeight: '800',
     fontSize: 12,
+  },
+
+  secondaryButtonText: {
+    color: COLORS.SECONDARY_TEXT,
   },
 
   disabled: {
@@ -187,7 +200,7 @@ export default StyleSheet.create({
   },
 
   pageButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -197,13 +210,13 @@ export default StyleSheet.create({
     borderWidth: 1,
     borderColor: BORDER,
     borderRadius: 9,
-    backgroundColor: '#7DD3FC',
+    backgroundColor: COLORS.NOTIFY_CHECKED,
     paddingHorizontal: 12,
     justifyContent: 'center',
   },
 
   pageIndicatorText: {
-    color: '#082F49',
+    color: COLORS.NOTIFY_CHECKED_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -270,7 +283,7 @@ export default StyleSheet.create({
   },
 
   ruleStatus: {
-    color: '#7DD3FC',
+    color: COLORS.NOTIFY_CHECKED,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -296,7 +309,7 @@ export default StyleSheet.create({
 
   addModalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(2, 6, 23, 0.82)',
+    backgroundColor: COLORS.NOTIFY_HISTORY_CALENDAR_OVERLAY,
     justifyContent: 'center',
     paddingHorizontal: 12,
     paddingVertical: 25,
@@ -307,9 +320,9 @@ export default StyleSheet.create({
     maxWidth: 720,
     maxHeight: '94%',
     alignSelf: 'center',
-    backgroundColor: '#0B162B',
+    backgroundColor: COLORS.NOTIFY_DROPDOWN_BG,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 16,
     overflow: 'hidden',
   },
@@ -321,11 +334,11 @@ export default StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 13,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59,113,151,0.35)',
+    borderBottomColor: COLORS.DOCUMENT_DIVIDER,
   },
 
   addModalTitle: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 17,
     fontWeight: '700',
   },
@@ -334,9 +347,9 @@ export default StyleSheet.create({
     width: 38,
     height: 38,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -358,7 +371,7 @@ export default StyleSheet.create({
   },
 
   addFormLabel: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -366,10 +379,10 @@ export default StyleSheet.create({
   addFormInput: {
     minHeight: 48,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
-    color: '#FFFFFF',
+    backgroundColor: COLORS.INPUT,
+    color: COLORS.SECONDARY_TEXT,
     paddingHorizontal: 12,
     fontSize: 13,
   },
@@ -377,9 +390,9 @@ export default StyleSheet.create({
   addEventSelector: {
     minHeight: 48,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.INPUT,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -388,16 +401,16 @@ export default StyleSheet.create({
 
   addEventText: {
     flex: 1,
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '700',
   },
 
   addEventOptions: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
     overflow: 'hidden',
   },
 
@@ -408,28 +421,28 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(59,113,151,0.3)',
+    borderBottomColor: COLORS.NOTIFY_AUTO_DIVIDER,
   },
 
   addEventOptionSelected: {
-    backgroundColor: 'rgba(37,99,235,0.2)',
+    backgroundColor: COLORS.NOTIFY_AUTO_EVENT_SELECTED,
   },
 
   addEventOptionText: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 12,
     flex: 1,
   },
 
   addEventDescription: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 12,
     lineHeight: 19,
     marginTop: 5,
   },
 
   addEventInfo: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 12,
     lineHeight: 18,
     marginTop: 8,
@@ -438,10 +451,10 @@ export default StyleSheet.create({
   addTemplateInput: {
     minHeight: 140,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
-    color: '#F8FAFC',
+    backgroundColor: COLORS.INPUT,
+    color: COLORS.TEXT,
     paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 10,
@@ -454,7 +467,7 @@ export default StyleSheet.create({
   },
 
   addTagsLabel: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 12,
   },
 
@@ -466,31 +479,31 @@ export default StyleSheet.create({
 
   addTagChip: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 20,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.INPUT,
     paddingHorizontal: 11,
     paddingVertical: 7,
   },
 
   addTagText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 12,
     fontWeight: '600',
   },
 
   addDeliveryCard: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 12,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     paddingHorizontal: 12,
     paddingVertical: 12,
     gap: 10,
   },
 
   addDeliveryTitle: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 12,
   },
 
@@ -502,12 +515,12 @@ export default StyleSheet.create({
   },
 
   addCheckboxLabel: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 13,
   },
 
   addActiveLabel: {
-    color: '#FFFFFF',
+    color: COLORS.SECONDARY_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -520,16 +533,16 @@ export default StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(59,113,151,0.35)',
+    borderTopColor: COLORS.DOCUMENT_DIVIDER,
   },
 
   addCancelButton: {
     minHeight: 40,
     paddingHorizontal: 15,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -537,14 +550,14 @@ export default StyleSheet.create({
   addSaveButton: {
     minHeight: 40,
     paddingHorizontal: 15,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PRIMARY,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   addButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -554,7 +567,7 @@ export default StyleSheet.create({
   },
 
   ruleDeliveryCount: {
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 11,
     textAlign: 'left',
   },
@@ -569,7 +582,7 @@ export default StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 9,
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PRIMARY,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -578,7 +591,7 @@ export default StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 9,
-    backgroundColor: '#DC2626',
+    backgroundColor: COLORS.NOTIFY_AUTO_DELETE,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -606,15 +619,15 @@ export default StyleSheet.create({
   occasionRolesRow: {
     minHeight: 46,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.INPUT,
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
 
   occasionSelectedRole: {
-    color: '#F8FAFC',
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '700',
     textTransform: 'capitalize',
@@ -634,18 +647,18 @@ export default StyleSheet.create({
     gap: 5,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 18,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.INPUT,
   },
 
   occasionRoleChipSelected: {
-    borderColor: '#7DD3FC',
-    backgroundColor: '#183A5C',
+    borderColor: COLORS.NOTIFY_CHECKED,
+    backgroundColor: COLORS.NOTIFY_SELECTED_BG,
   },
 
   occasionRoleChipText: {
-    color: '#E2E8F0',
+    color: COLORS.REORDER_TEXT,
     fontSize: 11,
     textTransform: 'capitalize',
   },

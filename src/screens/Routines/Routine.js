@@ -15,7 +15,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 
 import { api } from '../../api/client';
-import styles from './Routine.styles';
+import styles, { COLORS } from './Routine.styles';
 
 import DateTimePicker from '@react-native-community/datetimepicker';
 
@@ -217,6 +217,10 @@ function RoutineSlotCard({
 
   const end = normalizeTime(slot?.end_time);
 
+  const studentTargets = studentProfile
+    ? getStudentTutorialTargets(slot, studentProfile)
+    : [];
+
   const classLabel = studentProfile
     ? getTutorialSlotClasses({
         ...slot,
@@ -225,10 +229,6 @@ function RoutineSlotCard({
     : showAllTargets
     ? getTutorialSlotClasses(slot)
     : getClassLabel(slot);
-
-  const studentTargets = studentProfile
-    ? getStudentTutorialTargets(slot, studentProfile)
-    : [];
 
   const subjectLabel = studentProfile
     ? [
@@ -356,7 +356,7 @@ function TutorialAdminSlotCard({
               ]}
             >
               {editLoading ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
               ) : (
                 <Text style={styles.tutorialAdminIconText}>✏️</Text>
               )}
@@ -1745,7 +1745,7 @@ export default function Routine() {
   if (loading) {
     return (
       <View style={styles.loading}>
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading routine...</Text>
       </View>
     );
@@ -1766,7 +1766,8 @@ export default function Routine() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#E2E8F0"
+            tintColor={COLORS.REORDER_TEXT}
+            colors={[COLORS.REORDER_TEXT]}
           />
         }
       >
@@ -1812,7 +1813,7 @@ export default function Routine() {
                 ]}
               >
                 {slotOptionsLoading ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.addSlotButtonText}>Add Slot</Text>
                 )}
@@ -2346,8 +2347,8 @@ export default function Routine() {
                 selectedTextStyle={styles.addSlotSelectedText}
                 itemTextStyle={styles.addSlotItemText}
                 placeholderStyle={styles.addSlotPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.MGMT_ICON_BG}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={WEEKDAY_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -2364,8 +2365,8 @@ export default function Routine() {
                 selectedTextStyle={styles.addSlotSelectedText}
                 itemTextStyle={styles.addSlotItemText}
                 placeholderStyle={styles.addSlotPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.MGMT_ICON_BG}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={classOptions}
                 labelField="label"
                 valueField="value"
@@ -2417,8 +2418,8 @@ export default function Routine() {
                 selectedTextStyle={styles.addSlotSelectedText}
                 itemTextStyle={styles.addSlotItemText}
                 placeholderStyle={styles.addSlotPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.MGMT_ICON_BG}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={courseOptions}
                 labelField="label"
                 valueField="value"
@@ -2470,8 +2471,8 @@ export default function Routine() {
                 selectedTextStyle={styles.addSlotSelectedText}
                 itemTextStyle={styles.addSlotItemText}
                 placeholderStyle={styles.addSlotPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.MGMT_ICON_BG}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={teacherOptions}
                 labelField="label"
                 valueField="value"
@@ -2488,8 +2489,8 @@ export default function Routine() {
                 selectedTextStyle={styles.addSlotSelectedText}
                 itemTextStyle={styles.addSlotItemText}
                 placeholderStyle={styles.addSlotPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.MGMT_ICON_BG}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={roomOptions}
                 labelField="label"
                 valueField="value"
@@ -2524,7 +2525,10 @@ export default function Routine() {
                   ]}
                 >
                   {savingSlot ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.addSlotSaveText}>
                       {isEditingSlot ? 'Save Changes' : 'Save'}

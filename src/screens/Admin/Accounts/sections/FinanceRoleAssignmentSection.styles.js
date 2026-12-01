@@ -1,11 +1,15 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
+
 export default StyleSheet.create({
   sectionCard: {
-    backgroundColor: '#102E4A',
+    backgroundColor: COLORS.FINANCE_ROLE_CARD_BG,
 
     borderWidth: 1,
-    borderColor: '#3B82B4',
+    borderColor: COLORS.FINANCE_ROLE_CARD_BORDER,
 
     borderRadius: 14,
 
@@ -14,14 +18,14 @@ export default StyleSheet.create({
   },
 
   sectionTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 15,
     fontWeight: '900',
   },
 
   sectionDescription: {
-    color: '#B8C7DA',
+    color: COLORS.FINANCE_ROLE_DESCRIPTION,
 
     fontSize: 10,
     lineHeight: 16,
@@ -36,10 +40,10 @@ export default StyleSheet.create({
 
     gap: 9,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#315E84',
+    borderColor: COLORS.FINANCE_ROLE_INNER_BORDER,
 
     borderRadius: 12,
 
@@ -51,7 +55,7 @@ export default StyleSheet.create({
   informationText: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 10,
     lineHeight: 17,
@@ -72,20 +76,20 @@ export default StyleSheet.create({
     marginTop: 11,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
   },
 
   reloadButtonText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
   },
 
   filterLabel: {
-    color: '#B8C7DA',
+    color: COLORS.FINANCE_ROLE_DESCRIPTION,
 
     fontSize: 10,
     fontWeight: '700',
@@ -97,12 +101,12 @@ export default StyleSheet.create({
   searchInput: {
     minHeight: 44,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
 
@@ -130,28 +134,28 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 18,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
   },
 
   coreRoleChipActive: {
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.MGMT_PRIMARY,
 
-    borderColor: '#4F8DF7',
+    borderColor: COLORS.FINANCE_ROLE_CHIP_BORDER,
   },
 
   coreRoleText: {
-    color: '#C7D5E8',
+    color: COLORS.FINANCE_ROLE_CHIP_TEXT,
 
     fontSize: 10,
     fontWeight: '800',
   },
 
   coreRoleTextActive: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
   },
 
   applyButton: {
@@ -166,16 +170,16 @@ export default StyleSheet.create({
 
     marginTop: 13,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
   },
 
   applyButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -184,7 +188,7 @@ export default StyleSheet.create({
   divider: {
     height: 1,
 
-    backgroundColor: '#1F5277',
+    backgroundColor: COLORS.FINANCE_ROLE_DIVIDER,
 
     marginVertical: 13,
   },
@@ -194,10 +198,10 @@ export default StyleSheet.create({
   },
 
   userCard: {
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#315E84',
+    borderColor: COLORS.FINANCE_ROLE_INNER_BORDER,
 
     borderRadius: 12,
 
@@ -220,7 +224,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.MGMT_PRIMARY,
 
     borderRadius: 9,
 
@@ -228,7 +232,7 @@ export default StyleSheet.create({
   },
 
   employeeBadgeText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -239,14 +243,14 @@ export default StyleSheet.create({
   },
 
   userName: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 13,
     fontWeight: '900',
   },
 
   userEmail: {
-    color: '#9FB1C8',
+    color: COLORS.FINANCE_ROLE_USER_MUTED,
 
     fontSize: 9,
     lineHeight: 14,
@@ -257,7 +261,7 @@ export default StyleSheet.create({
   dataDivider: {
     height: 1,
 
-    backgroundColor: '#244C6B',
+    backgroundColor: COLORS.FINANCE_ROLE_DATA_DIVIDER,
 
     marginVertical: 10,
   },
@@ -274,14 +278,14 @@ export default StyleSheet.create({
   },
 
   infoLabel: {
-    color: '#8195AE',
+    color: COLORS.FINANCE_ROLE_INFO_LABEL,
 
     fontSize: 8,
     fontWeight: '700',
   },
 
   infoValue: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '800',
@@ -290,7 +294,7 @@ export default StyleSheet.create({
   },
 
   effectiveRoleText: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
   },
 
   sourceBadge: {
@@ -312,26 +316,26 @@ export default StyleSheet.create({
   },
 
   inheritedBadge: {
-    backgroundColor: '#08314D',
+    backgroundColor: COLORS.FINANCE_ROLE_INHERITED_BG,
 
-    borderColor: '#176792',
+    borderColor: COLORS.FINANCE_ROLE_INHERITED_BORDER,
   },
 
   noAccessBadge: {
-    backgroundColor: '#101C30',
+    backgroundColor: COLORS.FINANCE_ROLE_NO_ACCESS_BG,
 
-    borderColor: '#3B526C',
+    borderColor: COLORS.FINANCE_ROLE_NO_ACCESS_BORDER,
   },
 
   sourceBadgeText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 9,
     fontWeight: '800',
   },
 
   roleSelectorLabel: {
-    color: '#B8C7DA',
+    color: COLORS.FINANCE_ROLE_DESCRIPTION,
 
     fontSize: 9,
     fontWeight: '800',
@@ -343,10 +347,10 @@ export default StyleSheet.create({
   dropdown: {
     minHeight: 44,
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
 
@@ -354,28 +358,28 @@ export default StyleSheet.create({
   },
 
   dropdownContainer: {
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
-    borderColor: '#376D99',
+    borderColor: COLORS.MGMT_BORDER,
 
     borderRadius: 9,
   },
 
   dropdownItemText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 11,
   },
 
   dropdownSelectedText: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 10,
     fontWeight: '700',
   },
 
   dropdownPlaceholder: {
-    color: '#8EA1B8',
+    color: COLORS.FINANCE_ROLE_PLACEHOLDER,
 
     fontSize: 10,
   },
@@ -400,13 +404,13 @@ export default StyleSheet.create({
 
     gap: 5,
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.MGMT_PRIMARY,
 
     borderRadius: 8,
   },
 
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
     fontWeight: '900',
@@ -425,13 +429,13 @@ export default StyleSheet.create({
     gap: 5,
 
     borderWidth: 1,
-    borderColor: '#456B8C',
+    borderColor: COLORS.FINANCE_ROLE_CLEAR_BORDER,
 
     borderRadius: 8,
   },
 
   clearButtonText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 10,
     fontWeight: '900',
@@ -446,7 +450,7 @@ export default StyleSheet.create({
   },
 
   resultCount: {
-    color: '#9FB1C8',
+    color: COLORS.FINANCE_ROLE_USER_MUTED,
 
     fontSize: 9,
 
@@ -458,16 +462,16 @@ export default StyleSheet.create({
 
     paddingVertical: 22,
 
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#315E84',
+    borderColor: COLORS.FINANCE_ROLE_INNER_BORDER,
 
     borderRadius: 11,
   },
 
   emptyTitle: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -476,7 +480,7 @@ export default StyleSheet.create({
   },
 
   emptyText: {
-    color: '#8EA1B8',
+    color: COLORS.FINANCE_ROLE_PLACEHOLDER,
 
     fontSize: 9,
 

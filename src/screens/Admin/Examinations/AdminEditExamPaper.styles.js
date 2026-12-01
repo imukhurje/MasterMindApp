@@ -1,14 +1,13 @@
-// src/screens/Admin/Examinations/AdminEditExamPaper.styles.js
-
 import { StyleSheet } from 'react-native';
-
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const TEXT = '#FFFFFF';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
-const PRIMARY = '#2563EB';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
+const BG = COLORS.BG;
+const CARD = COLORS.CARD_LIGHT;
+const CARD_DARK = COLORS.CARD_DARK;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
+const PRIMARY = COLORS.PROFILE_ACTION;
 
 export default StyleSheet.create({
   screen: {
@@ -85,11 +84,11 @@ export default StyleSheet.create({
     marginRight: 9,
   },
   checkboxSelected: {
-    borderColor: '#5BB8DD',
-    backgroundColor: '#5BB8DD',
+    borderColor: COLORS.EXAM_SELECTION_ACCENT,
+    backgroundColor: COLORS.EXAM_SELECTION_ACCENT,
   },
   checkmark: {
-    color: '#0B1C32',
+    color: COLORS.EXAM_SELECTION_CHECK,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -135,7 +134,7 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
   },
   saveButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
@@ -151,7 +150,7 @@ export default StyleSheet.create({
     right: 0,
     bottom: 0,
     left: 0,
-    backgroundColor: 'rgba(2,6,23,0.80)',
+    backgroundColor: COLORS.EXAM_PICKER_OVERLAY,
   },
   selectModal: {
     width: '100%',
@@ -178,15 +177,15 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: 'rgba(59,113,151,0.55)',
+    borderColor: COLORS.DOCUMENT_BORDER,
     borderRadius: 9,
     backgroundColor: CARD,
     paddingHorizontal: 11,
     marginBottom: 5,
   },
   selectOptionSelected: {
-    borderColor: '#7DD3FC',
-    backgroundColor: 'rgba(37,99,235,0.22)',
+    borderColor: COLORS.MGMT_ACCENT,
+    backgroundColor: COLORS.EXAM_OPTION_SELECTED_BG,
   },
   selectOptionText: {
     flex: 1,
@@ -198,7 +197,7 @@ export default StyleSheet.create({
     fontWeight: '800',
   },
   selectOptionCheck: {
-    color: '#7DD3FC',
+    color: COLORS.MGMT_ACCENT,
     fontSize: 15,
     fontWeight: '900',
     marginLeft: 8,
@@ -238,7 +237,6 @@ export default StyleSheet.create({
     fontSize: 15,
     fontWeight: '900',
   },
-
   marksInput: {
     minHeight: 48,
     color: TEXT,
@@ -249,22 +247,18 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     fontSize: 13,
   },
-
   examProperText: {
     color: MUTED,
     fontSize: 11,
     marginTop: 17,
   },
-
   examProperValue: {
     color: TEXT,
     fontWeight: '900',
   },
-
   requirementsHeader: {
     marginTop: 22,
   },
-
   requirementsActions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -273,7 +267,6 @@ export default StyleSheet.create({
     gap: 8,
     marginTop: 10,
   },
-
   addItemButton: {
     minHeight: 42,
     alignItems: 'center',
@@ -282,13 +275,11 @@ export default StyleSheet.create({
     backgroundColor: PRIMARY,
     paddingHorizontal: 13,
   },
-
   addItemButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '900',
   },
-
   templateButton: {
     minHeight: 42,
     alignItems: 'center',
@@ -299,36 +290,31 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     paddingHorizontal: 13,
   },
-
   templateButtonText: {
     color: TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
-
   emptyRequirementsText: {
     color: MUTED,
     fontSize: 11,
     marginTop: 18,
     marginLeft: 8,
   },
-
   requirementsList: {
     gap: 8,
     marginTop: 12,
   },
-
   requirementRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
     borderWidth: 1,
-    borderColor: 'rgba(59, 113, 151, 0.45)',
+    borderColor: COLORS.EXAM_COUNT_DIVIDER,
     borderRadius: 10,
-    backgroundColor: 'rgba(20, 43, 73, 0.35)',
+    backgroundColor: COLORS.EXAM_REQUIREMENT_BG,
     padding: 8,
   },
-
   requirementNameInput: {
     flex: 1,
     minWidth: 0,
@@ -341,7 +327,6 @@ export default StyleSheet.create({
     paddingHorizontal: 10,
     fontSize: 11,
   },
-
   requirementMarksInput: {
     width: 78,
     minHeight: 44,
@@ -353,7 +338,6 @@ export default StyleSheet.create({
     backgroundColor: CARD,
     paddingHorizontal: 7,
   },
-
   removeItemButton: {
     width: 42,
     height: 42,
@@ -362,9 +346,8 @@ export default StyleSheet.create({
     borderRadius: 9,
     backgroundColor: PRIMARY,
   },
-
   removeItemButtonText: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '900',
   },
@@ -377,7 +360,6 @@ export default StyleSheet.create({
     backgroundColor: CARD_DARK,
     padding: 14,
   },
-
   templatePickerModal: {
     width: '90%',
     maxWidth: 430,
@@ -388,20 +370,17 @@ export default StyleSheet.create({
     backgroundColor: CARD_DARK,
     padding: 14,
   },
-
   templateModalTitle: {
     color: TEXT,
     fontSize: 16,
     fontWeight: '900',
     marginBottom: 12,
   },
-
   templateFieldLabel: {
     color: MUTED,
     fontSize: 11,
     marginBottom: 7,
   },
-
   templateNameInput: {
     minHeight: 46,
     borderWidth: 1,
@@ -412,7 +391,6 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     fontSize: 12,
   },
-
   templateModalFooter: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
@@ -420,46 +398,39 @@ export default StyleSheet.create({
     gap: 9,
     marginTop: 14,
   },
-
   templateRadioRow: {
     minHeight: 40,
     flexDirection: 'row',
     alignItems: 'center',
   },
-
   radioOuter: {
     width: 18,
     height: 18,
     borderRadius: 9,
     borderWidth: 2,
-    borderColor: '#64748B',
+    borderColor: COLORS.CHECKBOX_BORDER,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 8,
   },
-
   radioOuterSelected: {
-    borderColor: '#7DD3FC',
+    borderColor: COLORS.MGMT_ACCENT,
   },
-
   radioInner: {
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#7DD3FC',
+    backgroundColor: COLORS.MGMT_ACCENT,
   },
-
   templateRadioText: {
     flex: 1,
     color: TEXT,
     fontSize: 12,
   },
-
   sectionsContainer: {
     marginTop: 12,
     marginBottom: 8,
   },
-
   sectionsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -467,7 +438,6 @@ export default StyleSheet.create({
     gap: 9,
     marginTop: 6,
   },
-
   sectionChip: {
     minWidth: 42,
     minHeight: 42,
@@ -477,35 +447,30 @@ export default StyleSheet.create({
     gap: 5,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 22,
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
   },
-
   sectionChipSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#2563EB',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.PROFILE_ACTION,
   },
-
   sectionChipText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 12,
     fontWeight: '700',
   },
-
   sectionChipTextSelected: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontWeight: '900',
   },
-
   sectionCheckIcon: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
-
   sectionHelper: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 10,
     marginTop: 7,
   },

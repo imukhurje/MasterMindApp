@@ -13,14 +13,14 @@ import {
 import { api } from '../../api/client';
 import { useNavigation } from '@react-navigation/native';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#E2E8F0';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const CTA = '#22C55E';
-const INFO = '#2563eb';
-const WARNING = '#f59e0b';
+import { COLORS } from '../../theme/colors';
+
+const { BG, CARD, TEXT, MUTED, BORDER, CTA } = COLORS;
+const INFO = COLORS.INFO_BADGE_TEXT;
+const WARNING = COLORS.WARNING_TEXT;
+
+const HOMEWORK_BORDER = COLORS.BORDER_ACCENT;
+const HOMEWORK_CARD = COLORS.CARD_LIGHT;
 
 const WINDOW_OPTS = [7, 30, 90];
 
@@ -30,7 +30,7 @@ const EmojiText = ({ children, size = 22, style }) => (
       {
         fontSize: size,
         includeFontPadding: false,
-        textShadowColor: 'rgba(255,255,255,0.35)',
+        textShadowColor: COLORS.NOTIFICATIONS_EMOJI_SHADOW,
         textShadowOffset: { width: 0, height: 0 },
         textShadowRadius: 6,
       },
@@ -62,9 +62,21 @@ const fmtAbsTZ = (ts, tz) => {
 const Pill = ({ label, tone = 'neutral' }) => {
   const tones = {
     neutral: { bg: CARD, border: BORDER, fg: MUTED },
-    info: { bg: 'rgba(37,99,235,0.12)', border: '#2e4ea8', fg: INFO },
-    good: { bg: 'rgba(34,197,94,0.15)', border: '#166534', fg: CTA },
-    warn: { bg: 'rgba(245,158,11,0.16)', border: '#a16207', fg: WARNING },
+    info: {
+      bg: COLORS.INFO_BADGE_BG,
+      border: COLORS.INFO_BADGE_BORDER,
+      fg: INFO,
+    },
+    good: {
+      bg: COLORS.STUDENT_EXAM_LIVE_BG,
+      border: COLORS.STUDENT_HW_GOOD_BORDER,
+      fg: COLORS.SUCCESS_TEXT,
+    },
+    warn: {
+      bg: COLORS.STUDENT_EXAM_SOON_BADGE,
+      border: COLORS.STUDENT_HW_WARNING_BORDER,
+      fg: WARNING,
+    },
   };
   const t = tones[tone] || tones.neutral;
   return (
@@ -98,10 +110,10 @@ const Row = memo(({ item, timezone, onOpen }) => {
   return (
     <Pressable
       onPress={() => onOpen(item)}
-      android_ripple={{ color: 'rgba(255,255,255,0.06)' }}
+      android_ripple={{ color: COLORS.NOTIFICATIONS_RIPPLE }}
       style={{
-        backgroundColor: CARD,
-        borderColor: BORDER,
+        backgroundColor: HOMEWORK_CARD,
+        borderColor: HOMEWORK_BORDER,
         borderWidth: 1,
         borderRadius: 14,
         padding: 14,
@@ -256,7 +268,7 @@ export default function Homework() {
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -278,11 +290,11 @@ export default function Homework() {
           value={q}
           onChangeText={setQ}
           placeholder="Search by title, subject or class"
-          placeholderTextColor="#64748B"
+          placeholderTextColor={COLORS.PLACEHOLDER}
           style={{
-            backgroundColor: CARD,
+            backgroundColor: HOMEWORK_CARD,
             color: TEXT,
-            borderColor: BORDER,
+            borderColor: HOMEWORK_BORDER,
             borderWidth: 1,
             borderRadius: 10,
             paddingHorizontal: 12,
@@ -290,34 +302,6 @@ export default function Homework() {
             marginBottom: 10,
           }}
         />
-
-        {/* Window selector */}
-        {/* <View style={{ flexDirection: 'row', gap: 8 }}>
-          {WINDOW_OPTS.map(d => (
-            <Pressable
-              key={d}
-              onPress={() => setWindowDays(d)}
-              style={({ pressed }) => ({
-                paddingVertical: 8,
-                paddingHorizontal: 12,
-                borderRadius: 10,
-                backgroundColor:
-                  windowDays === d ? CTA : pressed ? '#1F2937' : CARD,
-                borderWidth: 1,
-                borderColor: BORDER,
-              })}
-            >
-              <Text
-                style={{
-                  color: windowDays === d ? BG : TEXT,
-                  fontWeight: '700',
-                }}
-              >
-                {d} days
-              </Text>
-            </Pressable>
-          ))}
-        </View> */}
       </View>
 
       {/* List */}
@@ -341,7 +325,8 @@ export default function Homework() {
         )}
         refreshControl={
           <RefreshControl
-            tintColor="#fff"
+            tintColor={COLORS.REFRESH_INDICATOR}
+            colors={[COLORS.REFRESH_INDICATOR]}
             refreshing={refreshing}
             onRefresh={onRefresh}
           />
@@ -351,7 +336,7 @@ export default function Homework() {
             <View
               style={{
                 backgroundColor: CARD,
-                borderColor: '#3b4457',
+                borderColor: COLORS.STUDENT_HW_EMPTY_BORDER,
                 borderWidth: 1,
                 borderStyle: 'dashed',
                 borderRadius: 14,

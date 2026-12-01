@@ -1,17 +1,30 @@
+// src/screens/Admin/CourseEditor/AdminReorderOnlineCourses.styles.js
+
 import { StyleSheet } from 'react-native';
 
-const BG = '#0F172A';
-const CARD = '#142B49';
-const CARD_DARK = '#0B1C32';
-const BORDER = '#3B7197';
-const TEXT = '#E2E8F0';
-const MUTED = '#AFC0D8';
-const PRIMARY = '#2563EB';
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to existing screen colors
+export const COLORS = {
+  ...THEME_COLORS,
+
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+
+  TEXT: THEME_COLORS.REORDER_TEXT,
+  MUTED: THEME_COLORS.TEXT_LIGHT,
+
+  PRIMARY: THEME_COLORS.REORDER_ACTION,
+  BLUE: THEME_COLORS.REORDER_ACTION,
+};
 
 export default StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: BG,
+    backgroundColor: COLORS.BG,
   },
 
   scrollView: {
@@ -30,15 +43,15 @@ export default StyleSheet.create({
   },
 
   loadingText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 12,
     marginTop: 12,
   },
 
   filterCard: {
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
     borderRadius: 15,
     padding: 14,
   },
@@ -51,7 +64,7 @@ export default StyleSheet.create({
   },
 
   label: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '700',
   },
@@ -59,9 +72,9 @@ export default StyleSheet.create({
   selectField: {
     minHeight: 46,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
     borderRadius: 10,
-    backgroundColor: CARD_DARK,
+    backgroundColor: COLORS.CARD_DARK,
     paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
@@ -70,23 +83,23 @@ export default StyleSheet.create({
 
   selectText: {
     flex: 1,
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
   },
 
   placeholderText: {
-    color: MUTED,
+    color: COLORS.MUTED,
   },
 
   chevron: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 20,
     marginLeft: 8,
   },
 
   saveButton: {
     minHeight: 40,
-    backgroundColor: PRIMARY,
+    backgroundColor: COLORS.PRIMARY,
     borderRadius: 9,
     paddingHorizontal: 13,
     alignItems: 'center',
@@ -94,7 +107,7 @@ export default StyleSheet.create({
   },
 
   saveButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '800',
   },
@@ -104,7 +117,7 @@ export default StyleSheet.create({
   },
 
   helpText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 11,
     lineHeight: 17,
     marginTop: 12,
@@ -113,9 +126,9 @@ export default StyleSheet.create({
   coursesContainer: {
     marginTop: 14,
     padding: 15,
-    backgroundColor: CARD,
+    backgroundColor: COLORS.CARD,
     borderWidth: 1,
-    borderColor: BORDER,
+    borderColor: COLORS.BORDER,
     borderRadius: 15,
     minHeight: 110,
     justifyContent: 'center',
@@ -126,14 +139,14 @@ export default StyleSheet.create({
   },
 
   emptyTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '800',
     textAlign: 'center',
   },
 
   emptyText: {
-    color: MUTED,
+    color: COLORS.MUTED,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'center',
@@ -141,9 +154,9 @@ export default StyleSheet.create({
 
   courseCard: {
     minHeight: 72,
-    backgroundColor: '#0B1629',
+    backgroundColor: COLORS.REORDER_CARD_BG,
     borderWidth: 1,
-    borderColor: '#223F62',
+    borderColor: COLORS.REORDER_CARD_BORDER,
     borderRadius: 12,
     padding: 12,
     marginTop: 10,
@@ -153,16 +166,10 @@ export default StyleSheet.create({
   },
 
   courseTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     fontWeight: '800',
     flex: 1,
-  },
-
-  dragIcon: {
-    color: MUTED,
-    fontSize: 22,
-    marginLeft: 10,
   },
 
   errorBox: {
@@ -170,24 +177,24 @@ export default StyleSheet.create({
     padding: 12,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#EF4444',
-    backgroundColor: '#321B24',
+    borderColor: COLORS.DANGER,
+    backgroundColor: COLORS.REORDER_ERROR_BG,
   },
 
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 11,
   },
 
   retryText: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     marginTop: 8,
     fontWeight: '800',
   },
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.72)',
+    backgroundColor: COLORS.REORDER_OVERLAY,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 18,
@@ -201,8 +208,8 @@ export default StyleSheet.create({
     width: '100%',
     maxWidth: 430,
     maxHeight: '75%',
-    backgroundColor: CARD_DARK,
-    borderColor: BORDER,
+    backgroundColor: COLORS.CARD_DARK,
+    borderColor: COLORS.BORDER,
     borderWidth: 1,
     borderRadius: 15,
     padding: 14,
@@ -216,7 +223,7 @@ export default StyleSheet.create({
   },
 
   modalTitle: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 15,
     fontWeight: '900',
   },
@@ -226,12 +233,12 @@ export default StyleSheet.create({
     height: 32,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#DC3545',
+    backgroundColor: COLORS.REORDER_CLOSE_BG,
     borderRadius: 8,
   },
 
   modalCloseText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 15,
     fontWeight: '800',
   },
@@ -245,8 +252,8 @@ export default StyleSheet.create({
     minHeight: 46,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#294B6A',
-    backgroundColor: CARD,
+    borderColor: COLORS.REORDER_OPTION_BORDER,
+    backgroundColor: COLORS.CARD,
     borderRadius: 9,
     marginBottom: 7,
     flexDirection: 'row',
@@ -255,24 +262,25 @@ export default StyleSheet.create({
   },
 
   categoryOptionSelected: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#1D3F6D',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.REORDER_OPTION_SELECTED_BG,
   },
 
   categoryOptionText: {
-    color: TEXT,
+    color: COLORS.TEXT,
     fontSize: 12,
     flex: 1,
   },
 
   categoryCheck: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 17,
     fontWeight: '900',
   },
+
   courseCardDragging: {
-    borderColor: '#60A5FA',
-    backgroundColor: '#1B3557',
+    borderColor: COLORS.BORDER_SELECTED,
+    backgroundColor: COLORS.REORDER_DRAGGING_BG,
     elevation: 8,
   },
 
@@ -281,13 +289,13 @@ export default StyleSheet.create({
     height: 34,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
   dragIcon: {
-    color: '#DCEAFF',
+    color: COLORS.REORDER_DRAG_ICON,
     fontSize: 19,
   },
 
@@ -306,7 +314,7 @@ export default StyleSheet.create({
 
   courseSlug: {
     flexShrink: 1,
-    color: '#AFC0D8',
+    color: COLORS.MUTED,
     fontSize: 10,
   },
 
@@ -318,11 +326,11 @@ export default StyleSheet.create({
   },
 
   publishedBadge: {
-    borderColor: '#22C55E',
+    borderColor: COLORS.CTA,
   },
 
   draftBadge: {
-    borderColor: '#EF4444',
+    borderColor: COLORS.DANGER,
   },
 
   statusText: {
@@ -331,15 +339,15 @@ export default StyleSheet.create({
   },
 
   publishedText: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
   },
 
   draftText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
   },
 
   unsavedText: {
-    color: '#FCD34D',
+    color: COLORS.REORDER_UNSAVED_TEXT,
     fontSize: 11,
     fontWeight: '700',
     marginTop: 10,

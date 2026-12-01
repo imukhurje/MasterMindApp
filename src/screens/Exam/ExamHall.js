@@ -60,19 +60,21 @@ const MathLabel = memo(function MathLabel({
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
   <style>
     :root {
-      color-scheme: dark;
+      color-scheme: ${COLORS.EXAM_HALL_COLOR_SCHEME};
     }
     html, body {
-      margin:0; padding:0; background:#0b1220; overflow:hidden;
+      margin:0; padding:0; background:${
+        COLORS.CARD_BACKGROUND_MATH
+      }; overflow:hidden;
       font-family: -apple-system, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Segoe UI", system-ui, sans-serif;
     }
     .wrap {
-      color:#e2e8f0; font-size:16px; line-height:1.35;
+      color:${COLORS.MGMT_FORM_TEXT}; font-size:16px; line-height:1.35;
       padding: 0; margin: 0;
       word-break: break-word; overflow-wrap:anywhere;
     }
     .katex-display { margin: .5rem 0 .5rem 0; }
-    .katex { color: #e2e8f0; }
+    .katex { color: ${COLORS.MGMT_FORM_TEXT}; }
   </style>
 </head>
 <body>
@@ -1207,7 +1209,7 @@ export default function ExamHall() {
           <MaterialCommunityIcons
             name="alert-outline"
             size={22}
-            color="#F87171"
+            color={COLORS.DANGER_TEXT}
           />
 
           <Text style={styles.examWarningText}>
@@ -1234,7 +1236,7 @@ export default function ExamHall() {
 
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator />
+          <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
         </View>
       ) : alreadySubmitted ? (
         <View style={styles.completedCard}>
@@ -1251,7 +1253,11 @@ export default function ExamHall() {
           </View>
 
           <View style={styles.submittedBody}>
-            <MaterialCommunityIcons name="check" size={46} color="#E2E8F0" />
+            <MaterialCommunityIcons
+              name="check"
+              size={46}
+              color={COLORS.MGMT_FORM_TEXT}
+            />
 
             <Text style={styles.submittedTitle}>
               Your answer sheet has been submitted
@@ -1374,7 +1380,10 @@ export default function ExamHall() {
               >
                 {submittingExam ? (
                   <View style={styles.row}>
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
 
                     <Text style={styles.btnText}>Submitting...</Text>
                   </View>
@@ -1484,7 +1493,7 @@ export default function ExamHall() {
 
               {loadingAnswerFiles ? (
                 <View style={styles.answerFilesLoading}>
-                  <ActivityIndicator />
+                  <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
                 </View>
               ) : answerFiles.length > 0 ? (
                 <View style={styles.answerFilesBox}>
@@ -1775,7 +1784,7 @@ function AnswerArea({ current, saved, onToggle, onText }) {
         value={saved.text || ''}
         onChangeText={onText}
         placeholder="Type your answer…"
-        placeholderTextColor="#64748b"
+        placeholderTextColor={COLORS.PLACEHOLDER}
         multiline
         textAlignVertical="top"
         style={styles.textarea}

@@ -13,7 +13,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminExamPaperOverview.styles';
+import styles, { COLORS } from './AdminExamPaperOverview.styles';
 
 function formatDateTime(value) {
   if (!value) {
@@ -272,7 +272,7 @@ export default function AdminExamPaperOverview({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading exam paper...</Text>
       </View>
@@ -301,8 +301,8 @@ export default function AdminExamPaperOverview({ route, navigation }) {
                 refresh: true,
               })
             }
-            tintColor="#FFFFFF"
-            colors={['#FFFFFF']}
+            tintColor={COLORS.NOTIFY_REFRESH}
+            colors={[COLORS.NOTIFY_REFRESH]}
           />
         }
         contentContainerStyle={styles.listContent}

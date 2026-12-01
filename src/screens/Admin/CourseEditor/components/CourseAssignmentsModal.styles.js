@@ -1,37 +1,24 @@
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
 
 export const COLORS = {
-  OVERLAY: 'rgba(2, 8, 23, 0.88)',
-
-  CARD: '#10203B',
-
-  HEADER: '#0A1830',
-
-  INNER: '#08172B',
-
-  INNER_ALT: '#0B1C32',
-
-  FIELD: '#0D213C',
-
-  TEXT: '#FFFFFF',
-
-  MUTED: '#A8B8D0',
-
-  PLACEHOLDER: '#718096',
-
-  BORDER: '#3B7197',
-
-  BORDER_SOFT: '#294466',
-
-  BLUE: '#347AF2',
-
-  GREEN: '#22C55E',
-
-  ERROR: '#FCA5A5',
-
-  ERROR_BG: '#3A1721',
-
-  ERROR_BORDER: '#EF4444',
+  ...THEME_COLORS,
+  OVERLAY: THEME_COLORS.ACCESS_OVERLAY,
+  CARD: THEME_COLORS.COURSE_MODAL_CARD,
+  HEADER: THEME_COLORS.COURSE_MODAL_HEADER,
+  INNER: THEME_COLORS.ACCESS_INNER,
+  INNER_ALT: THEME_COLORS.CARD_DARK,
+  FIELD: THEME_COLORS.ASSIGN_FIELD,
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.COURSE_MODAL_MUTED,
+  PLACEHOLDER: THEME_COLORS.ASSIGN_PLACEHOLDER,
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  BORDER_SOFT: THEME_COLORS.EDITOR_DIVIDER,
+  BLUE: THEME_COLORS.COURSE_MODAL_ACTION,
+  GREEN: THEME_COLORS.CTA,
+  ERROR: THEME_COLORS.DANGER_LIGHT,
+  ERROR_BG: THEME_COLORS.COURSE_MODAL_ERROR_BG,
+  ERROR_BORDER: THEME_COLORS.DANGER,
 };
 
 export const styles = StyleSheet.create({
@@ -70,7 +57,7 @@ export const styles = StyleSheet.create({
 
     elevation: 14,
 
-    shadowColor: '#000000',
+    shadowColor: COLORS.SHADOW,
 
     shadowOffset: {
       width: 0,
@@ -139,7 +126,7 @@ export const styles = StyleSheet.create({
 
     borderRadius: 11,
 
-    backgroundColor: '#162A46',
+    backgroundColor: COLORS.ASSIGN_CLOSE_BG,
 
     borderWidth: 1,
 
@@ -291,7 +278,7 @@ export const styles = StyleSheet.create({
   },
 
   dropdownItemSelected: {
-    backgroundColor: '#13345A',
+    backgroundColor: COLORS.ASSIGN_DROPDOWN_SELECTED,
   },
 
   dropdownItemText: {
@@ -303,7 +290,7 @@ export const styles = StyleSheet.create({
   },
 
   dropdownCheck: {
-    color: '#8CC4FF',
+    color: COLORS.ASSIGN_DROPDOWN_ACCENT,
 
     fontWeight: '900',
   },
@@ -377,7 +364,7 @@ export const styles = StyleSheet.create({
   },
 
   classSearchAdd: {
-    color: '#8CC4FF',
+    color: COLORS.ASSIGN_DROPDOWN_ACCENT,
 
     fontSize: 20,
 
@@ -407,7 +394,7 @@ export const styles = StyleSheet.create({
 
     alignItems: 'center',
 
-    backgroundColor: '#122E4F',
+    backgroundColor: COLORS.ASSIGN_GROUP_CHIP_BG,
 
     borderWidth: 1,
 
@@ -489,7 +476,7 @@ export const styles = StyleSheet.create({
   },
 
   visibleCount: {
-    color: '#7F95B5',
+    color: COLORS.ASSIGN_VISIBLE_TEXT,
 
     fontSize: 9,
 
@@ -569,9 +556,9 @@ export const styles = StyleSheet.create({
   },
 
   studentCardSelected: {
-    borderColor: '#D4EAFF',
+    borderColor: COLORS.ASSIGN_STUDENT_SELECTED_BORDER,
 
-    backgroundColor: '#0D2039',
+    backgroundColor: COLORS.ASSIGN_STUDENT_SELECTED_BG,
   },
 
   studentSelectArea: {
@@ -603,7 +590,7 @@ export const styles = StyleSheet.create({
   },
 
   avatarText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
 
@@ -625,7 +612,7 @@ export const styles = StyleSheet.create({
   },
 
   studentClass: {
-    color: '#BCCBE0',
+    color: COLORS.ASSIGN_STUDENT_CLASS,
 
     fontSize: 9,
 
@@ -649,9 +636,9 @@ export const styles = StyleSheet.create({
 
     borderWidth: 1,
 
-    borderColor: '#76859A',
+    borderColor: COLORS.ASSIGN_CHECKBOX_BORDER,
 
-    backgroundColor: '#2A2E32',
+    backgroundColor: COLORS.ASSIGN_CHECKBOX_BG,
 
     alignItems: 'center',
 
@@ -661,13 +648,13 @@ export const styles = StyleSheet.create({
   },
 
   checkboxSelected: {
-    backgroundColor: '#A6CFF5',
+    backgroundColor: COLORS.ASSIGN_CHECKBOX_SELECTED,
 
-    borderColor: '#D1EAFF',
+    borderColor: COLORS.ASSIGN_CHECKBOX_SELECTED_BORDER,
   },
 
   checkboxTick: {
-    color: '#16304C',
+    color: COLORS.ASSIGN_CHECKBOX_TICK,
 
     fontSize: 12,
 
@@ -677,7 +664,7 @@ export const styles = StyleSheet.create({
   studentViewButton: {
     minHeight: 36,
 
-    backgroundColor: '#102845',
+    backgroundColor: COLORS.ASSIGN_VIEW_BG,
 
     borderTopWidth: 1,
 
@@ -689,7 +676,7 @@ export const styles = StyleSheet.create({
   },
 
   studentViewButtonText: {
-    color: '#91C7FF',
+    color: COLORS.ASSIGN_VIEW_TEXT,
 
     fontSize: 10,
 
@@ -767,7 +754,7 @@ export const styles = StyleSheet.create({
   },
 
   saveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
 
@@ -991,7 +978,7 @@ export const styles = StyleSheet.create({
 
     alignItems: 'center',
 
-    backgroundColor: '#0C1E36',
+    backgroundColor: COLORS.ASSIGN_COURSE_ROW_BG,
 
     borderWidth: 1,
 
@@ -1005,9 +992,9 @@ export const styles = StyleSheet.create({
   },
 
   courseSelectionRowSelected: {
-    borderColor: '#CBE6FF',
+    borderColor: COLORS.ASSIGN_COURSE_SELECTED_BORDER,
 
-    backgroundColor: '#112D4C',
+    backgroundColor: COLORS.ASSIGN_COURSE_SELECTED_BG,
   },
 
   courseCheckbox: {
@@ -1019,9 +1006,9 @@ export const styles = StyleSheet.create({
 
     borderWidth: 1,
 
-    borderColor: '#7E8998',
+    borderColor: COLORS.ASSIGN_COURSE_CHECKBOX_BORDER,
 
-    backgroundColor: '#313334',
+    backgroundColor: COLORS.ASSIGN_COURSE_CHECKBOX_BG,
 
     alignItems: 'center',
 
@@ -1031,11 +1018,11 @@ export const styles = StyleSheet.create({
   },
 
   courseCheckboxSelected: {
-    backgroundColor: '#AAD4FB',
+    backgroundColor: COLORS.ASSIGN_COURSE_CHECKBOX_SELECTED,
   },
 
   courseCheckboxTick: {
-    color: '#17314D',
+    color: COLORS.ASSIGN_COURSE_CHECKBOX_TICK,
 
     fontSize: 11,
 
@@ -1187,7 +1174,7 @@ export const styles = StyleSheet.create({
   },
 
   studentSaveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
 
@@ -1271,7 +1258,7 @@ export const styles = StyleSheet.create({
   },
 
   retryButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
 

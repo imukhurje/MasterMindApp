@@ -13,7 +13,7 @@ import {
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../api/client';
-import styles from './AdminNotificationSettings.styles';
+import styles, { COLORS } from './AdminNotificationSettings.styles';
 
 const createEmptySettings = () => ({
   template: '',
@@ -323,7 +323,7 @@ export default function AdminNotificationSettings() {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#7DD3FC" />
+        <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
 
         <Text style={styles.loadingText}>Loading event templates...</Text>
       </View>
@@ -347,9 +347,13 @@ export default function AdminNotificationSettings() {
           style={styles.refreshButton}
         >
           {refreshing ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
-            <MaterialCommunityIcons name="refresh" size={18} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="refresh"
+              size={18}
+              color={COLORS.TEXT}
+            />
           )}
 
           <Text style={styles.refreshButtonText}>Refresh</Text>
@@ -403,7 +407,7 @@ export default function AdminNotificationSettings() {
                 })
               }
               placeholder="Full email and app notification message..."
-              placeholderTextColor="#7F8DA5"
+              placeholderTextColor={COLORS.NOTIFY_SETTINGS_PLACEHOLDER}
               multiline
               textAlignVertical="top"
               style={styles.messageBodyInput}
@@ -428,7 +432,7 @@ export default function AdminNotificationSettings() {
                 })
               }
               placeholder="Message template name"
-              placeholderTextColor="#7F8DA5"
+              placeholderTextColor={COLORS.NOTIFY_SETTINGS_PLACEHOLDER}
               autoCapitalize="none"
               style={styles.templateInput}
             />
@@ -477,7 +481,7 @@ export default function AdminNotificationSettings() {
                             : 'chevron-down'
                         }
                         size={20}
-                        color="#F8FAFC"
+                        color={COLORS.PROFILE_TEXT}
                       />
                     </Pressable>
 
@@ -515,7 +519,7 @@ export default function AdminNotificationSettings() {
                             <MaterialCommunityIcons
                               name="check"
                               size={17}
-                              color="#7DD3FC"
+                              color={COLORS.NOTIFY_CHECKED}
                             />
                           )}
                         </Pressable>
@@ -530,7 +534,11 @@ export default function AdminNotificationSettings() {
               onPress={handleAddParameter}
               style={styles.addParameterButton}
             >
-              <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="plus"
+                size={18}
+                color={COLORS.TEXT}
+              />
 
               <Text style={styles.addParameterText}>Add body parameter</Text>
             </Pressable>
@@ -569,7 +577,7 @@ export default function AdminNotificationSettings() {
                 gap: 8,
               }}
             >
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
 
               <Text style={styles.saveButtonText}>Saving...</Text>
             </View>

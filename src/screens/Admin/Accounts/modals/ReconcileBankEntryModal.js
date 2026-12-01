@@ -20,7 +20,7 @@ import {
   getTodayIso,
 } from '../utils/accountsHelpers';
 
-import styles from './ReconcileBankEntryModal.styles';
+import styles, { COLORS } from './ReconcileBankEntryModal.styles';
 
 function SelectorModal({ visible, title, options = [], onClose, onSelect }) {
   return (
@@ -37,7 +37,11 @@ function SelectorModal({ visible, title, options = [], onClose, onSelect }) {
             <Text style={styles.selectorTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.selectorClose}>
-              <MaterialCommunityIcons name="close" size={20} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={20}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -72,7 +76,7 @@ function SelectorModal({ visible, title, options = [], onClose, onSelect }) {
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={20}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 </Pressable>
               ))
@@ -308,7 +312,7 @@ export default function ReconcileBankEntryModal({
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -357,7 +361,7 @@ export default function ReconcileBankEntryModal({
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={20}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 )}
               </Pressable>
@@ -382,7 +386,7 @@ export default function ReconcileBankEntryModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={19}
-                  color="#A8B6C9"
+                  color={COLORS.MGMT_MUTED}
                 />
               </Pressable>
 
@@ -393,7 +397,7 @@ export default function ReconcileBankEntryModal({
                 onChangeText={setStatementAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -403,7 +407,7 @@ export default function ReconcileBankEntryModal({
                 value={statementReference}
                 onChangeText={setStatementReference}
                 placeholder="Bank statement reference"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -418,7 +422,7 @@ export default function ReconcileBankEntryModal({
                     ? 'Not needed for an exact match'
                     : 'Reason for difference'
                 }
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={[
                   styles.input,
 
@@ -456,7 +460,7 @@ export default function ReconcileBankEntryModal({
                   <MaterialCommunityIcons
                     name="chevron-down"
                     size={20}
-                    color="#A8B6C9"
+                    color={COLORS.MGMT_MUTED}
                   />
                 )}
               </Pressable>
@@ -511,7 +515,7 @@ export default function ReconcileBankEntryModal({
                   <MaterialCommunityIcons
                     name="bank-check"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.submitButtonText}>

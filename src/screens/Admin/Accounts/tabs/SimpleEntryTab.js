@@ -19,10 +19,12 @@ import {
 } from 'react-native';
 
 import { Calendar } from 'react-native-calendars';
+
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 import { api } from '../../../../api/client';
-import styles from './SimpleEntryTab.styles';
+
+import styles, { COLORS } from './SimpleEntryTab.styles';
 
 const BASE = '/api/plugins/financial-accounting/simple-entries';
 
@@ -32,6 +34,7 @@ const formatDate = value => {
   if (!value) return '-';
 
   const date = String(value).slice(0, 10);
+
   const parts = date.split('-');
 
   if (parts.length !== 3) return date;
@@ -46,12 +49,14 @@ const formatAmount = (value, symbol) => {
 
   return `${symbol}${amount.toLocaleString('en-IN', {
     minimumFractionDigits: 2,
+
     maximumFractionDigits: 2,
   })}`;
 };
 
 const capitalize = value => {
   const text = String(value ?? '');
+
   return text
     ? text.charAt(0).toUpperCase() + text.slice(1).replace(/_/g, ' ')
     : '-';
@@ -59,65 +64,99 @@ const capitalize = value => {
 
 export default function SimpleEntryTab({ currencySymbol = '₹' }) {
   const { width } = useWindowDimensions();
+
   const isMobile = width < 768;
+
   const requestIdRef = useRef(0);
 
   const [entries, setEntries] = useState([]);
+
   const [loading, setLoading] = useState(true);
 
   const [searchText, setSearchText] = useState('');
+
   const [appliedSearch, setAppliedSearch] = useState('');
 
   const [page, setPage] = useState(1);
+
   const [perPage, setPerPage] = useState(20);
+
   const [pageSizeOpen, setPageSizeOpen] = useState(false);
 
   const [dateFrom, setDateFrom] = useState('');
+
   const [dateTo, setDateTo] = useState('');
+
   const [calendarField, setCalendarField] = useState(null);
 
   const [pagination, setPagination] = useState({
     current_page: 1,
+
     last_page: 1,
+
     from: 0,
+
     to: 0,
+
     total: 0,
   });
 
   const [entryModalVisible, setEntryModalVisible] = useState(false);
+
   const [entryOptionsLoading, setEntryOptionsLoading] = useState(false);
+
   const [savingEntry, setSavingEntry] = useState(false);
 
   const [entryOptions, setEntryOptions] = useState({
     banks: [],
+
     ledgers: [],
   });
 
   const [entryDate, setEntryDate] = useState('');
+
   const [entryDirection, setEntryDirection] = useState('receipt');
+
   const [receivedIn, setReceivedIn] = useState('cash');
+
   const [bankAccountId, setBankAccountId] = useState(null);
+
   const [offsetAccountId, setOffsetAccountId] = useState(null);
 
   const [entryAmount, setEntryAmount] = useState('');
+
   const [entryNote, setEntryNote] = useState('');
+
   const [entryReference, setEntryReference] = useState('');
+
   const [entryPaymentMode, setEntryPaymentMode] = useState('cash');
+
   const [approveEntry, setApproveEntry] = useState(false);
 
   const [entryDropdown, setEntryDropdown] = useState(null);
+
   const [entryCalendarOpen, setEntryCalendarOpen] = useState(false);
+
   const [editingEntryId, setEditingEntryId] = useState(null);
+
   const [editingEntryVersion, setEditingEntryVersion] = useState(null);
+
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
+
   const [deleteEntryData, setDeleteEntryData] = useState(null);
+
   const [deleteReason, setDeleteReason] = useState('');
+
   const [deleteLoading, setDeleteLoading] = useState(false);
+
   const [deletingEntry, setDeletingEntry] = useState(false);
 
   const [historyModalVisible, setHistoryModalVisible] = useState(false);
+
   const [historyEntryData, setHistoryEntryData] = useState(null);
+
   const [entryHistory, setEntryHistory] = useState([]);
+
   const [historyLoading, setHistoryLoading] = useState(false);
 
   const loadEntries = useCallback(async (nextPage, nextPerPage, query) => {
@@ -143,9 +182,13 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       setPagination({
         current_page: Number(response.current_page ?? nextPage),
+
         last_page: Math.max(1, Number(response.last_page ?? 1)),
+
         from: Number(response.from ?? 0),
+
         to: Number(response.to ?? 0),
+
         total: Number(response.total ?? 0),
       });
     } catch (error) {
@@ -153,11 +196,13 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       console.log('[SIMPLE ENTRIES ERROR]', {
         status: error?.status,
+
         message: error?.message,
       });
 
       Alert.alert(
         'Simple Entries',
+
         error?.message || 'Could not load entries.',
       );
     } finally {
@@ -178,12 +223,15 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
   }, []);
 
   // Date filtering is local to the loaded API page.
+
   // The supplied API contract does not confirm date query parameters.
+
   const displayedEntries = useMemo(() => {
     return entries.filter(entry => {
       const entryDate = String(entry.entry_date || '').slice(0, 10);
 
       if (dateFrom && entryDate < dateFrom) return false;
+
       if (dateTo && entryDate > dateTo) return false;
 
       return true;
@@ -192,12 +240,15 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
   const handleSearch = () => {
     setPage(1);
+
     setAppliedSearch(searchText.trim());
   };
 
   const handlePageSizeChange = size => {
     setPerPage(size);
+
     setPage(1);
+
     setPageSizeOpen(false);
   };
 
@@ -214,8 +265,10 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       if (dateFrom && selectedDate < dateFrom) {
         Alert.alert(
           'Invalid Date',
+
           'Date to cannot be earlier than Date from.',
         );
+
         return;
       }
 
@@ -228,15 +281,18 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
   const showActionInfo = action => {
     Alert.alert(
       `${action} Simple Entry`,
+
       `The ${action.toLowerCase()} API has not been provided yet.`,
     );
   };
 
   const renderEntry = entry => {
     const type = capitalize(entry.direction);
+
     const status = capitalize(entry.status);
 
     const sourceName = entry.offset_account?.name || '-';
+
     const receivedIn = capitalize(entry.received_in);
 
     return (
@@ -263,6 +319,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
           <Text
             style={[
               styles.statusText,
+
               entry.status === 'approved' && styles.approvedText,
             ]}
           >
@@ -281,7 +338,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="pencil"
                   size={19}
-                  color="#FBBF24"
+                  color={COLORS.WARNING_TEXT}
                 />
               </Pressable>
 
@@ -293,7 +350,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="delete-outline"
                   size={20}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </>
@@ -313,8 +370,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
   const renderMobileEntryCard = entry => {
     const type = capitalize(entry.direction);
+
     const status = capitalize(entry.status);
+
     const sourceName = entry.offset_account?.name || '-';
+
     const receivedIn = capitalize(entry.received_in);
 
     return (
@@ -331,6 +391,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
           <Text
             style={[
               styles.mobileStatus,
+
               entry.status === 'approved' && styles.approvedText,
             ]}
           >
@@ -340,16 +401,19 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
         <View style={styles.mobileRow}>
           <Text style={styles.mobileLabel}>From / for</Text>
+
           <Text style={styles.mobileValue}>{sourceName}</Text>
         </View>
 
         <View style={styles.mobileRow}>
           <Text style={styles.mobileLabel}>Cash / Bank</Text>
+
           <Text style={styles.mobileValue}>{receivedIn}</Text>
         </View>
 
         <View style={styles.mobileRow}>
           <Text style={styles.mobileLabel}>Amount</Text>
+
           <Text style={styles.mobileAmount}>
             {formatAmount(entry.amount, currencySymbol)}
           </Text>
@@ -365,8 +429,9 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="pencil"
                   size={18}
-                  color="#FBBF24"
+                  color={COLORS.WARNING_TEXT}
                 />
+
                 <Text style={styles.mobileActionText}>Edit</Text>
               </Pressable>
 
@@ -377,9 +442,17 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="delete-outline"
                   size={18}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
-                <Text style={styles.mobileActionText}>Delete</Text>
+
+                <Text
+                  style={[
+                    styles.mobileActionText,
+                    { color: COLORS.BUTTON_TEXT },
+                  ]}
+                >
+                  Delete
+                </Text>
               </Pressable>
             </>
           )}
@@ -397,34 +470,49 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
   const openAddEntryModal = async () => {
     setEditingEntryId(null);
+
     setEditingEntryVersion(null);
+
     if (entryOptionsLoading) return;
 
     // Local date, avoiding UTC date shifting.
+
     const now = new Date();
+
     const localDate = [
       now.getFullYear(),
+
       String(now.getMonth() + 1).padStart(2, '0'),
+
       String(now.getDate()).padStart(2, '0'),
     ].join('-');
 
     setEntryDate(localDate);
+
     setEntryDirection('receipt');
+
     setReceivedIn('cash');
 
     setBankAccountId(null);
+
     setOffsetAccountId(null);
 
     setEntryAmount('');
+
     setEntryNote('');
+
     setEntryReference('');
+
     setEntryPaymentMode('cash');
+
     setApproveEntry(false);
 
     setEntryDropdown(null);
+
     setEntryCalendarOpen(false);
 
     setEntryOptions({ banks: [], ledgers: [] });
+
     setEntryModalVisible(true);
 
     try {
@@ -443,6 +531,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       setEntryOptions({
         banks: response.banks,
+
         ledgers: response.ledgers,
       });
 
@@ -454,6 +543,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       Alert.alert(
         'Options Error',
+
         error?.message || 'Could not load entry options.',
       );
     } finally {
@@ -465,11 +555,15 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     if (savingEntry) return;
 
     setEntryDropdown(null);
+
     setEntryCalendarOpen(false);
+
     setEntryModalVisible(false);
 
     // Reset edit mode
+
     setEditingEntryId(null);
+
     setEditingEntryVersion(null);
   };
 
@@ -478,25 +572,34 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
     if (!Number.isInteger(entryId) || entryId <= 0) {
       Alert.alert('Edit Failed', 'Invalid simple entry.');
+
       return;
     }
 
     if (entryOptionsLoading || savingEntry) return;
 
     // Reset modal-specific UI state
+
     setEditingEntryId(entryId);
+
     setEditingEntryVersion(null);
+
     setEntryDropdown(null);
+
     setEntryCalendarOpen(false);
+
     setEntryOptions({ banks: [], ledgers: [] });
 
     setEntryModalVisible(true);
+
     setEntryOptionsLoading(true);
 
     try {
       // Load options and the latest entry details.
+
       const [optionsResponse, detailsResponse] = await Promise.all([
         api('/api/plugins/financial-accounting/simple-entries/options'),
+
         api(`/api/plugins/financial-accounting/simple-entries/${entryId}`),
       ]);
 
@@ -521,13 +624,16 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       setEntryOptions({
         banks: optionsResponse.banks,
+
         ledgers: optionsResponse.ledgers,
       });
 
       // Populate the same form used for Add Entry.
+
       setEntryDate(String(savedEntry.entry_date || '').slice(0, 10));
 
       setEntryDirection(savedEntry.direction || 'receipt');
+
       setReceivedIn(savedEntry.received_in || 'cash');
 
       setOffsetAccountId(
@@ -537,8 +643,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       );
 
       // Bank entries use the bank ledger as account_id.
+
       // For cash entries, select the available bank option
+
       // because the verified payload includes bank_account_id.
+
       const matchingBank = optionsResponse.banks.find(
         bank => Number(bank.id) === Number(savedEntry.account_id),
       );
@@ -552,26 +661,34 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       );
 
       setEntryAmount(String(savedEntry.amount ?? ''));
+
       setEntryNote(String(savedEntry.note ?? ''));
+
       setEntryReference(String(savedEntry.reference ?? ''));
+
       setEntryPaymentMode(String(savedEntry.payment_mode || 'cash'));
 
       // Editing does not automatically approve an existing draft.
+
       setApproveEntry(false);
 
       setEditingEntryVersion(version);
     } catch (error) {
       console.log('[SIMPLE ENTRY EDIT LOAD ERROR]', {
         status: error?.status,
+
         message: error?.message,
       });
 
       setEntryModalVisible(false);
+
       setEditingEntryId(null);
+
       setEditingEntryVersion(null);
 
       Alert.alert(
         'Edit Failed',
+
         error?.message || 'Could not load entry details.',
       );
     } finally {
@@ -583,6 +700,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     if (savingEntry || entryOptionsLoading) return;
 
     const amount = entryAmount.trim();
+
     const parsedAmount = Number(amount);
 
     if (
@@ -591,6 +709,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       parsedAmount <= 0
     ) {
       Alert.alert('Invalid Amount', 'Enter a valid positive amount.');
+
       return;
     }
 
@@ -599,16 +718,19 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       Number.isNaN(Date.parse(`${entryDate}T00:00:00Z`))
     ) {
       Alert.alert('Date Required', 'Select a valid entry date.');
+
       return;
     }
 
     if (!['receipt', 'payment'].includes(entryDirection)) {
       Alert.alert('Entry Type Required', 'Select receipt or payment.');
+
       return;
     }
 
     if (!['cash', 'bank'].includes(receivedIn)) {
       Alert.alert('Received In Required', 'Select Cash or Bank.');
+
       return;
     }
 
@@ -619,8 +741,10 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     if (!selectedLedger) {
       Alert.alert(
         'Ledger Required',
+
         'Select the matching account under Received from / for.',
       );
+
       return;
     }
 
@@ -630,22 +754,29 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
     if (receivedIn === 'bank' && !selectedBank) {
       Alert.alert('Bank Required', 'Please select a bank.');
+
       return;
     }
 
     if (!entryPaymentMode.trim()) {
       Alert.alert('Payment Mode Required', 'Select a payment mode.');
+
       return;
     }
 
     // The supplied backend example includes bank_account_id
+
     // even when received_in is cash.
+
     // Use a known bank from the options API.
+
     if (!selectedBank) {
       Alert.alert(
         'Bank Configuration Required',
+
         'A valid bank account is required by the supplied request format.',
       );
+
       return;
     }
 
@@ -657,22 +788,34 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     ) {
       Alert.alert(
         'Update Failed',
+
         'Entry version is missing. Reopen the entry and try again.',
       );
+
       return;
     }
 
     const payload = {
       direction: entryDirection,
+
       entry_date: entryDate,
+
       received_in: receivedIn,
+
       bank_account_id: Number(selectedBank.id),
+
       offset_account_id: Number(selectedLedger.id),
+
       amount,
+
       note: entryNote.trim() || null,
+
       reference: entryReference.trim() || null,
+
       payment_mode: entryPaymentMode,
+
       approve: approveEntry,
+
       ...(isEditMode ? { version: editingEntryVersion } : {}),
     };
 
@@ -685,9 +828,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       const response = await api(endpoint, {
         method: isEditMode ? 'PUT' : 'POST',
+
         headers: {
           'Content-Type': 'application/json',
         },
+
         body: JSON.stringify(payload),
       });
 
@@ -703,26 +848,34 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       }
 
       // Close modal.
+
       setEntryModalVisible(false);
+
       setEntryDropdown(null);
+
       setEntryCalendarOpen(false);
 
       setEditingEntryId(null);
+
       setEditingEntryVersion(null);
 
       // Add: refresh page 1.
+
       // Edit: refresh current page.
+
       if (isEditMode) {
         await loadEntries(pagination.current_page, perPage, appliedSearch);
       } else if (page === 1) {
         await loadEntries(1, perPage, appliedSearch);
       } else {
         setPage(1);
+
         // Existing useEffect loads page 1 automatically.
       }
 
       Alert.alert(
         isEditMode ? 'Entry Updated' : 'Entry Saved',
+
         isEditMode
           ? 'Simple entry updated successfully.'
           : 'Simple entry saved successfully.',
@@ -730,7 +883,9 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     } catch (error) {
       console.log('[SAVE SIMPLE ENTRY ERROR]', {
         status: error?.status,
+
         message: error?.message,
+
         payload: error?.payload,
       });
 
@@ -749,12 +904,16 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
     if (!Number.isInteger(id) || id <= 0) {
       Alert.alert('Delete Failed', 'Invalid entry ID.');
+
       return;
     }
 
     setDeleteEntryData(null);
+
     setDeleteReason('');
+
     setDeleteModalVisible(true);
+
     setDeleteLoading(true);
 
     try {
@@ -782,6 +941,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       Alert.alert(
         'Delete Failed',
+
         error?.message || 'Could not load entry details.',
       );
     } finally {
@@ -793,7 +953,9 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     if (deletingEntry || deleteLoading) return;
 
     setDeleteModalVisible(false);
+
     setDeleteEntryData(null);
+
     setDeleteReason('');
   };
 
@@ -804,10 +966,12 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
     if (!reason) {
       Alert.alert('Reason Required', 'Please enter a reason for deletion.');
+
       return;
     }
 
     const id = Number(deleteEntryData?.id);
+
     const version = Number(deleteEntryData?.version);
 
     if (
@@ -818,8 +982,10 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     ) {
       Alert.alert(
         'Invalid Entry',
+
         'Entry details are incomplete. Please reopen the modal.',
       );
+
       return;
     }
 
@@ -828,12 +994,16 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       const response = await api(`${BASE}/${id}`, {
         method: 'DELETE',
+
         headers: {
           'Content-Type': 'application/json',
         },
+
         body: JSON.stringify({
           version,
+
           correction_date: null,
+
           reason,
         }),
       });
@@ -843,22 +1013,28 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       }
 
       setDeleteModalVisible(false);
+
       setDeleteEntryData(null);
+
       setDeleteReason('');
 
       // Keep the current page and filters.
+
       await loadEntries(pagination.current_page, perPage, appliedSearch);
 
       Alert.alert('Entry Deleted', 'Simple entry deleted successfully.');
     } catch (error) {
       console.log('[DELETE SIMPLE ENTRY ERROR]', {
         status: error?.status,
+
         message: error?.message,
+
         payload: error?.payload,
       });
 
       Alert.alert(
         'Delete Failed',
+
         error?.message || 'Unable to delete simple entry.',
       );
     } finally {
@@ -873,12 +1049,16 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
     if (!Number.isInteger(id) || id <= 0) {
       Alert.alert('History', 'Invalid entry ID.');
+
       return;
     }
 
     setHistoryEntryData(entry);
+
     setEntryHistory([]);
+
     setHistoryModalVisible(true);
+
     setHistoryLoading(true);
 
     try {
@@ -898,6 +1078,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
       Alert.alert(
         'History Failed',
+
         error?.message || 'Could not load entry history.',
       );
     } finally {
@@ -909,18 +1090,24 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
     if (historyLoading) return;
 
     setHistoryModalVisible(false);
+
     setHistoryEntryData(null);
+
     setEntryHistory([]);
   };
 
   // Backend history may use "YYYY-MM-DD HH:mm:ss".
+
   const formatHistoryDate = value => {
     if (!value) return '-';
 
     return String(value)
       .replace('T', ' ')
+
       .replace(/\.\d+Z$/, '')
+
       .replace(/Z$/, '')
+
       .slice(0, 19);
   };
 
@@ -947,9 +1134,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
   return (
     <View style={styles.container}>
       {/* Heading and Add button */}
+
       <View style={styles.headerRow}>
         <View style={styles.headerText}>
           <Text style={styles.title}>Simple Entries</Text>
+
           <Text style={styles.subtitle}>
             Record money received or paid. Approve an entry when it is ready to
             count in your accounts.
@@ -957,13 +1146,18 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
         </View>
 
         <Pressable onPress={openAddEntryModal} style={styles.addButton}>
-          <MaterialCommunityIcons name="plus" size={18} color="#FFFFFF" />
+          <MaterialCommunityIcons
+            name="plus"
+            size={18}
+            color={COLORS.BUTTON_TEXT}
+          />
 
           <Text style={styles.addButtonText}>Add Entry</Text>
         </Pressable>
       </View>
 
       {/* Search and Page Size */}
+
       <View style={styles.filtersSection}>
         <View style={styles.filterField}>
           <Text style={styles.filterLabel}>Search entries</Text>
@@ -974,12 +1168,16 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
             onSubmitEditing={handleSearch}
             returnKeyType="search"
             placeholder="Name, amount or text"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor={COLORS.MUTED}
             style={styles.searchInput}
           />
 
           <Pressable onPress={handleSearch} style={styles.searchButton}>
-            <MaterialCommunityIcons name="magnify" size={19} color="#FFFFFF" />
+            <MaterialCommunityIcons
+              name="magnify"
+              size={19}
+              color={COLORS.BUTTON_TEXT}
+            />
           </Pressable>
         </View>
 
@@ -995,7 +1193,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
             <MaterialCommunityIcons
               name="chevron-down"
               size={19}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
           </Pressable>
 
@@ -1016,6 +1214,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </View>
 
       {/* Date Filters */}
+
       <View style={styles.dateFiltersRow}>
         <View style={styles.dateFilter}>
           <Text style={styles.filterLabel}>Date from</Text>
@@ -1031,7 +1230,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={20}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
           </Pressable>
         </View>
@@ -1050,7 +1249,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={20}
-              color="#FFFFFF"
+              color={COLORS.TEXT}
             />
           </Pressable>
         </View>
@@ -1065,6 +1264,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
           <Pressable
             onPress={() => {
               setDateFrom('');
+
               setDateTo('');
             }}
           >
@@ -1074,11 +1274,13 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       )}
 
       {/* Entries Table */}
+
       {isMobile ? (
         <View style={styles.mobileList}>
           {loading ? (
             <View style={styles.emptyState}>
-              <ActivityIndicator color="#7DD3FC" size="large" />
+              <ActivityIndicator color={COLORS.NOTIFY_CHECKED} size="large" />
+
               <Text style={styles.emptyText}>Loading entries...</Text>
             </View>
           ) : displayedEntries.length === 0 ? (
@@ -1098,15 +1300,21 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
           <View style={styles.table}>
             <View style={styles.tableHeader}>
               <Text style={[styles.headerCell, styles.dateCell]}>Date</Text>
+
               <Text style={[styles.headerCell, styles.typeCell]}>Type</Text>
+
               <Text style={[styles.headerCell, styles.accountCell]}>
                 From / for
               </Text>
+
               <Text style={[styles.headerCell, styles.cashCell]}>
                 Cash / Bank
               </Text>
+
               <Text style={[styles.headerCell, styles.amountCell]}>Amount</Text>
+
               <Text style={[styles.headerCell, styles.statusCell]}>Status</Text>
+
               <Text style={[styles.headerCell, styles.actionsCell]}>
                 Actions
               </Text>
@@ -1114,7 +1322,8 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
 
             {loading ? (
               <View style={styles.emptyState}>
-                <ActivityIndicator color="#7DD3FC" size="large" />
+                <ActivityIndicator color={COLORS.NOTIFY_CHECKED} size="large" />
+
                 <Text style={styles.emptyText}>Loading entries...</Text>
               </View>
             ) : displayedEntries.length === 0 ? (
@@ -1129,12 +1338,14 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       )}
 
       {/* Pagination */}
+
       <View style={styles.paginationRow}>
         <Pressable
           disabled={loading || pagination.current_page <= 1}
           onPress={() => setPage(pagination.current_page - 1)}
           style={[
             styles.pageButton,
+
             (loading || pagination.current_page <= 1) && styles.disabledButton,
           ]}
         >
@@ -1151,6 +1362,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
           onPress={() => setPage(pagination.current_page + 1)}
           style={[
             styles.pageButton,
+
             (loading || pagination.current_page >= pagination.last_page) &&
               styles.disabledButton,
           ]}
@@ -1160,6 +1372,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </View>
 
       {/* Calendar Modal */}
+
       <Modal
         visible={calendarField !== null}
         transparent
@@ -1183,28 +1396,38 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   ? {
                       [dateFrom]: {
                         selected: true,
-                        selectedColor: '#2563EB',
+
+                        selectedColor: COLORS.PROFILE_ACTION,
                       },
                     }
                   : {}),
+
                 ...(dateTo
                   ? {
                       [dateTo]: {
                         selected: true,
-                        selectedColor: '#2563EB',
+
+                        selectedColor: COLORS.PROFILE_ACTION,
                       },
                     }
                   : {}),
               }}
               theme={{
-                calendarBackground: '#142B49',
-                dayTextColor: '#F8FAFC',
-                monthTextColor: '#F8FAFC',
-                textSectionTitleColor: '#AFC0D8',
-                todayTextColor: '#7DD3FC',
-                selectedDayBackgroundColor: '#2563EB',
-                selectedDayTextColor: '#FFFFFF',
-                arrowColor: '#7DD3FC',
+                calendarBackground: COLORS.CARD_LIGHT,
+
+                dayTextColor: COLORS.PROFILE_TEXT,
+
+                monthTextColor: COLORS.PROFILE_TEXT,
+
+                textSectionTitleColor: COLORS.TEXT_LIGHT,
+
+                todayTextColor: COLORS.NOTIFY_CHECKED,
+
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
+
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
+
+                arrowColor: COLORS.NOTIFY_CHECKED,
               }}
             />
 
@@ -1219,6 +1442,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </Modal>
 
       {/* Add Simple Entry Modal */}
+
       <Modal
         visible={entryModalVisible}
         transparent
@@ -1234,6 +1458,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   {editingEntryId !== null ? 'Edit' : 'New'}{' '}
                   {entryDirection === 'receipt' ? 'Receipt' : 'Payment'}
                 </Text>
+
                 <Text style={styles.entryModalSubtitle}>
                   Tell us what came in or went out.
                 </Text>
@@ -1246,7 +1471,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
@@ -1259,10 +1484,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
               showsVerticalScrollIndicator={false}
             >
               {entryOptionsLoading ? (
-                <ActivityIndicator size="large" color="#7DD3FC" />
+                <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
               ) : (
                 <>
                   {/* Date */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>Date *</Text>
 
@@ -1273,15 +1499,17 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                       <Text style={styles.entryInputText}>
                         {formatDate(entryDate)}
                       </Text>
+
                       <MaterialCommunityIcons
                         name="calendar-month-outline"
                         size={20}
-                        color="#F8FAFC"
+                        color={COLORS.PROFILE_TEXT}
                       />
                     </Pressable>
                   </View>
 
                   {/* Entry Type */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>Entry type *</Text>
 
@@ -1298,10 +1526,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                           ? 'Receipt — money received'
                           : 'Payment — money paid'}
                       </Text>
+
                       <MaterialCommunityIcons
                         name="chevron-down"
                         size={20}
-                        color="#F8FAFC"
+                        color={COLORS.PROFILE_TEXT}
                       />
                     </Pressable>
 
@@ -1310,14 +1539,17 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                         {[
                           {
                             value: 'receipt',
+
                             label: 'Receipt — money received',
                           },
+
                           { value: 'payment', label: 'Payment — money paid' },
                         ].map(item => (
                           <Pressable
                             key={item.value}
                             onPress={() => {
                               setEntryDirection(item.value);
+
                               setEntryDropdown(null);
                             }}
                             style={styles.entryDropdownOption}
@@ -1332,6 +1564,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   </View>
 
                   {/* Received In */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>Received in *</Text>
 
@@ -1341,6 +1574,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                           key={item}
                           onPress={() => {
                             setReceivedIn(item);
+
                             setEntryPaymentMode(item === 'cash' ? 'cash' : '');
                           }}
                           style={styles.entryRadioOption}
@@ -1352,8 +1586,13 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                                 : 'radiobox-blank'
                             }
                             size={21}
-                            color={receivedIn === item ? '#7DD3FC' : '#94A3B8'}
+                            color={
+                              receivedIn === item
+                                ? COLORS.NOTIFY_CHECKED
+                                : COLORS.MUTED
+                            }
                           />
+
                           <Text style={styles.entryRadioText}>
                             {capitalize(item)}
                           </Text>
@@ -1363,6 +1602,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   </View>
 
                   {/* Bank */}
+
                   {(receivedIn === 'bank' || entryOptions.banks.length > 1) && (
                     <View style={styles.entryFormGroup}>
                       <Text style={styles.entryFormLabel}>Bank account *</Text>
@@ -1380,10 +1620,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                             bank => Number(bank.id) === Number(bankAccountId),
                           )?.name || 'Select bank account'}
                         </Text>
+
                         <MaterialCommunityIcons
                           name="chevron-down"
                           size={20}
-                          color="#FFFFFF"
+                          color={COLORS.TEXT}
                         />
                       </Pressable>
 
@@ -1395,6 +1636,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                               style={styles.entryDropdownOption}
                               onPress={() => {
                                 setBankAccountId(Number(bank.id));
+
                                 setEntryDropdown(null);
                               }}
                             >
@@ -1409,6 +1651,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   )}
 
                   {/* Ledger */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>
                       Received from / for *
@@ -1434,10 +1677,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                             : 'Select who or what this entry is for';
                         })()}
                       </Text>
+
                       <MaterialCommunityIcons
                         name="chevron-down"
                         size={20}
-                        color="#FFFFFF"
+                        color={COLORS.TEXT}
                       />
                     </Pressable>
 
@@ -1453,6 +1697,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                               key={String(ledger.id)}
                               onPress={() => {
                                 setOffsetAccountId(Number(ledger.id));
+
                                 setEntryDropdown(null);
                               }}
                               style={styles.entryDropdownOption}
@@ -1473,60 +1718,69 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   </View>
 
                   {/* Amount */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>
                       Amount * {currencySymbol}
                     </Text>
+
                     <TextInput
                       value={entryAmount}
                       onChangeText={setEntryAmount}
                       placeholder="Enter amount"
-                      placeholderTextColor="#8193AD"
+                      placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                       keyboardType="decimal-pad"
                       style={styles.entryTextInput}
                     />
                   </View>
 
                   {/* Note */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>
                       Description / Note
                     </Text>
+
                     <TextInput
                       value={entryNote}
                       onChangeText={setEntryNote}
                       placeholder="Optional details"
-                      placeholderTextColor="#8193AD"
+                      placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                       style={styles.entryTextInput}
                     />
                   </View>
 
                   {/* Payment Mode */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>Payment mode *</Text>
+
                     <TextInput
                       value={entryPaymentMode}
                       onChangeText={setEntryPaymentMode}
                       placeholder="Enter payment mode"
-                      placeholderTextColor="#8193AD"
+                      placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                       autoCapitalize="none"
                       style={styles.entryTextInput}
                     />
                   </View>
 
                   {/* Reference */}
+
                   <View style={styles.entryFormGroup}>
                     <Text style={styles.entryFormLabel}>Reference</Text>
+
                     <TextInput
                       value={entryReference}
                       onChangeText={setEntryReference}
                       placeholder="Optional cheque or transfer reference"
-                      placeholderTextColor="#8193AD"
+                      placeholderTextColor={COLORS.NOTIFY_AUTO_PLACEHOLDER}
                       style={styles.entryTextInput}
                     />
                   </View>
 
                   {/* Approve */}
+
                   <Pressable
                     onPress={() => setApproveEntry(previous => !previous)}
                     style={styles.entryApproveRow}
@@ -1540,8 +1794,11 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                           : 'checkbox-blank-outline'
                       }
                       size={22}
-                      color={approveEntry ? '#7DD3FC' : '#94A3B8'}
+                      color={
+                        approveEntry ? COLORS.NOTIFY_CHECKED : COLORS.MUTED
+                      }
                     />
+
                     <Text style={styles.entryRadioText}>Approve</Text>
                   </Pressable>
 
@@ -1554,6 +1811,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
             </ScrollView>
 
             {/* Fixed Footer */}
+
             <View style={styles.entryModalFooter}>
               <Pressable
                 onPress={closeAddEntryModal}
@@ -1572,6 +1830,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 }
                 style={[
                   styles.entrySaveButton,
+
                   (savingEntry ||
                     entryOptionsLoading ||
                     (editingEntryId !== null &&
@@ -1579,9 +1838,14 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 ]}
               >
                 {savingEntry ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
-                  <Text style={styles.entryFooterText}>
+                  <Text
+                    style={[
+                      styles.entryFooterText,
+                      { color: COLORS.BUTTON_TEXT },
+                    ]}
+                  >
                     {editingEntryId !== null ? 'Update' : 'Save'}{' '}
                     {entryDirection === 'receipt' ? 'Receipt' : 'Payment'}
                   </Text>
@@ -1593,6 +1857,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </Modal>
 
       {/* Separate date calendar modal */}
+
       <Modal
         visible={entryCalendarOpen}
         transparent
@@ -1607,6 +1872,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
               current={entryDate || undefined}
               onDayPress={day => {
                 setEntryDate(day.dateString);
+
                 setEntryCalendarOpen(false);
               }}
               markedDates={
@@ -1614,20 +1880,28 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                   ? {
                       [entryDate]: {
                         selected: true,
-                        selectedColor: '#2563EB',
+
+                        selectedColor: COLORS.PROFILE_ACTION,
                       },
                     }
                   : {}
               }
               theme={{
-                calendarBackground: '#142B49',
-                dayTextColor: '#F8FAFC',
-                monthTextColor: '#F8FAFC',
-                textSectionTitleColor: '#AFC0D8',
-                todayTextColor: '#7DD3FC',
-                selectedDayBackgroundColor: '#2563EB',
-                selectedDayTextColor: '#FFFFFF',
-                arrowColor: '#7DD3FC',
+                calendarBackground: COLORS.CARD_LIGHT,
+
+                dayTextColor: COLORS.PROFILE_TEXT,
+
+                monthTextColor: COLORS.PROFILE_TEXT,
+
+                textSectionTitleColor: COLORS.TEXT_LIGHT,
+
+                todayTextColor: COLORS.NOTIFY_CHECKED,
+
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
+
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
+
+                arrowColor: COLORS.NOTIFY_CHECKED,
               }}
             />
 
@@ -1642,6 +1916,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </Modal>
 
       {/* DELETE SIMPLE ENTRY MODAL */}
+
       <Modal
         visible={deleteModalVisible}
         transparent
@@ -1662,14 +1937,15 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
 
             {deleteLoading ? (
               <View style={styles.simpleActionLoading}>
-                <ActivityIndicator size="large" color="#7DD3FC" />
+                <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
+
                 <Text style={styles.simpleActionMuted}>
                   Loading entry details...
                 </Text>
@@ -1696,7 +1972,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                     value={deleteReason}
                     onChangeText={setDeleteReason}
                     placeholder="Enter reason for deletion"
-                    placeholderTextColor="#94A3B8"
+                    placeholderTextColor={COLORS.MUTED}
                     multiline
                     textAlignVertical="top"
                     editable={!deletingEntry}
@@ -1725,6 +2001,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 }
                 style={[
                   styles.simpleDeleteButton,
+
                   (deletingEntry ||
                     deleteLoading ||
                     !deleteEntryData ||
@@ -1733,9 +2010,14 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 ]}
               >
                 {deletingEntry ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
-                  <Text style={styles.simpleActionButtonText}>
+                  <Text
+                    style={[
+                      styles.simpleActionButtonText,
+                      { color: COLORS.BUTTON_TEXT },
+                    ]}
+                  >
                     Delete Entry
                   </Text>
                 )}
@@ -1746,6 +2028,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
       </Modal>
 
       {/* SIMPLE ENTRY HISTORY MODAL */}
+
       <Modal
         visible={historyModalVisible}
         transparent
@@ -1767,14 +2050,15 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
               </Pressable>
             </View>
 
             {historyLoading ? (
               <View style={styles.simpleActionLoading}>
-                <ActivityIndicator size="large" color="#7DD3FC" />
+                <ActivityIndicator size="large" color={COLORS.NOTIFY_CHECKED} />
+
                 <Text style={styles.simpleActionMuted}>Loading history...</Text>
               </View>
             ) : entryHistory.length === 0 ? (
@@ -1783,6 +2067,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
               </Text>
             ) : isMobile ? (
               // MOBILE VIEW
+
               <ScrollView
                 style={styles.mobileHistoryScroll}
                 contentContainerStyle={styles.mobileHistoryList}
@@ -1825,6 +2110,7 @@ export default function SimpleEntryTab({ currencySymbol = '₹' }) {
               </ScrollView>
             ) : (
               // DESKTOP VIEW - KEEP EXISTING TABLE
+
               <ScrollView
                 style={styles.historyVerticalScroll}
                 nestedScrollEnabled

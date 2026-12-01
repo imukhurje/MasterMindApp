@@ -1,18 +1,20 @@
+import { COLORS as THEME_COLORS } from '../../theme/colors';
 import { Platform, StatusBar, StyleSheet, Dimensions } from 'react-native';
 
 export const COLORS = {
-  BG: '#081524',
-  CARD: '#132A46',
-  CARD_SOFT: '#193554',
-  TEXT: '#F8FAFC',
-  MUTED: '#B8C7D9',
-  BORDER: '#3E79A8',
-  BORDER_SOFT: '#244766',
-  PRIMARY: '#4F8CFF',
-  CTA: '#22C55E',
-  DANGER: '#EF4444',
-  WARNING_BG: '#3B2A10',
-  WARNING_TEXT: '#F6C76B',
+  ...THEME_COLORS,
+  BG: THEME_COLORS.ADMISSION_BG,
+  CARD: THEME_COLORS.MY_BILLS_CARD,
+  CARD_SOFT: THEME_COLORS.MY_BILLS_CARD_SOFT,
+  TEXT: THEME_COLORS.PROFILE_TEXT,
+  MUTED: THEME_COLORS.MY_BILLS_MUTED,
+  BORDER: THEME_COLORS.MY_BILLS_BORDER,
+  BORDER_SOFT: THEME_COLORS.MY_BILLS_BORDER_SOFT,
+  PRIMARY: THEME_COLORS.MY_BILLS_PRIMARY,
+  CTA: THEME_COLORS.CTA,
+  DANGER: THEME_COLORS.DANGER,
+  WARNING_BG: THEME_COLORS.MY_BILLS_WARNING_BG,
+  WARNING_TEXT: THEME_COLORS.MY_BILLS_WARNING_TEXT,
 };
 
 const {
@@ -51,9 +53,9 @@ const styles = StyleSheet.create({
   },
 
   errorBox: {
-    backgroundColor: '#3F1212',
+    backgroundColor: COLORS.MY_BILLS_ERROR_BG,
     borderWidth: 1,
-    borderColor: '#7F1D1D',
+    borderColor: COLORS.MY_BILLS_ERROR_BORDER,
     marginHorizontal: 16,
     marginTop: 16,
     padding: 12,
@@ -61,7 +63,7 @@ const styles = StyleSheet.create({
   },
 
   errorText: {
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -85,7 +87,7 @@ const styles = StyleSheet.create({
   },
 
   tabActive: {
-    backgroundColor: '#214A72',
+    backgroundColor: COLORS.MY_BILLS_TAB_ACTIVE,
   },
 
   tabText: {
@@ -109,12 +111,12 @@ const styles = StyleSheet.create({
   selectAllBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#4F8CFF',
+    borderColor: COLORS.MY_BILLS_PRIMARY,
     gap: 8,
   },
 
@@ -125,12 +127,12 @@ const styles = StyleSheet.create({
   },
 
   payBtn: {
-    backgroundColor: '#3D7BFA',
+    backgroundColor: COLORS.MY_BILLS_PAY_BG,
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#6AA6FF',
+    borderColor: COLORS.MY_BILLS_PAY_BORDER,
     minHeight: 40,
     justifyContent: 'center',
     alignItems: 'center',
@@ -141,7 +143,7 @@ const styles = StyleSheet.create({
   },
 
   payText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 14,
     fontWeight: '800',
   },
@@ -163,7 +165,7 @@ const styles = StyleSheet.create({
   },
 
   checkmark: {
-    color: TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
@@ -200,7 +202,7 @@ const styles = StyleSheet.create({
 
   billCardSelected: {
     borderColor: PRIMARY,
-    backgroundColor: '#1A3555',
+    backgroundColor: COLORS.MY_BILLS_SELECTED,
   },
 
   billHeader: {
@@ -231,25 +233,25 @@ const styles = StyleSheet.create({
   billSubtitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     marginBottom: 5,
   },
 
   billDates: {
     fontSize: 12,
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     lineHeight: 18,
     fontWeight: '600',
     marginTop: 2,
   },
 
   billDatesPaid: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
   },
 
   classLabel: {
     fontSize: 11,
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontWeight: '700',
     marginTop: 4,
   },
@@ -262,13 +264,13 @@ const styles = StyleSheet.create({
   },
 
   statusPillUnpaid: {
-    backgroundColor: '#2B1F0E',
-    borderColor: '#C58B2A',
+    backgroundColor: COLORS.MY_BILLS_UNPAID_BG,
+    borderColor: COLORS.MY_BILLS_UNPAID_BORDER,
   },
 
   statusPillPaid: {
-    backgroundColor: '#0E2D22',
-    borderColor: '#2FA36B',
+    backgroundColor: COLORS.MY_BILLS_PAID_BG,
+    borderColor: COLORS.MY_BILLS_PAID_BORDER,
   },
 
   statusText: {
@@ -282,7 +284,7 @@ const styles = StyleSheet.create({
   },
 
   statusTextPaid: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
   },
 
   divider: {
@@ -300,19 +302,19 @@ const styles = StyleSheet.create({
 
   itemLabel: {
     fontSize: 14,
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
     flex: 1,
     paddingRight: 12,
     fontWeight: '500',
   },
 
   amountPill: {
-    backgroundColor: '#0E2137',
+    backgroundColor: COLORS.MY_BILLS_AMOUNT_BG,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#4A86B6',
+    borderColor: COLORS.MY_BILLS_AMOUNT_BORDER,
   },
 
   amountText: {
@@ -340,7 +342,7 @@ const styles = StyleSheet.create({
   totalAmount: {
     fontSize: 20,
     fontWeight: '900',
-    color: '#DDEBFF',
+    color: COLORS.MY_BILLS_TOTAL_TEXT,
   },
 
   printBtn: {
@@ -348,15 +350,15 @@ const styles = StyleSheet.create({
     paddingVertical: 11,
     paddingHorizontal: 12,
     borderRadius: 12,
-    backgroundColor: '#14314F',
+    backgroundColor: COLORS.MY_BILLS_PRINT_BG,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#5EA2DA',
+    borderColor: COLORS.MY_BILLS_PRINT_BORDER,
   },
 
   printText: {
     fontSize: 14,
-    color: '#EAF4FF',
+    color: COLORS.MY_BILLS_PRINT_TEXT,
     fontWeight: '800',
   },
 
@@ -365,7 +367,7 @@ const styles = StyleSheet.create({
     left: 16,
     right: 16,
     bottom: 16,
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
     borderRadius: 18,
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -373,7 +375,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#4A86B6',
+    borderColor: COLORS.MY_BILLS_AMOUNT_BORDER,
   },
 
   summaryLabel: {
@@ -420,7 +422,7 @@ const styles = StyleSheet.create({
 
   pdfBody: {
     flex: 1,
-    backgroundColor: '#020617',
+    backgroundColor: COLORS.MY_BILLS_PDF_BG,
   },
 
   pdf: {
@@ -452,7 +454,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
 
-    backgroundColor: 'rgba(2, 8, 23, 0.78)',
+    backgroundColor: COLORS.MY_BILLS_OVERLAY,
 
     paddingHorizontal: 14,
     paddingVertical: 20,
@@ -463,12 +465,12 @@ const styles = StyleSheet.create({
     maxWidth: 430,
     maxHeight: '92%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderRadius: 20,
 
     borderWidth: 1,
-    borderColor: '#4384B5',
+    borderColor: COLORS.MY_BILLS_MODAL_BORDER,
 
     overflow: 'hidden',
   },
@@ -484,9 +486,9 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#294E70',
+    borderBottomColor: COLORS.MY_BILLS_DIVIDER,
 
-    backgroundColor: '#132E4C',
+    backgroundColor: COLORS.MY_BILLS_HEADER_BG,
   },
 
   paymentHeaderText: {
@@ -495,7 +497,7 @@ const styles = StyleSheet.create({
   },
 
   paymentTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 18,
     lineHeight: 22,
@@ -504,7 +506,7 @@ const styles = StyleSheet.create({
   },
 
   paymentSubtitle: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 10,
     lineHeight: 15,
@@ -521,11 +523,11 @@ const styles = StyleSheet.create({
 
     borderRadius: 12,
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
   },
 
   paymentCloseText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 24,
     lineHeight: 26,
@@ -549,7 +551,7 @@ const styles = StyleSheet.create({
   },
 
   paymentLoadingText: {
-    color: '#CBD5E1',
+    color: COLORS.FIELD_LABEL,
     marginTop: 10,
     fontWeight: '600',
   },
@@ -559,10 +561,10 @@ const styles = StyleSheet.create({
 
     alignItems: 'center',
 
-    backgroundColor: '#0D223B',
+    backgroundColor: COLORS.MY_BILLS_INPUT_BG,
 
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: COLORS.MY_BILLS_INPUT_BORDER,
 
     borderRadius: 16,
 
@@ -572,14 +574,14 @@ const styles = StyleSheet.create({
   },
 
   qrSectionTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 15,
     fontWeight: '900',
   },
 
   qrSectionSubtitle: {
-    color: '#9FB3CC',
+    color: COLORS.MY_BILLS_SECONDARY,
 
     fontSize: 10,
     lineHeight: 14,
@@ -597,7 +599,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: COLORS.WHITE,
 
     borderRadius: 15,
 
@@ -609,7 +611,7 @@ const styles = StyleSheet.create({
 
     alignItems: 'center',
 
-    backgroundColor: '#08192B',
+    backgroundColor: COLORS.MY_BILLS_INNER,
 
     borderRadius: 10,
 
@@ -620,14 +622,14 @@ const styles = StyleSheet.create({
   },
 
   merchantName: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 12,
     fontWeight: '800',
   },
 
   merchantVpa: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
 
     fontSize: 10,
 
@@ -641,7 +643,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#3B82F6',
+    backgroundColor: COLORS.ACTION,
 
     borderRadius: 11,
 
@@ -649,7 +651,7 @@ const styles = StyleSheet.create({
   },
 
   upiAppButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 13,
     fontWeight: '900',
@@ -661,7 +663,7 @@ const styles = StyleSheet.create({
   },
 
   merchantText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 10,
 
@@ -671,10 +673,10 @@ const styles = StyleSheet.create({
   paymentForm: {
     width: '100%',
 
-    backgroundColor: '#0D223B',
+    backgroundColor: COLORS.MY_BILLS_INPUT_BG,
 
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: COLORS.MY_BILLS_INPUT_BORDER,
 
     borderRadius: 16,
 
@@ -684,10 +686,10 @@ const styles = StyleSheet.create({
   paymentSummaryCard: {
     alignItems: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#315D86',
+    borderColor: COLORS.MY_BILLS_INPUT_BORDER,
 
     borderRadius: 14,
 
@@ -698,14 +700,14 @@ const styles = StyleSheet.create({
   },
 
   paymentSummaryLabel: {
-    color: '#9FB3CC',
+    color: COLORS.MY_BILLS_SECONDARY,
 
     fontSize: 10,
     fontWeight: '700',
   },
 
   paymentSummaryAmount: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 26,
     lineHeight: 32,
@@ -716,7 +718,7 @@ const styles = StyleSheet.create({
   },
 
   paymentSelectedText: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
 
     fontSize: 10,
     fontWeight: '700',
@@ -725,10 +727,10 @@ const styles = StyleSheet.create({
   },
 
   transactionBox: {
-    backgroundColor: '#08192B',
+    backgroundColor: COLORS.MY_BILLS_INNER,
 
     borderWidth: 1,
-    borderColor: '#294E70',
+    borderColor: COLORS.MY_BILLS_DIVIDER,
 
     borderRadius: 11,
 
@@ -738,7 +740,7 @@ const styles = StyleSheet.create({
   },
 
   transactionLabel: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
 
     fontSize: 9,
     fontWeight: '700',
@@ -747,7 +749,7 @@ const styles = StyleSheet.create({
   },
 
   transactionValue: {
-    color: '#DCEBFA',
+    color: COLORS.MY_BILLS_DETAIL_TEXT,
 
     fontSize: 11,
     lineHeight: 16,
@@ -756,7 +758,7 @@ const styles = StyleSheet.create({
   },
 
   paymentInputLabel: {
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
 
     fontSize: 11,
     fontWeight: '800',
@@ -765,7 +767,7 @@ const styles = StyleSheet.create({
   },
 
   optionalText: {
-    color: '#94A3B8',
+    color: COLORS.MUTED,
     fontWeight: '500',
   },
 
@@ -774,13 +776,13 @@ const styles = StyleSheet.create({
     minHeight: 46,
 
     borderWidth: 1,
-    borderColor: '#4384B5',
+    borderColor: COLORS.MY_BILLS_MODAL_BORDER,
 
     borderRadius: 11,
 
-    backgroundColor: '#08192B',
+    backgroundColor: COLORS.MY_BILLS_INNER,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 13,
 
@@ -789,11 +791,11 @@ const styles = StyleSheet.create({
   },
 
   paymentInputError: {
-    borderColor: '#EF4444',
+    borderColor: COLORS.DANGER,
   },
 
   paymentHintBox: {
-    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+    backgroundColor: COLORS.MY_BILLS_HINT_BG,
 
     borderRadius: 10,
 
@@ -803,7 +805,7 @@ const styles = StyleSheet.create({
   },
 
   paymentHintText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 10,
     lineHeight: 15,
@@ -826,17 +828,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4384B5',
+    borderColor: COLORS.MY_BILLS_MODAL_BORDER,
 
     borderRadius: 11,
 
-    backgroundColor: '#08192B',
+    backgroundColor: COLORS.MY_BILLS_INNER,
 
     marginRight: 8,
   },
 
   paymentCancelText: {
-    color: '#E2E8F0',
+    color: COLORS.MGMT_FORM_TEXT,
 
     fontSize: 12,
     fontWeight: '800',
@@ -852,7 +854,7 @@ const styles = StyleSheet.create({
 
     borderRadius: 11,
 
-    backgroundColor: '#3B82F6',
+    backgroundColor: COLORS.ACTION,
   },
 
   paymentSubmitBtnDisabled: {
@@ -860,7 +862,7 @@ const styles = StyleSheet.create({
   },
 
   paymentSubmitText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -873,12 +875,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: '#EF4444',
-    backgroundColor: '#13284A',
+    borderColor: COLORS.DANGER,
+    backgroundColor: COLORS.MY_BILLS_ERROR_PANEL,
   },
 
   paymentErrorText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -886,17 +888,17 @@ const styles = StyleSheet.create({
   paymentRefText: {
     marginTop: 6,
     fontSize: 12,
-    color: '#FCA5A5',
+    color: COLORS.DANGER_LIGHT,
     fontWeight: '800',
   },
 
   paymentRefTextPaid: {
-    color: '#86EFAC',
+    color: COLORS.SUCCESS_TEXT,
   },
 
   checkboxDisabled: {
-    backgroundColor: '#334155',
-    borderColor: '#64748B',
+    backgroundColor: COLORS.BORDER,
+    borderColor: COLORS.PLACEHOLDER,
     opacity: 0.6,
   },
 
@@ -918,13 +920,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     paddingHorizontal: 12,
 
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#4F8CFF',
+    borderColor: COLORS.MY_BILLS_PRIMARY,
 
     gap: 8,
   },
@@ -935,7 +937,7 @@ const styles = StyleSheet.create({
   },
 
   couponLabel: {
-    color: '#B8C7D9',
+    color: COLORS.MY_BILLS_MUTED,
     fontSize: 11,
     fontWeight: '600',
     marginBottom: 6,
@@ -945,13 +947,13 @@ const styles = StyleSheet.create({
     minHeight: 46,
 
     borderWidth: 1,
-    borderColor: '#4A86B6',
+    borderColor: COLORS.MY_BILLS_AMOUNT_BORDER,
 
     borderRadius: 10,
 
-    backgroundColor: '#0E2137',
+    backgroundColor: COLORS.MY_BILLS_AMOUNT_BG,
 
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
 
     fontSize: 13,
 
@@ -965,17 +967,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
 
-    backgroundColor: '#3D7BFA',
+    backgroundColor: COLORS.MY_BILLS_PAY_BG,
 
     paddingHorizontal: 16,
 
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#6AA6FF',
+    borderColor: COLORS.MY_BILLS_PAY_BORDER,
   },
 
   payText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -988,9 +990,9 @@ const styles = StyleSheet.create({
   paidDownloadButton: {
     minHeight: 44,
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
     borderRadius: 10,
-    backgroundColor: '#142B49',
+    backgroundColor: COLORS.CARD_LIGHT,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
@@ -998,15 +1000,19 @@ const styles = StyleSheet.create({
   },
 
   billDownloadButton: {
-    backgroundColor: '#2563EB',
-    borderColor: '#3B82F6',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    borderColor: COLORS.ACTION,
   },
 
   paidDownloadButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
     textAlign: 'center',
+  },
+
+  secondaryDownloadButtonText: {
+    color: COLORS.MY_BILLS_DOWNLOAD_TEXT,
   },
 
   downloadDisabled: {
@@ -1018,8 +1024,8 @@ const styles = StyleSheet.create({
   },
 
   continuePaymentButton: {
-    backgroundColor: '#2563EB',
-    borderColor: '#3B82F6',
+    backgroundColor: COLORS.PROFILE_ACTION,
+    borderColor: COLORS.ACTION,
   },
 });
 

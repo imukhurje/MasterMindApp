@@ -8,7 +8,10 @@ import {
   Alert,
   Platform,
 } from 'react-native';
+
 import { WebView } from 'react-native-webview';
+
+import { COLORS } from '../../theme/colors';
 
 export default function RazorpayCheckoutWebView({
   visible,
@@ -27,6 +30,10 @@ export default function RazorpayCheckoutWebView({
     currency: order.currency,
     name: 'School fees',
     webview_intent: true,
+
+    theme: {
+      color: COLORS.PRIMARY,
+    },
   };
 
   const safeOptions = JSON.stringify(options).replace(/</g, '\\u003c');
@@ -39,11 +46,13 @@ export default function RazorpayCheckoutWebView({
         name="viewport"
         content="width=device-width,initial-scale=1,maximum-scale=1"
       />
+
       <style>
-        body {
+        html, body {
           margin: 0;
-          background: #081524;
-          color: white;
+          padding: 0;
+          background: ${COLORS.BG};
+          color: ${COLORS.TEXT};
           font-family: sans-serif;
         }
       </style>
@@ -93,23 +102,23 @@ export default function RazorpayCheckoutWebView({
             });
 
             checkout.open();
-          
-            } catch (error) {
+
+          } catch (error) {
             send('load_error');
-            }
+          }
         }
 
         // Start Razorpay after the page finishes loading.
         if (document.readyState === 'complete') {
-            startCheckout();
+          startCheckout();
         } else {
-            window.addEventListener(
+          window.addEventListener(
             'load',
             startCheckout,
             { once: true }
-            );
+          );
         }
-        </script>
+      </script>
 
     </body>
     </html>
@@ -190,19 +199,19 @@ export default function RazorpayCheckoutWebView({
       <View
         style={{
           flex: 1,
-          backgroundColor: '#081524',
+          backgroundColor: COLORS.BG,
         }}
       >
         <TouchableOpacity
           onPress={onClose}
           style={{
             padding: 16,
-            backgroundColor: '#081524',
+            backgroundColor: COLORS.HEADER_BG,
           }}
         >
           <Text
             style={{
-              color: '#FFFFFF',
+              color: COLORS.HEADER_TEXT,
               fontWeight: '800',
             }}
           >
@@ -255,7 +264,10 @@ export default function RazorpayCheckoutWebView({
 
             onEvent?.('load_error');
           }}
-          style={{ flex: 1 }}
+          style={{
+            flex: 1,
+            backgroundColor: COLORS.BG,
+          }}
         />
       </View>
     </Modal>

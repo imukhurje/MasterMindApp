@@ -15,7 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminEditExamPaper.styles';
+import styles, { COLORS } from './AdminEditExamPaper.styles';
 
 function normalizeTeacher(item) {
   return {
@@ -88,7 +88,10 @@ function SelectModal({
 
           {loading ? (
             <View style={styles.modalState}>
-              <ActivityIndicator size="large" />
+              <ActivityIndicator
+                size="large"
+                color={COLORS.REFRESH_INDICATOR}
+              />
               <Text style={styles.modalStateText}>Loading options...</Text>
             </View>
           ) : options.length === 0 ? (
@@ -971,7 +974,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
         <Text style={styles.loadingText}>Loading exam...</Text>
       </View>
     );
@@ -1041,7 +1044,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
             {selectedCourseLabel}
           </Text>
           {resourcesLoading ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
             <Text style={styles.selectArrow}>⌄</Text>
           )}
@@ -1066,7 +1069,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
             {selectedClassLabel}
           </Text>
           {resourcesLoading ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color={COLORS.TEXT} />
           ) : (
             <Text style={styles.selectArrow}>⌄</Text>
           )}
@@ -1196,7 +1199,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
                     updateAdditionalItem(item.id, 'label', value)
                   }
                   placeholder="e.g., Practical / Project / Overall Performance"
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor={COLORS.PLACEHOLDER}
                   editable={!saving}
                   style={styles.requirementNameInput}
                 />
@@ -1255,7 +1258,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save</Text>
             )}
@@ -1333,7 +1336,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
               value={templateName}
               onChangeText={setTemplateName}
               placeholder="e.g., Midterm Pattern"
-              placeholderTextColor="#64748B"
+              placeholderTextColor={COLORS.PLACEHOLDER}
               editable={!savingTemplate}
               autoFocus
               style={styles.templateNameInput}
@@ -1362,7 +1365,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
                 ]}
               >
                 {savingTemplate ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.saveButtonText}>Save</Text>
                 )}
@@ -1465,7 +1468,7 @@ export default function AdminEditExamPaper({ route, navigation }) {
                 ]}
               >
                 {applyingTemplate ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <Text style={styles.saveButtonText}>Apply</Text>
                 )}

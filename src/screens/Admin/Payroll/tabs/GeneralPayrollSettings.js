@@ -6,7 +6,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import DatePickerModal from '../modals/DatePickerModal';
 
-import styles from './GeneralPayrollSettings.styles';
+import styles, { COLORS } from './GeneralPayrollSettings.styles';
 
 const SALARY_FREQUENCIES = [
   {
@@ -69,7 +69,11 @@ function SelectionModal({
             <Text style={styles.modalTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.closeButton}>
-              <MaterialCommunityIcons name="close" size={22} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={22}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -108,7 +112,7 @@ function SelectionModal({
                     <MaterialCommunityIcons
                       name="check"
                       size={20}
-                      color="#60A5FA"
+                      color={COLORS.BORDER_SELECTED}
                     />
                   )}
                 </Pressable>
@@ -285,7 +289,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="chevron-down"
               size={21}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
           </Pressable>
 
@@ -302,7 +306,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="calendar-month-outline"
               size={20}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
           </Pressable>
 
@@ -318,7 +322,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="content-save-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.BUTTON_TEXT}
             />
 
             <Text style={styles.saveButtonText}>
@@ -350,7 +354,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="chevron-down"
               size={21}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
           </Pressable>
 
@@ -367,7 +371,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="chevron-down"
               size={21}
-              color="#DCE7F5"
+              color={COLORS.MGMT_TEXT_SECONDARY}
             />
           </Pressable>
 
@@ -398,7 +402,7 @@ export default function GeneralPayrollSettings({
             <MaterialCommunityIcons
               name="content-save-outline"
               size={18}
-              color="#FFFFFF"
+              color={COLORS.BUTTON_TEXT}
             />
 
             <Text style={styles.saveButtonText}>

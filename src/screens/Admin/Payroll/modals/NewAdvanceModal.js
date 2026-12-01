@@ -14,7 +14,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import DatePickerModal from '../../Accounts/modals/DatePickerModal';
 
-import styles from './NewAdvanceModal.styles';
+import styles, { COLORS } from './NewAdvanceModal.styles';
 
 function getTodayIso() {
   const now = new Date();
@@ -88,7 +88,11 @@ function SelectionModal({
             <Text style={styles.selectionTitle}>{title}</Text>
 
             <Pressable onPress={onClose} style={styles.smallCloseButton}>
-              <MaterialCommunityIcons name="close" size={20} color="#FFFFFF" />
+              <MaterialCommunityIcons
+                name="close"
+                size={20}
+                color={COLORS.BUTTON_TEXT}
+              />
             </Pressable>
           </View>
 
@@ -124,7 +128,7 @@ function SelectionModal({
                     <MaterialCommunityIcons
                       name="check"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
                   )}
                 </Pressable>
@@ -316,7 +320,7 @@ export default function NewAdvanceModal({
                   <MaterialCommunityIcons
                     name="close"
                     size={23}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 </Pressable>
               </View>
@@ -328,7 +332,7 @@ export default function NewAdvanceModal({
                 onChangeText={setAmount}
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.input}
               />
 
@@ -345,7 +349,7 @@ export default function NewAdvanceModal({
                 <MaterialCommunityIcons
                   name="calendar-month-outline"
                   size={20}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -366,7 +370,7 @@ export default function NewAdvanceModal({
                 <MaterialCommunityIcons
                   name="chevron-down"
                   size={20}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -376,7 +380,7 @@ export default function NewAdvanceModal({
                 value={reference}
                 onChangeText={setReference}
                 placeholder="Advance reference"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 autoCapitalize="characters"
                 style={styles.input}
               />
@@ -394,7 +398,7 @@ export default function NewAdvanceModal({
                 <MaterialCommunityIcons
                   name="chevron-down"
                   size={20}
-                  color="#DCE7F5"
+                  color={COLORS.MGMT_TEXT_SECONDARY}
                 />
               </Pressable>
 
@@ -407,7 +411,7 @@ export default function NewAdvanceModal({
                       value={repaymentStartPeriod}
                       onChangeText={setRepaymentStartPeriod}
                       placeholder="YYYY-MM"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.input}
                     />
                   </View>
@@ -420,7 +424,7 @@ export default function NewAdvanceModal({
                       onChangeText={setRepaymentFixedAmount}
                       keyboardType="decimal-pad"
                       placeholder="0.00"
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.input}
                     />
                   </View>
@@ -433,7 +437,7 @@ export default function NewAdvanceModal({
                 value={details}
                 onChangeText={setDetails}
                 placeholder="Optional details"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 multiline
                 textAlignVertical="top"
                 style={styles.detailsInput}
@@ -451,12 +455,12 @@ export default function NewAdvanceModal({
                 ]}
               >
                 {submitting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <MaterialCommunityIcons
                     name="cash-plus"
                     size={19}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
                 )}
 

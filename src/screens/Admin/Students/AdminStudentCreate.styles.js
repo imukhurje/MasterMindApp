@@ -1,282 +1,151 @@
-// src/screens/Admin/Student/AdminStudentCreate.styles.js
-
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
 
-const BG = '#081524';
-const CARD = '#102844';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+export { COLORS };
+
+const {
+  ADMISSION_BG: BG,
+  ADMISSION_SURFACE: CARD,
+  CARD_DARK,
+  PROFILE_TEXT: TEXT,
+  TEXT_LIGHT: MUTED,
+  BORDER_ACCENT: BORDER,
+} = COLORS;
 
 export default StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: BG,
-  },
-
+  screen: { flex: 1, backgroundColor: BG },
   centeredScreen: {
     flex: 1,
     backgroundColor: BG,
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  loadingText: {
-    color: MUTED,
-    fontSize: 13,
-    marginTop: 10,
-  },
-
-  content: {
-    paddingHorizontal: 14,
-    paddingTop: 14,
-  },
-
-  pageTitle: {
-    color: TEXT,
-    fontSize: 19,
-    fontWeight: '900',
-    marginBottom: 16,
-  },
-
-  field: {
-    flex: 1,
-    marginBottom: 14,
-  },
-
+  loadingText: { color: MUTED, fontSize: 13, marginTop: 10 },
+  content: { paddingHorizontal: 14, paddingTop: 14 },
+  pageTitle: { color: TEXT, fontSize: 19, fontWeight: '900', marginBottom: 16 },
+  field: { flex: 1, marginBottom: 14 },
   label: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 12,
     fontWeight: '700',
     marginBottom: 7,
   },
-
-  required: {
-    color: '#EF4444',
-  },
-
+  required: { color: COLORS.DANGER },
   input: {
     minHeight: 50,
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 11,
-
     color: TEXT,
     fontSize: 14,
-
     paddingHorizontal: 13,
     paddingVertical: 10,
   },
-
-  placeholderText: {
-    color: '#70839F',
-  },
-
-  twoColumnRow: {
-    flexDirection: 'row',
-    gap: 10,
-  },
-
-  halfField: {
-    flex: 1,
-    minWidth: 0,
-  },
-
+  placeholderText: { color: COLORS.STUDENT_PLACEHOLDER },
+  twoColumnRow: { flexDirection: 'row', gap: 10 },
+  halfField: { flex: 1, minWidth: 0 },
   dateButton: {
     minHeight: 50,
-
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 11,
-
     paddingHorizontal: 13,
   },
-
-  dateText: {
-    color: TEXT,
-    fontSize: 14,
-  },
-
+  dateText: { color: TEXT, fontSize: 14 },
   fileButton: {
     minHeight: 50,
-
     flexDirection: 'row',
     alignItems: 'center',
-
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 11,
-
     paddingHorizontal: 11,
   },
-
-  fileButtonText: {
-    flex: 1,
-
-    color: TEXT,
-    fontSize: 12,
-
-    marginHorizontal: 8,
-  },
-
-  photoPreview: {
-    width: 32,
-    height: 32,
-    borderRadius: 7,
-  },
-
+  fileButtonText: { flex: 1, color: TEXT, fontSize: 12, marginHorizontal: 8 },
+  photoPreview: { width: 32, height: 32, borderRadius: 7 },
   dropdown: {
     minHeight: 50,
-
     backgroundColor: CARD,
-
     borderWidth: 1,
     borderColor: BORDER,
-
     borderRadius: 11,
-
     paddingHorizontal: 12,
   },
-
   dropdownContainer: {
-    backgroundColor: '#0B1C32',
-
+    backgroundColor: COLORS.CARD_DARK,
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     overflow: 'hidden',
   },
-
-  dropdownSelectedText: {
-    color: TEXT,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-
-  dropdownPlaceholder: {
-    color: '#70839F',
-    fontSize: 14,
-  },
-
-  dropdownItemText: {
-    color: TEXT,
-    fontSize: 14,
-  },
-
+  dropdownSelectedText: { color: TEXT, fontSize: 14, fontWeight: '600' },
+  dropdownPlaceholder: { color: COLORS.STUDENT_PLACEHOLDER, fontSize: 14 },
+  dropdownItemText: { color: TEXT, fontSize: 14 },
   documentsCard: {
-    backgroundColor: '#0D2038',
-
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
     borderWidth: 1,
-    borderColor: '#254C72',
-
+    borderColor: COLORS.STUDENT_DOCUMENT_BORDER,
     borderRadius: 14,
-
     padding: 13,
-
     marginTop: 2,
   },
-
-  documentsTitle: {
-    color: TEXT,
-    fontSize: 16,
-    fontWeight: '900',
-  },
-
+  documentsTitle: { color: TEXT, fontSize: 16, fontWeight: '900' },
   documentsEmptyText: {
-    color: '#BFDBFE',
+    color: COLORS.DOCUMENT_LINK,
     fontSize: 12,
     lineHeight: 17,
-
     marginTop: 10,
   },
-
   documentsSubtitle: {
     color: TEXT,
     fontSize: 13,
     fontWeight: '900',
-
     marginTop: 17,
     marginBottom: 10,
   },
-
   documentHelp: {
-    color: '#93C5FD',
+    color: COLORS.TEXT_ACCENT,
     fontSize: 11,
     lineHeight: 16,
-
     marginTop: 3,
   },
-
   actions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-
     marginTop: 14,
     marginBottom: 8,
   },
-
   cancelButton: {
     minHeight: 46,
-
     alignItems: 'center',
     justifyContent: 'center',
-
     borderWidth: 1,
-    borderColor: '#4E92C7',
-
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
     borderRadius: 10,
-
     paddingHorizontal: 18,
-
     marginRight: 8,
   },
-
-  cancelButtonText: {
-    color: TEXT,
-    fontSize: 13,
-    fontWeight: '900',
-  },
-
+  cancelButtonText: { color: TEXT, fontSize: 13, fontWeight: '900' },
   createButton: {
     minWidth: 82,
     minHeight: 46,
-
     alignItems: 'center',
     justifyContent: 'center',
-
-    backgroundColor: '#3B82F6',
-
+    backgroundColor: COLORS.ACTION,
     borderRadius: 10,
-
     paddingHorizontal: 18,
   },
-
   createButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '900',
   },
-
-  controlPressed: {
-    opacity: 0.72,
-  },
-
-  controlDisabled: {
-    opacity: 0.45,
-  },
+  controlPressed: { opacity: 0.72 },
+  controlDisabled: { opacity: 0.45 },
 });

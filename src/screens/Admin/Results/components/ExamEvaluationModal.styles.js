@@ -1,25 +1,20 @@
 import { StyleSheet } from 'react-native';
-
+import { COLORS as THEME_COLORS } from '../../../../theme/colors';
 export const COLORS = {
-  OVERLAY: 'rgba(2, 8, 23, 0.88)',
-
-  CARD: '#0F1E34',
-  PANEL: '#10233D',
-  PANEL_DARK: '#08172B',
-
-  TEXT: '#FFFFFF',
-  MUTED: '#AAB7CB',
-  MUTED_DARK: '#64748B',
-
-  BORDER: '#316D99',
-
-  BLUE: '#3478F6',
-  GREEN: '#43D19E',
-  RED: '#E64750',
-
-  INPUT: '#08182D',
-
-  ERROR: '#FFB4BA',
+  ...THEME_COLORS,
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.RESULT_MUTED,
+  BLUE: THEME_COLORS.RESULT_ACTION,
+  ERROR: THEME_COLORS.RESULT_ERROR,
+  OVERLAY: THEME_COLORS.ACCESS_OVERLAY,
+  CARD: THEME_COLORS.EVAL_MODAL_CARD,
+  PANEL: THEME_COLORS.EVAL_PANEL,
+  PANEL_DARK: THEME_COLORS.EVAL_PANEL_DARK,
+  MUTED_DARK: THEME_COLORS.PLACEHOLDER,
+  BORDER: THEME_COLORS.EVAL_BORDER,
+  GREEN: THEME_COLORS.EVAL_GREEN,
+  RED: THEME_COLORS.EVAL_RED,
+  INPUT: THEME_COLORS.EVAL_INPUT,
 };
 
 export const styles = StyleSheet.create({
@@ -195,7 +190,7 @@ export const styles = StyleSheet.create({
   },
 
   tick: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
 
@@ -227,7 +222,7 @@ export const styles = StyleSheet.create({
   },
 
   closeText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 25,
     lineHeight: 27,
@@ -282,7 +277,7 @@ export const styles = StyleSheet.create({
   },
 
   retryText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 11,
 
@@ -376,7 +371,7 @@ export const styles = StyleSheet.create({
   submissionSummary: {
     minHeight: 26,
 
-    backgroundColor: '#102B40',
+    backgroundColor: COLORS.EVAL_SUMMARY_BG,
 
     borderRadius: 13,
 
@@ -387,7 +382,7 @@ export const styles = StyleSheet.create({
   },
 
   submissionSummaryText: {
-    color: '#71D8FF',
+    color: COLORS.EVAL_SUMMARY_TEXT,
 
     fontSize: 8,
 
@@ -461,11 +456,11 @@ export const styles = StyleSheet.create({
   },
 
   studentRowSelected: {
-    backgroundColor: '#123147',
+    backgroundColor: COLORS.EVAL_SELECTED_BG,
 
     borderWidth: 1,
 
-    borderColor: '#63D4FF',
+    borderColor: COLORS.EVAL_SELECTED_BORDER,
   },
 
   studentRowPressed: {
@@ -478,7 +473,7 @@ export const styles = StyleSheet.create({
 
     borderRadius: 17,
 
-    backgroundColor: '#173752',
+    backgroundColor: COLORS.EVAL_AVATAR_BG,
 
     alignItems: 'center',
     justifyContent: 'center',
@@ -534,11 +529,11 @@ export const styles = StyleSheet.create({
   },
 
   submittedBadge: {
-    backgroundColor: 'rgba(66, 211, 170, 0.12)',
+    backgroundColor: COLORS.EVAL_SUBMITTED_BG,
   },
 
   notSubmittedBadge: {
-    backgroundColor: 'rgba(148, 163, 184, 0.08)',
+    backgroundColor: COLORS.EVAL_NOT_SUBMITTED_BG,
   },
 
   statusBadgeText: {
@@ -548,7 +543,7 @@ export const styles = StyleSheet.create({
   },
 
   submittedBadgeText: {
-    color: '#68E0B3',
+    color: COLORS.EVAL_SUBMITTED_TEXT,
   },
 
   notSubmittedBadgeText: {
@@ -590,7 +585,7 @@ export const styles = StyleSheet.create({
     minWidth: 0,
     minHeight: 0,
 
-    backgroundColor: '#0D2238',
+    backgroundColor: COLORS.EVAL_CONTENT_BG,
 
     borderRadius: 16,
 
@@ -695,11 +690,11 @@ export const styles = StyleSheet.create({
   extraItemRow: {
     minHeight: 50,
 
-    backgroundColor: '#07162A',
+    backgroundColor: COLORS.EVAL_EXTRA_BG,
 
     borderWidth: 1,
 
-    borderColor: '#2E6794',
+    borderColor: COLORS.EVAL_EXTRA_BORDER,
 
     borderRadius: 10,
 
@@ -738,7 +733,7 @@ export const styles = StyleSheet.create({
   },
 
   extraFullMarksText: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
 
@@ -750,11 +745,11 @@ export const styles = StyleSheet.create({
 
     height: 38,
 
-    backgroundColor: '#0B1D34',
+    backgroundColor: COLORS.EVAL_EXTRA_INPUT,
 
     borderWidth: 1,
 
-    borderColor: '#3975A4',
+    borderColor: COLORS.EVAL_EXTRA_INPUT_BORDER,
 
     borderRadius: 9,
 
@@ -796,11 +791,11 @@ export const styles = StyleSheet.create({
 
     height: 38,
 
-    backgroundColor: '#10233D',
+    backgroundColor: COLORS.EVAL_PANEL,
 
     borderWidth: 1,
 
-    borderColor: '#4C8AB7',
+    borderColor: COLORS.EVAL_CLOSE_BORDER,
 
     borderRadius: 9,
 
@@ -836,7 +831,7 @@ export const styles = StyleSheet.create({
   },
 
   extraSaveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 10,
 
@@ -936,7 +931,7 @@ export const styles = StyleSheet.create({
 
     alignItems: 'center',
 
-    backgroundColor: '#1B4266',
+    backgroundColor: COLORS.EVAL_TABLE_HEADER,
 
     paddingHorizontal: 8,
   },
@@ -968,7 +963,7 @@ export const styles = StyleSheet.create({
 
     borderBottomWidth: StyleSheet.hairlineWidth,
 
-    borderBottomColor: '#294866',
+    borderBottomColor: COLORS.EVAL_TABLE_DIVIDER,
   },
 
   responsiveRollColumn: {
@@ -1060,7 +1055,7 @@ export const styles = StyleSheet.create({
   },
 
   responsiveSaveButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 9,
 
@@ -1196,7 +1191,7 @@ export const styles = StyleSheet.create({
   },
 
   offlineCompactSaveText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 9,
 
@@ -1204,7 +1199,7 @@ export const styles = StyleSheet.create({
   },
 
   evaluationCompleteNotice: {
-    backgroundColor: 'rgba(52, 120, 246, 0.08)',
+    backgroundColor: COLORS.EVAL_NOTICE_BG,
 
     borderRadius: 9,
 

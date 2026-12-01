@@ -17,15 +17,8 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 import { CLASSROOM_API, createClassroom } from './classroomApi';
-import styles from './AdminClassroomCreate.styles';
+import styles, { COLORS } from './AdminClassroomCreate.styles';
 import { Calendar } from 'react-native-calendars';
-
-const COLORS = {
-  text: '#F8FAFC',
-  muted: '#AFC0D8',
-  border: '#3B7197',
-  primary: '#2563EB',
-};
 
 function SelectionField({ label, value, placeholder, onPress, disabled }) {
   return (
@@ -51,7 +44,7 @@ function SelectionField({ label, value, placeholder, onPress, disabled }) {
         <MaterialCommunityIcons
           name="chevron-down"
           size={21}
-          color={COLORS.text}
+          color={COLORS.PROFILE_TEXT}
         />
       </Pressable>
     </View>
@@ -467,7 +460,7 @@ export default function AdminClassroomCreate() {
             editable={!saving}
             style={styles.input}
             placeholder="e.g., Algebra Doubt Clearing"
-            placeholderTextColor="#8291A9"
+            placeholderTextColor={COLORS.CLASSROOM_PLACEHOLDER}
           />
         </View>
 
@@ -504,7 +497,7 @@ export default function AdminClassroomCreate() {
             <MaterialCommunityIcons
               name="calendar-clock"
               size={21}
-              color="#AFC0D8"
+              color={COLORS.TEXT_LIGHT}
             />
           </Pressable>
         </View>
@@ -533,7 +526,7 @@ export default function AdminClassroomCreate() {
             <MaterialCommunityIcons
               name="calendar-clock"
               size={21}
-              color="#AFC0D8"
+              color={COLORS.TEXT_LIGHT}
             />
           </Pressable>
         </View>
@@ -547,7 +540,7 @@ export default function AdminClassroomCreate() {
             <MaterialCommunityIcons
               name="chevron-down"
               size={20}
-              color="#AFC0D8"
+              color={COLORS.TEXT_LIGHT}
             />
           </View>
         </View>
@@ -577,7 +570,7 @@ export default function AdminClassroomCreate() {
               ]}
             >
               {connectingGoogle ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color={COLORS.PROFILE_TEXT} />
               ) : (
                 <Text style={styles.connectButtonText}>Connect new</Text>
               )}
@@ -597,7 +590,7 @@ export default function AdminClassroomCreate() {
             textAlignVertical="top"
             style={[styles.input, styles.textArea]}
             placeholder="Optional description"
-            placeholderTextColor="#8291A9"
+            placeholderTextColor={COLORS.CLASSROOM_PLACEHOLDER}
           />
         </View>
 
@@ -620,7 +613,7 @@ export default function AdminClassroomCreate() {
             ]}
           >
             {saving ? (
-              <ActivityIndicator color="#FFFFFF" />
+              <ActivityIndicator color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.createText}>Create</Text>
             )}
@@ -651,7 +644,7 @@ export default function AdminClassroomCreate() {
                 <MaterialCommunityIcons
                   name="close"
                   size={22}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -685,7 +678,7 @@ export default function AdminClassroomCreate() {
                   <MaterialCommunityIcons
                     name="chevron-right"
                     size={20}
-                    color="#93C5FD"
+                    color={COLORS.TEXT_ACCENT}
                   />
                 </Pressable>
               )}
@@ -716,7 +709,7 @@ export default function AdminClassroomCreate() {
                 <MaterialCommunityIcons
                   name="close"
                   size={21}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -732,22 +725,22 @@ export default function AdminClassroomCreate() {
                   ? {
                       [selectedDate]: {
                         selected: true,
-                        selectedColor: '#2563EB',
+                        selectedColor: COLORS.PROFILE_ACTION,
                       },
                     }
                   : {}
               }
               enableSwipeMonths
               theme={{
-                calendarBackground: '#101D35',
-                monthTextColor: '#FFFFFF',
-                dayTextColor: '#E2EAF5',
-                textDisabledColor: '#64748B',
-                todayTextColor: '#60A5FA',
-                selectedDayBackgroundColor: '#2563EB',
-                selectedDayTextColor: '#FFFFFF',
-                arrowColor: '#60A5FA',
-                textSectionTitleColor: '#AFC0D8',
+                calendarBackground: COLORS.EXAM_WIZARD_HEADER,
+                monthTextColor: COLORS.TEXT,
+                dayTextColor: COLORS.CLASSROOM_FIELD_LABEL,
+                textDisabledColor: COLORS.CHECKBOX_BORDER,
+                todayTextColor: COLORS.BORDER_SELECTED,
+                selectedDayBackgroundColor: COLORS.PROFILE_ACTION,
+                selectedDayTextColor: COLORS.BUTTON_TEXT,
+                arrowColor: COLORS.BORDER_SELECTED,
+                textSectionTitleColor: COLORS.TEXT_LIGHT,
               }}
               style={styles.calendar}
             />
@@ -789,7 +782,7 @@ export default function AdminClassroomCreate() {
                     <MaterialCommunityIcons
                       name="close"
                       size={18}
-                      color="#FFFFFF"
+                      color={COLORS.TEXT}
                     />
                   </Pressable>
                 </View>
@@ -825,7 +818,14 @@ export default function AdminClassroomCreate() {
                           isSelected && styles.timeOptionSelected,
                         ]}
                       >
-                        <Text style={styles.timeOptionText}>{item}</Text>
+                        <Text
+                          style={[
+                            styles.timeOptionText,
+                            isSelected && styles.timeOptionTextSelected,
+                          ]}
+                        >
+                          {item}
+                        </Text>
                       </Pressable>
                     );
                   }}

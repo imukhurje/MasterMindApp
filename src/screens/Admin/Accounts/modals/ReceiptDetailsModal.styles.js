@@ -1,5 +1,9 @@
 import { StyleSheet } from 'react-native';
 
+import { COLORS } from '../../../../theme/colors';
+
+export { COLORS };
+
 export default StyleSheet.create({
   backdrop: {
     flex: 1,
@@ -7,7 +11,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.78)',
+    backgroundColor: COLORS.ACCOUNTS_GROUP_OVERLAY,
 
     paddingHorizontal: 14,
     paddingVertical: 40,
@@ -17,15 +21,16 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '74%',
 
-    backgroundColor: '#102742',
+    backgroundColor: COLORS.MGMT_CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 16,
 
     overflow: 'hidden',
   },
+
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
@@ -34,7 +39,7 @@ export default StyleSheet.create({
     padding: 15,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#376D99',
+    borderBottomColor: COLORS.MGMT_BORDER,
   },
 
   headerText: {
@@ -43,14 +48,14 @@ export default StyleSheet.create({
   },
 
   title: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 17,
     fontWeight: '900',
   },
 
   subtitle: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     lineHeight: 17,
@@ -65,7 +70,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
@@ -84,10 +89,10 @@ export default StyleSheet.create({
   },
 
   detailBox: {
-    backgroundColor: '#0B1A2E',
+    backgroundColor: COLORS.MGMT_CARD_DARK,
 
     borderWidth: 1,
-    borderColor: '#294B69',
+    borderColor: COLORS.MGMT_BORDER_SOFT,
 
     borderRadius: 12,
 
@@ -96,13 +101,13 @@ export default StyleSheet.create({
   },
 
   label: {
-    color: '#A8B6C9',
+    color: COLORS.MGMT_MUTED,
 
     fontSize: 10,
   },
 
   value: {
-    color: '#F1F5F9',
+    color: COLORS.MGMT_TEXT,
 
     fontSize: 13,
     lineHeight: 19,

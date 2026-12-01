@@ -1,3 +1,4 @@
+import { COLORS } from '../../theme/colors';
 // src/screens/Marksheet.js
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -12,11 +13,11 @@ import {
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { api, absoluteUrl } from './../../api/client';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#FFFFFF';
-const MUTED = '#94A3B8';
-const BORDER = '#1F2937';
+const BG = COLORS.BG;
+const CARD = COLORS.CARD;
+const TEXT = COLORS.TEXT;
+const MUTED = COLORS.MUTED;
+const BORDER = COLORS.BORDER_SOFT;
 
 function toNum(v) {
   const n =
@@ -153,7 +154,7 @@ export default function Marksheet() {
           alignItems: 'center',
         }}
       >
-        <ActivityIndicator />
+        <ActivityIndicator color={COLORS.REFRESH_INDICATOR} />
       </View>
     );
   }
@@ -177,12 +178,12 @@ export default function Marksheet() {
             paddingHorizontal: 12,
             paddingVertical: 8,
             borderRadius: 10,
-            backgroundColor: pressed ? '#1f2937' : '#334155',
+            backgroundColor: pressed ? COLORS.BORDER_SOFT : COLORS.BORDER,
             borderWidth: 1,
-            borderColor: '#1F2937',
+            borderColor: COLORS.BORDER_SOFT,
           })}
         >
-          <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 12 }}>
+          <Text style={{ color: COLORS.TEXT, fontWeight: '800', fontSize: 12 }}>
             Refresh
           </Text>
         </Pressable>
@@ -308,7 +309,7 @@ export default function Marksheet() {
           <View
             style={{
               flexDirection: 'row',
-              backgroundColor: '#0b1220',
+              backgroundColor: COLORS.CARD,
               borderBottomWidth: 1,
               borderBottomColor: BORDER,
             }}

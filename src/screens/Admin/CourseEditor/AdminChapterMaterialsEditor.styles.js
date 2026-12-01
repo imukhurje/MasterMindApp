@@ -1,15 +1,25 @@
+// src/screens/Admin/CourseEditor/AdminChapterMaterialsEditor.styles.js
+
 import { StyleSheet } from 'react-native';
 
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
+
+// Map common theme colors to existing screen colors
 export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#142B49',
-  CARD_DARK: '#08152A',
-  PANEL: '#0D1C34',
-  TEXT: '#FFFFFF',
-  MUTED: '#9FB0C9',
-  BORDER: '#3B7197',
-  BORDER_BRIGHT: '#8BDCF8',
-  BLUE: '#3177ED',
+  ...THEME_COLORS,
+
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_LIGHT,
+  CARD_DARK: THEME_COLORS.MATERIAL_CARD_DARK,
+  PANEL: THEME_COLORS.MATERIAL_PANEL,
+
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.MATERIAL_MUTED,
+
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  BORDER_BRIGHT: THEME_COLORS.MATERIAL_BORDER_BRIGHT,
+
+  BLUE: THEME_COLORS.MATERIAL_ACTION,
 };
 
 export const styles = StyleSheet.create({
@@ -199,7 +209,7 @@ export const styles = StyleSheet.create({
 
   dropArea: {
     minHeight: 170,
-    backgroundColor: '#16314A',
+    backgroundColor: COLORS.MATERIAL_DROP_BG,
     borderWidth: 2,
     borderStyle: 'dashed',
     borderColor: COLORS.BORDER_BRIGHT,
@@ -241,7 +251,7 @@ export const styles = StyleSheet.create({
   },
 
   chooseFileButtonText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 13,
     fontWeight: '800',
   },
@@ -287,7 +297,7 @@ export const styles = StyleSheet.create({
   },
 
   itemsCountText: {
-    color: COLORS.TEXT,
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
     fontWeight: '800',
   },
@@ -352,6 +362,7 @@ export const styles = StyleSheet.create({
   buttonPressed: {
     opacity: 0.75,
   },
+
   dropAreaDisabled: {
     opacity: 0.55,
   },

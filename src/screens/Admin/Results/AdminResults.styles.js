@@ -1,50 +1,23 @@
 import { StyleSheet } from 'react-native';
-
+import { COLORS as THEME_COLORS } from '../../../theme/colors';
 export const COLORS = {
-  BACKGROUND: '#071426',
-
-  CARD: '#112744',
-
-  CARD_DARK: '#0B1C32',
-
-  TEXT: '#FFFFFF',
-
-  MUTED: '#AAB7CB',
-
-  BLUE: '#3478F6',
-
-  ACTIVE: '#63B6D2',
-
-  GREEN: '#4FD1B5',
-
-  BORDER: '#3473A0',
-
-  ERROR: '#FFB4BA',
-
-  ERROR_BG: 'rgba(230, 71, 80, 0.10)',
+  ...THEME_COLORS,
+  BACKGROUND: THEME_COLORS.RESULT_BG,
+  CARD: THEME_COLORS.RESULT_CARD,
+  CARD_DARK: THEME_COLORS.CARD_DARK,
+  TEXT: THEME_COLORS.TEXT,
+  MUTED: THEME_COLORS.RESULT_MUTED,
+  BLUE: THEME_COLORS.RESULT_ACTION,
+  ACTIVE: THEME_COLORS.RESULT_ACTIVE,
+  GREEN: THEME_COLORS.RESULT_GREEN,
+  BORDER: THEME_COLORS.RESULT_BORDER,
+  ERROR: THEME_COLORS.RESULT_ERROR,
+  ERROR_BG: THEME_COLORS.RESULT_ERROR_BG,
 };
-
 export const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-
-    backgroundColor: COLORS.BACKGROUND,
-  },
-
-  scrollView: {
-    flex: 1,
-  },
-
-  scrollContent: {
-    paddingHorizontal: 12,
-    paddingTop: 12,
-    paddingBottom: 35,
-  },
-
-  /*
-   * Header / Tabs
-   */
-
+  safeArea: { flex: 1, backgroundColor: COLORS.BACKGROUND },
+  scrollView: { flex: 1 },
+  scrollContent: { paddingHorizontal: 12, paddingTop: 12, paddingBottom: 35 },
   topRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -52,14 +25,12 @@ export const styles = StyleSheet.create({
     gap: 8,
     marginBottom: 12,
   },
-
   tabsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     flexShrink: 1,
     gap: 7,
   },
-
   tabButton: {
     minHeight: 38,
     backgroundColor: COLORS.BLUE,
@@ -70,53 +41,24 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 5,
   },
-
   tabButtonActive: {
     backgroundColor: COLORS.ACTIVE,
     borderWidth: 1,
-    borderColor: '#A8EDFF',
+    borderColor: COLORS.RESULT_ACTIVE_BORDER,
   },
-
-  tabButtonText: {
-    color: COLORS.TEXT,
-
-    fontSize: 12,
-
-    fontWeight: '900',
-  },
-
-  tabButtonTextActive: {
-    color: COLORS.TEXT,
-  },
-
+  tabButtonText: { color: COLORS.BUTTON_TEXT, fontSize: 12, fontWeight: '900' },
+  tabButtonTextActive: { color: COLORS.RESULT_ACTIVE_TEXT },
   tabCountBadge: {
     minWidth: 20,
-
     height: 20,
-
     borderRadius: 10,
-
-    backgroundColor: 'rgba(0,0,0,0.18)',
-
+    backgroundColor: COLORS.RESULT_COUNT_BG,
     alignItems: 'center',
-
     justifyContent: 'center',
-
     paddingHorizontal: 5,
   },
-
-  tabCountBadgeActive: {
-    backgroundColor: 'rgba(255,255,255,0.22)',
-  },
-
-  tabCountText: {
-    color: COLORS.TEXT,
-
-    fontSize: 9,
-
-    fontWeight: '900',
-  },
-
+  tabCountBadgeActive: { backgroundColor: COLORS.RESULT_COUNT_ACTIVE_BG },
+  tabCountText: { color: COLORS.BUTTON_TEXT, fontSize: 9, fontWeight: '900' },
   refreshButton: {
     minHeight: 38,
     backgroundColor: COLORS.CARD_DARK,
@@ -125,23 +67,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  cardsContainer: {
-    gap: 10,
-  },
-
-  refreshButtonText: {
-    color: COLORS.TEXT,
-
-    fontSize: 11,
-
-    fontWeight: '800',
-  },
-
-  /*
-   * Cards
-   */
-
+  cardsContainer: { gap: 10 },
+  refreshButtonText: { color: COLORS.TEXT, fontSize: 11, fontWeight: '800' },
   resultCard: {
     backgroundColor: COLORS.CARD,
     borderWidth: 1,
@@ -149,32 +76,20 @@ export const styles = StyleSheet.create({
     borderRadius: 14,
     padding: 12,
   },
-
   resultTitle: {
     color: COLORS.TEXT,
     fontSize: 13,
     fontWeight: '900',
     lineHeight: 19,
   },
-
   cardTopRow: {
     flexDirection: 'row',
-
     alignItems: 'flex-start',
-
     justifyContent: 'space-between',
-
     flexWrap: 'wrap',
-
     gap: 12,
   },
-
-  cardMainInfo: {
-    flex: 1,
-
-    minWidth: 220,
-  },
-
+  cardMainInfo: { flex: 1, minWidth: 220 },
   dateRangeText: {
     color: COLORS.TEXT,
     fontSize: 11,
@@ -182,13 +97,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     marginTop: 10,
   },
-
-  windowText: {
-    color: COLORS.MUTED,
-    fontSize: 10,
-    marginTop: 4,
-  },
-
+  windowText: { color: COLORS.MUTED, fontSize: 10, marginTop: 4 },
   tagsContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -196,7 +105,6 @@ export const styles = StyleSheet.create({
     gap: 6,
     marginTop: 9,
   },
-
   tagBadge: {
     minHeight: 23,
     maxWidth: '100%',
@@ -208,17 +116,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  tagText: {
-    color: COLORS.TEXT,
-    fontSize: 9,
-    fontWeight: '600',
-  },
-
-  /*
-   * Bottom
-   */
-
+  tagText: { color: COLORS.TEXT, fontSize: 9, fontWeight: '600' },
   cardBottomRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -227,9 +125,8 @@ export const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 10,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(52, 115, 160, 0.42)',
+    borderTopColor: COLORS.RESULT_DIVIDER,
   },
-
   cardStatsGroup: {
     flex: 1,
     flexDirection: 'row',
@@ -237,7 +134,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
   },
-
   statBadge: {
     minHeight: 24,
     backgroundColor: COLORS.CARD_DARK,
@@ -248,47 +144,19 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  statText: {
-    color: COLORS.TEXT,
-    fontSize: 9,
-    fontWeight: '600',
-  },
-
-  rightActions: {
-    marginLeft: 'auto',
-
-    alignItems: 'flex-end',
-
-    gap: 8,
-  },
-
+  statText: { color: COLORS.TEXT, fontSize: 9, fontWeight: '600' },
+  rightActions: { marginLeft: 'auto', alignItems: 'flex-end', gap: 8 },
   typeBadge: {
     minHeight: 27,
-
     backgroundColor: COLORS.CARD_DARK,
-
     borderWidth: 1,
-
     borderColor: COLORS.BORDER,
-
     borderRadius: 14,
-
     paddingHorizontal: 10,
-
     alignItems: 'center',
-
     justifyContent: 'center',
   },
-
-  typeText: {
-    color: COLORS.TEXT,
-
-    fontSize: 9,
-
-    fontWeight: '600',
-  },
-
+  typeText: { color: COLORS.TEXT, fontSize: 9, fontWeight: '600' },
   openButton: {
     minWidth: 68,
     minHeight: 38,
@@ -300,149 +168,67 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-
-  openButtonText: {
-    color: COLORS.TEXT,
-    fontSize: 11,
-    fontWeight: '900',
-  },
-
-  cardTypeRow: {
-    alignSelf: 'flex-start',
-    marginTop: 8,
-  },
-
-  cardTypeText: {
-    color: COLORS.MUTED,
-    fontSize: 9,
-    fontWeight: '600',
-  },
-
-  /*
-   * Loading / error / empty
-   */
-
+  openButtonText: { color: COLORS.TEXT, fontSize: 11, fontWeight: '900' },
+  cardTypeRow: { alignSelf: 'flex-start', marginTop: 8 },
+  cardTypeText: { color: COLORS.MUTED, fontSize: 9, fontWeight: '600' },
   stateContainer: {
     flex: 1,
-
     minHeight: 280,
-
     alignItems: 'center',
-
     justifyContent: 'center',
-
     padding: 24,
   },
-
-  stateText: {
-    color: COLORS.MUTED,
-
-    fontSize: 12,
-
-    marginTop: 10,
-  },
-
+  stateText: { color: COLORS.MUTED, fontSize: 12, marginTop: 10 },
   errorTitle: {
     color: COLORS.TEXT,
-
     fontSize: 15,
-
     fontWeight: '900',
-
     textAlign: 'center',
   },
-
   errorDescription: {
     color: COLORS.MUTED,
-
     fontSize: 11,
-
     lineHeight: 17,
-
     textAlign: 'center',
-
     marginTop: 7,
-
     marginBottom: 14,
   },
-
   retryButton: {
     minHeight: 40,
-
     backgroundColor: COLORS.BLUE,
-
     borderRadius: 10,
-
     paddingHorizontal: 15,
-
     alignItems: 'center',
-
     justifyContent: 'center',
   },
-
   retryButtonText: {
-    color: COLORS.TEXT,
-
+    color: COLORS.BUTTON_TEXT,
     fontSize: 12,
-
     fontWeight: '900',
   },
-
   inlineError: {
     backgroundColor: COLORS.ERROR_BG,
-
     borderRadius: 10,
-
     padding: 10,
-
     marginBottom: 12,
   },
-
-  inlineErrorText: {
-    color: COLORS.ERROR,
-
-    fontSize: 10,
-  },
-
+  inlineErrorText: { color: COLORS.ERROR, fontSize: 10 },
   emptyContainer: {
     minHeight: 220,
-
     backgroundColor: COLORS.CARD,
-
     borderRadius: 18,
-
     alignItems: 'center',
-
     justifyContent: 'center',
-
     padding: 24,
   },
-
-  emptyTitle: {
-    color: COLORS.TEXT,
-
-    fontSize: 15,
-
-    fontWeight: '900',
-  },
-
+  emptyTitle: { color: COLORS.TEXT, fontSize: 15, fontWeight: '900' },
   emptyDescription: {
     color: COLORS.MUTED,
-
     fontSize: 11,
-
     lineHeight: 17,
-
     textAlign: 'center',
-
     marginTop: 6,
   },
-
-  buttonPressed: {
-    opacity: 0.72,
-  },
-
-  buttonDisabled: {
-    opacity: 0.42,
-  },
+  buttonPressed: { opacity: 0.72 },
+  buttonDisabled: { opacity: 0.42 },
 });

@@ -1,28 +1,20 @@
-// src/screens/ExamsScreen.styles.js
-
 import { StyleSheet } from 'react-native';
+import { COLORS as THEME_COLORS } from '../../theme/colors';
 
 export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#0B1C32',
-  CARD_LIGHT: '#142B49',
-  TEXT: '#E2E8F0',
-  MUTED: '#94A3B8',
-  BORDER: '#3B7197',
-  PRIMARY: '#2563EB',
+  ...THEME_COLORS,
+  BG: THEME_COLORS.BG,
+  CARD: THEME_COLORS.CARD_DARK,
+  CARD_LIGHT: THEME_COLORS.CARD_LIGHT,
+  TEXT: THEME_COLORS.MGMT_FORM_TEXT,
+  MUTED: THEME_COLORS.MUTED,
+  BORDER: THEME_COLORS.BORDER_ACCENT,
+  PRIMARY: THEME_COLORS.PROFILE_ACTION,
 };
 
 export default StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.BG,
-  },
-
-  listContent: {
-    padding: 16,
-    paddingBottom: 30,
-  },
-
+  container: { flex: 1, backgroundColor: COLORS.BG },
+  listContent: { padding: 16, paddingBottom: 30 },
   center: {
     flex: 1,
     alignItems: 'center',
@@ -30,20 +22,13 @@ export default StyleSheet.create({
     gap: 8,
     backgroundColor: COLORS.BG,
   },
-
-  pageTitle: {
-    color: COLORS.TEXT,
-    fontSize: 18,
-    fontWeight: '900',
-  },
-
+  pageTitle: { color: COLORS.TEXT, fontSize: 18, fontWeight: '900' },
   pageSubtitle: {
     color: COLORS.MUTED,
     fontSize: 12,
     marginTop: 3,
     marginBottom: 14,
   },
-
   searchInput: {
     minHeight: 48,
     borderWidth: 1,
@@ -55,14 +40,12 @@ export default StyleSheet.create({
     fontSize: 13,
     marginBottom: 12,
   },
-
   dateFilterRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     marginBottom: 8,
   },
-
   dateButton: {
     flex: 1,
     minHeight: 48,
@@ -75,29 +58,15 @@ export default StyleSheet.create({
     backgroundColor: COLORS.CARD,
     paddingHorizontal: 10,
   },
-
-  dateLabel: {
-    color: COLORS.MUTED,
-    fontSize: 8,
-    fontWeight: '700',
-  },
-
+  dateLabel: { color: COLORS.MUTED, fontSize: 8, fontWeight: '700' },
   dateValue: {
     color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '700',
     marginTop: 2,
   },
-
-  datePlaceholder: {
-    color: '#64748B',
-  },
-
-  calendarIcon: {
-    fontSize: 15,
-    marginLeft: 6,
-  },
-
+  datePlaceholder: { color: COLORS.PLACEHOLDER },
+  calendarIcon: { fontSize: 15, marginLeft: 6 },
   clearButton: {
     minHeight: 48,
     alignItems: 'center',
@@ -108,26 +77,16 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     backgroundColor: COLORS.CARD_LIGHT,
   },
-
-  clearButtonPressed: {
-    opacity: 0.7,
-  },
-
-  clearButtonText: {
-    color: COLORS.TEXT,
-    fontSize: 10,
-    fontWeight: '800',
-  },
-
+  clearButtonPressed: { opacity: 0.7 },
+  clearButtonText: { color: COLORS.TEXT, fontSize: 10, fontWeight: '800' },
   sectionTitle: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     fontWeight: '900',
     letterSpacing: 0.8,
     marginTop: 16,
     marginBottom: 9,
   },
-
   examCard: {
     borderWidth: 1,
     borderColor: COLORS.BORDER,
@@ -136,35 +95,16 @@ export default StyleSheet.create({
     padding: 14,
     marginBottom: 10,
   },
-
-  examCardPressed: {
-    opacity: 0.82,
-  },
-
-  examTopRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-
-  examTitleArea: {
-    flex: 1,
-    minWidth: 0,
-    paddingRight: 10,
-  },
-
+  examCardPressed: { opacity: 0.82 },
+  examTopRow: { flexDirection: 'row', alignItems: 'flex-start' },
+  examTitleArea: { flex: 1, minWidth: 0, paddingRight: 10 },
   examTitle: {
     color: COLORS.TEXT,
     fontSize: 14,
     fontWeight: '900',
     lineHeight: 19,
   },
-
-  examCourse: {
-    color: COLORS.MUTED,
-    fontSize: 11,
-    marginTop: 6,
-  },
-
+  examCourse: { color: COLORS.MUTED, fontSize: 11, marginTop: 6 },
   badgeRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -172,37 +112,27 @@ export default StyleSheet.create({
     maxWidth: '52%',
     gap: 5,
   },
-
   badge: {
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER,
     borderRadius: 999,
     paddingHorizontal: 7,
     paddingVertical: 3,
-    backgroundColor: 'rgba(37, 99, 235, 0.08)',
+    backgroundColor: COLORS.STUDENT_EXAM_BADGE_BG,
   },
-
   badgeText: {
-    color: '#C8D5E8',
+    color: COLORS.STUDENT_EXAM_BADGE_TEXT,
     fontSize: 8,
     fontWeight: '700',
   },
-
-  pastStatusBadge: {
-    backgroundColor: 'rgba(148,163,184,0.08)',
-  },
-
-  pastStatusText: {
-    color: COLORS.MUTED,
-  },
-
+  pastStatusBadge: { backgroundColor: COLORS.STUDENT_EXAM_PAST_BG },
+  pastStatusText: { color: COLORS.MUTED },
   examMetaRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     marginTop: 10,
   },
-
   examTime: {
     flex: 1,
     color: COLORS.TEXT,
@@ -211,14 +141,12 @@ export default StyleSheet.create({
     lineHeight: 17,
     paddingRight: 10,
   },
-
   examClass: {
     color: COLORS.MUTED,
     fontSize: 10,
     fontWeight: '700',
     textAlign: 'right',
   },
-
   empty: {
     padding: 18,
     borderRadius: 12,
@@ -227,79 +155,56 @@ export default StyleSheet.create({
     backgroundColor: COLORS.CARD,
     marginTop: 18,
   },
-
-  emptyTitle: {
-    color: COLORS.TEXT,
-    fontWeight: '800',
-    marginBottom: 4,
-  },
-
-  muted: {
-    color: COLORS.MUTED,
-  },
-
+  emptyTitle: { color: COLORS.TEXT, fontWeight: '800', marginBottom: 4 },
+  muted: { color: COLORS.MUTED },
   toastErr: {
     marginHorizontal: 16,
     marginTop: 12,
     padding: 10,
     borderRadius: 8,
-    backgroundColor: '#1F2937',
+    backgroundColor: COLORS.BORDER_SOFT,
     borderWidth: 1,
-    borderColor: '#EF4444',
+    borderColor: COLORS.DANGER,
   },
-
-  errorText: {
-    color: COLORS.TEXT,
-  },
-
+  errorText: { color: COLORS.TEXT },
   examCardActive: {
-    backgroundColor: '#103A33',
-    borderColor: '#22C55E',
+    backgroundColor: COLORS.STUDENT_EXAM_ACTIVE_BG,
+    borderColor: COLORS.CTA,
     borderWidth: 1.5,
   },
-
   examCardStartingSoon: {
-    backgroundColor: '#3A3214',
-    borderColor: '#F59E0B',
+    backgroundColor: COLORS.STUDENT_EXAM_SOON_BG,
+    borderColor: COLORS.WARNING,
     borderWidth: 1.5,
   },
-
   liveBadge: {
     alignSelf: 'flex-start',
     flexDirection: 'row',
     alignItems: 'center',
     borderRadius: 999,
-    backgroundColor: 'rgba(34, 197, 94, 0.15)',
+    backgroundColor: COLORS.STUDENT_EXAM_LIVE_BG,
     paddingHorizontal: 7,
     paddingVertical: 3,
     marginBottom: 6,
   },
-
   liveDot: {
     width: 6,
     height: 6,
     borderRadius: 999,
-    backgroundColor: '#22C55E',
+    backgroundColor: COLORS.CTA,
     marginRight: 5,
   },
-
-  liveBadgeText: {
-    color: '#86EFAC',
-    fontSize: 8,
-    fontWeight: '900',
-  },
-
+  liveBadgeText: { color: COLORS.SUCCESS_TEXT, fontSize: 8, fontWeight: '900' },
   startingSoonBadge: {
     alignSelf: 'flex-start',
     borderRadius: 999,
-    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    backgroundColor: COLORS.STUDENT_EXAM_SOON_BADGE,
     paddingHorizontal: 7,
     paddingVertical: 3,
     marginBottom: 6,
   },
-
   startingSoonBadgeText: {
-    color: '#FCD34D',
+    color: COLORS.STUDENT_EXAM_SOON_TEXT,
     fontSize: 8,
     fontWeight: '900',
   },
@@ -311,13 +216,7 @@ export default StyleSheet.create({
     marginTop: 8,
     marginBottom: 5,
   },
-
-  paginationTotal: {
-    color: COLORS.MUTED,
-    fontSize: 11,
-    marginRight: 4,
-  },
-
+  paginationTotal: { color: COLORS.MUTED, fontSize: 11, marginRight: 4 },
   paginationButton: {
     minWidth: 42,
     height: 38,
@@ -328,13 +227,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: COLORS.CARD_LIGHT,
   },
-
-  paginationButtonText: {
-    color: COLORS.TEXT,
-    fontSize: 17,
-    fontWeight: '800',
-  },
-
+  paginationButtonText: { color: COLORS.TEXT, fontSize: 17, fontWeight: '800' },
   paginationPage: {
     color: COLORS.TEXT,
     fontSize: 12,
@@ -346,8 +239,5 @@ export default StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 9,
   },
-
-  paginationDisabled: {
-    opacity: 0.4,
-  },
+  paginationDisabled: { opacity: 0.4 },
 });

@@ -12,7 +12,7 @@ import {
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { loadClassroomInitialData } from './classroomApi';
-import styles from './AdminClassRoom.styles';
+import styles, { COLORS } from './AdminClassRoom.styles';
 
 export default function AdminClassRoom() {
   const navigation = useNavigation();
@@ -23,7 +23,6 @@ export default function AdminClassRoom() {
   const [error, setError] = useState('');
   const [academicYear, setAcademicYear] = useState('');
   const [groupCount, setGroupCount] = useState(0);
-
   const load = useCallback(async (refresh = false) => {
     if (refresh) setRefreshing(true);
     else setLoading(true);
@@ -45,13 +44,11 @@ export default function AdminClassRoom() {
       setRefreshing(false);
     }
   }, []);
-
   useFocusEffect(
     useCallback(() => {
       load();
     }, [load]),
   );
-
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return items;
@@ -65,13 +62,11 @@ export default function AdminClassRoom() {
       ].some(text => text.toLowerCase().includes(term)),
     );
   }, [items, query]);
-
   const openClassroom = item =>
     navigation.navigate('AdminClassroomDetails', {
       classroomId: item.id,
       classroom: item,
     });
-
   const renderItem = ({ item }) => (
     <Pressable
       accessibilityRole="button"
@@ -81,7 +76,11 @@ export default function AdminClassRoom() {
     >
       <View style={styles.cardTop}>
         <View style={styles.classroomIcon}>
-          <Ionicons name="school-outline" size={21} color="#93C5FD" />
+          <Ionicons
+            name="school-outline"
+            size={21}
+            color={COLORS.TEXT_ACCENT}
+          />
         </View>
         <View style={styles.cardTitleWrap}>
           <Text style={styles.cardTitle} numberOfLines={2}>
@@ -93,7 +92,7 @@ export default function AdminClassRoom() {
             </Text>
           )}
         </View>
-        <Ionicons name="chevron-forward" size={20} color="#94A3B8" />
+        <Ionicons name="chevron-forward" size={20} color={COLORS.MUTED} />
       </View>
       {!!item.description && (
         <Text numberOfLines={2} style={styles.description}>
@@ -111,7 +110,6 @@ export default function AdminClassRoom() {
       </View>
     </Pressable>
   );
-
   return (
     <View style={styles.screen}>
       <View style={styles.toolbar}>
@@ -128,29 +126,29 @@ export default function AdminClassRoom() {
             pressed && styles.pressed,
           ]}
         >
-          <Ionicons name="add" size={18} color="#FFF" />
+          <Ionicons name="add" size={18} color={COLORS.BUTTON_TEXT} />
           <Text style={styles.primaryButtonText}>New Classroom</Text>
         </Pressable>
       </View>
       <View style={styles.searchBox}>
-        <Ionicons name="search-outline" size={18} color="#94A3B8" />
+        <Ionicons name="search-outline" size={18} color={COLORS.MUTED} />
         <TextInput
           value={query}
           onChangeText={setQuery}
           placeholder="Search classrooms..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={COLORS.MUTED}
           style={styles.searchInput}
           autoCorrect={false}
         />
         {!!query && (
           <Pressable onPress={() => setQuery('')}>
-            <Ionicons name="close-circle" color="#94A3B8" size={19} />
+            <Ionicons name="close-circle" color={COLORS.MUTED} size={19} />
           </Pressable>
         )}
       </View>
       {loading ? (
         <View style={styles.center}>
-          <ActivityIndicator color="#60A5FA" size="large" />
+          <ActivityIndicator color={COLORS.BORDER_SELECTED} size="large" />
           <Text style={styles.muted}>Loading classrooms...</Text>
         </View>
       ) : (
@@ -163,7 +161,8 @@ export default function AdminClassRoom() {
             <RefreshControl
               refreshing={refreshing}
               onRefresh={() => load(true)}
-              tintColor="#60A5FA"
+              tintColor={COLORS.BORDER_SELECTED}
+              colors={[COLORS.BORDER_SELECTED]}
             />
           }
           ListEmptyComponent={
@@ -171,7 +170,7 @@ export default function AdminClassRoom() {
               <Ionicons
                 name={error ? 'alert-circle-outline' : 'school-outline'}
                 size={32}
-                color="#93C5FD"
+                color={COLORS.TEXT_ACCENT}
               />
               <Text style={styles.emptyTitle}>
                 {error ? 'Unable to load classrooms' : 'No classrooms found'}

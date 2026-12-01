@@ -2,19 +2,9 @@
 
 import { StyleSheet } from 'react-native';
 
-export const COLORS = {
-  BG: '#0F172A',
-  CARD: '#0B1220',
-  TEXT: '#E2E8F0',
-  MUTED: '#94A3B8',
-  BORDER: '#334155',
-  INPUT_BORDER: '#3B82F6',
-  ACTION: '#3B82F6',
-  ACTION_DARK: '#2563EB',
-  LINK: '#60A5FA',
-  PLACEHOLDER: '#64748B',
-  WHITE: '#FFFFFF',
-};
+import { COLORS } from '../../theme/colors';
+
+export { COLORS };
 
 const styles = StyleSheet.create({
   keyboardContainer: {
@@ -170,13 +160,13 @@ const styles = StyleSheet.create({
 
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.55)',
+    backgroundColor: COLORS.MODAL_BACKDROP,
     paddingHorizontal: 24,
     justifyContent: 'center',
   },
 
   roleModal: {
-    backgroundColor: '#111C30',
+    backgroundColor: COLORS.MODAL_BG,
     borderWidth: 1,
     borderColor: COLORS.BORDER,
     borderRadius: 14,
@@ -201,7 +191,7 @@ const styles = StyleSheet.create({
   },
 
   roleOptionSelected: {
-    backgroundColor: '#172554',
+    backgroundColor: COLORS.OPTION_SELECTED,
   },
 
   roleOptionPressed: {
@@ -315,21 +305,21 @@ const styles = StyleSheet.create({
   },
 
   usernameAvailableText: {
-    color: '#22C55E',
+    color: COLORS.SUCCESS,
     fontSize: 12,
     lineHeight: 18,
     marginBottom: 16,
   },
 
   usernameUnavailableText: {
-    color: '#EF4444',
+    color: COLORS.DANGER,
     fontSize: 12,
     lineHeight: 18,
     marginBottom: 16,
   },
 
   usernameCheckErrorText: {
-    color: '#F59E0B',
+    color: COLORS.WARNING,
     fontSize: 12,
     lineHeight: 18,
     marginBottom: 16,

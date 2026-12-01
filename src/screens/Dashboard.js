@@ -34,13 +34,12 @@ import {
 import LinearGradient from 'react-native-linear-gradient';
 import Config from 'react-native-config';
 
-const BG = '#0F172A';
-const CARD = '#0B1220';
-const TEXT = '#FFFFFF';
-const MUTED = '#94A3B8';
-const BORDER = '#334155';
-const BORDER_SOFT = '#1F2937';
-const CTA = '#22C55E';
+import { COLORS, GRADIENTS } from '../theme/colors';
+
+const { BG, CARD, TEXT, MUTED, BORDER, BORDER_SOFT, CTA, LOGOUT_BUTTON_TEXT } =
+  COLORS;
+
+const DASHBOARD_REFRESH_KEY = 'dashboard_preferences_refresh_required';
 
 const ANDROID_UPDATE_URL = Config.ANDROID_UPDATE_URL;
 
@@ -264,13 +263,53 @@ export default function Dashboard() {
     '/plugins/financial-accounting/payroll': 'AdminPayroll',
   };
 
+  const dashboardInitializedRef = useRef(false);
+
   useFocusEffect(
     useCallback(() => {
       mounted.current = true;
+      let active = true;
 
-      reload();
+      const handleDashboardFocus = async () => {
+        try {
+          // First opening: load the Dashboard normally.
+          if (!dashboardInitializedRef.current) {
+            dashboardInitializedRef.current = true;
+
+            await AsyncStorage.removeItem(DASHBOARD_REFRESH_KEY);
+
+            if (active) {
+              await reload();
+            }
+
+            return;
+          }
+
+          // Returning from another screen:
+          // Check whether Customize Dashboard requested a refresh.
+          const refreshRequired = await AsyncStorage.getItem(
+            DASHBOARD_REFRESH_KEY,
+          );
+
+          if (!active || refreshRequired !== '1') {
+            return;
+          }
+
+          await AsyncStorage.removeItem(DASHBOARD_REFRESH_KEY);
+
+          if (active) {
+            // Refresh data without removing FlatList.
+            await reload({ silent: true });
+          }
+        } catch (error) {
+          console.log('[DASHBOARD FOCUS REFRESH ERROR]', error?.message);
+        }
+      };
+
+      handleDashboardFocus();
 
       return () => {
+        active = false;
         mounted.current = false;
       };
     }, []),
@@ -314,9 +353,11 @@ export default function Dashboard() {
     }
   }
 
-  async function reload() {
+  async function reload({ silent = false } = {}) {
     try {
-      setBusy(true);
+      if (!silent) {
+        setBusy(true);
+      }
 
       const tok = await getToken();
       if (!tok) {
@@ -522,7 +563,9 @@ export default function Dashboard() {
         Alert.alert('Error', e?.message || 'Failed to load dashboard');
       }
     } finally {
-      if (mounted.current) setBusy(false);
+      if (mounted.current && !silent) {
+        setBusy(false);
+      }
     }
   }
 
@@ -820,16 +863,19 @@ export default function Dashboard() {
 
   if (busy) {
     return (
-      <View
+      <LinearGradient
+        colors={GRADIENTS.LOGIN}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        locations={[0, 0.5, 1]}
         style={{
           flex: 1,
-          backgroundColor: BG,
           alignItems: 'center',
           justifyContent: 'center',
         }}
       >
-        <ActivityIndicator />
-      </View>
+        <ActivityIndicator color={COLORS.PRIMARY} />
+      </LinearGradient>
     );
   }
 
@@ -889,7 +935,16 @@ export default function Dashboard() {
     : cards;
 
   return (
-    <View style={{ flex: 1, backgroundColor: BG, padding: 16 }}>
+    <LinearGradient
+      colors={GRADIENTS.LOGIN}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      locations={[0, 0.5, 1]}
+      style={{
+        flex: 1,
+        padding: 16,
+      }}
+    >
       <ForceUpdateModal
         visible={forceUpdateVisible}
         installedVersion={installedVersion}
@@ -916,16 +971,16 @@ export default function Dashboard() {
           <View
             style={{
               flex: 1,
-              backgroundColor: 'rgba(0,0,0,0.75)',
+              backgroundColor: COLORS.OVERLAY,
               justifyContent: 'center',
               padding: 18,
             }}
           >
             <View
               style={{
-                backgroundColor: '#0B1C32',
+                backgroundColor: COLORS.CARD_DARK,
                 borderWidth: 1,
-                borderColor: '#3B7197',
+                borderColor: COLORS.BORDER_ACCENT,
                 borderRadius: 14,
                 padding: 16,
                 maxHeight: '75%',
@@ -933,7 +988,7 @@ export default function Dashboard() {
             >
               <Text
                 style={{
-                  color: '#FFFFFF',
+                  color: COLORS.TEXT,
                   fontSize: 17,
                   fontWeight: '900',
                   marginBottom: 5,
@@ -944,7 +999,7 @@ export default function Dashboard() {
 
               <Text
                 style={{
-                  color: '#AFC0D8',
+                  color: COLORS.TEXT_LIGHT,
                   fontSize: 12,
                   marginBottom: 15,
                 }}
@@ -956,7 +1011,9 @@ export default function Dashboard() {
                 data={locationItems}
                 keyExtractor={item => String(item.id)}
                 ListEmptyComponent={
-                  <Text style={{ color: '#AFC0D8', paddingVertical: 12 }}>
+                  <Text
+                    style={{ color: COLORS.TEXT_LIGHT, paddingVertical: 12 }}
+                  >
                     No locations available for this account.
                   </Text>
                 }
@@ -972,9 +1029,13 @@ export default function Dashboard() {
                         flexDirection: 'row',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        backgroundColor: selected ? '#1D4ED8' : '#142B49',
+                        backgroundColor: selected
+                          ? COLORS.PRIMARY
+                          : COLORS.CARD_LIGHT,
                         borderWidth: 1,
-                        borderColor: selected ? '#60A5FA' : '#3B7197',
+                        borderColor: selected
+                          ? COLORS.BORDER_SELECTED
+                          : COLORS.BORDER_ACCENT,
                         borderRadius: 9,
                         paddingHorizontal: 13,
                         marginBottom: 9,
@@ -983,7 +1044,7 @@ export default function Dashboard() {
                       <Text
                         style={{
                           flex: 1,
-                          color: '#FFFFFF',
+                          color: COLORS.TEXT,
                           fontSize: 13,
                           fontWeight: '700',
                         }}
@@ -992,7 +1053,7 @@ export default function Dashboard() {
                       </Text>
 
                       {selected ? (
-                        <Text style={{ color: '#FFFFFF', fontSize: 17 }}>
+                        <Text style={{ color: COLORS.TEXT, fontSize: 17 }}>
                           ✓
                         </Text>
                       ) : null}
@@ -1009,12 +1070,12 @@ export default function Dashboard() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     borderWidth: 1,
-                    borderColor: '#3B7197',
+                    borderColor: COLORS.BORDER_ACCENT,
                     borderRadius: 9,
                     marginTop: 10,
                   }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontWeight: '800' }}>
+                  <Text style={{ color: COLORS.TEXT, fontWeight: '800' }}>
                     Close
                   </Text>
                 </Pressable>
@@ -1062,8 +1123,10 @@ export default function Dashboard() {
                   paddingHorizontal: 10,
                   borderRadius: 10,
                   borderWidth: 1,
-                  borderColor: '#3B82A0',
-                  backgroundColor: pressed ? '#203A5F' : '#142B49',
+                  borderColor: COLORS.BORDER_BUTTON,
+                  backgroundColor: pressed
+                    ? COLORS.CARD_PRESSED
+                    : COLORS.CARD_LIGHT,
                   alignItems: 'center',
                   justifyContent: 'center',
                   opacity: !storageLabel ? 0.6 : pressed ? 0.8 : 1,
@@ -1094,7 +1157,7 @@ export default function Dashboard() {
                   <Text
                     numberOfLines={1}
                     style={{
-                      color: '#C7D5EA',
+                      color: COLORS.TEXT_SECONDARY,
                       fontSize: 14,
                       fontWeight: '600',
                     }}
@@ -1107,7 +1170,7 @@ export default function Dashboard() {
                   <Text
                     numberOfLines={1}
                     style={{
-                      color: '#C7D5EA',
+                      color: COLORS.TEXT_SECONDARY,
                       fontSize: 12,
                       fontWeight: '600',
                     }}
@@ -1142,7 +1205,7 @@ export default function Dashboard() {
                   <Text
                     numberOfLines={1}
                     style={{
-                      color: '#C7D5EA',
+                      color: COLORS.TEXT_SECONDARY,
                       fontSize: 12,
                       fontWeight: '600',
                     }}
@@ -1153,7 +1216,7 @@ export default function Dashboard() {
 
                 <Text
                   style={{
-                    color: '#93C5FD',
+                    color: COLORS.TEXT_ACCENT,
                     fontSize: 12,
                     fontWeight: '800',
                     marginTop: 3,
@@ -1194,8 +1257,10 @@ export default function Dashboard() {
                 justifyContent: 'center',
                 borderRadius: 10,
                 borderWidth: 1,
-                borderColor: '#3B82A0',
-                backgroundColor: pressed ? '#203A5F' : '#142B49',
+                borderColor: COLORS.BORDER_BUTTON,
+                backgroundColor: pressed
+                  ? COLORS.CARD_PRESSED
+                  : COLORS.CARD_LIGHT,
                 opacity: pressed ? 0.8 : 1,
               })}
             >
@@ -1216,13 +1281,13 @@ export default function Dashboard() {
               paddingVertical: 9,
               paddingHorizontal: 13,
               borderRadius: 10,
-              backgroundColor: pressed ? '#b91c1c' : '#ef4444',
+              backgroundColor: pressed ? COLORS.DANGER_PRESSED : COLORS.DANGER,
               opacity: pressed ? 0.85 : 1,
             })}
           >
             <Text
               style={{
-                color: TEXT,
+                color: LOGOUT_BUTTON_TEXT,
                 fontWeight: '700',
               }}
             >
@@ -1245,23 +1310,23 @@ export default function Dashboard() {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
-            backgroundColor: '#142B49',
+            backgroundColor: COLORS.CARD_LIGHT,
             borderWidth: 1,
-            borderColor: '#3B7197',
+            borderColor: COLORS.BORDER_ACCENT,
             borderRadius: 10,
             paddingHorizontal: 13,
             marginBottom: 12,
           }}
         >
           <View style={{ flex: 1, paddingRight: 10 }}>
-            <Text style={{ color: '#94A3B8', fontSize: 10 }}>
+            <Text style={{ color: COLORS.MUTED, fontSize: 10 }}>
               Active Location
             </Text>
 
             <Text
               numberOfLines={1}
               style={{
-                color: '#FFFFFF',
+                color: COLORS.TEXT,
                 fontSize: 13,
                 fontWeight: '800',
                 marginTop: 3,
@@ -1272,8 +1337,12 @@ export default function Dashboard() {
           </View>
 
           {canChangeLocation && locationSelectorEnabled ? (
-            // <Text style={{ color: '#93C5FD', fontSize: 19 }}>⌄</Text>
-            <Ionicons name={'chevron-down'} size={19} color={'#93C5FD'} />
+            // <Text style={{ color: COLORS.TEXT_ACCENT, fontSize: 19 }}>⌄</Text>
+            <Ionicons
+              name={'chevron-down'}
+              size={19}
+              color={COLORS.TEXT_ACCENT}
+            />
           ) : null}
         </Pressable>
       ) : null}
@@ -1304,7 +1373,7 @@ export default function Dashboard() {
                 paddingVertical: 8,
                 paddingHorizontal: 12,
                 borderRadius: 10,
-                backgroundColor: pressed ? '#1F2937' : CTA,
+                backgroundColor: pressed ? COLORS.BORDER_SOFT : CTA,
               })}
             >
               <Text style={{ color: BG, fontWeight: '700' }}>
@@ -1331,7 +1400,7 @@ export default function Dashboard() {
               color: TEXT,
               backgroundColor: CARD,
               borderWidth: 1,
-              borderColor: '#3B7197',
+              borderColor: COLORS.BORDER_ACCENT,
               borderRadius: 14,
               paddingHorizontal: 14,
               paddingVertical: 12,
@@ -1384,7 +1453,7 @@ export default function Dashboard() {
               })}
             >
               <LinearGradient
-                colors={['#203A5F', '#142B49', '#0B1C32']}
+                colors={GRADIENTS.CARD}
                 start={{
                   x: 0,
                   y: 0,
@@ -1397,7 +1466,7 @@ export default function Dashboard() {
                   width: '100%',
                   height: '100%',
                   borderWidth: 1,
-                  borderColor: '#3B7197',
+                  borderColor: COLORS.BORDER_ACCENT,
                   borderRadius: 16,
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -1420,6 +1489,14 @@ export default function Dashboard() {
                       fontSize: 35,
                       lineHeight: 42,
                       textAlign: 'center',
+                      color: COLORS.EMOJI,
+                      opacity: 1,
+                      textShadowColor: 'transparent',
+                      textShadowOffset: {
+                        width: 0,
+                        height: 0,
+                      },
+                      textShadowRadius: 0,
                     }}
                   >
                     {emoji}
@@ -1446,6 +1523,6 @@ export default function Dashboard() {
           );
         }}
       />
-    </View>
+    </LinearGradient>
   );
 }

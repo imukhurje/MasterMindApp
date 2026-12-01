@@ -1,12 +1,14 @@
 // src/screens/Admin/Course/AdminCourses.styles.js
 
 import { StyleSheet } from 'react-native';
+import { COLORS } from '../../../theme/colors';
+export { COLORS };
 
-const BG = '#081524';
-const CARD = '#0B1C32';
-const TEXT = '#F8FAFC';
-const MUTED = '#AFC0D8';
-const BORDER = '#3B7197';
+const BG = COLORS.ADMISSION_BG;
+const CARD = COLORS.CARD_DARK;
+const TEXT = COLORS.PROFILE_TEXT;
+const MUTED = COLORS.TEXT_LIGHT;
+const BORDER = COLORS.BORDER_ACCENT;
 
 export default StyleSheet.create({
   screen: {
@@ -47,10 +49,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -60,7 +62,7 @@ export default StyleSheet.create({
   },
 
   downloadButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -76,7 +78,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 10,
 
@@ -84,7 +86,7 @@ export default StyleSheet.create({
   },
 
   addButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -93,7 +95,7 @@ export default StyleSheet.create({
   },
 
   searchPanel: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
     borderColor: BORDER,
@@ -114,7 +116,7 @@ export default StyleSheet.create({
     backgroundColor: CARD,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -145,10 +147,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -156,7 +158,7 @@ export default StyleSheet.create({
   },
 
   searchButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -168,10 +170,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -181,7 +183,7 @@ export default StyleSheet.create({
   },
 
   clearButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -257,10 +259,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -270,7 +272,7 @@ export default StyleSheet.create({
   },
 
   editButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -281,7 +283,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 9,
 
@@ -289,7 +291,7 @@ export default StyleSheet.create({
   },
 
   deleteButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
     fontSize: 11,
     fontWeight: '900',
   },
@@ -302,7 +304,7 @@ export default StyleSheet.create({
     marginTop: 11,
 
     borderTopWidth: 1,
-    borderTopColor: '#234565',
+    borderTopColor: COLORS.STUDENT_DETAIL_DIVIDER,
 
     paddingTop: 9,
   },
@@ -321,7 +323,7 @@ export default StyleSheet.create({
   classValue: {
     flex: 1,
 
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 11,
     lineHeight: 17,
@@ -370,10 +372,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -381,7 +383,7 @@ export default StyleSheet.create({
   },
 
   loadMoreText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -403,7 +405,7 @@ export default StyleSheet.create({
 
     justifyContent: 'center',
 
-    backgroundColor: 'rgba(0, 0, 0, 0.72)',
+    backgroundColor: COLORS.TEACHER_FORM_OVERLAY,
 
     paddingHorizontal: 14,
   },
@@ -412,10 +414,10 @@ export default StyleSheet.create({
     width: '100%',
     maxHeight: '90%',
 
-    backgroundColor: '#0D2038',
+    backgroundColor: COLORS.ADMISSION_LIST_FILTER_BG,
 
     borderWidth: 1,
-    borderColor: '#3B7197',
+    borderColor: COLORS.BORDER_ACCENT,
 
     borderRadius: 16,
 
@@ -431,7 +433,7 @@ export default StyleSheet.create({
   },
 
   createModalTitle: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 17,
     fontWeight: '900',
   },
@@ -443,13 +445,13 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#EF4444',
+    backgroundColor: COLORS.DANGER,
 
     borderRadius: 10,
   },
 
   createFieldLabel: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
 
     fontSize: 12,
     fontWeight: '700',
@@ -461,14 +463,14 @@ export default StyleSheet.create({
   createInput: {
     minHeight: 48,
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 14,
 
     paddingHorizontal: 12,
@@ -482,10 +484,10 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
 
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -496,7 +498,7 @@ export default StyleSheet.create({
   assignedClassPlaceholder: {
     flex: 1,
 
-    color: '#718096',
+    color: COLORS.MGMT_EMPTY_ICON,
     fontSize: 13,
   },
 
@@ -514,10 +516,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 15,
 
@@ -529,7 +531,7 @@ export default StyleSheet.create({
   },
 
   selectedClassChipText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 11,
     fontWeight: '700',
@@ -538,16 +540,16 @@ export default StyleSheet.create({
   },
 
   assignedClassHint: {
-    color: '#DCE7F5',
+    color: COLORS.MGMT_TEXT_SECONDARY,
     fontSize: 12,
     marginLeft: 3,
   },
 
   classPickerPanel: {
-    backgroundColor: '#102844',
+    backgroundColor: COLORS.ADMISSION_SURFACE,
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 10,
 
@@ -562,10 +564,10 @@ export default StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
 
-    backgroundColor: '#0B1C32',
+    backgroundColor: COLORS.CARD_DARK,
 
     borderBottomWidth: 1,
-    borderBottomColor: '#315F87',
+    borderBottomColor: COLORS.ADMISSION_BORDER,
 
     paddingHorizontal: 10,
   },
@@ -573,7 +575,7 @@ export default StyleSheet.create({
   classSearchInput: {
     flex: 1,
 
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
     fontSize: 13,
 
     paddingHorizontal: 8,
@@ -595,11 +597,11 @@ export default StyleSheet.create({
   },
 
   classOptionSelected: {
-    backgroundColor: '#173B60',
+    backgroundColor: COLORS.ADMISSION_SECONDARY_BUTTON,
   },
 
   classOptionText: {
-    color: '#F8FAFC',
+    color: COLORS.PROFILE_TEXT,
     fontSize: 13,
   },
 
@@ -612,13 +614,13 @@ export default StyleSheet.create({
   },
 
   classOptionsLoadingText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
     fontSize: 11,
     marginLeft: 7,
   },
 
   noClassOptionsText: {
-    color: '#AFC0D8',
+    color: COLORS.TEXT_LIGHT,
 
     fontSize: 12,
 
@@ -640,7 +642,7 @@ export default StyleSheet.create({
     justifyContent: 'center',
 
     borderWidth: 1,
-    borderColor: '#4E92C7',
+    borderColor: COLORS.ADMISSION_CONTROL_BORDER,
 
     borderRadius: 9,
 
@@ -650,7 +652,7 @@ export default StyleSheet.create({
   },
 
   createCancelText: {
-    color: '#FFFFFF',
+    color: COLORS.TEXT,
 
     fontSize: 12,
     fontWeight: '900',
@@ -663,7 +665,7 @@ export default StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
 
-    backgroundColor: '#2563EB',
+    backgroundColor: COLORS.PROFILE_ACTION,
 
     borderRadius: 9,
 
@@ -671,7 +673,7 @@ export default StyleSheet.create({
   },
 
   createButtonText: {
-    color: '#FFFFFF',
+    color: COLORS.BUTTON_TEXT,
 
     fontSize: 12,
     fontWeight: '900',

@@ -19,7 +19,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 
 import { api } from '../../../api/client';
 
-import styles from './AdminBillingCharges.styles';
+import styles, { COLORS } from './AdminBillingCharges.styles';
 
 import AdminBillingStudentCharges from './AdminBillingStudentCharges';
 
@@ -649,7 +649,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 <MaterialCommunityIcons
                   name="pencil-outline"
                   size={17}
-                  color="#FFFFFF"
+                  color={COLORS.TEXT}
                 />
 
                 <Text style={styles.editButtonText}>Edit</Text>
@@ -670,13 +670,13 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 ]}
               >
                 {deletingChargeId === Number(item?.id) ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
                 ) : (
                   <>
                     <MaterialCommunityIcons
                       name="delete-outline"
                       size={17}
-                      color="#FFFFFF"
+                      color={COLORS.BUTTON_TEXT}
                     />
 
                     <Text style={styles.deleteButtonText}>Delete</Text>
@@ -694,7 +694,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#67D1F0" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading charges...</Text>
       </View>
@@ -749,7 +749,8 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                   refresh: true,
                 })
               }
-              tintColor="#67D1F0"
+              tintColor={COLORS.REFRESH_INDICATOR}
+              colors={[COLORS.REFRESH_INDICATOR]}
             />
           }
           ListHeaderComponent={
@@ -773,7 +774,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                   <MaterialCommunityIcons
                     name="plus"
                     size={18}
-                    color="#FFFFFF"
+                    color={COLORS.BUTTON_TEXT}
                   />
 
                   <Text style={styles.addButtonText}>Add Charge</Text>
@@ -786,7 +787,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
               <MaterialCommunityIcons
                 name="cash-plus"
                 size={38}
-                color="#718096"
+                color={COLORS.MGMT_EMPTY_ICON}
               />
 
               <Text style={styles.emptyTitle}>No common charges</Text>
@@ -827,7 +828,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 <MaterialCommunityIcons
                   name="close"
                   size={23}
-                  color="#FFFFFF"
+                  color={COLORS.BUTTON_TEXT}
                 />
               </Pressable>
             </View>
@@ -843,7 +844,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 value={chargeName}
                 onChangeText={setChargeName}
                 placeholder="e.g., Monthly Tuition"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.chargeInput}
               />
 
@@ -856,7 +857,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 }
                 keyboardType="decimal-pad"
                 placeholder="0.00"
-                placeholderTextColor="#718096"
+                placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                 style={styles.chargeInput}
               />
 
@@ -868,8 +869,8 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 selectedTextStyle={styles.chargeDropdownSelectedText}
                 itemTextStyle={styles.chargeDropdownItemText}
                 placeholderStyle={styles.chargeDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={CYCLE_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -890,8 +891,12 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 selectedTextStyle={styles.chargeDropdownSelectedText}
                 itemTextStyle={styles.chargeDropdownItemText}
                 placeholderStyle={styles.chargeDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor={chargeCycle === 'annual' ? '#DCE7F5' : '#64748B'}
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={
+                  chargeCycle === 'annual'
+                    ? COLORS.MGMT_TEXT_SECONDARY
+                    : COLORS.CHECKBOX_BORDER
+                }
                 data={ANNUAL_MONTH_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -908,8 +913,8 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 selectedTextStyle={styles.chargeDropdownSelectedText}
                 itemTextStyle={styles.chargeDropdownItemText}
                 placeholderStyle={styles.chargeDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={APPLIES_TO_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -947,7 +952,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                             <MaterialCommunityIcons
                               name="close"
                               size={14}
-                              color="#DCE7F5"
+                              color={COLORS.MGMT_TEXT_SECONDARY}
                             />
                           </Pressable>
                         </View>
@@ -965,7 +970,11 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 <MaterialCommunityIcons
                   name={classPickerOpen ? 'chevron-up' : 'chevron-down'}
                   size={20}
-                  color={appliesTo === 'classes' ? '#AFC0D8' : '#64748B'}
+                  color={
+                    appliesTo === 'classes'
+                      ? COLORS.TEXT_LIGHT
+                      : COLORS.CHECKBOX_BORDER
+                  }
                 />
               </Pressable>
 
@@ -975,14 +984,14 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                     <MaterialCommunityIcons
                       name="magnify"
                       size={18}
-                      color="#94A3B8"
+                      color={COLORS.MUTED}
                     />
 
                     <TextInput
                       value={classSearch}
                       onChangeText={setClassSearch}
                       placeholder="Search class..."
-                      placeholderTextColor="#718096"
+                      placeholderTextColor={COLORS.MGMT_EMPTY_ICON}
                       style={styles.chargeClassSearchInput}
                     />
                   </View>
@@ -1015,7 +1024,7 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                             <MaterialCommunityIcons
                               name="check"
                               size={18}
-                              color="#93C5FD"
+                              color={COLORS.TEXT_ACCENT}
                             />
                           ) : null}
                         </Pressable>
@@ -1039,8 +1048,8 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                 selectedTextStyle={styles.chargeDropdownSelectedText}
                 itemTextStyle={styles.chargeDropdownItemText}
                 placeholderStyle={styles.chargeDropdownPlaceholder}
-                activeColor="#173B60"
-                iconColor="#DCE7F5"
+                activeColor={COLORS.ADMISSION_SECONDARY_BUTTON}
+                iconColor={COLORS.MGMT_TEXT_SECONDARY}
                 data={ACTIVE_OPTIONS}
                 labelField="label"
                 valueField="value"
@@ -1075,7 +1084,10 @@ export default function AdminBillingCharges({ classGroups = [] }) {
                   ]}
                 >
                   {savingCharge ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator
+                      size="small"
+                      color={COLORS.BUTTON_TEXT}
+                    />
                   ) : (
                     <Text style={styles.chargeSaveText}>
                       {editingCharge ? 'Save' : 'Create'}

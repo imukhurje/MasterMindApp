@@ -23,7 +23,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { api } from '../../../api/client';
-import styles from './AdminAssignExamQuestions.styles';
+import styles, { COLORS } from './AdminAssignExamQuestions.styles';
 import { useFocusEffect } from '@react-navigation/native';
 
 const PER_PAGE = 20;
@@ -793,7 +793,7 @@ export default function AdminAssignExamQuestions({ route, navigation }) {
   if (loading) {
     return (
       <View style={styles.centeredScreen}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color={COLORS.REFRESH_INDICATOR} />
 
         <Text style={styles.loadingText}>Loading questions...</Text>
       </View>
@@ -849,7 +849,7 @@ export default function AdminAssignExamQuestions({ route, navigation }) {
               value={searchText}
               onChangeText={setSearchText}
               placeholder="Text contains..."
-              placeholderTextColor="#64748B"
+              placeholderTextColor={COLORS.PLACEHOLDER}
               style={styles.filterInput}
             />
           </View>
@@ -1056,7 +1056,10 @@ export default function AdminAssignExamQuestions({ route, navigation }) {
 
           {questionLoading ? (
             <View style={styles.panelLoading}>
-              <ActivityIndicator size="large" />
+              <ActivityIndicator
+                size="large"
+                color={COLORS.REFRESH_INDICATOR}
+              />
             </View>
           ) : (
             <ScrollView
@@ -1224,7 +1227,7 @@ export default function AdminAssignExamQuestions({ route, navigation }) {
             ]}
           >
             {saving ? (
-              <ActivityIndicator size="small" color="#FFFFFF" />
+              <ActivityIndicator size="small" color={COLORS.BUTTON_TEXT} />
             ) : (
               <Text style={styles.saveButtonText}>Save</Text>
             )}

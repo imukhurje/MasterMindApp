@@ -12,7 +12,7 @@ import {
 import { useFocusEffect } from '@react-navigation/native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { api } from '../../../api/client';
-import styles from './AdminOnlineCoursesPurchases.styles';
+import styles, { COLORS } from './AdminOnlineCoursesPurchases.styles';
 
 const PAGE_SIZE = 50;
 const STATUS_OPTIONS = [
@@ -23,9 +23,7 @@ const STATUS_OPTIONS = [
 ];
 
 const readable = value =>
-  value === null || value === undefined || value === ''
-    ? ''
-    : String(value);
+  value === null || value === undefined || value === '' ? '' : String(value);
 
 function PurchaseCard({ item }) {
   // Exact populated-row contract has not been supplied; show only known values.
@@ -33,7 +31,9 @@ function PurchaseCard({ item }) {
   const course = item?.course || {};
   const name = readable(item?.student_name || student?.name || item?.name);
   const email = readable(item?.student_email || student?.email || item?.email);
-  const courseName = readable(item?.course_title || item?.course_name || course?.title || course?.name);
+  const courseName = readable(
+    item?.course_title || item?.course_name || course?.title || course?.name,
+  );
   const status = readable(item?.status);
   const reference = readable(item?.id);
   const requestedAt = readable(item?.created_at || item?.requested_at);
@@ -51,8 +51,12 @@ function PurchaseCard({ item }) {
           </View>
         )}
       </View>
-      {!!courseName && <Text style={styles.purchaseText}>Course: {courseName}</Text>}
-      {!!reference && <Text style={styles.purchaseMuted}>Request #{reference}</Text>}
+      {!!courseName && (
+        <Text style={styles.purchaseText}>Course: {courseName}</Text>
+      )}
+      {!!reference && (
+        <Text style={styles.purchaseMuted}>Request #{reference}</Text>
+      )}
       {!!requestedAt && <Text style={styles.purchaseMuted}>{requestedAt}</Text>}
     </View>
   );
@@ -75,77 +79,95 @@ export default function AdminOnlineCoursesPurchases() {
   const generation = useRef(0);
   const runningMore = useRef(false);
 
-  const fetchPage = useCallback(async (targetPage, filters, append = false, kind = 'initial') => {
-    const requestId = append ? generation.current : ++generation.current;
-    if (kind === 'refresh') setRefreshing(true);
-    else if (append) setLoadingMore(true);
-    else setLoading(true);
-    if (!append) setError(false);
+  const fetchPage = useCallback(
+    async (targetPage, filters, append = false, kind = 'initial') => {
+      const requestId = append ? generation.current : ++generation.current;
+      if (kind === 'refresh') setRefreshing(true);
+      else if (append) setLoadingMore(true);
+      else setLoading(true);
+      if (!append) setError(false);
 
-    try {
-      const query =
-        `?q=${encodeURIComponent(filters.q)}` +
-        `&status=${encodeURIComponent(filters.status)}` +
-        `&page=${targetPage}&per_page=${PAGE_SIZE}`;
-      const result = await api(`/api/online-purchases${query}`, { method: 'GET' });
-      if (requestId !== generation.current) return;
-      const incoming = Array.isArray(result?.rows) ? result.rows : [];
-      setRows(previous => {
-        if (!append) return incoming;
-        const existing = new Set(previous.map((x, i) => String(x?.id ?? `old-${i}`)));
-        return [...previous, ...incoming.filter((x, i) => {
-          const key = String(x?.id ?? `new-${targetPage}-${i}`);
-          if (existing.has(key)) return false;
-          existing.add(key);
-          return true;
-        })];
-      });
-      setPage(Number(result?.page) || targetPage);
-      setLastPage(Math.max(1, Number(result?.last_page) || 1));
-      setCount(Number(result?.count) || 0);
-    } catch (e) {
-      if (requestId === generation.current) {
-        console.log('[ONLINE PURCHASES] Request failed', { status: e?.status, message: e?.message });
-        if (!append) {
-          setError(true);
-          setRows([]);
+      try {
+        const query =
+          `?q=${encodeURIComponent(filters.q)}` +
+          `&status=${encodeURIComponent(filters.status)}` +
+          `&page=${targetPage}&per_page=${PAGE_SIZE}`;
+        const result = await api(`/api/online-purchases${query}`, {
+          method: 'GET',
+        });
+        if (requestId !== generation.current) return;
+        const incoming = Array.isArray(result?.rows) ? result.rows : [];
+        setRows(previous => {
+          if (!append) return incoming;
+          const existing = new Set(
+            previous.map((x, i) => String(x?.id ?? `old-${i}`)),
+          );
+          return [
+            ...previous,
+            ...incoming.filter((x, i) => {
+              const key = String(x?.id ?? `new-${targetPage}-${i}`);
+              if (existing.has(key)) return false;
+              existing.add(key);
+              return true;
+            }),
+          ];
+        });
+        setPage(Number(result?.page) || targetPage);
+        setLastPage(Math.max(1, Number(result?.last_page) || 1));
+        setCount(Number(result?.count) || 0);
+      } catch (e) {
+        if (requestId === generation.current) {
+          console.log('[ONLINE PURCHASES] Request failed', {
+            status: e?.status,
+            message: e?.message,
+          });
+          if (!append) {
+            setError(true);
+            setRows([]);
+          }
         }
+      } finally {
+        if (requestId === generation.current) {
+          setLoading(false);
+          setRefreshing(false);
+          setLoadingMore(false);
+        }
+        if (append) runningMore.current = false;
       }
-    } finally {
-      if (requestId === generation.current) {
-        setLoading(false);
-        setRefreshing(false);
-        setLoadingMore(false);
-      }
-      if (append) runningMore.current = false;
-    }
-  }, []);
+    },
+    [],
+  );
 
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    const initialize = async () => {
-      // These APIs are part of the page boot sequence. List request can still
-      // succeed if either auxiliary endpoint is unavailable.
-      const auxiliary = await Promise.allSettled([
-        api('/api/me'),
-        api('/api/settings/v1/onboarding'),
-        api('/api/online-students/meta'),
-      ]);
-      if (!active) return;
-      auxiliary.forEach((outcome, index) => {
-        if (outcome.status === 'rejected') {
-          console.log('[ONLINE PURCHASES] Initial metadata unavailable', index);
-        }
-      });
-      await fetchPage(1, filter);
-    };
-    initialize();
-    return () => {
-      active = false;
-      generation.current += 1;
-    };
-    // On screen re-focus, reload current filters; filters are intentionally not a dependency.
-  }, [fetchPage]));
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      const initialize = async () => {
+        // These APIs are part of the page boot sequence. List request can still
+        // succeed if either auxiliary endpoint is unavailable.
+        const auxiliary = await Promise.allSettled([
+          api('/api/me'),
+          api('/api/settings/v1/onboarding'),
+          api('/api/online-students/meta'),
+        ]);
+        if (!active) return;
+        auxiliary.forEach((outcome, index) => {
+          if (outcome.status === 'rejected') {
+            console.log(
+              '[ONLINE PURCHASES] Initial metadata unavailable',
+              index,
+            );
+          }
+        });
+        await fetchPage(1, filter);
+      };
+      initialize();
+      return () => {
+        active = false;
+        generation.current += 1;
+      };
+      // On screen re-focus, reload current filters; filters are intentionally not a dependency.
+    }, [fetchPage]),
+  );
 
   const apply = (q, nextStatus) => {
     const next = { q: q.trim(), status: nextStatus };
@@ -162,12 +184,21 @@ export default function AdminOnlineCoursesPurchases() {
   };
 
   const loadMore = () => {
-    if (runningMore.current || loading || refreshing || loadingMore || error || page >= lastPage) return;
+    if (
+      runningMore.current ||
+      loading ||
+      refreshing ||
+      loadingMore ||
+      error ||
+      page >= lastPage
+    )
+      return;
     runningMore.current = true;
     fetchPage(page + 1, filter, true);
   };
 
-  const statusLabel = STATUS_OPTIONS.find(x => x.value === status)?.label || 'Pending';
+  const statusLabel =
+    STATUS_OPTIONS.find(x => x.value === status)?.label || 'Pending';
 
   return (
     <View style={styles.screen}>
@@ -176,7 +207,7 @@ export default function AdminOnlineCoursesPurchases() {
           <TextInput
             style={styles.searchInput}
             placeholder="Search by student email/name or course..."
-            placeholderTextColor="#91A4BF"
+            placeholderTextColor={COLORS.ONLINE_PURCHASE_PLACEHOLDER}
             value={search}
             onChangeText={setSearch}
             onSubmitEditing={() => apply(search, status)}
@@ -188,10 +219,19 @@ export default function AdminOnlineCoursesPurchases() {
             accessibilityRole="button"
             accessibilityLabel={`Filter by status: ${statusLabel}`}
           >
-            <Text style={styles.statusSelectText} numberOfLines={1}>{statusLabel}</Text>
-            <MaterialCommunityIcons name="chevron-down" color="#FFFFFF" size={17} />
+            <Text style={styles.statusSelectText} numberOfLines={1}>
+              {statusLabel}
+            </Text>
+            <MaterialCommunityIcons
+              name="chevron-down"
+              color={COLORS.TEXT}
+              size={17}
+            />
           </Pressable>
-          <Pressable onPress={() => apply(search, status)} style={styles.actionButton}>
+          <Pressable
+            onPress={() => apply(search, status)}
+            style={styles.actionButton}
+          >
             <Text style={styles.actionText}>Search</Text>
           </Pressable>
           <Pressable onPress={clear} style={styles.actionButton}>
@@ -203,13 +243,18 @@ export default function AdminOnlineCoursesPurchases() {
       <View style={styles.resultsOuter}>
         {loading && rows.length === 0 ? (
           <View style={styles.centered}>
-            <ActivityIndicator size="large" color="#60A5FA" />
+            <ActivityIndicator size="large" color={COLORS.BORDER_SELECTED} />
             <Text style={styles.helpText}>Loading purchase requests...</Text>
           </View>
         ) : error ? (
           <View style={styles.centered}>
-            <Text style={styles.helpText}>Unable to load purchase requests.</Text>
-            <Pressable style={styles.retryButton} onPress={() => fetchPage(1, filter)}>
+            <Text style={styles.helpText}>
+              Unable to load purchase requests.
+            </Text>
+            <Pressable
+              style={styles.retryButton}
+              onPress={() => fetchPage(1, filter)}
+            >
               <Text style={styles.actionText}>Retry</Text>
             </Pressable>
           </View>
@@ -221,20 +266,37 @@ export default function AdminOnlineCoursesPurchases() {
             contentContainerStyle={styles.listContent}
             keyboardShouldPersistTaps="handled"
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={() => fetchPage(1, filter, false, 'refresh')} tintColor="#60A5FA" colors={['#2563EB']} />
+              <RefreshControl
+                refreshing={refreshing}
+                onRefresh={() => fetchPage(1, filter, false, 'refresh')}
+                tintColor={COLORS.BORDER_SELECTED}
+                colors={[COLORS.PROFILE_ACTION]}
+              />
             }
             ListEmptyComponent={
               <View style={styles.emptyState}>
-                <Text style={styles.emptyText}>No purchase requests found.</Text>
+                <Text style={styles.emptyText}>
+                  No purchase requests found.
+                </Text>
               </View>
             }
             ListFooterComponent={
               rows.length ? (
                 <View style={styles.footer}>
-                  <Text style={styles.pageText}>{rows.length} of {count} requests</Text>
+                  <Text style={styles.pageText}>
+                    {rows.length} of {count} requests
+                  </Text>
                   {page < lastPage && (
-                    <Pressable disabled={loadingMore} style={styles.loadMoreButton} onPress={loadMore}>
-                      {loadingMore ? <ActivityIndicator color="#FFF" /> : <Text style={styles.actionText}>Load more</Text>}
+                    <Pressable
+                      disabled={loadingMore}
+                      style={styles.loadMoreButton}
+                      onPress={loadMore}
+                    >
+                      {loadingMore ? (
+                        <ActivityIndicator color={COLORS.BUTTON_TEXT} />
+                      ) : (
+                        <Text style={styles.loadMoreText}>Load more</Text>
+                      )}
                     </Pressable>
                   )}
                 </View>
@@ -244,21 +306,42 @@ export default function AdminOnlineCoursesPurchases() {
         )}
       </View>
 
-      <Modal visible={statusVisible} transparent animationType="fade" onRequestClose={() => setStatusVisible(false)}>
+      <Modal
+        visible={statusVisible}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setStatusVisible(false)}
+      >
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Purchase Status</Text>
             {STATUS_OPTIONS.map(option => (
               <Pressable
                 key={option.value}
-                style={[styles.modalOption, status === option.value && styles.modalOptionSelected]}
-                onPress={() => { setStatusVisible(false); setStatus(option.value); apply(search, option.value); }}
+                style={[
+                  styles.modalOption,
+                  status === option.value && styles.modalOptionSelected,
+                ]}
+                onPress={() => {
+                  setStatusVisible(false);
+                  setStatus(option.value);
+                  apply(search, option.value);
+                }}
               >
                 <Text style={styles.modalOptionText}>{option.label}</Text>
-                {status === option.value && <MaterialCommunityIcons name="check" color="#93C5FD" size={20} />}
+                {status === option.value && (
+                  <MaterialCommunityIcons
+                    name="check"
+                    color={COLORS.TEXT_ACCENT}
+                    size={20}
+                  />
+                )}
               </Pressable>
             ))}
-            <Pressable style={styles.closeButton} onPress={() => setStatusVisible(false)}>
+            <Pressable
+              style={styles.closeButton}
+              onPress={() => setStatusVisible(false)}
+            >
               <Text style={styles.actionText}>Close</Text>
             </Pressable>
           </View>
